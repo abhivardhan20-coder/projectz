@@ -62,9 +62,9 @@ export function yardPlan(site){
   add('wave:woodland-r03',['T4-01','T1-02','T2-03'][index%3],a+4,backZ+((front==='S')?1:-1),3.4,index*.7,{tree:true});
   add('wave:shrubs-r02','SW-04-01',c-1.7,frontZ,1.05,index);
   add('wave:shrubs-r02','SW-05-01',a+1.7,frontZ,1.05,index+1);
-  const side=a+1.0,fenceZ=(b+d)/2;
+  const side=a+1.8,fenceZ=(b+d)/2;
   add('boundary',index%2?'BOUNDARY_WoodenPrivacyFence':'BOUNDARY_PicketFence',side,fenceZ,1.55,Math.PI/2,{length:2.5,height:index%2?1.35:.95,block:1.4});
-  add('boundary','BOUNDARY_PicketFence',c-1,fenceZ,1.55,Math.PI/2,{length:2.5,height:.95,block:1.4});
+  add('boundary','BOUNDARY_PicketFence',c-1.8,fenceZ,1.55,Math.PI/2,{length:2.5,height:.95,block:1.4});
   add('resources','RES_FirewoodBundle',c-1,backZ,.45,.2,{block:.3});
   add('clutter','CLUTTER_GarbageBag_Tied',a+1,backZ,.4,.6);
   add('wave:ground-clutter','GC-09-01',a+2,frontZ+((front==='S')?-2:2),.55,index);
@@ -108,9 +108,21 @@ function compact(group){
 export function createTownDressing({onError=()=>{},enabled=true}={}){
  const wave=createWaveLibrary(),kits=new Map(),owners=new Map(),materials={yellow:new T.MeshBasicMaterial({color:0xc1a052,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),white:new T.MeshBasicMaterial({color:0xc4c2b1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})};
  let current=null,closed=false,seq=0;
+ const walkwayMaterial=new T.MeshStandardMaterial({color:0x999489,roughness:.98,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
  function register(id,parent,plan,isSite=false){if(!enabled)return;const root=new T.Group();root.name='Town detail:'+id;parent.add(root);parent.updateWorldMatrix(true,false);root.matrix.copy(parent.matrixWorld).invert();root.matrixAutoUpdate=false;owners.set(id,{root,parent,plan,index:0,leases:[],blocks:[],ids:[],cancelled:false,isSite});}
  function registerTile(tile){if(!enabled)return;register('cell:'+tile.id,tile.group,townPlan(tile.id));const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
- function registerSite(site){register('site:'+site.id,site.group,yardPlan(site),true);}
+ function registerSite(site){
+  const id='site:'+site.id;register(id,site.group,yardPlan(site),true);
+  const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||s?.family!=='house'||!site.entry)return;
+  // Walkways follow the actual door's orientation; they stop at the nearest paved surface
+  // and never cut through the building footprint, preserving the entrance corridor.
+  const [ex,,ez]=site.entry.position,[dx,,dz]=site.entry.direction;
+  const start=Math.max(0,dx>0?(site.bounds.max.x-ex):dx<0?(ex-site.bounds.min.x):dz>0?(site.bounds.max.z-ez):(ez-site.bounds.min.z))+.06;
+  let end=start;for(;end<start+20;end+=.35){const x=ex+dx*end,z=ez+dz*end;if(x<0||z<0||x>=300||z>=300||surfaceAt(x,z)==='sidewalk'||surfaceAt(x,z)==='asphalt')break;}
+  if(end-start<.6||end>=start+20)return;
+  const p=[],idx=[],steps=Math.ceil((end-start)/.35);for(let i=0;i<=steps;i++){const t=start+(end-start)*i/steps;for(const k of [-.68,.68]){const x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;p.push(x,heightAt(x,z)+.034,z);}if(i>0){const a=(i-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3);}}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setIndex(idx);geo.computeVertexNormals();const mesh=new T.Mesh(geo,walkwayMaterial);mesh.name='Entry path:'+site.id;o.root.add(mesh);o.leases.push(()=>{geo.dispose();mesh.removeFromParent();});
+ }
  function remove(id){const o=owners.get(id);if(!o)return;o.cancelled=true;owners.delete(id);for(const f of o.leases)f();o.root.removeFromParent();o.root.clear();}
  const kitFor=key=>{if(!kits.has(key))kits.set(key,loaders[key]());return kits.get(key);};
  async function mount(o,p){
@@ -147,5 +159,5 @@ export function createTownDressing({onError=()=>{},enabled=true}={}){
    if(from&&d>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;return true;
   }return false;
  }
- return {registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),stats:()=>({owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();}};
+ return {registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),stats:()=>({owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.dispose();}};
 }

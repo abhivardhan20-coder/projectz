@@ -29,7 +29,7 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
  const far=richTown?createFarGround(mats):null;if(far)root.add(far);
  const town=richTown?createTownDressing({onError}):null;
- const library=makeSiteLibrary(siteOptions);const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation}):null;
+ const library=makeSiteLibrary(siteOptions);const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?144:64}):null;
  const stream=createWorldStream({...streamOptions,supportedSites:nativeSiteIds,onError,
   loadTerrain:async(id)=>{const [i,j]=id.split(':').map(Number),mesh=new T.Mesh(createCivilGeometry(T,i,j),mats);mesh.name='Civil:'+id;mesh.receiveShadow=true;mesh.visible=false;root.add(mesh);const tile={id,group:mesh};dressing?.register(tile);town?.registerTile(tile);return tile;},
   unloadTerrain:async(id,v)=>{dressing?.remove(id);town?.removeTile(id);v.group.removeFromParent();v.group.geometry.dispose();},

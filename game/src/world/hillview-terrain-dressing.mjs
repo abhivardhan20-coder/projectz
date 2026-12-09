@@ -27,13 +27,14 @@ export function dressingPlan(cell){
  }
  return out;
 }
-export function grassPatchPlan(cell){
+export function grassPatchPlan(cell,maxPoints=64){
+ maxPoints=Math.max(0,Math.min(144,Math.floor(maxPoints)));
  const [ix,iz]=cell.split(':').map(Number);
  if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid grass cell '+cell);
  const rand=rng(0x4193+14197*ix+18371*iz),points=[];
  // Grass nodes are only placed inside an existing meadow/woodland surface.
  // A world-space reserve also keeps the maximum wobble clear of paved areas.
- for(let i=0;i<576&&points.length<144;i++){
+ for(let i=0;i<Math.max(288,maxPoints*4)&&points.length<maxPoints;i++){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
   if((type!=='grass'&&type!=='woodland')||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
@@ -41,7 +42,7 @@ export function grassPatchPlan(cell){
  }
  return {points,id:['G2-02','G7-01','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
-export function createTerrainDressing({onError=()=>{},library=null,interactive=true}={}){
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
  const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>setTimeout(resolve,0)):null;
@@ -83,7 +84,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     }catch(error){onError('decoration',c.tile.id,error);}
    }
    if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
-    const {points,id,x,z}=grassPatchPlan(c.tile.id);
+    const {points,id,x,z}=grassPatchPlan(c.tile.id,grassDensity);
     if(points.length){
      const h=await library.grassBatch(id,points);
      if(c.cancelled||closed){h.dispose();return;}
