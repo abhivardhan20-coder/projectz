@@ -34,7 +34,7 @@ export function buildContactGeometry(rows){
   if(![r.x,r.z,r.w,r.d,r.alpha].every(Number.isFinite)||r.w<=0||r.d<=0)continue;
   const x0=clamp(r.x-r.w/2,0,300),x1=clamp(r.x+r.w/2,0,300),z0=clamp(r.z-r.d/2,0,300),z1=clamp(r.z+r.d/2,0,300);
   if(x1<=x0||z1<=z0)continue;
-  const nx=Math.ceil((x1-x0)/1.5),nz=Math.ceil((z1-z0)/1.5),off=p.length/3;
+  const step=r.kind==='ellipse'?2.5:1.5,nx=Math.ceil((x1-x0)/step),nz=Math.ceil((z1-z0)/step),off=p.length/3;
   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
    const x=x0+(x1-x0)*i/nx,z=z0+(z1-z0)*j/nz;
    p.push(x,heightAt(x,z)+.028,z);uv.push((x-r.x)/r.w+.5,(z-r.z)/r.d+.5);c.push(1,1,1,clamp(r.alpha,0,1));
@@ -43,13 +43,19 @@ export function buildContactGeometry(rows){
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',new T.Float32BufferAttribute(c,4));g.setIndex(index);if(p.length)g.computeBoundingSphere();return g;
 }
+export function localContactPlan(plan,position,quality='auto'){
+ if(!position)return plan;const radius=quality==='high'?96:quality==='low'?45:62;
+ // Camera-relative budget: only nearby terrain contributes, regardless of map-wide tree count.
+ return plan.filter(r=>Math.hypot(Math.max(0,Math.abs(r.x-position[0])-r.w/2),Math.max(0,Math.abs(r.z-position[2])-r.d/2))<=radius);
+}
 export function createGroundShading(parent){
  const root=new T.Group();root.name='Ground contact shading';parent.add(root);
  const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x253025,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh};});
  let signature='',patches=0;
- function update(buildings,trees,day=1){
-  const sig=buildings.map(a=>a.id).sort().join('|')+'#'+trees.length;
-  if(signature!==sig){signature=sig;const plan=contactPlan(buildings,trees);patches=plan.length;
+ function update(buildings,trees,day=1,position=null,quality='auto'){
+  const anchor=position?[Math.floor(position[0]/12)*12+6,position[1],Math.floor(position[2]/12)*12+6]:null;
+  const sig=buildings.map(a=>a.id).sort().join('|')+'#'+trees.length+'#'+(anchor?anchor[0]+':'+anchor[2]+':'+quality:'all');
+  if(signature!==sig){signature=sig;const plan=localContactPlan(contactPlan(buildings,trees),anchor,quality);patches=plan.length;
    for(const l of layers){const geometry=buildContactGeometry(plan.filter(p=>p.kind===l.kind));l.mesh.geometry.dispose();l.mesh.geometry=geometry;l.mesh.visible=geometry.index.count>0;}
   }
   for(const l of layers)l.material.opacity=.32+.68*clamp(day,0,1);

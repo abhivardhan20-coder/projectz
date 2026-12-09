@@ -23,6 +23,8 @@ async function scenarios(){
   workshop=lib.instantiate('E01');const bench=workshop.group.userData.utility.craftingAnchors.find(a=>a.id==='REPAIR_BENCH'),storage=workshop.furnishings.find(a=>a.id==='E01:BENCH_STORAGE'),targetBench=workshop.localToWorld(bench.localPosition),approach=workshop.localToWorld(storage.localPosition);
   seed('workshop-night',near(workshop,approach,[.01,.3,.6,.9]),targetBench,'E01');
   const night=all.at(-1).state;night.world.time=1*3600;night.player.inventory.flashlight=1;night.player.inventory.battery=1;night.player.flashlight={on:false,charge:54};
+  // Stand on the dry bank outside the crocodile's attack corridor, looking east.
+  seed('estuary-wildlife',[272,heightAt(272,150),150],[283,0,150]);
  }finally{workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
@@ -38,6 +40,7 @@ async function scenarios(){
     if(scene.site)await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id===id),scene.site,{timeout:60000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().vista?.trees>15,null,{timeout:60000});
     if(scene.name==='supermarket')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout:90000});
+    if(scene.name==='estuary-wildlife'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().wildlife?.active>=1,null,{timeout:60000});const info=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.equal(info.wildlife.atlas,512);assert.equal(info.health,100);}
     if(scene.name==='farm')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='G01'&&s.wildlife===4),null,{timeout:60000});
     if(scene.name==='residential-street')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().town?.placed>=5,null,{timeout:90000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().shading?.patches>0,null,{timeout:60000});
