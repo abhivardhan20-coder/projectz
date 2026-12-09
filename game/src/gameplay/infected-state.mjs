@@ -1,7 +1,8 @@
 /* Lightweight native infected gameplay, independent of model construction.
  * The roads are authored Hillview positions, not a second navigation world. */
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
-import {canOccupy,movePlayer} from '../player/navigation.mjs';
+import {canOccupy,movePlayer,collisionShape} from '../player/navigation.mjs';
+import {cellAt,scale} from '../world/layout.mjs';
 import {damage} from './survival-state.mjs';
 export const infectedSites=Object.freeze([[154,125],[34.5,182],[154,216],[262.5,111],[262.5,220],[154,268],[100,27],[210,27]].map(([x,z],i)=>Object.freeze({id:'infected:'+i,x,z,variant:i%3})));
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),angle=(a)=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -11,10 +12,27 @@ export function ensureInfected(state,site){
  if(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&distance(a.position,[site.x,0,site.z])<=25&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode))return a;
  return state.world.actors[site.id]={version:1,position:[site.x,heightAt(site.x,site.z),site.z],yaw:0,health:100,mode:'idle',elapsed:0,phase:site.variant*.41,cooldown:0,hit:false};
 }
+// Segment against an authored oriented box in the site's local space.
+// A continuous slab test prevents thin doors or walls slipping between sample points.
+function intersectsBox(from,to,shape){
+ const [cx,cy,cz]=shape.center,[hx,hy,hz]=shape.half,co=Math.cos(shape.yaw),si=Math.sin(shape.yaw);
+ const convert=p=>{const x=p[0]-cx,z=p[2]-cz;return [co*x-si*z,p[1]-cy,si*x+co*z];};
+ const a=convert(from),b=convert(to),half=[hx+.035,hy+.035,hz+.035];let lo=0,hi=1;
+ for(let i=0;i<3;i++){const d=b[i]-a[i];if(Math.abs(d)<1e-9){if(Math.abs(a[i])>half[i])return false;continue;}let u=(-half[i]-a[i])/d,v=(half[i]-a[i])/d;if(u>v)[u,v]=[v,u];lo=Math.max(lo,u);hi=Math.min(hi,v);if(lo>hi)return false;}
+ return hi>1e-5&&lo<1-1e-5;
+}
 export function clearSight(world,from,to){
  if(Math.abs(from[1]-to[1])>1.1)return false;
- const d=distance(from,to),steps=Math.max(1,Math.ceil(d/.25));
- for(let i=1;i<steps;i++){const t=i/steps,p=[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t+.72,from[2]+(to[2]-from[2])*t];if(!canOccupy(world,p,{radius:.06,height:.25}))return false;}
+ const a=[from[0],from[1]+.85,from[2]],b=[to[0],to[1]+.85,to[2]],d=distance(from,to);
+ for(const site of world.stream.activeBuildings()){
+  const box=site.bounds;if(!box||Math.max(a[0],b[0])<box.min.x-.1||Math.min(a[0],b[0])>box.max.x+.1||Math.max(a[2],b[2])<box.min.z-.1||Math.min(a[2],b[2])>box.max.z+.1)continue;
+  const p=site.worldToLocal(a),q=site.worldToLocal(b);
+  for(const c of site.collision()){if(c.walkable||c.blocksMovement===false)continue;const shape=collisionShape(c);if(shape&&intersectsBox(p,q,shape))return false;}
+ }
+ // Environmental obstacles are not in building collision arrays. Sample them
+ // with a short interval, and never see through terrain cells that are not ready.
+ const steps=Math.max(1,Math.ceil(d/.10));
+ for(let i=0;i<=steps;i++){const t=i/steps,p=a.map((v,j)=>v+(b[j]-v)*t),id=cellAt(p[0]/scale,p[2]/scale);if(!id||!world.stream.canEnterCell(id))return false;if(world.obstructs?.(p,{radius:.06,height:.12,from:null}))return false;}
  return true;
 }
 function mode(a,next){if(a.mode!==next){a.mode=next;a.elapsed=0;a.hit=false;}}
