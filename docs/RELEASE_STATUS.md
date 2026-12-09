@@ -1,10 +1,9 @@
 # Hillview Alpha integration status
 
-This branch is not a playable release. It contains the original blueprint coordinate model and chunk lifecycle tests. The local source extraction and native conversion payload have not yet been transferred. Do not deploy this revision as the finished game.
+This integration branch is not a playable release. It contains the original blueprint coordinate model, terrain/road surface mesh, chunk lifecycle and world streaming coordinator with standalone tests.
 
-- Logical grid: 100 x 100; physical dimensions: 300 x 300 m.
-- Nine districts, fourteen assigned sites, seventeen connected road segments.
-- Reconciliation follows illustrated parcels over contradictory printed coordinate ranges.
-- Native asset sources and converted buffers require redistribution review and transfer.
-- Complete scene assembly, gameplay, browser checks and performance certification remain outstanding.
-- Manual Vercel release only.
+- 100 civil chunks with 30,492 triangles over 90,000 square metres, shared position and normal samples, exact road cross-section classification and graded building foundations.
+- Deterministic parcel ownership, bounded site construction, visibility changes, traversal readiness gating, state snapshots and eviction restoration.
+- Local integration package additionally contains twelve native site geometry adapters, converted asset payloads and actual A01 scene/state integration. Those asset-bearing modules are not in this remote revision. Public redistribution review and bulk file transfer remain incomplete.
+- C01 clinic, G01 habitat, realistic terrain materials, road markings and curbs, player host, full gameplay, browser and performance certification remain incomplete.
+- Manual Vercel release only. Do not deploy this branch as a finished game.

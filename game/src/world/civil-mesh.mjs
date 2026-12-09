@@ -1,0 +1,64 @@
+/* Deterministic civil surface mesh. All public positions here are physical metres. */
+import {size,scale,chunkSize,sites,roads} from './layout.mjs';
+export const WORLD_METRES=size*scale, CELL_METRES=chunkSize*scale;
+export const MATERIALS=Object.freeze(['grass','woodland','asphalt','verge','sidewalk','shore','estuary-bed']);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=v=>v*v*(3-2*v);
+const baseGrade=x=>clamp(8*(1-x/(92*scale)),0,8);
+const plots=sites.map(s=>({bounds:s.bounds.map(n=>n*scale),h:baseGrade(s.center[0]*scale)}));
+const sections=roads.map(r=>({vertical:r.from[0]===r.to[0],x0:Math.min(r.from[0],r.to[0])*scale,x1:Math.max(r.from[0],r.to[0])*scale,z0:Math.min(r.from[1],r.to[1])*scale,z1:Math.max(r.from[1],r.to[1])*scale,a:r.asphalt/2,v:r.asphalt/2+r.verge,w:r.total/2}));
+export const shorelineAt=z=>275.5+2.2*Math.sin(z/25)+1.7*Math.sin(z/10.7+.4);
+export function heightAt(x,z){
+  const base=baseGrade(x);let sum=base,weights=1;
+  for(const {bounds:[x0,z0,x1,z1],h} of plots){
+    const d=Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1));
+    if(d===0)return h;
+    if(d<6){const q=smooth(1-d/6),w=q/Math.max(1-q,1e-12);sum+=h*w;weights+=w;}
+  }
+  const land=sum/weights;
+  const shore=shorelineAt(z),water=clamp((x-shore)/12,0,1);
+  return land*(1-smooth(water))-2.8*smooth(water);
+}
+export function surfaceAt(x,z){
+  let road=-1;
+  for(const r of sections){
+    if(r.vertical?(z<r.z0||z>r.z1):(x<r.x0||x>r.x1))continue;
+    const d=r.vertical?Math.abs(x-r.x0):Math.abs(z-r.z0);
+    const tier=d<r.a?2:d<r.v?3:d<r.w?4:-1;
+    if(tier>=0&&(road<0||tier<road))road=tier;
+  }
+  if(road>=0)return MATERIALS[road];
+  const shore=shorelineAt(z);
+  return x>=shore?'estuary-bed':x>=shore-3?'shore':x<10*scale?'woodland':'grass';
+}
+// Global cut positions are shared by all chunks, including intersection boundaries.
+function cuts(axis){
+  const set=new Set();const add=v=>{if(v>=0&&v<=WORLD_METRES)set.add(Math.round(v*1e6)/1e6);};
+  for(let i=0;i<=size;i++)add(i*scale);
+  for(const p of plots){const a=axis==='x'?0:1;for(const n of [p.bounds[a],p.bounds[a+2]]){add(n);add(n-6);add(n+6);}}
+  for(const r of sections){
+    const cross=r.vertical?(axis==='x'):(axis==='z');
+    const lo=axis==='x'?r.x0:r.z0,hi=axis==='x'?r.x1:r.z1;
+    add(lo);add(hi);
+    if(cross)for(const d of [r.a,r.v,r.w]){add(lo-d);add(lo+d);}
+  }
+  return [...set].sort((a,b)=>a-b);
+}
+const X=cuts('x'),Z=cuts('z');
+function normalAt(x,z){const h=.03,dx=(heightAt(x+h,z)-heightAt(x-h,z))/(2*h),dz=(heightAt(x,z+h)-heightAt(x,z-h))/(2*h),n=Math.hypot(dx,1,dz);return [-dx/n,1/n,-dz/n];}
+export function makeCivilChunk(i,j){
+  const count=size/chunkSize;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=count||j>=count)throw Error('Invalid civil chunk');
+  const x0=i*CELL_METRES,z0=j*CELL_METRES,x1=x0+CELL_METRES,z1=z0+CELL_METRES;
+  const xs=X.filter(x=>x>=x0&&x<=x1),zs=Z.filter(z=>z>=z0&&z<=z1),w=xs.length;
+  const position=new Float32Array(w*zs.length*3),normal=new Float32Array(position.length),uv=new Float32Array(w*zs.length*2);
+  for(let j=0;j<zs.length;j++)for(let i=0;i<w;i++){const k=j*w+i,x=xs[i],z=zs[j];position.set([x,heightAt(x,z),z],k*3);normal.set(normalAt(x,z),k*3);uv.set([x/4,z/4],k*2);}
+  const batches=MATERIALS.map(()=>[]);
+  for(let j=0;j<zs.length-1;j++)for(let i=0;i<w-1;i++){
+    const a=j*w+i,b=a+1,c=a+w,d=c+1,mat=MATERIALS.indexOf(surfaceAt((xs[i]+xs[i+1])/2,(zs[j]+zs[j+1])/2));
+    batches[mat].push(a,c,b,b,c,d);
+  }
+  const index=new Uint32Array(batches.reduce((n,b)=>n+b.length,0)),groups=[];let cursor=0;
+  for(let mat=0;mat<batches.length;mat++){const b=batches[mat];if(!b.length)continue;index.set(b,cursor);groups.push({start:cursor,count:b.length,materialIndex:mat});cursor+=b.length;}
+  return {id:`${i}:${j}`,bounds:[x0,z0,x1,z1],position,normal,uv,index,groups};
+}
+export function createCivilGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));g.setIndex(new T.BufferAttribute(d.index,1));for(const v of d.groups)g.addGroup(v.start,v.count,v.materialIndex);g.computeBoundingBox();g.computeBoundingSphere();return g;}
