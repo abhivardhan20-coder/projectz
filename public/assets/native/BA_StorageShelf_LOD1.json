@@ -1,0 +1,1192 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_StorageShelf_LOD1",
+  "source": "bath-atelier-assets.zip!public/exports/BA_StorageShelf_LOD1.glb",
+  "sourceSHA256": "3565ff3cdea20daf7448d83c96d7b4b84495137de913c7b484b2fc2450a309b6",
+  "geometryBuffer": "f789b614e9175b7a2076c11e679d6041e0dc975793b7db6035c199b3c744f564.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.008999999612569809,
+        -0.7425000071525574,
+        -0.008999999612569809
+      ],
+      "max": [
+        0.008999999612569809,
+        0.7425000071525574,
+        0.008999999612569809
+      ]
+    },
+    {
+      "offset": 3888,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 7776,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 10368,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.009999999776482582,
+        -0.009999999776482582,
+        -0.009999999776482582
+      ],
+      "max": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ]
+    },
+    {
+      "offset": 10656,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 10944,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 11136,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 11208,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.21400000154972076,
+        -0.012000000104308128,
+        -0.13899999856948853
+      ],
+      "max": [
+        0.21400000154972076,
+        0.012000000104308128,
+        0.13899999856948853
+      ]
+    },
+    {
+      "offset": 15096,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 18984,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 21576,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.21299999952316284,
+        -0.008999999612569809,
+        -0.006000000052154064
+      ],
+      "max": [
+        0.21299999952316284,
+        0.008999999612569809,
+        0.006000000052154064
+      ]
+    },
+    {
+      "offset": 21864,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22152,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22344,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 22416,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.0034468271769583225,
+        -0.6741988062858582,
+        -0.0035000001080334187
+      ],
+      "max": [
+        0.0034468271769583225,
+        0.6741988062858582,
+        0.0035000001080334187
+      ]
+    },
+    {
+      "offset": 23760,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 25104,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 26000,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 3,
+        "NORMAL": 4,
+        "TEXCOORD_0": 5
+      },
+      "index": 6,
+      "material": 1,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 7,
+        "NORMAL": 8,
+        "TEXCOORD_0": 9
+      },
+      "index": null,
+      "material": 2,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 10,
+        "NORMAL": 11,
+        "TEXCOORD_0": 12
+      },
+      "index": 13,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 14,
+        "NORMAL": 15,
+        "TEXCOORD_0": 16
+      },
+      "index": 17,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_StorageShelf",
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf"
+      }
+    },
+    {
+      "name": "upright_-1_-1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.216,
+        0.7575,
+        -0.141
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "foot_-1_-1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.215,
+        0.01,
+        -0.13999999999999999
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "upright_-1_1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.216,
+        0.7575,
+        0.141
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "foot_-1_1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.215,
+        0.01,
+        0.13999999999999999
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "upright_1_-1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.216,
+        0.7575,
+        -0.141
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "foot_1_-1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.215,
+        0.01,
+        -0.13999999999999999
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "upright_1_1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.216,
+        0.7575,
+        0.141
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "foot_1_1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.215,
+        0.01,
+        0.13999999999999999
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "oak_deck_0",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.078,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "oak"
+      }
+    },
+    {
+      "name": "shelf_support_0_-1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.06,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "shelf_support_0_1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.06,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "oak_deck_1",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.528,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "oak"
+      }
+    },
+    {
+      "name": "shelf_support_1_-1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.51,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "shelf_support_1_1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.51,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "oak_deck_2",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.978,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "oak"
+      }
+    },
+    {
+      "name": "shelf_support_2_-1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.96,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "shelf_support_2_1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.96,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "oak_deck_3",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        1.4280000000000004,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "oak"
+      }
+    },
+    {
+      "name": "shelf_support_3_-1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        1.4100000000000004,
+        -0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "shelf_support_3_1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        1.4100000000000004,
+        0.13
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "rear_cross_brace_a",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.76,
+        -0.13799999999999998
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.1592562005239667,
+        0.9872372878870965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    },
+    {
+      "name": "rear_cross_brace_b",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.76,
+        -0.13799999999999998
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.1592562005239667,
+        0.9872372878870965
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_StorageShelf",
+        "instanceId": "export_BA_StorageShelf",
+        "materialSlot": "dark"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.033104766565152086,
+          0.04518620437910499,
+          0.04373502925049377,
+          1
+        ],
+        "metallicFactor": 0.55,
+        "roughnessFactor": 0.58
+      },
+      "name": "dark"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.057805430183792694,
+          0.07036009568874305,
+          0.06662593863608139,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.88
+      },
+      "name": "rubber"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9977141548099744,
+          0.9975455854052757,
+          0.9971679994599599,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.598,
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        }
+      },
+      "name": "oak:reference:10:10"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "oak"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "images": [
+    {
+      "file": "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png",
+      "mime": "image/png",
+      "name": ""
+    }
+  ],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 312,
+    "nodes": 23,
+    "joints": 0,
+    "clips": 0,
+    "images": 1
+  }
+}

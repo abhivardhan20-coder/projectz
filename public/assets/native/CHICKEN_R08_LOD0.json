@@ -1,0 +1,2764 @@
+{
+  "format": "PZ-native-v1",
+  "id": "CHICKEN_R08_LOD0",
+  "source": "chicken-r08-three.html#LOD0",
+  "sourceSHA256": "0bc7a805d7afec528652c52a5ae0b37365807efe9c3e74c8b480c293a0d2f9d3",
+  "geometryBuffer": "e34fcff3e64f74d3018e723bb9385f9d8a79d50d466c7d299b2ed6efdd05941d.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 17838,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.19572000205516815,
+        0.0,
+        -0.08216000348329544
+      ],
+      "max": [
+        0.2074899971485138,
+        0.3799999952316284,
+        0.08188000321388245
+      ]
+    },
+    {
+      "offset": 214056,
+      "count": 17838,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 428112,
+      "count": 17838,
+      "size": 4,
+      "type": "Uint8Array",
+      "normalized": true,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 499464,
+      "count": 17838,
+      "size": 4,
+      "type": "Uint8Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 570816,
+      "count": 17838,
+      "size": 4,
+      "type": "Uint8Array",
+      "normalized": true,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 642168,
+      "count": 17838,
+      "size": 2,
+      "type": "Uint16Array",
+      "normalized": true,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 713520,
+      "count": 85422,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 884364,
+      "count": 13,
+      "size": 16,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 885196,
+      "count": 109,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        3.5999999046325684
+      ]
+    },
+    {
+      "offset": 885632,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 887376,
+      "count": 109,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 888684,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 890428,
+      "count": 109,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 891736,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 893480,
+      "count": 109,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 894788,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 896532,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 898276,
+      "count": 109,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 900020,
+      "count": 18,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.5600000023841858
+      ]
+    },
+    {
+      "offset": 900092,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 900380,
+      "count": 18,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 900596,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 900884,
+      "count": 18,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 901100,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 901388,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 901676,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 901964,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 902252,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 902540,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 902828,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 903116,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 903404,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 903692,
+      "count": 18,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 903980,
+      "count": 12,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.3700000047683716
+      ]
+    },
+    {
+      "offset": 904028,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 904220,
+      "count": 12,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 904364,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 904556,
+      "count": 12,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 904700,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 904892,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 905084,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 905276,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 905468,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 905660,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 905852,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 906044,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 906236,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 906428,
+      "count": 12,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 906620,
+      "count": 85,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        2.799999952316284
+      ]
+    },
+    {
+      "offset": 906960,
+      "count": 85,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 907980,
+      "count": 85,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 909340,
+      "count": 85,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 910700,
+      "count": 85,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 912060,
+      "count": 55,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.7999999523162842
+      ]
+    },
+    {
+      "offset": 912280,
+      "count": 55,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 912940,
+      "count": 55,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 913820,
+      "count": 55,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 914700,
+      "count": 55,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 915580,
+      "count": 136,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.5600000023841858
+      ]
+    },
+    {
+      "offset": 916124,
+      "count": 136,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 917756,
+      "count": 136,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 919388,
+      "count": 90,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.3700000047683716
+      ]
+    },
+    {
+      "offset": 919748,
+      "count": 90,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 920828,
+      "count": 90,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 921908,
+      "count": 176,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        5.800000190734863
+      ]
+    },
+    {
+      "offset": 922612,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 925428,
+      "count": 176,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 927540,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 930356,
+      "count": 176,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 932468,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 935284,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 938100,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 940916,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 943732,
+      "count": 176,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 945844,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 948660,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 951476,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 954292,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 957108,
+      "count": 176,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 959220,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 962036,
+      "count": 176,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 964852,
+      "count": 66,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        2.1500000953674316
+      ]
+    },
+    {
+      "offset": 965116,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 966172,
+      "count": 66,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 966964,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 968020,
+      "count": 66,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 968812,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 969868,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 970924,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 971980,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 973036,
+      "count": 66,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 973828,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 974884,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 975940,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 976996,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 978052,
+      "count": 66,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 978844,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 979900,
+      "count": 66,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 980956,
+      "count": 15,
+      "size": 16,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 981916,
+      "count": 17838,
+      "size": 4,
+      "type": "Uint8Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1053268,
+      "count": 17838,
+      "size": 4,
+      "type": "Uint8Array",
+      "normalized": true,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1124620,
+      "count": 45,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        0.7400000095367432
+      ]
+    },
+    {
+      "offset": 1124800,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1125520,
+      "count": 45,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1126060,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1126780,
+      "count": 45,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1127320,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1128040,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1128760,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1129480,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1130200,
+      "count": 45,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1130740,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1131460,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1132180,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1132900,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1133620,
+      "count": 45,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1134160,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1134880,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1135600,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1136320,
+      "count": 45,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1137040,
+      "count": 70,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.0
+      ],
+      "max": [
+        1.1200000047683716
+      ]
+    },
+    {
+      "offset": 1137320,
+      "count": 70,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1138160,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1139280,
+      "count": 70,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1140120,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1141240,
+      "count": 70,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1142080,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1143200,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1144320,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1145440,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1146560,
+      "count": 70,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1147400,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1148520,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1149640,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1150760,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1151880,
+      "count": 70,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1152720,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1153840,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1154960,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    },
+    {
+      "offset": 1156080,
+      "count": 70,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": null,
+      "max": null
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "COLOR_0": 2,
+        "JOINTS_0": 99,
+        "WEIGHTS_0": 100,
+        "TEXCOORD_0": 5
+      },
+      "index": 6,
+      "material": 0,
+      "triangleCount": 28474,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "Hen_R05_LOD0",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Hen_Root",
+      "children": [
+        1,
+        6,
+        10
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.0,
+        -0.0020565542987623395,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Body",
+      "children": [
+        2,
+        4,
+        5,
+        9
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.0,
+        0.19128367665586252,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Neck",
+      "children": [
+        3
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.08429450157715974,
+        0.05295423817026704,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Head",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.055115635646604474,
+        0.07997170662448483,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Tail",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.1242803548894022,
+        0.057277033122941884,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Wing_L",
+      "children": [
+        14
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.03242096214506144,
+        0.05619633438477317,
+        -0.07240681545730389
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Hip_L",
+      "children": [
+        7
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.012968384858024578,
+        0.14265223343827035,
+        -0.04538934700308602
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Hock_L",
+      "children": [
+        8
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.027017468454217864,
+        -0.0637612255519542,
+        -0.0021613974763374233
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Foot_L",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.04214725078857987,
+        -0.06808402050462901,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Wing_R",
+      "children": [
+        15
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.03242096214506144,
+        0.05619633438477317,
+        0.07240681545730389
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Hip_R",
+      "children": [
+        11
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.012968384858024578,
+        0.14265223343827035,
+        0.04538934700308602
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Hock_R",
+      "children": [
+        12
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.027017468454217864,
+        -0.0637612255519542,
+        0.0021613974763374233
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_Foot_R",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.04214725078857987,
+        -0.06808402050462901,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_R05_SkinnedMesh",
+      "children": [],
+      "model": 0,
+      "skin": 0,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_WingTip_L",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.087,
+        -0.022,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "Hen_WingTip_R",
+      "children": [],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.087,
+        -0.022,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    }
+  ],
+  "roots": [
+    0,
+    13
+  ],
+  "skins": [
+    {
+      "name": "Hen_Rig",
+      "joints": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "inverseBindMatrices": 98,
+      "skeleton": 0
+    }
+  ],
+  "clips": [
+    {
+      "name": "Chicken_IdlePecking",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 8,
+          "values": 9,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 8,
+          "values": 10,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 8,
+          "values": 11,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 8,
+          "values": 12,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 8,
+          "values": 13,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "position",
+          "times": 8,
+          "values": 14,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 8,
+          "values": 15,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 8,
+          "values": 16,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 8,
+          "values": 17,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_Walk",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 18,
+          "values": 19,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 18,
+          "values": 20,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 18,
+          "values": 21,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 18,
+          "values": 22,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 18,
+          "values": 23,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 18,
+          "values": 24,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 18,
+          "values": 25,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 18,
+          "values": 26,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 18,
+          "values": 27,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 18,
+          "values": 28,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 18,
+          "values": 29,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 18,
+          "values": 30,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 18,
+          "values": 31,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 18,
+          "values": 32,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 58,
+          "values": 59,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 58,
+          "values": 60,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_Run",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 33,
+          "values": 34,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 33,
+          "values": 35,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 33,
+          "values": 36,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 33,
+          "values": 37,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 33,
+          "values": 38,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 33,
+          "values": 39,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 33,
+          "values": 40,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 33,
+          "values": 41,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 33,
+          "values": 42,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 33,
+          "values": 43,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 33,
+          "values": 44,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 33,
+          "values": 45,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 33,
+          "values": 46,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 33,
+          "values": 47,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 61,
+          "values": 62,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 61,
+          "values": 63,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_Alert",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "position",
+          "times": 48,
+          "values": 49,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 48,
+          "values": 50,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 48,
+          "values": 51,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 48,
+          "values": 52,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_WingShake",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "position",
+          "times": 53,
+          "values": 54,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 53,
+          "values": 55,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 53,
+          "values": 56,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 53,
+          "values": 57,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_LayEgg",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 64,
+          "values": 65,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 64,
+          "values": 66,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 64,
+          "values": 67,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 64,
+          "values": 68,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 64,
+          "values": 69,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 64,
+          "values": 70,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 64,
+          "values": 71,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 64,
+          "values": 72,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 64,
+          "values": 73,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 64,
+          "values": 74,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 64,
+          "values": 75,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 64,
+          "values": 76,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 64,
+          "values": 77,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 64,
+          "values": 78,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 64,
+          "values": 79,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 64,
+          "values": 80,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_Defecate",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 81,
+          "values": 82,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 81,
+          "values": 83,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 81,
+          "values": 84,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 81,
+          "values": 85,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 81,
+          "values": 86,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 81,
+          "values": 87,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 81,
+          "values": 88,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 81,
+          "values": 89,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 81,
+          "values": 90,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 81,
+          "values": 91,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 81,
+          "values": 92,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 81,
+          "values": 93,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 81,
+          "values": 94,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 81,
+          "values": 95,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 81,
+          "values": 96,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 81,
+          "values": 97,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_RunFlap",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 101,
+          "values": 102,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 101,
+          "values": 103,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 101,
+          "values": 104,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 101,
+          "values": 105,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 101,
+          "values": 106,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 101,
+          "values": 107,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 101,
+          "values": 108,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 101,
+          "values": 109,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 101,
+          "values": 110,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 101,
+          "values": 111,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 101,
+          "values": 112,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 101,
+          "values": 113,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 101,
+          "values": 114,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 101,
+          "values": 115,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 101,
+          "values": 116,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 101,
+          "values": 117,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 14,
+          "property": "quaternion",
+          "times": 101,
+          "values": 118,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 15,
+          "property": "quaternion",
+          "times": 101,
+          "values": 119,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "Chicken_Jump",
+      "tracks": [
+        {
+          "node": 0,
+          "property": "position",
+          "times": 120,
+          "values": 121,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 120,
+          "values": 122,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 1,
+          "property": "position",
+          "times": 120,
+          "values": 123,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "quaternion",
+          "times": 120,
+          "values": 124,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 2,
+          "property": "position",
+          "times": 120,
+          "values": 125,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 120,
+          "values": 126,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 4,
+          "property": "quaternion",
+          "times": 120,
+          "values": 127,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 5,
+          "property": "quaternion",
+          "times": 120,
+          "values": 128,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 120,
+          "values": 129,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 6,
+          "property": "position",
+          "times": 120,
+          "values": 130,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 7,
+          "property": "quaternion",
+          "times": 120,
+          "values": 131,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 120,
+          "values": 132,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 9,
+          "property": "quaternion",
+          "times": 120,
+          "values": 133,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "quaternion",
+          "times": 120,
+          "values": 134,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 10,
+          "property": "position",
+          "times": 120,
+          "values": 135,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 11,
+          "property": "quaternion",
+          "times": 120,
+          "values": 136,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 12,
+          "property": "quaternion",
+          "times": 120,
+          "values": 137,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 14,
+          "property": "quaternion",
+          "times": 120,
+          "values": 138,
+          "interpolation": "LINEAR"
+        },
+        {
+          "node": 15,
+          "property": "quaternion",
+          "times": 120,
+          "values": 139,
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Hen unified opaque atlas",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 1,
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1,
+        "scale": 0.72
+      }
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 33071,
+      "wrapT": 33071
+    }
+  ],
+  "images": [
+    {
+      "file": "238b1e6cb5e761aba7e0507245fc46a205ec086733b69a99a292f5b8f5cc1d8f.jpg",
+      "mime": "image/jpeg",
+      "name": "Original plumage / neutral swatches"
+    },
+    {
+      "file": "d045d50245e30b6513730e86da28ab12f8ebc36cb08dc6e749e8745634f051c8.png",
+      "mime": "image/png",
+      "name": "Filtered original feather normal"
+    },
+    {
+      "file": "31e7721be390438e1a73923162d406681472b5a7733232519ee9058b1e8e63a3.png",
+      "mime": "image/png",
+      "name": "Eye gloss / plumage roughness"
+    }
+  ],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 28474,
+    "nodes": 16,
+    "joints": 15,
+    "clips": 9,
+    "images": 3
+  }
+}

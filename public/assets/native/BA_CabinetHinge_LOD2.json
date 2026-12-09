@@ -1,0 +1,416 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_CabinetHinge_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_CabinetHinge_LOD2.glb",
+  "sourceSHA256": "3fe87a0b7710cb0c95162240afb77abd939f24d321f3803fb8e820b9fd0b050b",
+  "geometryBuffer": "86a4de575ff625e9682624e973bb548cdcb1eb43948857ed86cb40f5973427dd.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.014000000432133675,
+        -0.02500000037252903,
+        -0.001500000013038516
+      ],
+      "max": [
+        0.014000000432133675,
+        0.02500000037252903,
+        0.001500000013038516
+      ]
+    },
+    {
+      "offset": 288,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 576,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 768,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 840,
+      "count": 52,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.004000000189989805,
+        -0.017500000074505806,
+        -0.004000000189989805
+      ],
+      "max": [
+        0.004000000189989805,
+        0.017500000074505806,
+        0.004000000189989805
+      ]
+    },
+    {
+      "offset": 1464,
+      "count": 52,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2088,
+      "count": 52,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2504,
+      "count": 96,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        51
+      ]
+    },
+    {
+      "offset": 2696,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.014999999664723873,
+        -0.007000000216066837,
+        -0.0020000000949949026
+      ],
+      "max": [
+        0.014999999664723873,
+        0.007000000216066837,
+        0.0020000000949949026
+      ]
+    },
+    {
+      "offset": 2984,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 3272,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 3464,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 0,
+      "triangleCount": 32,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_CabinetHinge",
+      "children": [
+        1,
+        2,
+        3
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_CabinetHinge",
+        "instanceId": "export_BA_CabinetHinge"
+      }
+    },
+    {
+      "name": "cup_mount",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_CabinetHinge",
+        "instanceId": "export_BA_CabinetHinge",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_knuckle",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.014,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_CabinetHinge",
+        "instanceId": "export_BA_CabinetHinge",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_arm",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.024,
+        0,
+        0.009
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_CabinetHinge",
+        "instanceId": "export_BA_CabinetHinge",
+        "materialSlot": "brushed"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.46778379610254284,
+          0.5209955731953768,
+          0.5028864580233624,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.31
+      },
+      "name": "brushed"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 56,
+    "nodes": 4,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

@@ -1,0 +1,320 @@
+[
+  {
+    "source": "Project_Z_Electrical_Utility_Infrastructure_Kit.html",
+    "module": "game/src/assets/factories/electrical.mjs",
+    "sha256": "24dc765a9f286aeaa86f61dc40fa0606d9588218169cb8c695817ed63b232daf",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Environmental_Clutter_Kit.html",
+    "module": "game/src/assets/factories/clutter.mjs",
+    "sha256": "b7eef8141f1cb7bf6fda9e9dd45600ee9c11d36c7c109159a4af5312e190294a",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Street_Furniture_Kit_R03.html",
+    "module": "game/src/assets/factories/street.mjs",
+    "sha256": "2ad4405e74e9e1a799391c14eda8e518d37f0550540330cfc4bece9e9a90e541",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_ThreeJS_Viewer_R03.html",
+    "module": "game/src/assets/factories/food-equipment.mjs",
+    "sha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Wearable_Storage_Viewer_R05.html",
+    "module": "game/src/assets/factories/wearable.mjs",
+    "sha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+    "kind": "native-factory"
+  },
+  {
+    "source": "modular_suburban_house_shell_kit_R02.html",
+    "module": "game/src/assets/factories/house.mjs",
+    "sha256": "2dd07aa9c7c67899a0fc13d1be552b7f3ea560a7a597e0c612b6a0f295e063b9",
+    "kind": "native-factory"
+  },
+  {
+    "source": "estuary_crocodile_R04.html",
+    "module": "game/src/assets/factories/crocodile.mjs",
+    "sha256": "a4afdbcd6e37f9a49e871323fd6ca343afbb777271304c2ec408302ccb0b5860",
+    "kind": "native-factory"
+  },
+  {
+    "source": "modular_road_system_aaa.html",
+    "module": "game/src/assets/factories/roads.mjs",
+    "sha256": "88235c9f7af395896ec5d2ebaa5268cd287c005448034aba3f46e534066c69e3",
+    "kind": "native-factory"
+  },
+  {
+    "source": "modular_terrain_tile_kit.html",
+    "module": "game/src/assets/factories/terrain.mjs",
+    "sha256": "5b9163a142b6512954f94b36d9c3f4974a1ffcf3b7235e7fbef530f17a4204e7",
+    "kind": "native-factory"
+  },
+  {
+    "source": "small_utility_structures_r02.html",
+    "module": "game/src/assets/factories/utility.mjs",
+    "sha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_HVR09_Medical_Props_R04.html",
+    "module": "game/src/assets/factories/medical.mjs",
+    "sha256": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_HVR10_Portable_Lighting_R01.html",
+    "module": "game/src/assets/factories/portable-lighting.mjs",
+    "sha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_HVR14_Urban_Dumpster_R05.html",
+    "module": "game/src/assets/factories/dumpster.mjs",
+    "sha256": "af36b8430348528c4270bdf628b09cfa06c16a3091f7c9ef203597c093c1f1b5",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Modular_Boundary_Construction_Kit.html",
+    "module": "game/src/assets/factories/boundary.mjs",
+    "sha256": "354645ad45321934af7a45e2de583216869b400c9bd087a44da7d13e1cbd9be1",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Resource_Assets.html",
+    "module": "game/src/assets/factories/resources.mjs",
+    "sha256": "740dba71a803d74021e9c93cb7cd048103dd6a8565d085f83bacf1bd3563d578",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Traffic_Infrastructure_Kit.html",
+    "module": "game/src/assets/factories/traffic.mjs",
+    "sha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Urban_Drainage_Network_Kit_R04_Optimized.html",
+    "module": "game/src/assets/factories/drainage.mjs",
+    "sha256": "e3d8deaeeaeaea67201ebbdd07f35838c98e106c5adddcac8f939b37c6e641f5",
+    "kind": "native-factory"
+  },
+  {
+    "source": "Project_Z_Workshop_Tools_R03.html",
+    "module": "game/src/assets/factories/workshop.mjs",
+    "sha256": "6b2e7788109934b5d5bd2ee541200dffdd3b2d39aae2c0d091ad795ce377a75e",
+    "kind": "native-factory"
+  },
+  {
+    "source": "residential_apartment_building_aaa_v1.6.html",
+    "module": "game/src/assets/factories/apartment.mjs",
+    "sha256": "17bdd62f14ca823c62474f9d1adb9dcf60746bf5a43aa417fa592c1ea4c190b9",
+    "kind": "native-factory"
+  },
+  {
+    "source": "small_town_supermarket_equipment_v5.html",
+    "module": "game/src/assets/factories/market.mjs",
+    "sha256": "0bb222ff33fd24d6c2edcd5df2f9e6e413a865a4ca19e18a967faabe9474754a",
+    "kind": "native-factory"
+  },
+  {
+    "source": "retail_shelving_system_aaa.html",
+    "module": "game/src/assets/factories/shelving.mjs",
+    "sha256": "bc845a0573ce30dee3fbcc79fe526abe7fffbe1f0ef3fd70e0e62b533eedbfe5",
+    "kind": "native-factory"
+  },
+  {
+    "source": "supermarket_interior_asset_pack_checkout_R02_1.html",
+    "module": "game/src/assets/factories/checkout-shelving.mjs",
+    "sha256": "1fff92a95fe71e0798772b826ca0c06762298a554fc245c0c76c51b98d7f2017",
+    "kind": "native-factory"
+  },
+  {
+    "source": "supermarket_interior_asset_pack_checkout_R02_1.html",
+    "module": "game/src/assets/factories/checkout.mjs",
+    "sha256": "f86b4e16c6b4b7c06fb566435c07e157b78951e422133f33aeda73e488361fee",
+    "kind": "native-factory"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/appliances.ts",
+    "module": "authoring/laundry-utility-kit/appliances.ts",
+    "sha256": "38706fc68103efa8564f6c8dda47a1d89b6dc6549d0e2c40ea12085bd87d03eb",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/connections.ts",
+    "module": "authoring/laundry-utility-kit/connections.ts",
+    "sha256": "c536c0762a51d2d2253ecbe39fdce32ccc0da667f12d25ef2cfda7a12077ad38",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/core.ts",
+    "module": "authoring/laundry-utility-kit/core.ts",
+    "sha256": "7e816f633de772f89c28c8984d249c36cd95e4eb5647a8d1e4169b7e1b5a3911",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/definitions.ts",
+    "module": "authoring/laundry-utility-kit/definitions.ts",
+    "sha256": "5a3a2da939ef31092cc159a55441bf7547f9835a84978250fcf63f3c1df1af51",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/materials.ts",
+    "module": "authoring/laundry-utility-kit/materials.ts",
+    "sha256": "a7fe178145523ec76d7b2bc0254251e9050d71d432b0bdcb89659818d8815091",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/props.ts",
+    "module": "authoring/laundry-utility-kit/props.ts",
+    "sha256": "0b9a37b26dfd7f97818a2a7fb62d9351e29ccbce07010a0a361b8bd6bc82815d",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/room.ts",
+    "module": "authoring/laundry-utility-kit/room.ts",
+    "sha256": "2392e995d9790ca4407657d98e3492dd51a557e16fbb9e1f0ba1602b04a59807",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "laundry-utility-kit.zip!laundry-utility-kit/src/kit/types.ts",
+    "module": "authoring/laundry-utility-kit/types.ts",
+    "sha256": "cfc1a364e76e10138c0aa49a4ebea18ba2437a34b9a3d5bf82d5aa8a6d491636",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/adapters.ts",
+    "module": "authoring/living-room-kit/adapters.ts",
+    "sha256": "58d3f3e692fd09eaad8b6708c94911acc2198ca2824123ee540e5dad9fdd160d",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/decor.ts",
+    "module": "authoring/living-room-kit/decor.ts",
+    "sha256": "0fabf7f4ef707621061efb5468dd81b990893e9090ca12009fed2502472acefc",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/export.ts",
+    "module": "authoring/living-room-kit/export.ts",
+    "sha256": "48cc9ade9bf2675813af42e38bc8ac2bdffe499c9d33f219039589f14cc9f048",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/furniture.ts",
+    "module": "authoring/living-room-kit/furniture.ts",
+    "sha256": "bd15ff6c72093fee8063f3336595caa392f52fab937e4a645b282391b43f8c61",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/geometry.ts",
+    "module": "authoring/living-room-kit/geometry.ts",
+    "sha256": "3e0d01d2115b872d97f1687d400df1d8c104acf8f482c1ac96a48618dc44f59b",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/index.ts",
+    "module": "authoring/living-room-kit/index.ts",
+    "sha256": "bdf7da084017afe9daf364b5b4def077174465575b9baa7eded8da5293b74178",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/registry.ts",
+    "module": "authoring/living-room-kit/registry.ts",
+    "sha256": "537fef45688fb7786c51c680eadc660b03e48decfc1cc2b825f7caa31fef6b33",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/resources.ts",
+    "module": "authoring/living-room-kit/resources.ts",
+    "sha256": "34fe3293b60374b8dab8d6fb764a7ff6ecfd040a98acb74106327fad97238323",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/room.ts",
+    "module": "authoring/living-room-kit/room.ts",
+    "sha256": "2c032be2ee4a2944d98b86e713f70eb38714f71abda9f4d34327b320204f05ee",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "living-room-kit.zip!living-room-kit/src/kit/types.ts",
+    "module": "authoring/living-room-kit/types.ts",
+    "sha256": "92e7b8af035ba886a9094771a922ee678da3571075584109e71d53db2190c153",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "project-z-groceries-source.zip!project-z-groceries/src/kit.ts",
+    "module": "authoring/project-z-groceries-source/kit.ts",
+    "sha256": "8887021fba6d3b0eeac7421cec22f78e7a92c837846c3d371190f1dc038f0428",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/manifest.json",
+    "module": "authoring/Project_Z_Preserved_Food_R01/manifest.json",
+    "sha256": "ccc724b2d2960b913135d4b9964236896d33b982ad3d64e6ecede6fd1b619ed5",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/state.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/state.mjs",
+    "sha256": "01cc5f88073bcf5437d78f3ca579e1d5de74231c5d47892ad6b7f4259ddb15dc",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/shelf.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/shelf.mjs",
+    "sha256": "154a5d823a55e9232770c11eb0d3907d37ede63d73dbc2ebe102c9b8f3017723",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/geometry.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/geometry.mjs",
+    "sha256": "2466074bba3d6776d9d163f5c936cb78e12a1363065a8d9a59864e387be505be",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/host-bridge.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/host-bridge.mjs",
+    "sha256": "a18fd329e2b27abd039f75bf94c3ea176ed7abd00055ae03bd19240815a7c895",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/definitions.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/definitions.mjs",
+    "sha256": "a726acfe413119a50bb463cb4ef22e560015d3cb3cca8eab9e1427ecc3c6993a",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/contents.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/contents.mjs",
+    "sha256": "ad186f9d703639955dec5717af08d22bc6283b52d618b25b1ce145f168630bde",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/export.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/export.mjs",
+    "sha256": "786b0d7295916233bbe27a6f35d9e54553eedceba12618e72a2110c468eb715c",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/labels.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/labels.mjs",
+    "sha256": "51cad629d5c4980cc3f07767e94972be52c8ed2fa8c72f06ff802b2102a9e127",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/kit.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/kit.mjs",
+    "sha256": "ac5c2a9b9d04f848b036449761a87a70b75c41c011bb0bcc719b9c84a4fbbb5b",
+    "kind": "authoring-source"
+  },
+  {
+    "source": "Project_Z_Preserved_Food_R01.zip!game/src/assets/props/preserved-food/index.mjs",
+    "module": "authoring/Project_Z_Preserved_Food_R01/index.mjs",
+    "sha256": "37b28f2d0ddf2d9f505ab72ea0c67cf659187937e4fe05a30278c63c2dd135b2",
+    "kind": "authoring-source"
+  }
+]

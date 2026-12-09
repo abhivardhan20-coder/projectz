@@ -1,0 +1,1054 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_BasinFaucet_LOD1",
+  "source": "bath-atelier-assets.zip!public/exports/BA_BasinFaucet_LOD1.glb",
+  "sourceSHA256": "1a53c57e1035ee4bb191c70e88b12f4556ab255735baa9a52a49626e8362de15",
+  "geometryBuffer": "f4dcfd387279a11014b24c11783bfef7e42aa0a450d159b9d07883f8fb4ddef2.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.017000000923871994,
+        -0.007000000216066837,
+        -0.017000000923871994
+      ],
+      "max": [
+        0.017000000923871994,
+        0.007000000216066837,
+        0.017000000923871994
+      ]
+    },
+    {
+      "offset": 1488,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2976,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 3968,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 4448,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.013500000350177288,
+        -0.0044999998062849045,
+        -0.029999999329447746
+      ],
+      "max": [
+        0.013500000350177288,
+        0.0044999998062849045,
+        0.029999999329447746
+      ]
+    },
+    {
+      "offset": 8336,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 12224,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -2.220446049250313e-16,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 14816,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.0044999998062849045,
+        -0.010111873969435692,
+        -0.0044999998062849045
+      ],
+      "max": [
+        0.0044999998062849045,
+        0.010111873969435692,
+        0.0044999998062849045
+      ]
+    },
+    {
+      "offset": 16304,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 17792,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 18784,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 19264,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.02500000037252903,
+        -0.004000000189989805,
+        -0.02500000037252903
+      ],
+      "max": [
+        0.02500000037252903,
+        0.004000000189989805,
+        0.02500000037252903
+      ]
+    },
+    {
+      "offset": 20752,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22240,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 23232,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 23712,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.020999999716877937,
+        -0.07900000363588333,
+        -0.020999999716877937
+      ],
+      "max": [
+        0.020999999716877937,
+        0.07900000363588333,
+        0.020999999716877937
+      ]
+    },
+    {
+      "offset": 25200,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 26688,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 27680,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 28160,
+      "count": 242,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.010999999940395355,
+        0.1295277625322342,
+        0.001559021882712841
+      ],
+      "max": [
+        0.010999999940395355,
+        0.16554966568946838,
+        0.0925137922167778
+      ]
+    },
+    {
+      "offset": 31064,
+      "count": 242,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -0.9507920145988464,
+        -0.8426064848899841
+      ],
+      "max": [
+        1,
+        0.9507920145988464,
+        0.8426064848899841
+      ]
+    },
+    {
+      "offset": 33968,
+      "count": 242,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 35904,
+      "count": 1260,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        241
+      ]
+    },
+    {
+      "offset": 38424,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.012000000104308128,
+        -0.004000000189989805,
+        -0.012000000104308128
+      ],
+      "max": [
+        0.012000000104308128,
+        0.004000000189989805,
+        0.012000000104308128
+      ]
+    },
+    {
+      "offset": 39912,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 41400,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 42392,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 42872,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.009499999694526196,
+        -0.0005000000237487257,
+        -0.009499999694526196
+      ],
+      "max": [
+        0.009499999694526196,
+        0.0005000000237487257,
+        0.009499999694526196
+      ]
+    },
+    {
+      "offset": 44360,
+      "count": 124,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45848,
+      "count": 124,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 46840,
+      "count": 240,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        123
+      ]
+    },
+    {
+      "offset": 47320,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 47328,
+      "count": 2,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.22310636937618256,
+        0,
+        0,
+        0.9747940897941589
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 7,
+        "NORMAL": 8,
+        "TEXCOORD_0": 9
+      },
+      "index": 10,
+      "material": 0,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 11,
+        "NORMAL": 12,
+        "TEXCOORD_0": 13
+      },
+      "index": 14,
+      "material": 0,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 15,
+        "NORMAL": 16,
+        "TEXCOORD_0": 17
+      },
+      "index": 18,
+      "material": 0,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 19,
+        "NORMAL": 20,
+        "TEXCOORD_0": 21
+      },
+      "index": 22,
+      "material": 0,
+      "triangleCount": 420,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 23,
+        "NORMAL": 24,
+        "TEXCOORD_0": 25
+      },
+      "index": 26,
+      "material": 0,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 27,
+        "NORMAL": 28,
+        "TEXCOORD_0": 29
+      },
+      "index": 30,
+      "material": 1,
+      "triangleCount": 80,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        5
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        6
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        7
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_BasinFaucet",
+      "children": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet"
+      }
+    },
+    {
+      "name": "lever",
+      "children": [
+        2,
+        3,
+        4
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.174,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "lever_hub",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "lever_handle",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.021,
+        0.017
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "lever_stem",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.01,
+        0.0015
+      ],
+      "quaternion": [
+        0.07437622984429391,
+        0,
+        0,
+        0.9972302524663744
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "mounting_base",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.004,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "body",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.087,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "cast_spout",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "aerator_collar",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.132,
+        0.084
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "aerator_outlet",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.1275,
+        0.084
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_BasinFaucet",
+        "instanceId": "export_BA_BasinFaucet",
+        "materialSlot": "dark"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [
+    {
+      "name": "export_BA_BasinFaucet_lever",
+      "tracks": [
+        {
+          "node": 1,
+          "property": "quaternion",
+          "times": 31,
+          "values": 32,
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.033104766565152086,
+          0.04518620437910499,
+          0.04373502925049377,
+          1
+        ],
+        "metallicFactor": 0.55,
+        "roughnessFactor": 0.58
+      },
+      "name": "dark"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 1008,
+    "nodes": 10,
+    "joints": 0,
+    "clips": 1,
+    "images": 0
+  }
+}

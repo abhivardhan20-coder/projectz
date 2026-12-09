@@ -1,0 +1,466 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_FoldedTowels_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_FoldedTowels_LOD2.glb",
+  "sourceSHA256": "bedb142c9521be06c2bc93808a59d1d7192304f9c8163df64978ac4800406bc3",
+  "geometryBuffer": "8d513ae3e4d828aabe9e1dca49c16c81891142846d21dddc770d1af38a298180.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.14499999582767487,
+        -0.017500000074505806,
+        -0.10499999672174454
+      ],
+      "max": [
+        0.14499999582767487,
+        0.017500000074505806,
+        0.10499999672174454
+      ]
+    },
+    {
+      "offset": 288,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 576,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 768,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 840,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.13899999856948853,
+        -0.017500000074505806,
+        -0.10000000149011612
+      ],
+      "max": [
+        0.13899999856948853,
+        0.017500000074505806,
+        0.10000000149011612
+      ]
+    },
+    {
+      "offset": 1128,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 1416,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 1608,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 1680,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.13300000131130219,
+        -0.017500000074505806,
+        -0.0949999988079071
+      ],
+      "max": [
+        0.13300000131130219,
+        0.017500000074505806,
+        0.0949999988079071
+      ]
+    },
+    {
+      "offset": 1968,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2256,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2448,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_FoldedTowels",
+      "children": [
+        1,
+        2,
+        3
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_FoldedTowels",
+        "instanceId": "export_BA_FoldedTowels"
+      }
+    },
+    {
+      "name": "folded_towel_0",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.018,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_FoldedTowels",
+        "instanceId": "export_BA_FoldedTowels",
+        "materialSlot": "towel"
+      }
+    },
+    {
+      "name": "folded_towel_1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.003,
+        0.052000000000000005,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_FoldedTowels",
+        "instanceId": "export_BA_FoldedTowels",
+        "materialSlot": "towel"
+      }
+    },
+    {
+      "name": "folded_towel_2",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.006,
+        0.08600000000000001,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_FoldedTowels",
+        "instanceId": "export_BA_FoldedTowels",
+        "materialSlot": "towel"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.76052450467022,
+          0.6866853124288864,
+          0.55201140150344,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.96,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0
+        }
+      },
+      "name": "towel",
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "bumpFactor": 0.0007
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "cloth"
+    },
+    {
+      "sampler": 1,
+      "source": 1,
+      "name": "cloth"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "images": [
+    {
+      "file": "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png",
+      "mime": "image/png",
+      "name": ""
+    }
+  ],
+  "extras": {},
+  "extensions": [
+    "EXT_materials_bump"
+  ],
+  "stats": {
+    "triangles": 36,
+    "nodes": 4,
+    "joints": 0,
+    "clips": 0,
+    "images": 2
+  }
+}

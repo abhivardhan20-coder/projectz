@@ -1,0 +1,2648 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_MirrorCabinet_LOD1",
+  "source": "bath-atelier-assets.zip!public/exports/BA_MirrorCabinet_LOD1.glb",
+  "sourceSHA256": "7a807283d8e528a4143c1c2b6ed6b82ea14275eb420e11e315a682a067bbb83c",
+  "geometryBuffer": "b1452c166c33594d7023bc01e63a43eca7e825ec081e2be4ca43292a3f3b3b06.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 52,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.004000000189989805,
+        -0.0010000000474974513,
+        -0.004000000189989805
+      ],
+      "max": [
+        0.004000000189989805,
+        0.0010000000474974513,
+        0.004000000189989805
+      ]
+    },
+    {
+      "offset": 624,
+      "count": 52,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 1248,
+      "count": 52,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 1664,
+      "count": 96,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        51
+      ]
+    },
+    {
+      "offset": 1856,
+      "count": 4,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.19249999523162842,
+        -0.34549999237060547,
+        0
+      ],
+      "max": [
+        0.19249999523162842,
+        0.34549999237060547,
+        0
+      ]
+    },
+    {
+      "offset": 1904,
+      "count": 4,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0,
+        1
+      ],
+      "max": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "offset": 1952,
+      "count": 4,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 1984,
+      "count": 6,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        3
+      ]
+    },
+    {
+      "offset": 1996,
+      "count": 76,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.004000000189989805,
+        -0.017500000074505806,
+        -0.004000000189989805
+      ],
+      "max": [
+        0.004000000189989805,
+        0.017500000074505806,
+        0.004000000189989805
+      ]
+    },
+    {
+      "offset": 2908,
+      "count": 76,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 3820,
+      "count": 76,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 4428,
+      "count": 144,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        75
+      ]
+    },
+    {
+      "offset": 4716,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.014000000432133675,
+        -0.02500000037252903,
+        -0.001500000013038516
+      ],
+      "max": [
+        0.014000000432133675,
+        0.02500000037252903,
+        0.001500000013038516
+      ]
+    },
+    {
+      "offset": 5004,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 5292,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 5484,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 5556,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.014999999664723873,
+        -0.007000000216066837,
+        -0.0020000000949949026
+      ],
+      "max": [
+        0.014999999664723873,
+        0.007000000216066837,
+        0.0020000000949949026
+      ]
+    },
+    {
+      "offset": 5844,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 6132,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 6324,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 6396,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.1940000057220459,
+        -0.34700000286102295,
+        -0.007000000216066837
+      ],
+      "max": [
+        0.1940000057220459,
+        0.34700000286102295,
+        0.007000000216066837
+      ]
+    },
+    {
+      "offset": 10284,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 14172,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 16764,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.0034468271769583225,
+        -0.020500000566244125,
+        -0.0035000001080334187
+      ],
+      "max": [
+        0.0034468271769583225,
+        0.020500000566244125,
+        0.0035000001080334187
+      ]
+    },
+    {
+      "offset": 18108,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 19452,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 20348,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 20780,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.31200000643730164,
+        -0.01600000075995922,
+        -0.0035000001080334187
+      ],
+      "max": [
+        0.31200000643730164,
+        0.01600000075995922,
+        0.0035000001080334187
+      ]
+    },
+    {
+      "offset": 21068,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 21356,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 21548,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 21620,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.31200000643730164,
+        -0.004999999888241291,
+        -0.007000000216066837
+      ],
+      "max": [
+        0.31200000643730164,
+        0.004999999888241291,
+        0.007000000216066837
+      ]
+    },
+    {
+      "offset": 21908,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22196,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22388,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 22460,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.012500000186264515,
+        -0.012500000186264515,
+        -0.004000000189989805
+      ],
+      "max": [
+        0.012500000186264515,
+        0.012500000186264515,
+        0.004000000189989805
+      ]
+    },
+    {
+      "offset": 22748,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 23036,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 23228,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 23300,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.39800000190734863,
+        -0.3479999899864197,
+        -0.0044999998062849045
+      ],
+      "max": [
+        0.39800000190734863,
+        0.3479999899864197,
+        0.0044999998062849045
+      ]
+    },
+    {
+      "offset": 23588,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 23876,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 24068,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 24140,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.007000000216066837,
+        -0.3499999940395355,
+        -0.060499999672174454
+      ],
+      "max": [
+        0.007000000216066837,
+        0.3499999940395355,
+        0.060499999672174454
+      ]
+    },
+    {
+      "offset": 28028,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 31916,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 34508,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.38600000739097595,
+        -0.007000000216066837,
+        -0.060499999672174454
+      ],
+      "max": [
+        0.38600000739097595,
+        0.007000000216066837,
+        0.060499999672174454
+      ]
+    },
+    {
+      "offset": 38396,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 42284,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 44876,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.004999999888241291,
+        -0.335999995470047,
+        -0.051500000059604645
+      ],
+      "max": [
+        0.004999999888241291,
+        0.335999995470047,
+        0.051500000059604645
+      ]
+    },
+    {
+      "offset": 45164,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45452,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45644,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 45716,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.38350000977516174,
+        -0.0044999998062849045,
+        -0.05249999836087227
+      ],
+      "max": [
+        0.38350000977516174,
+        0.0044999998062849045,
+        0.05249999836087227
+      ]
+    },
+    {
+      "offset": 46004,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 46292,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 46484,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 46556,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 46564,
+      "count": 2,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        -0.7578425407409668,
+        0,
+        0.6524374485015869
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "offset": 46596,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 46604,
+      "count": 2,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0,
+        0,
+        0.6524374485015869
+      ],
+      "max": [
+        0,
+        0.7578425407409668,
+        0,
+        1
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 32,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 1,
+      "triangleCount": 2,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 2,
+      "triangleCount": 48,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 12,
+        "NORMAL": 13,
+        "TEXCOORD_0": 14
+      },
+      "index": 15,
+      "material": 2,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 16,
+        "NORMAL": 17,
+        "TEXCOORD_0": 18
+      },
+      "index": 19,
+      "material": 2,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 20,
+        "NORMAL": 21,
+        "TEXCOORD_0": 22
+      },
+      "index": null,
+      "material": 3,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 23,
+        "NORMAL": 24,
+        "TEXCOORD_0": 25
+      },
+      "index": 26,
+      "material": 2,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 27,
+        "NORMAL": 28,
+        "TEXCOORD_0": 29
+      },
+      "index": 30,
+      "material": 2,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 31,
+        "NORMAL": 32,
+        "TEXCOORD_0": 33
+      },
+      "index": 34,
+      "material": 2,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 35,
+        "NORMAL": 36,
+        "TEXCOORD_0": 37
+      },
+      "index": 38,
+      "material": 4,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 39,
+        "NORMAL": 40,
+        "TEXCOORD_0": 41
+      },
+      "index": 42,
+      "material": 5,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 43,
+        "NORMAL": 44,
+        "TEXCOORD_0": 45
+      },
+      "index": null,
+      "material": 3,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 46,
+        "NORMAL": 47,
+        "TEXCOORD_0": 48
+      },
+      "index": null,
+      "material": 3,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 49,
+        "NORMAL": 50,
+        "TEXCOORD_0": 51
+      },
+      "index": 52,
+      "material": 5,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 53,
+        "NORMAL": 54,
+        "TEXCOORD_0": 55
+      },
+      "index": 56,
+      "material": 5,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        5
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        6
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        7
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        8
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        9
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        10
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        11
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        12
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        13
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        14
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_MirrorCabinet",
+      "children": [
+        1,
+        2,
+        3,
+        16,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet"
+      }
+    },
+    {
+      "name": "mount_screw_-0.256",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.256,
+        0.23099999999999998,
+        0.008
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "mount_screw_0.256",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.256,
+        0.23099999999999998,
+        0.008
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "doorLeft",
+      "children": [
+        4,
+        5,
+        9,
+        13,
+        14,
+        15
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.39,
+        0,
+        0.135
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "mirrorLeft",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.192,
+        0,
+        0.015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "isMirror": true,
+        "reflectiveFace": "+Z",
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "mirror"
+      }
+    },
+    {
+      "name": "hinge_leaf_1_-0.23099999999999998",
+      "children": [
+        6,
+        7,
+        8
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.01,
+        -0.23099999999999998,
+        -0.014
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "hinge_knuckle",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.014,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "cup_mount",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_arm",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.024,
+        0,
+        0.009
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_leaf_1_0.23099999999999998",
+      "children": [
+        10,
+        11,
+        12
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.01,
+        0.23099999999999998,
+        -0.014
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "hinge_knuckle",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.014,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "cup_mount",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_arm",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.024,
+        0,
+        0.009
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "doorLeft_backing",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.192,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "hinge_axis_-0.23099999999999998",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.23099999999999998,
+        -0.005
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_axis_0.23099999999999998",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.23099999999999998,
+        -0.005
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "doorRight",
+      "children": [
+        17,
+        18,
+        22,
+        26,
+        27,
+        28
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.39,
+        0,
+        0.135
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "mirrorRight",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.192,
+        0,
+        0.015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "isMirror": true,
+        "reflectiveFace": "+Z",
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "mirror"
+      }
+    },
+    {
+      "name": "hinge_leaf_-1_-0.23099999999999998",
+      "children": [
+        19,
+        20,
+        21
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.01,
+        -0.23099999999999998,
+        -0.014
+      ],
+      "quaternion": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "hinge_knuckle",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.014,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "cup_mount",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_arm",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.024,
+        0,
+        0.009
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_leaf_-1_0.23099999999999998",
+      "children": [
+        23,
+        24,
+        25
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.01,
+        0.23099999999999998,
+        -0.014
+      ],
+      "quaternion": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "hinge_knuckle",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.014,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "cup_mount",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0015
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_arm",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.024,
+        0,
+        0.009
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "doorRight_backing",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.192,
+        0,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "hinge_axis_-0.23099999999999998",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.23099999999999998,
+        -0.005
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "hinge_axis_0.23099999999999998",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.23099999999999998,
+        -0.005
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "rear_wall_rail",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.23099999999999998,
+        0.0035
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "rail_return",
+      "children": [],
+      "model": 8,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.242,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "bottom_wall_pad_-0.256",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.256,
+        -0.24499999999999997,
+        0.004
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "bottom_wall_pad_0.256",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.256,
+        -0.24499999999999997,
+        0.004
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "back_panel",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0165
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "interior"
+      }
+    },
+    {
+      "name": "side_-1",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.393,
+        0,
+        0.0745
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "horizontal_-1",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.34299999999999997,
+        0.0745
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "side_1",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.393,
+        0,
+        0.0745
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "horizontal_1",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.34299999999999997,
+        0.0745
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "paint"
+      }
+    },
+    {
+      "name": "center_divider",
+      "children": [],
+      "model": 13,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0745
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "interior"
+      }
+    },
+    {
+      "name": "interior_shelf_-0.16799999999999998",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.16799999999999998,
+        0.0755
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "interior"
+      }
+    },
+    {
+      "name": "interior_shelf_0.091",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.091,
+        0.0755
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_MirrorCabinet",
+        "instanceId": "export_BA_MirrorCabinet",
+        "materialSlot": "interior"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [
+    {
+      "name": "export_BA_MirrorCabinet_doorLeft",
+      "tracks": [
+        {
+          "node": 3,
+          "property": "quaternion",
+          "times": 57,
+          "values": 58,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "export_BA_MirrorCabinet_doorRight",
+      "tracks": [
+        {
+          "node": 16,
+          "property": "quaternion",
+          "times": 59,
+          "values": 60,
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.76052450467022,
+          0.8148465722120952,
+          0.7991027380100881,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.035
+      },
+      "name": "mirror"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.46778379610254284,
+          0.5209955731953768,
+          0.5028864580233624,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.31
+      },
+      "name": "brushed"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3713140777284956,
+          0.3661791522729534,
+          0.3137340380485303,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.518
+      },
+      "name": "paint:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.057805430183792694,
+          0.07036009568874305,
+          0.06662593863608139,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.88
+      },
+      "name": "rubber"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.76052450467022,
+          0.7379104087672317,
+          0.6514056374127929,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.65
+      },
+      "name": "interior"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 574,
+    "nodes": 41,
+    "joints": 0,
+    "clips": 2,
+    "images": 0
+  }
+}

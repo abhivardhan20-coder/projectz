@@ -8,6 +8,7 @@
     "validate:world": "node --test tests/*.test.mjs",
     "registry": "node tools/validation/build-native-registry.mjs",
     "build:dev": "node tools/build/build-dev.mjs",
-    "build:public": "node tools/build/build-public.mjs"
+    "build:public": "node tools/build/build-public.mjs",
+    "validate:assets": "node tools/validation/check-asset-catalog.mjs"
   }
 }

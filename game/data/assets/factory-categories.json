@@ -1,0 +1,7 @@
+{
+  "house":"architecture","apartment":"architecture","utility":"architecture","boundary":"architecture",
+  "terrain":"environment","clutter":"environment",
+  "roads":"infrastructure","traffic":"infrastructure","drainage":"infrastructure","electrical":"infrastructure","street":"infrastructure","dumpster":"infrastructure",
+  "crocodile":"animals","wearable":"equipment","portable-lighting":"equipment","workshop":"equipment","resources":"equipment",
+  "market":"retail","shelving":"retail","checkout":"retail","checkout-shelving":"retail"
+}

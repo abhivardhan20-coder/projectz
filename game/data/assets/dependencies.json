@@ -1,0 +1,1210 @@
+{
+  "schema": 1,
+  "resources": {
+    "infrastructure.electrical.factory": {
+      "module": "game/src/assets/infrastructure/electrical.mjs",
+      "representation": "native-threejs"
+    },
+    "environment.clutter.factory": {
+      "module": "game/src/assets/environment/clutter.mjs",
+      "representation": "native-threejs"
+    },
+    "infrastructure.street.factory": {
+      "module": "game/src/assets/infrastructure/street.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.food-equipment.factory": {
+      "module": "game/src/assets/equipment/food-equipment.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.wearable.factory": {
+      "module": "game/src/assets/equipment/wearable.mjs",
+      "representation": "native-threejs"
+    },
+    "architecture.house.factory": {
+      "module": "game/src/assets/architecture/house.mjs",
+      "representation": "native-threejs"
+    },
+    "animals.crocodile.factory": {
+      "module": "game/src/assets/animals/crocodile.mjs",
+      "representation": "native-threejs"
+    },
+    "infrastructure.roads.factory": {
+      "module": "game/src/assets/infrastructure/roads.mjs",
+      "representation": "native-threejs"
+    },
+    "environment.terrain.factory": {
+      "module": "game/src/assets/environment/terrain.mjs",
+      "representation": "native-threejs"
+    },
+    "architecture.utility.factory": {
+      "module": "game/src/assets/architecture/utility.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.medical.factory": {
+      "module": "game/src/assets/equipment/medical.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.portable-lighting.factory": {
+      "module": "game/src/assets/equipment/portable-lighting.mjs",
+      "representation": "native-threejs"
+    },
+    "infrastructure.dumpster.factory": {
+      "module": "game/src/assets/infrastructure/dumpster.mjs",
+      "representation": "native-threejs"
+    },
+    "architecture.boundary.factory": {
+      "module": "game/src/assets/architecture/boundary.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.resources.factory": {
+      "module": "game/src/assets/equipment/resources.mjs",
+      "representation": "native-threejs"
+    },
+    "infrastructure.traffic.factory": {
+      "module": "game/src/assets/infrastructure/traffic.mjs",
+      "representation": "native-threejs"
+    },
+    "infrastructure.drainage.factory": {
+      "module": "game/src/assets/infrastructure/drainage.mjs",
+      "representation": "native-threejs"
+    },
+    "equipment.workshop.factory": {
+      "module": "game/src/assets/equipment/workshop.mjs",
+      "representation": "native-threejs"
+    },
+    "architecture.apartment.factory": {
+      "module": "game/src/assets/architecture/apartment.mjs",
+      "representation": "native-threejs"
+    },
+    "retail.market.factory": {
+      "module": "game/src/assets/retail/market.mjs",
+      "representation": "native-threejs"
+    },
+    "retail.shelving.factory": {
+      "module": "game/src/assets/retail/shelving.mjs",
+      "representation": "native-threejs"
+    },
+    "retail.checkout-shelving.factory": {
+      "module": "game/src/assets/retail/checkout-shelving.mjs",
+      "representation": "native-threejs"
+    },
+    "retail.checkout.factory": {
+      "module": "game/src/assets/retail/checkout.mjs",
+      "representation": "native-threejs"
+    },
+    "BA_BasinFaucet_LOD0": {
+      "descriptor": "BA_BasinFaucet_LOD0.json",
+      "descriptorSha256": "d6f8b29c2d794ce6b1f82889351a1b7d5c2379db5fbc6847aaf8b0a9a4784679",
+      "geometry": "20663d359bc19580cda6a9ff1e1ff21c11712c4b11e111ea160d0857525be6d0.bin",
+      "images": [],
+      "materials": 3,
+      "skins": 0,
+      "clips": [
+        "export_BA_BasinFaucet_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_BasinFaucet_LOD1": {
+      "descriptor": "BA_BasinFaucet_LOD1.json",
+      "descriptorSha256": "2a9a78f6cfdea0cb5fd132e46efe53466e4f447d1734c6d30d1b592ed9e91e63",
+      "geometry": "f4dcfd387279a11014b24c11783bfef7e42aa0a450d159b9d07883f8fb4ddef2.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [
+        "export_BA_BasinFaucet_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_BasinFaucet_LOD2": {
+      "descriptor": "BA_BasinFaucet_LOD2.json",
+      "descriptorSha256": "b9e419628b4e0d695b1800b154306b66d108e2a565c7a2bbef5b76668a7bbec4",
+      "geometry": "3e620deb768ebb8c8e11db367767ca3e4c0e7e50771d819e7f8426a43f4196f6.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [
+        "export_BA_BasinFaucet_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathroom": {
+      "descriptor": "BA_Bathroom.json",
+      "descriptorSha256": "e67d53c9890bc93e411c0893dec9f19fe7992337b7efb663b765c12ce857fe6d",
+      "geometry": "d763c348d80077bc29f8857446d47b12ccdb011bb90fd65f038a4b36a0769de5.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png",
+        "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png",
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png",
+        "ef237309079aa8da9821104ec4b378dfd45fd8b560c3264afc2461ec436cb210.png"
+      ],
+      "materials": 15,
+      "skins": 0,
+      "clips": [
+        "referenceRoom_vanity_doorLeft",
+        "referenceRoom_vanity_doorRight",
+        "referenceRoom_toilet_flush",
+        "referenceRoom_toilet_seat",
+        "referenceRoom_toilet_lid",
+        "referenceRoom_shower_door",
+        "referenceRoom_shower_lever",
+        "referenceRoom_mirror_doorLeft",
+        "referenceRoom_mirror_doorRight",
+        "referenceRoom_medicine_door",
+        "referenceRoom_faucet_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathroom_Complete": {
+      "descriptor": "BA_Bathroom_Complete.json",
+      "descriptorSha256": "f9e9072c100f21236c3cb10642ab051353d9553e5cd0ff35840fa0c019f14074",
+      "geometry": "ab238731a9d0799552ef4532a2d385a209d5a620bf33053cdf8fccecfdf7891e.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png",
+        "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png",
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png",
+        "ef237309079aa8da9821104ec4b378dfd45fd8b560c3264afc2461ec436cb210.png"
+      ],
+      "materials": 15,
+      "skins": 0,
+      "clips": [
+        "referenceRoom_vanity_doorLeft",
+        "referenceRoom_vanity_doorRight",
+        "referenceRoom_toilet_flush",
+        "referenceRoom_toilet_seat",
+        "referenceRoom_toilet_lid",
+        "referenceRoom_shower_door",
+        "referenceRoom_shower_lever",
+        "referenceRoom_mirror_doorLeft",
+        "referenceRoom_mirror_doorRight",
+        "referenceRoom_medicine_door",
+        "referenceRoom_faucet_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathtub_LOD0": {
+      "descriptor": "BA_Bathtub_LOD0.json",
+      "descriptorSha256": "d2ac2b202f09243d0c41dfdc87fc75ec29b8de8d7129c7ff765a511d647b6bab",
+      "geometry": "cb7f7ef3e8c8f8e06c39dde205c05fcf5a1f15fa2b87f62110ae51ad8648ca71.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathtub_LOD1": {
+      "descriptor": "BA_Bathtub_LOD1.json",
+      "descriptorSha256": "2acc23fc4a0e6d40791bb144dbef03fd110b33b04a04bd07c8e0c268003fe3cd",
+      "geometry": "cd071eb2d5d9cf21f85bcc3284826afe0e0b55845f303cc59967dd8c07f03ed5.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathtub_LOD2": {
+      "descriptor": "BA_Bathtub_LOD2.json",
+      "descriptorSha256": "1240c1222f9eec58e09b9444ce969748cab1cebce7f2159d15a9c8df25bdbe5f",
+      "geometry": "19c88cb8779eee2b6acdf4274b6735d6fea38e5e238ceeff88a325bd30010f2c.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Bathtub_open": {
+      "descriptor": "BA_Bathtub_open.json",
+      "descriptorSha256": "318e0b6034abde0f3b4f6ae1e446802297cdcf90f3e63774c09cc3b8ce38d80c",
+      "geometry": "6028596f394a7265e1e136d45c35228850c4d765e0323d0835495c712492ea58.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_Bathtub_apron"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CabinetHinge_LOD0": {
+      "descriptor": "BA_CabinetHinge_LOD0.json",
+      "descriptorSha256": "910c99ce0ef4afc3f97b547d3ff92a37f9edb89525cbef1a3ac2769a69ba0461",
+      "geometry": "40930ecaa7bd5c2cc75ffbaa8ec5ea7c98d28501727d62d6f5b706a23acb3fed.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CabinetHinge_LOD1": {
+      "descriptor": "BA_CabinetHinge_LOD1.json",
+      "descriptorSha256": "4db73b64fc52478adf6ab2e87f6aa617542e9d6b68e703ca11c5b4f6f25bf0f4",
+      "geometry": "c6da12877d4628f9ed9f27091ed90977ba23585c32bed7857a9057ba8715d252.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CabinetHinge_LOD2": {
+      "descriptor": "BA_CabinetHinge_LOD2.json",
+      "descriptorSha256": "810aa00845633ffe103e6216af7d54f9c018cd7e32f1211740ebb141a53c0543",
+      "geometry": "86a4de575ff625e9682624e973bb548cdcb1eb43948857ed86cb40f5973427dd.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Containers_LOD0": {
+      "descriptor": "BA_Containers_LOD0.json",
+      "descriptorSha256": "906936b7ceb0afeb2fe4373b0f9d0cd7d39c240ab561a6fc630c8f830e31acbb",
+      "geometry": "d52fbf55b2a4d498b7827d1db7b8e5ddd548ff1ba7f38338d22adac04f36e184.bin",
+      "images": [],
+      "materials": 4,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Containers_LOD1": {
+      "descriptor": "BA_Containers_LOD1.json",
+      "descriptorSha256": "6ca0038c2ece9ad3806cd4678711136094d949370e389509af5cb0022b899e09",
+      "geometry": "f870383e4032908dbe77f7c1bc11427d4ea793dd60f56d567dfd94fdbddddccc.bin",
+      "images": [],
+      "materials": 4,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Containers_LOD2": {
+      "descriptor": "BA_Containers_LOD2.json",
+      "descriptorSha256": "df18c41b7fe9165e21e179fa889be383fe187a0395f541c03614fb894deff493",
+      "geometry": "5a00c260b8707696c069b53980c427b29497dafa2f7eaaa7d835a17e2ca99c88.bin",
+      "images": [],
+      "materials": 4,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CurvedTrap_LOD0": {
+      "descriptor": "BA_CurvedTrap_LOD0.json",
+      "descriptorSha256": "c2cd6264038934d40efd39cf4ecf56303f528673321ba01b01f19d063c405eed",
+      "geometry": "78d9eed5274bc052744e9f43c7793ff257075a8760b95260c37b3358638babe3.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CurvedTrap_LOD1": {
+      "descriptor": "BA_CurvedTrap_LOD1.json",
+      "descriptorSha256": "fdcb39641d80715689ac982fc116952109034888a9292de4faf05855c15bb37f",
+      "geometry": "d4ef596cd905a61e668e5a36128703e8c01921729b831e6463e36aef453cd058.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_CurvedTrap_LOD2": {
+      "descriptor": "BA_CurvedTrap_LOD2.json",
+      "descriptorSha256": "efb8fc168f08bdcc86be00806d5369bbf4115906c917ec0f6b0b2dadd9cf5357",
+      "geometry": "6df47c882fd0735d68531ef2fb73dcddf3b6f99665c11391a40a643c8d18acc2.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_DrainFitting_LOD0": {
+      "descriptor": "BA_DrainFitting_LOD0.json",
+      "descriptorSha256": "48a1295fc96f64e0c0aafff1d87d54161b08c9a60e899e8e157b1eaa04323079",
+      "geometry": "a6ca207ea571ed187983a9548578ce7e761ab127b490c193d479533ce11d63d2.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_DrainFitting_LOD1": {
+      "descriptor": "BA_DrainFitting_LOD1.json",
+      "descriptorSha256": "9fd6cf7f3c10412ad40d075c2dfe05d0b0e37ec8ea8db103f1fbe80b5a1fcdca",
+      "geometry": "ebc9cfea11f0cd004c3f0417a2868631854006df477e7aae4c8a72f30e0710e4.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_DrainFitting_LOD2": {
+      "descriptor": "BA_DrainFitting_LOD2.json",
+      "descriptorSha256": "692c65300520bdeed4189bda7ff3ebbc8ee3523c3f4688b4605cdb3fda52762c",
+      "geometry": "a5f7d5860fe4c8220b9e13f165c44ec33cfe3155eb34cccd88b3fa4d471478a9.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Escutcheon_LOD0": {
+      "descriptor": "BA_Escutcheon_LOD0.json",
+      "descriptorSha256": "3f7dca5f5e81b292bda04566fb8e743d3b3980e7db033d61d1df211cddf4e049",
+      "geometry": "38039fb861cd607dfa53973a76bd2269195eaf20be61aca6e525d705817dfeb6.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Escutcheon_LOD1": {
+      "descriptor": "BA_Escutcheon_LOD1.json",
+      "descriptorSha256": "880d7088a6bab85d17d96f8503b2948c1ed985bbad378f96bf93e01a77bf4881",
+      "geometry": "262cdcc95580406ae8f3c5bb0878a6b796af68c0a254f5580a6e22a359f83740.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Escutcheon_LOD2": {
+      "descriptor": "BA_Escutcheon_LOD2.json",
+      "descriptorSha256": "4db57521a347ba70ec66d7e1702f07e36549be5c782f2e2d3cb58cafd0f32f5b",
+      "geometry": "5730495e5f436ed4ef7ba06631cba4877b903b0c97c5241ed91a2f4ee1213b06.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FloorDrain_LOD0": {
+      "descriptor": "BA_FloorDrain_LOD0.json",
+      "descriptorSha256": "ad44099bc46eac01ed98e117931d91d3bb700dccfcac0dafc64b3874480898d8",
+      "geometry": "0f7545bc2d06c725fa6212f9e07488764a994ce54859022f5e90f62a3fd4a526.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FloorDrain_LOD1": {
+      "descriptor": "BA_FloorDrain_LOD1.json",
+      "descriptorSha256": "d0e55760d4d09c2dc6d5d67154fb8b217d16253ad9a92ecc1cb948ea636566c3",
+      "geometry": "2a8418132d8c100730a417b672360eba82cb9fe653b282266c7d9d66b021ce10.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FloorDrain_LOD2": {
+      "descriptor": "BA_FloorDrain_LOD2.json",
+      "descriptorSha256": "b638af2630e618536a6813d368fed88c921a4dc36eb511b589c9cf4179f1a5fc",
+      "geometry": "76edda6d2fe3ac037aeb727c8cae0f193af63e3c31bf1f15dc3689d8f7f42c2b.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FloorDrain_open": {
+      "descriptor": "BA_FloorDrain_open.json",
+      "descriptorSha256": "7a4ea11efd196cab77f6852152d6f6f74c7f716ee04542d5e1a923d29d0ea60e",
+      "geometry": "4e7ef09b64c3fc84c844007e233991a3ae8e54957434896a3d9c281f6b50d55f.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_FloorDrain_grate"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FoldedTowels_LOD0": {
+      "descriptor": "BA_FoldedTowels_LOD0.json",
+      "descriptorSha256": "0613cbf8a5c5f98fcb74ced060fb692e5e82fe05efd18fed9b895e2f7f8a0ca5",
+      "geometry": "a11cdffdd31dbf89a92716948337ec0ae38ccca95430c46fa7c8d26e3a0caf9c.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FoldedTowels_LOD1": {
+      "descriptor": "BA_FoldedTowels_LOD1.json",
+      "descriptorSha256": "99b058ce0722a0d9235a51af3bd3eb0167e3f102350f3f636007ca2e238d5319",
+      "geometry": "9ac3adb95bfbd3dc443026845b6f644d6fa316d565fb2959305811b3ea33ced7.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_FoldedTowels_LOD2": {
+      "descriptor": "BA_FoldedTowels_LOD2.json",
+      "descriptorSha256": "4416368dd89816e0a6eebc236229ed3d8235862abfd3e110c31902d4c1978d95",
+      "geometry": "8d513ae3e4d828aabe9e1dca49c16c81891142846d21dddc770d1af38a298180.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_GlassClamp_LOD0": {
+      "descriptor": "BA_GlassClamp_LOD0.json",
+      "descriptorSha256": "eaf36e11762966c37482a5a918fef0bdae3ffe60c7404eadc25f95b00921f745",
+      "geometry": "d6cdcb03ae6b3fd1749ed548b9ae693055abad963ff9ef11bf99765ffe2c5f8d.bin",
+      "images": [],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_GlassClamp_LOD1": {
+      "descriptor": "BA_GlassClamp_LOD1.json",
+      "descriptorSha256": "07c82247817e4c7d2a7fb9def65f0be0b3dc75435485c086ae4a5a074c790fc0",
+      "geometry": "23aa5a53950ee75c8797be85016d220a8e44811f024b72fcd52dd666dbbdac7f.bin",
+      "images": [],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_GlassClamp_LOD2": {
+      "descriptor": "BA_GlassClamp_LOD2.json",
+      "descriptorSha256": "8e762ce9b1d05667d2ec49fcff0910ef8093b5be804fb28ad8c87bc1b1fd2dff",
+      "geometry": "96d83be68fdf9e6041abe4eb29b6e86ff93efaa26252a7f1e96f493d92549223.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_HangingTowel_LOD0": {
+      "descriptor": "BA_HangingTowel_LOD0.json",
+      "descriptorSha256": "237ad9aa9fc582aaaebc125e2593aba6d33af5686f3a377ad00eee9c3c6c02b8",
+      "geometry": "eccc261b47a6de602a83909f9dd41708033775fe761e56e5afa6842840f79065.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_HangingTowel_LOD1": {
+      "descriptor": "BA_HangingTowel_LOD1.json",
+      "descriptorSha256": "40b6b02c413fa4a5dfae9faff13f5cbf643236429488b9db63d38b1bc5ab2761",
+      "geometry": "13eec4e3ea1e6de6b3d21203338fcb222ad64647e3ec3931f0cccc1c496f8b6d.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_HangingTowel_LOD2": {
+      "descriptor": "BA_HangingTowel_LOD2.json",
+      "descriptorSha256": "c53b07b48652e628619d20aa37600834ced71cfda65652b725f4f2f2eac45025",
+      "geometry": "4679b5f5c4618f272a314cfb45182baec726b3f4c8a9311652ebff47f5540105.bin",
+      "images": [
+        "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+        "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png"
+      ],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MedicineCabinet_LOD0": {
+      "descriptor": "BA_MedicineCabinet_LOD0.json",
+      "descriptorSha256": "8c913da6c719f7e31d948cebb579e11e322a2acdefc49021953cb79d0f229ca7",
+      "geometry": "d7dea0e8a3516c71b42ff30852d365f33385e398cb0ff8b3174e79e25984ad78.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_MedicineCabinet_door"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MedicineCabinet_LOD1": {
+      "descriptor": "BA_MedicineCabinet_LOD1.json",
+      "descriptorSha256": "ae76a893062ecaf98537dd71434504fcb46584f642b5b8849b0da26a91edaa3d",
+      "geometry": "32086faf828cb7991e0b4a6ca4e57d37eb2a49195643458d19f215a685eb1d37.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_MedicineCabinet_door"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MedicineCabinet_LOD2": {
+      "descriptor": "BA_MedicineCabinet_LOD2.json",
+      "descriptorSha256": "37a56fa69a0f9a1ce63c24c5459f305e5a4e93797144d7b304cac4c17eaa7a8e",
+      "geometry": "514b7c8e34f0f5b87c6f73d503bb30b72a3cb7c1ee51f11c8098a01e88f478c6.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_MedicineCabinet_door"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MedicineCabinet_open": {
+      "descriptor": "BA_MedicineCabinet_open.json",
+      "descriptorSha256": "a02240b6842f031a7c26bafda11f6da960384cfa5cf28cd30dffd95318966a3f",
+      "geometry": "19df67d6712d691b79627f2f5f294b389263e4c77f8ca592294274a10a852ecb.bin",
+      "images": [],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_MedicineCabinet_door"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MirrorCabinet_LOD0": {
+      "descriptor": "BA_MirrorCabinet_LOD0.json",
+      "descriptorSha256": "11ad1ae74870301d39aaa9dec6be3d855673cc2778eaf3e5a62174c2955719b2",
+      "geometry": "3f7f2ee9a502a3a2261706b1fc2bef334d75a7e52edf856975962c00dd0ce2b6.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_MirrorCabinet_doorLeft",
+        "export_BA_MirrorCabinet_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MirrorCabinet_LOD1": {
+      "descriptor": "BA_MirrorCabinet_LOD1.json",
+      "descriptorSha256": "c5906aa07b025ca9f2c3a0a22e00594b4b22f37520ca588967ee7953caeb6d13",
+      "geometry": "b1452c166c33594d7023bc01e63a43eca7e825ec081e2be4ca43292a3f3b3b06.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_MirrorCabinet_doorLeft",
+        "export_BA_MirrorCabinet_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MirrorCabinet_LOD2": {
+      "descriptor": "BA_MirrorCabinet_LOD2.json",
+      "descriptorSha256": "a0777a9fb37ef14ec463cb9517b164fd796abe59d25a1f7c318b6ea0fca83895",
+      "geometry": "85a3d083d1144c4de9d5e41907a87633ff44ed0f20f21bc004ad3b94abc94a10.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_MirrorCabinet_doorLeft",
+        "export_BA_MirrorCabinet_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MirrorCabinet_open": {
+      "descriptor": "BA_MirrorCabinet_open.json",
+      "descriptorSha256": "e449010d789fe2da183a094e6ba0a992dd93677ba57f43df96abf55f579cbc9e",
+      "geometry": "eb1a6b95f70bc30f4eedeaced40a3631e431a3474505eed89f970cb87435704b.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_MirrorCabinet_doorLeft",
+        "inspection_BA_MirrorCabinet_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MountingRail_LOD0": {
+      "descriptor": "BA_MountingRail_LOD0.json",
+      "descriptorSha256": "9455845e27e9d9451fa7e1f3858b8d4165f1fa6dd0bf4ca2cd158693523de386",
+      "geometry": "c142219df7099fdc66d9b418a053d2d855d76403997260462f29b8f1e87ee004.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MountingRail_LOD1": {
+      "descriptor": "BA_MountingRail_LOD1.json",
+      "descriptorSha256": "8c2355c838e4082d850d4c4b331b9fe7f517bc5f7d634bfdeba00b962c4f4865",
+      "geometry": "c94276239746981c9651e0fcdf4a0e35b974084647c0bfcaacb1f7bd2b02a696.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_MountingRail_LOD2": {
+      "descriptor": "BA_MountingRail_LOD2.json",
+      "descriptorSha256": "2c3c219f2463b52e83ecd3c2d5537f10f465116b2d96181a951ccd00e4e9dc3a",
+      "geometry": "1994e5808602e47c408edb54014039c4f5f7f0368700f0feb9df598376d6e993.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerEnclosure_LOD0": {
+      "descriptor": "BA_ShowerEnclosure_LOD0.json",
+      "descriptorSha256": "2f43023f3824f737a5b5ce1f6300e7e78c311465cd7c0f4818703053c24c81e3",
+      "geometry": "ebc7daaca7ddb25340983ae805210cf08d48ad5f0eef62db40ea55385238801b.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerEnclosure_door",
+        "export_BA_ShowerEnclosure_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerEnclosure_LOD1": {
+      "descriptor": "BA_ShowerEnclosure_LOD1.json",
+      "descriptorSha256": "0f22358f0b42cd5f7e71e7ddb59c13e26eaa9ddffc37b0e12368f5d60486d093",
+      "geometry": "b8ca0d75a42d480ec0f8c1dea5a22d028c1028636ea595ec0548653f6662bc1e.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerEnclosure_door",
+        "export_BA_ShowerEnclosure_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerEnclosure_LOD2": {
+      "descriptor": "BA_ShowerEnclosure_LOD2.json",
+      "descriptorSha256": "248e9c0f1716626601db1f179246935e09281fd7536805715780c91822e98c23",
+      "geometry": "79b67934265e6f81012361d02c5c9861f2aac81dd89ef1c7e8a934869ad402f2.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerEnclosure_door",
+        "export_BA_ShowerEnclosure_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerEnclosure_open": {
+      "descriptor": "BA_ShowerEnclosure_open.json",
+      "descriptorSha256": "c019df7e1163585fea699dd443f6f69cfbd29832df07e4b339292d7f6263640c",
+      "geometry": "4b2fe8bc376c55aa594ebbc8bd4a353ae0dc088354a624dbdb68480d4b1074ba.bin",
+      "images": [],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_ShowerEnclosure_door",
+        "inspection_BA_ShowerEnclosure_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHead_LOD0": {
+      "descriptor": "BA_ShowerHead_LOD0.json",
+      "descriptorSha256": "2125a2d7f7738496170828256fe991939825fbbfb3a4739e8b559110e538c175",
+      "geometry": "0f5df35407c2bd7ac1c041aac85e906179680b8ff386108600e2e897da326df6.bin",
+      "images": [],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHead_LOD1": {
+      "descriptor": "BA_ShowerHead_LOD1.json",
+      "descriptorSha256": "e8e55466bc29242ff600f1dd486c0a4728bdb3799ce27913be2889285376dea4",
+      "geometry": "6fd83ac99eb4f38025379765f7f4c7a2f9a5d2b8f3626b47f87e4ab0ba6b70a7.bin",
+      "images": [],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHead_LOD2": {
+      "descriptor": "BA_ShowerHead_LOD2.json",
+      "descriptorSha256": "368ee415e70ef52a4d920782ac2b58de5469a5f23c1c763965ad9b1614c1d8a7",
+      "geometry": "eaaed124a157db16eacab19af3231802c9372002894894a411bef1447743f097.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHinge_LOD0": {
+      "descriptor": "BA_ShowerHinge_LOD0.json",
+      "descriptorSha256": "93c0a4e1d624c54460e4ab11905741e11d1a8a3272c6fb9bef2567a3ccfa8ec1",
+      "geometry": "18b7b9750e704e9311d8e9c4cac6d43c0b4ff82708d85d9c1c0eb9bc1c0b1e3c.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHinge_LOD1": {
+      "descriptor": "BA_ShowerHinge_LOD1.json",
+      "descriptorSha256": "d0c37e41e265e9785039840978e45c621cab2063f3d47f52f50bcb6b265514df",
+      "geometry": "f24c6f3a140fd24e27a54e8ec6a2ec877ecdd3c72d9ceae5757963cbad2f0c87.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerHinge_LOD2": {
+      "descriptor": "BA_ShowerHinge_LOD2.json",
+      "descriptorSha256": "ca61b1fbf83b66c8a658c45fa041cc0d39dea20ff1d798a43fc50470ab49d308",
+      "geometry": "de1a5aa0cd98cee076726c09b409dba31c535736496754bdfd463b897eb9f1c8.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerMixer_LOD0": {
+      "descriptor": "BA_ShowerMixer_LOD0.json",
+      "descriptorSha256": "5d40dc359d351e9c6fa30dc56b917b10b91320341b1504cf5e53b9be9204e214",
+      "geometry": "b8da50ff3ed0a5b41af987dbd777e6a1edbd868dc520497b73c0d890c76c92fe.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerMixer_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerMixer_LOD1": {
+      "descriptor": "BA_ShowerMixer_LOD1.json",
+      "descriptorSha256": "9be438709ef2b3e148e1bb9d4c185c05d9140c0aac8912483e7bbb1fa9551387",
+      "geometry": "b34ffe1372211130d3a61766942c5431dd0b85aaed7659f2b0f07ee36327bc9e.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerMixer_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_ShowerMixer_LOD2": {
+      "descriptor": "BA_ShowerMixer_LOD2.json",
+      "descriptorSha256": "aa4040d1831bb2dd3da58293a9c75f51fb050087de9126bfa70fcac4937cfa66",
+      "geometry": "c13ff72ec2b9aa09fa5e468c2388afb26885ea60c6130b70b243aa549077a24e.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [
+        "export_BA_ShowerMixer_lever"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SinkVanity_LOD0": {
+      "descriptor": "BA_SinkVanity_LOD0.json",
+      "descriptorSha256": "86bd156f23d079018f2ed28d62a744787988ce913540375c53f03513d2789f2e",
+      "geometry": "d9829c21c09f3bb69592c5db22eda0fe140b8ab5b7a66edc49aa146460a567c0.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_SinkVanity_doorLeft",
+        "export_BA_SinkVanity_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SinkVanity_LOD1": {
+      "descriptor": "BA_SinkVanity_LOD1.json",
+      "descriptorSha256": "689d6e6a637392604c427ca73e1f10633c35f2b28492aba9ef2cbce218d03abb",
+      "geometry": "2a23662db623e5d4039e1b3155447c584a254d1233662c38976d0915bdf1b9f3.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_SinkVanity_doorLeft",
+        "export_BA_SinkVanity_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SinkVanity_LOD2": {
+      "descriptor": "BA_SinkVanity_LOD2.json",
+      "descriptorSha256": "4945e8eb0b71415fc891f0e18334e16f742fa1e24276a15255e47f041415d362",
+      "geometry": "761fc2195ef451a40b03042acfd696728b6a083f5b1ee42cffe97fd69cb9143f.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "export_BA_SinkVanity_doorLeft",
+        "export_BA_SinkVanity_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SinkVanity_open": {
+      "descriptor": "BA_SinkVanity_open.json",
+      "descriptorSha256": "efd20f51cac194d121ff47ded2447c07753c607fd50491f00d02cda4ac25af64",
+      "geometry": "f58cf0939c8e11f124f8be909272bbf0ae148c0e753f4ee82bf78ac671ee9110.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 5,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_SinkVanity_doorLeft",
+        "inspection_BA_SinkVanity_doorRight"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_StorageShelf_LOD0": {
+      "descriptor": "BA_StorageShelf_LOD0.json",
+      "descriptorSha256": "5a3b602ba3a4bf716ea30de0b11f5996d5fcea78b1eb3e3bb8e99c4812f210f3",
+      "geometry": "aeef6d2e4b147af7eba3813f9b331abc2f2c662d0a68db6b3d32f68411729b25.bin",
+      "images": [
+        "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png"
+      ],
+      "materials": 4,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_StorageShelf_LOD1": {
+      "descriptor": "BA_StorageShelf_LOD1.json",
+      "descriptorSha256": "ce294e0b13de847561751b0e94686c8fb594fbeeb54c9807361eecb8f8120589",
+      "geometry": "f789b614e9175b7a2076c11e679d6041e0dc975793b7db6035c199b3c744f564.bin",
+      "images": [
+        "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png"
+      ],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_StorageShelf_LOD2": {
+      "descriptor": "BA_StorageShelf_LOD2.json",
+      "descriptorSha256": "c1e5056cf1c7799bf3dfa9fb8bb804830727ed5b47ca9f9a2c9e094ffcdaddcb",
+      "geometry": "ff20f2d23bc562e806216824dfee7f967441ec631dac5061087b9bd48e34d8bd.bin",
+      "images": [
+        "728b70e7150af9ccae9b39cf9d9d1b71b731e4910fc3a9f61406b403330e4ea5.png"
+      ],
+      "materials": 3,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SupplyValve_LOD0": {
+      "descriptor": "BA_SupplyValve_LOD0.json",
+      "descriptorSha256": "1cb9f8035296f2a7405786311d780bac99430517de6f3c0d18c76c7f52e2fa3e",
+      "geometry": "f1e33d590d91e75613c10c4c89b9b3747126afbbda1db707bded50c79176dabd.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SupplyValve_LOD1": {
+      "descriptor": "BA_SupplyValve_LOD1.json",
+      "descriptorSha256": "f9cc133aeb3fe3483a2f9a2a8551990dadcddbdd1416c340459893e6c38d30f7",
+      "geometry": "bed814ac31b837c8cf50ed87189e8727b2679939703243a896dc7ab0c7972e31.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_SupplyValve_LOD2": {
+      "descriptor": "BA_SupplyValve_LOD2.json",
+      "descriptorSha256": "334f397e0e4a6026b2b81d1fa9a51b46bb98f2e62cd25d6cd6164cb50809da8c",
+      "geometry": "4e666afb44856993946a11a2b086aa171a8ec1784b2e57f14d13b183daa90fcf.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Toilet_LOD0": {
+      "descriptor": "BA_Toilet_LOD0.json",
+      "descriptorSha256": "4a212d774b0c6ee61f3c3fc5d6f83249088973e0fce4127e40d2a256455d87aa",
+      "geometry": "b5e27067f0c108959c99c6ac74f418ba75e2cecb28d9ffec06886de34e99aef0.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 7,
+      "skins": 0,
+      "clips": [
+        "export_BA_Toilet_flush",
+        "export_BA_Toilet_seat",
+        "export_BA_Toilet_lid"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Toilet_LOD1": {
+      "descriptor": "BA_Toilet_LOD1.json",
+      "descriptorSha256": "983b5872b6a10a653e910bac34e0b484a4c24bfd2b9e69caadb55a80103dc336",
+      "geometry": "89e861c0de99c7196e872d4e2b6c22f24343c6832172e7f70abb103411a1d30d.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 7,
+      "skins": 0,
+      "clips": [
+        "export_BA_Toilet_flush",
+        "export_BA_Toilet_seat",
+        "export_BA_Toilet_lid"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Toilet_LOD2": {
+      "descriptor": "BA_Toilet_LOD2.json",
+      "descriptorSha256": "5f4db618a454e83bca7e4bf938f5386a63e559c487027fdf6d7fdbaf80a2c13d",
+      "geometry": "a474795fca266b1d033f58cbc43a7bc041ab683a28e2174053b2f4010600e78a.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 6,
+      "skins": 0,
+      "clips": [
+        "export_BA_Toilet_flush",
+        "export_BA_Toilet_seat",
+        "export_BA_Toilet_lid"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_Toilet_open": {
+      "descriptor": "BA_Toilet_open.json",
+      "descriptorSha256": "828e7f5ba2b5c2593e03f2530d908595f8849d0887deec22433798a69ee7b6c4",
+      "geometry": "0d14e716a2567236ccf484ad62629e8ada3a743563838891ef2bc8bc8ed10ac4.bin",
+      "images": [
+        "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png"
+      ],
+      "materials": 7,
+      "skins": 0,
+      "clips": [
+        "inspection_BA_Toilet_tankLid",
+        "inspection_BA_Toilet_flush",
+        "inspection_BA_Toilet_seat",
+        "inspection_BA_Toilet_lid"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TowelRack_LOD0": {
+      "descriptor": "BA_TowelRack_LOD0.json",
+      "descriptorSha256": "ff5df8242aded995d2027ec4bbfd3076434940b996c072fdb69a900ed960e591",
+      "geometry": "52098a86268b6701c52e6f9a3d2800871facce6a1b7cef4d5749d0a9818478ee.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TowelRack_LOD1": {
+      "descriptor": "BA_TowelRack_LOD1.json",
+      "descriptorSha256": "a32e7a355a59186dfb59d67660484f5fece70c613ccacaee15a2cc76bd34a329",
+      "geometry": "b522a65f61d6b2e2a3c251e9dc972a4530d428ab139a60c3d7cb01f7ba635d68.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TowelRack_LOD2": {
+      "descriptor": "BA_TowelRack_LOD2.json",
+      "descriptorSha256": "1e0a1e8831ff72ad9c20394478368ceb1184c5f43905f97bb6e1df341a815586",
+      "geometry": "7d4b29471580a082b1b32702a7a53897da52dc50593cbd4b50ea8ac20ff98785.bin",
+      "images": [],
+      "materials": 1,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TubMixer_LOD0": {
+      "descriptor": "BA_TubMixer_LOD0.json",
+      "descriptorSha256": "f97b2629f00c1b8a31e61e4f9ec8a9774f75b2f5c49dba1024d3f29e6eeae5ea",
+      "geometry": "20ca93f8e46ceca0f37ff5fadbe01861bb518e0d47b6ed526ee1da7e60c3f0aa.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TubMixer_LOD1": {
+      "descriptor": "BA_TubMixer_LOD1.json",
+      "descriptorSha256": "7fad8d0aeaf3173790e3d494fc0e37f9eb65684d8d5449d686a30196f9bc875f",
+      "geometry": "cf1311939171c8d777fb849d5598299b4aca53bb7030d724fe459def481e2f89.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "BA_TubMixer_LOD2": {
+      "descriptor": "BA_TubMixer_LOD2.json",
+      "descriptorSha256": "e9743593b06d46033e2850251dc0235c1cff2c97e79545bc5af509babe5f1123",
+      "geometry": "fddb003c51ef78a342788cf8f3e6d602b216a6f2f7eec2418f2ef1e82218a693.bin",
+      "images": [],
+      "materials": 2,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "CHICKEN_R08_LOD0": {
+      "descriptor": "CHICKEN_R08_LOD0.json",
+      "descriptorSha256": "8c7c5c784ef2995fc51a4e70078a768e8ce7739834891e26be1a3fee2f020d41",
+      "geometry": "e34fcff3e64f74d3018e723bb9385f9d8a79d50d466c7d299b2ed6efdd05941d.bin",
+      "images": [
+        "238b1e6cb5e761aba7e0507245fc46a205ec086733b69a99a292f5b8f5cc1d8f.jpg",
+        "d045d50245e30b6513730e86da28ab12f8ebc36cb08dc6e749e8745634f051c8.png",
+        "31e7721be390438e1a73923162d406681472b5a7733232519ee9058b1e8e63a3.png"
+      ],
+      "materials": 1,
+      "skins": 1,
+      "clips": [
+        "Chicken_IdlePecking",
+        "Chicken_Walk",
+        "Chicken_Run",
+        "Chicken_Alert",
+        "Chicken_WingShake",
+        "Chicken_LayEgg",
+        "Chicken_Defecate",
+        "Chicken_RunFlap",
+        "Chicken_Jump"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "CHICKEN_R08_LOD1": {
+      "descriptor": "CHICKEN_R08_LOD1.json",
+      "descriptorSha256": "ed527812eb0cc40af036fc208323b0ff9ad9c1287f8f77a95feeb828bf9e1664",
+      "geometry": "fc04dac2d00d31eecc12c99f9ee7c01346f45a2de176572df7fb274bd0c9c00a.bin",
+      "images": [
+        "a1ad09a7e149db51931a5badd4840a911e8e35d2630c05e577028259d71045bc.jpg",
+        "c795abc4a41ea4015b4b9e58c0ccdcf1d0c8bbd33fe9afdfcba5ff192de3bc6a.png",
+        "f2a7e1e39548ef8472219b639a0c6de3584e1ed0449fa5f028fee190d68eb598.png"
+      ],
+      "materials": 1,
+      "skins": 1,
+      "clips": [
+        "Chicken_IdlePecking",
+        "Chicken_Walk",
+        "Chicken_Run",
+        "Chicken_Alert",
+        "Chicken_WingShake",
+        "Chicken_LayEgg",
+        "Chicken_Defecate",
+        "Chicken_RunFlap",
+        "Chicken_Jump"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "CHICKEN_R08_LOD2": {
+      "descriptor": "CHICKEN_R08_LOD2.json",
+      "descriptorSha256": "ba5915e4ed13184509fc95ad41d54731101ee38aa2826d1972f94e9475022d88",
+      "geometry": "730600631acc52f6316753a4f8aa3af5c8f3101d1dc40296ab7a8793db649dd4.bin",
+      "images": [
+        "a9537bef03c504eb44e1b8538b12084031b4239e3e754813ef07d8dc5549c07d.jpg"
+      ],
+      "materials": 1,
+      "skins": 1,
+      "clips": [
+        "Chicken_IdlePecking",
+        "Chicken_Walk",
+        "Chicken_Run",
+        "Chicken_Alert",
+        "Chicken_WingShake",
+        "Chicken_LayEgg",
+        "Chicken_Defecate",
+        "Chicken_RunFlap",
+        "Chicken_Jump"
+      ],
+      "storedIn": "public/assets/native"
+    },
+    "LU_Washer_FrontLoad_LOD0": {
+      "descriptor": "LU_Washer_FrontLoad_LOD0.json",
+      "descriptorSha256": "0ce79df10f88309eeda4e02f12ac53d816de2a69eb37959066bc17086d1d442b",
+      "geometry": "4b76b1fd34e69c31beb9374e7a650ee38342b27bee93f6763927560b2d841927.bin",
+      "images": [
+        "0bc5df4e3f1e6e5494b9649d6201e342ac58a825ebb9e1ac716b77c75de55515.png",
+        "0bc5df4e3f1e6e5494b9649d6201e342ac58a825ebb9e1ac716b77c75de55515.png",
+        "0bc5df4e3f1e6e5494b9649d6201e342ac58a825ebb9e1ac716b77c75de55515.png",
+        "f9af93b2c36f80c4d1a803e9bc11eae805c0d19f1ffe4c926e7d9b4bb66b1074.png"
+      ],
+      "materials": 16,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "LR_AssembledRoom_LOD1": {
+      "descriptor": "LR_AssembledRoom_LOD1.json",
+      "descriptorSha256": "d8a7ad93c2920756706efd868017b25e197aa43bf6f70eb2bf2e29e94228d770",
+      "geometry": "e5c11339c8ce695d069e19154773af0e7f655aaf939e363fbda6908085328080.bin",
+      "images": [
+        "7ccb71b9599541f5f219015c4ab0b81800509b5cd4bece42736c4f08178f3015.png",
+        "c9494fd38ebf88a2a3fbf85066e29acb5232f61dca14f7d9fa0eb094bd50e553.png",
+        "58b51b9b1b764563f9b8408afa19e8fe5909a13508e83cc2453763ac6b2793ce.png",
+        "7ccb71b9599541f5f219015c4ab0b81800509b5cd4bece42736c4f08178f3015.png",
+        "553086ecd32fb27a54954a69fc3cada35513810a97ea071b26a2663ca7a4f32b.png",
+        "f968aff7ddc833125d5ff6cfc49b9b623c432b7623d6c5a4422f0671d418b814.png",
+        "aec76d25be577104d4e30d9a2f288d40a27c589893bb71fb7305cf285ec06f2e.png",
+        "5c49e7090576c66955d36c1924710513d2d31cfe51b844ee7cb13326a86a8c64.png",
+        "b6c80a5535b66e7a7dd7735a9c285ae0f09bd9cfa4130222775374da75496da8.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "f8833718322a482c9d1839f564e5d15e35e7bde0e6e5de9a4f8627147942d2d6.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "c5970385fbb5b4338aba607c07ac9dada18c402d70f62470593b7caa43219c8f.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "7ccb71b9599541f5f219015c4ab0b81800509b5cd4bece42736c4f08178f3015.png",
+        "9ac6274d9d17cfb214133aad592aec7bf2800850caf2d91657f8429c003d0eb9.png",
+        "58b51b9b1b764563f9b8408afa19e8fe5909a13508e83cc2453763ac6b2793ce.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "f04c0d76c1c463d44d0b44e085fb367c2b92e464595e2aa869bd6bee19aa0c68.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "200abdd6fcb5c2dc0efcd1d85c3b324f517f6d9694095348cdc8a76154ed8996.png",
+        "c26fc1311d3b4213f091fe87bb23c89c8a0e800c9d46f39baa3715c03c0e1749.png",
+        "a6bf3fef217df4816f6b33a05950990e5f890ee0764c66017291ca7bf57015b9.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "300a627092173fe078711826be2d916e2b772581e777ff513c83ad247ebbc05e.png",
+        "4cef2c0e70f4451687b75e1c77f47aeda55a4c4f9ddbf8a9875f2e7701daa3b9.png",
+        "907e04760199e2f28f49c8c452136beb903d3dc1dc348e59dac8f200417fbdbf.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "972464bc6c31d9df92a68555f1a512642994d611292e32c664738da18b4ff09f.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "0e300fee40e76a7d2c631a075ae6aa4b2753ffdacdd5fc48087d2a537f624eb1.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png"
+      ],
+      "materials": 33,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    },
+    "LR_Sofa_3Seat_LOD0": {
+      "descriptor": "LR_Sofa_3Seat_LOD0.json",
+      "descriptorSha256": "598066dadb92d2a3ed3aa365cb7b574ac3330dc771acb84dfddd61efa866c520",
+      "geometry": "24a5d9f0a730cade3904bbd0ba554a9c244b8ec030fab2b09440f4013f0af495.bin",
+      "images": [
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "f8833718322a482c9d1839f564e5d15e35e7bde0e6e5de9a4f8627147942d2d6.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+        "c5970385fbb5b4338aba607c07ac9dada18c402d70f62470593b7caa43219c8f.png",
+        "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+        "7ccb71b9599541f5f219015c4ab0b81800509b5cd4bece42736c4f08178f3015.png",
+        "c9494fd38ebf88a2a3fbf85066e29acb5232f61dca14f7d9fa0eb094bd50e553.png",
+        "58b51b9b1b764563f9b8408afa19e8fe5909a13508e83cc2453763ac6b2793ce.png"
+      ],
+      "materials": 5,
+      "skins": 0,
+      "clips": [],
+      "storedIn": "public/assets/native"
+    }
+  }
+}

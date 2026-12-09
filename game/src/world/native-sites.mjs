@@ -1,9 +1,9 @@
 /* Placement adapter for authored native resources. Resource rights remain under review. */
 import * as T from '../vendor/three.mjs';
-import {SuburbanHouseFactory} from '../assets/factories/house.mjs';
-import {M_UtilityStructuresFactory} from '../assets/factories/utility.mjs';
-import {ApartmentBuildingFactory,Model} from '../assets/factories/apartment.mjs';
-import {SupermarketAssetFactory,MarketModel} from '../assets/factories/market.mjs';
+import {SuburbanHouseFactory} from '../assets/architecture/house.mjs';
+import {M_UtilityStructuresFactory} from '../assets/architecture/utility.mjs';
+import {ApartmentBuildingFactory,Model} from '../assets/architecture/apartment.mjs';
+import {SupermarketAssetFactory,MarketModel} from '../assets/retail/market.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 const frontYaw=Object.freeze({N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2});
 export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apartment','market'].includes(s.family)).map(s=>s.id));

@@ -1,0 +1,622 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_TowelRack_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_TowelRack_LOD2.glb",
+  "sourceSHA256": "ec7d6612f4db5a6205bd9fe5f0781d9a509d15c89a5643dfc32074ed83ad5772",
+  "geometryBuffer": "7d4b29471580a082b1b32702a7a53897da52dc50593cbd4b50ea8ac20ff98785.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 91,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.012000000104308128,
+        -0.012000000104308128,
+        -0.012000000104308128
+      ],
+      "max": [
+        0.012000000104308128,
+        0.012000000104308128,
+        0.012000000104308128
+      ]
+    },
+    {
+      "offset": 1092,
+      "count": 91,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2184,
+      "count": 91,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.0416666679084301,
+        0
+      ],
+      "max": [
+        1.0416666269302368,
+        1
+      ]
+    },
+    {
+      "offset": 2912,
+      "count": 360,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        90
+      ]
+    },
+    {
+      "offset": 3632,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.02377641201019287,
+        -0.006000000052154064,
+        -0.02500000037252903
+      ],
+      "max": [
+        0.02377641201019287,
+        0.006000000052154064,
+        0.02500000037252903
+      ]
+    },
+    {
+      "offset": 4400,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 5168,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 5680,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 5920,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.008559508249163628,
+        -0.04749999940395355,
+        -0.008999999612569809
+      ],
+      "max": [
+        0.008559508249163628,
+        0.04749999940395355,
+        0.008999999612569809
+      ]
+    },
+    {
+      "offset": 6688,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 7456,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 7968,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 8208,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.01141267828643322,
+        -0.27799999713897705,
+        -0.012000000104308128
+      ],
+      "max": [
+        0.01141267828643322,
+        0.27799999713897705,
+        0.012000000104308128
+      ]
+    },
+    {
+      "offset": 8976,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 9744,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 10256,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 120,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 0,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 0,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 12,
+        "NORMAL": 13,
+        "TEXCOORD_0": 14
+      },
+      "index": 15,
+      "material": 0,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_TowelRack",
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack"
+      }
+    },
+    {
+      "name": "junction_-0.275",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.275,
+        0,
+        0.108
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "junction_0.275",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.275,
+        0,
+        0.108
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "mount_plate_-0.275",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.275,
+        0,
+        0.006
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "bracket_-0.275",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.275,
+        0,
+        0.0575
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "mount_plate_0.275",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.275,
+        0,
+        0.006
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "bracket_0.275",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.275,
+        0,
+        0.0575
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "rail",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.108
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865475
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TowelRack",
+        "instanceId": "export_BA_TowelRack",
+        "materialSlot": "chrome"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 240,
+    "nodes": 8,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

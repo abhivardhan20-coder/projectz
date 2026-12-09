@@ -1,0 +1,334 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_ShowerHinge_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_ShowerHinge_LOD2.glb",
+  "sourceSHA256": "0c834dda8ca2f802662d0c7a3e7d70c02c1e5a53b8af24d3e8d976c9f761ec03",
+  "geometryBuffer": "de1a5aa0cd98cee076726c09b409dba31c535736496754bdfd463b897eb9f1c8.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.01899999938905239,
+        -0.032499998807907104,
+        -0.007000000216066837
+      ],
+      "max": [
+        0.01899999938905239,
+        0.032499998807907104,
+        0.007000000216066837
+      ]
+    },
+    {
+      "offset": 288,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 576,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 768,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 840,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.008559508249163628,
+        -0.03500000014901161,
+        -0.008999999612569809
+      ],
+      "max": [
+        0.008559508249163628,
+        0.03500000014901161,
+        0.008999999612569809
+      ]
+    },
+    {
+      "offset": 1608,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2376,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2888,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 0,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_ShowerHinge",
+      "children": [
+        1,
+        2,
+        3
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_ShowerHinge",
+        "instanceId": "export_BA_ShowerHinge"
+      }
+    },
+    {
+      "name": "fixed_leaf",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.019,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_ShowerHinge",
+        "instanceId": "export_BA_ShowerHinge",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "door_leaf",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.023,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_ShowerHinge",
+        "instanceId": "export_BA_ShowerHinge",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "hinge_pin",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.002,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_ShowerHinge",
+        "instanceId": "export_BA_ShowerHinge",
+        "materialSlot": "chrome"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 52,
+    "nodes": 4,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

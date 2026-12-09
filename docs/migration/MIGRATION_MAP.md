@@ -1,0 +1,2 @@
+# Migration map
+See [old-to-new factory paths](../../game/data/assets/aliases.json). 21 existing implementations were moved byte-for-byte into semantic categories; imports remain compatible through re-exports. Two owner-cleared factories were added with original source bytes; four editable authoring kits remained separate. Native descriptors, texture names, geometry names and representation IDs were preserved. The game world, placement rules, persistence schema, production aliases and the legacy repository were not changed.

@@ -1,0 +1,2 @@
+# Naming and compatibility
+Use dotted lowercase catalog IDs and kebab-case components. Runtime representations keep existing case-sensitive IDs, paths and LOD numbers. The alias table maps IDs such as `BA_Toilet_LOD1` to their family and exact representation. Legacy factory import paths remain one-line re-exports. Do not redirect existing saved or placed IDs to a new family just because it looks similar.

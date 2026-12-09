@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "categories": [
+    "animals",
+    "animals/poultry",
+    "architecture",
+    "environment",
+    "equipment",
+    "equipment/groceries",
+    "equipment/preserved-food",
+    "infrastructure",
+    "interiors/bathroom",
+    "interiors/kitchen",
+    "interiors/laundry",
+    "interiors/living-room",
+    "retail"
+  ]
+}

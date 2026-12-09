@@ -1,0 +1,240 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_HangingTowel_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_HangingTowel_LOD2.glb",
+  "sourceSHA256": "003b635f0950b0b33c405b48470904879d0cc0bf3106b5e8413b02f1b539a3f8",
+  "geometryBuffer": "4679b5f5c4618f272a314cfb45182baec726b3f4c8a9311652ebff47f5540105.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 234,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.14499999582767487,
+        -0.43129000067710876,
+        -0.02070000022649765
+      ],
+      "max": [
+        0.14499999582767487,
+        0.01601364091038704,
+        0.027699999511241913
+      ]
+    },
+    {
+      "offset": 2808,
+      "count": 234,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1.5
+      ]
+    },
+    {
+      "offset": 4680,
+      "count": 234,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.08681891858577728,
+        -0.9853634238243103,
+        -1
+      ],
+      "max": [
+        0.08681892603635788,
+        0.9853634238243103,
+        1
+      ]
+    },
+    {
+      "offset": 7488,
+      "count": 1152,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        233
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "TEXCOORD_0": 1,
+        "NORMAL": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 384,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_HangingTowel",
+      "children": [
+        1
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_HangingTowel",
+        "instanceId": "export_BA_HangingTowel"
+      }
+    },
+    {
+      "name": "draped_cloth",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_HangingTowel",
+        "instanceId": "export_BA_HangingTowel",
+        "materialSlot": "towel"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.76052450467022,
+          0.6866853124288864,
+          0.55201140150344,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.96,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0
+        }
+      },
+      "name": "towel",
+      "extensions": {
+        "EXT_materials_bump": {
+          "bumpTexture": {
+            "index": 1,
+            "texCoord": 0
+          },
+          "bumpFactor": 0.0007
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "cloth"
+    },
+    {
+      "sampler": 1,
+      "source": 1,
+      "name": "cloth"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "images": [
+    {
+      "file": "26d44cb0beb8e7bc26f71bfedbf3cf53d2cc2aacf3c2183c66e8a4bb23e40129.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "c20de65376dfbf8c60b81e5dda0cb652fd6d2972e5481a56839fb8b0b67510d4.png",
+      "mime": "image/png",
+      "name": ""
+    }
+  ],
+  "extras": {},
+  "extensions": [
+    "EXT_materials_bump"
+  ],
+  "stats": {
+    "triangles": 384,
+    "nodes": 2,
+    "joints": 0,
+    "clips": 0,
+    "images": 2
+  }
+}
