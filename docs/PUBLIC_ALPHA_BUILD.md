@@ -1,0 +1,25 @@
+# Public-source alpha candidate
+
+Run `npm test`, then `npm run build:public`. Serve `dist/` over HTTP; do not
+open the HTML through `file://`. This build uses the existing authored Three.js
+factories for A01 furnishings instead of waiting for the local converted payloads.
+It does not fabricate or activate a cleared status for the held assets.
+
+The checked-in public native registry is a deliberately explicit allowlist. An
+entry must be individually cleared and its descriptor and binary/image bytes
+must match SHA-256 before it appears in the build. Public mode does not copy the
+raw archive, private source manifest or unreviewed files. Local developers can
+still generate and use the full private registry using checkpoint 003 and
+`npm run registry && npm run build:dev`. Do not deploy the private build.
+
+Vercel Git auto-deployment remains disabled. Publish only to the distinct
+`projectz` project, pin the revision, and distinguish a preview from production.
+The unfinished districts, infected and third-person actors, wildlife, increased
+interior coverage and hardware performance remain separate release gates.
+
+To repeat the browser smoke test, make Playwright available with its Chromium
+installed, then run `node tools/qa/public-browser-smoke.cjs dist`. It drives
+the on-screen controls and checks the persisted player position and A01 door
+through IndexedDB after reloading. Set `PZ_SOFTWARE_GL=1` for a software run;
+this verifies WebGL2 compatibility, not hardware FPS. Optionally set
+`PZ_CHROMIUM_PATH` to use a specific Chromium executable.

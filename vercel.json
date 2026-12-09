@@ -1,5 +1,8 @@
 {
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "buildCommand": "npm run build:public",
+  "outputDirectory": "dist",
+  "installCommand": "npm install --ignore-scripts --no-audit --no-fund"
 }
