@@ -16,12 +16,14 @@ const {chromium}=require('playwright');
    const expected=mode==='denied'?'compatibility-2d':'webgl2';const diagnostic=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
    console.log('START',mode,await page.locator('#status').textContent(),diagnostic.renderMode);
    assert.equal(diagnostic.renderMode,expected);assert.equal(await page.locator('#menu').evaluate(e=>e.hidden),true);assert.equal(await page.locator('#render-mode').evaluate(e=>e.hidden),mode!=='denied');
-   const before=diagnostic.position;await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'));await page.keyboard.press('KeyE');await page.waitForTimeout(1200);await page.keyboard.down('KeyW');await page.waitForTimeout(1800);await page.keyboard.up('KeyW');
+   const before=diagnostic.position;await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'));await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout:15000});
+   // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
+   const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:12000});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics()),prompt:await page.locator('#prompt').textContent()}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
    const after=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])>.4,'player moves in '+mode);
    await page.locator('#pause').click();await page.getByRole('button',{name:/save game/i}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();
    await page.reload();await page.getByRole('button',{name:'Continue saved game'}).click();await page.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:75000});
    assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
-   assert.deepEqual(errors,[]);await page.close();console.log('PASS',mode,'movement, door and save/reload');
+   assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.screenshot({path:'qa-artifacts/'+mode+'-walk.png'});await page.close();console.log('PASS',mode,'movement, door and save/reload');
   }
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
