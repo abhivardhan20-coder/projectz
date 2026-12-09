@@ -1,9 +1,11 @@
 # Hillview Alpha integration status
 
-This integration branch is not a playable release. It contains the original blueprint coordinate model, terrain/road surface mesh, chunk lifecycle and world streaming coordinator with standalone tests.
+Development only; not a playable release.
 
-- 100 civil chunks with 30,492 triangles over 90,000 square metres, shared position and normal samples, exact road cross-section classification and graded building foundations.
-- Deterministic parcel ownership, bounded site construction, visibility changes, traversal readiness gating, state snapshots and eviction restoration.
-- Local integration package additionally contains twelve native site geometry adapters, converted asset payloads and actual A01 scene/state integration. Those asset-bearing modules are not in this remote revision. Public redistribution review and bulk file transfer remain incomplete.
-- C01 clinic, G01 habitat, realistic terrain materials, road markings and curbs, player host, full gameplay, browser and performance certification remain incomplete.
-- Manual Vercel release only. Do not deploy this branch as a finished game.
+- World layout, 100 civil meshes, parcel ownership and streaming coordinator are committed.
+- 21 exact procedural factory modules from the supplied archive and its existing legacy candidates are committed, along with the pinned Three.js runtime, MIT notice and two procedural laundry texture PNGs. The legacy repository was read only. Full asset redistribution review remains a release gate; source headers remain unchanged.
+- Twelve native site adapters and native scene composition are committed, together with geometry and state tests. C01 and G01 are not complete.
+- The local checkpoint has 210 native descriptor/geometry/texture files. Two PNGs are present remotely; 208 are still pending. No complete native converted GLB model is yet transferred. Medical and food-equipment embedded payloads and 30 authoring source modules remain untransferred.
+- Local 104-test suite passed; this is not a browser, production or GPU acceptance result.
+- Direct Git clone/push in the local environment fails DNS resolution. The authenticated GitHub connector has no bulk local file upload input. Byte-exact factory recovery used the legacy GitHub sources, deterministic transformations and verified Git blob hashes.
+- Do not promote this integration branch to production. The game host, player, full gameplay, assets, visual QA and performance certification remain incomplete.
