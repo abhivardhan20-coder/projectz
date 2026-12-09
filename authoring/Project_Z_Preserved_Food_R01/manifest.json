@@ -1,0 +1,946 @@
+{
+  "schema": 1,
+  "units": "meters",
+  "axes": {
+    "up": "+Y",
+    "front": "+Z"
+  },
+  "assets": [
+    {
+      "id": "PRES_CannedBeans",
+      "version": 1,
+      "panel": 1,
+      "label": "Hearth Beans",
+      "family": "can",
+      "dimensions": [
+        0.075,
+        0.11,
+        0.075
+      ],
+      "ink": "#933b27",
+      "paper": "#f1dfb5",
+      "recipe": "beans",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": "PZ-FOOD-004",
+      "assetId": "PRES_CannedBeans",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.055,
+          0
+        ],
+        "dimensions": [
+          0.075,
+          0.11,
+          0.075
+        ],
+        "radius": 0.0375,
+        "height": 0.11
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.11,
+          0
+        ],
+        "footprint": [
+          0.075,
+          0.075
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.11,
+          -0.0375
+        ],
+        "grip": [
+          0,
+          0.0572,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_CannedSoup",
+      "version": 1,
+      "panel": 2,
+      "label": "Pine Soup",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.108,
+        0.073
+      ],
+      "ink": "#4d6544",
+      "paper": "#e7dfb9",
+      "recipe": "soup",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_CannedSoup",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.054,
+          0
+        ],
+        "dimensions": [
+          0.073,
+          0.108,
+          0.073
+        ],
+        "radius": 0.0365,
+        "height": 0.108
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.108,
+          0
+        ],
+        "footprint": [
+          0.073,
+          0.073
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.108,
+          -0.0365
+        ],
+        "grip": [
+          0,
+          0.05616,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_CannedTomatoes",
+      "version": 1,
+      "panel": 3,
+      "label": "Red Orchard Tomatoes",
+      "family": "can",
+      "dimensions": [
+        0.075,
+        0.11,
+        0.075
+      ],
+      "ink": "#a72924",
+      "paper": "#f5dcb3",
+      "recipe": "tomatoes",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_CannedTomatoes",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.055,
+          0
+        ],
+        "dimensions": [
+          0.075,
+          0.11,
+          0.075
+        ],
+        "radius": 0.0375,
+        "height": 0.11
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.11,
+          0
+        ],
+        "footprint": [
+          0.075,
+          0.075
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.11,
+          -0.0375
+        ],
+        "grip": [
+          0,
+          0.0572,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_TunaCan",
+      "version": 1,
+      "panel": 4,
+      "label": "Harbor Tuna",
+      "family": "can",
+      "dimensions": [
+        0.083,
+        0.03,
+        0.083
+      ],
+      "ink": "#294d69",
+      "paper": "#ede0c3",
+      "recipe": "tuna",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_TunaCan",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.015,
+          0
+        ],
+        "dimensions": [
+          0.083,
+          0.03,
+          0.083
+        ],
+        "radius": 0.0415,
+        "height": 0.03
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.03,
+          0
+        ],
+        "footprint": [
+          0.083,
+          0.083
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.03,
+          -0.0415
+        ],
+        "grip": [
+          0,
+          0.0156,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_CannedVegetables",
+      "version": 1,
+      "panel": 5,
+      "label": "Garden Mix",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.11,
+        0.073
+      ],
+      "ink": "#64764a",
+      "paper": "#ead176",
+      "recipe": "vegetables",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_CannedVegetables",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.055,
+          0
+        ],
+        "dimensions": [
+          0.073,
+          0.11,
+          0.073
+        ],
+        "radius": 0.0365,
+        "height": 0.11
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.11,
+          0
+        ],
+        "footprint": [
+          0.073,
+          0.073
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.11,
+          -0.0365
+        ],
+        "grip": [
+          0,
+          0.0572,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_CannedMeat",
+      "version": 1,
+      "panel": 6,
+      "label": "Frontier Meat",
+      "family": "can",
+      "dimensions": [
+        0.084,
+        0.065,
+        0.084
+      ],
+      "ink": "#81382f",
+      "paper": "#e8c9a4",
+      "recipe": "meat",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_CannedMeat",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.0325,
+          0
+        ],
+        "dimensions": [
+          0.084,
+          0.065,
+          0.084
+        ],
+        "radius": 0.042,
+        "height": 0.065
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.065,
+          0
+        ],
+        "footprint": [
+          0.084,
+          0.084
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.065,
+          -0.042
+        ],
+        "grip": [
+          0,
+          0.033800000000000004,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_CannedFruit",
+      "version": 1,
+      "panel": 7,
+      "label": "Sunny Fruit",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.11,
+        0.073
+      ],
+      "ink": "#d58c23",
+      "paper": "#fff0bd",
+      "recipe": "fruit",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_CannedFruit",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.055,
+          0
+        ],
+        "dimensions": [
+          0.073,
+          0.11,
+          0.073
+        ],
+        "radius": 0.0365,
+        "height": 0.11
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.11,
+          0
+        ],
+        "footprint": [
+          0.073,
+          0.073
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.11,
+          -0.0365
+        ],
+        "grip": [
+          0,
+          0.0572,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_SardinesTin",
+      "version": 1,
+      "panel": 8,
+      "label": "Coast Sardines",
+      "family": "tin",
+      "dimensions": [
+        0.105,
+        0.03,
+        0.065
+      ],
+      "ink": "#234e70",
+      "paper": "#eae3cd",
+      "recipe": "sardines",
+      "wall": 0.0003,
+      "stackable": true,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "scored",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_SardinesTin",
+      "origin": "base-center",
+      "front": "+Y",
+      "wallThicknessM": 0.0003,
+      "collider": {
+        "type": "box",
+        "center": [
+          0,
+          0.015,
+          0
+        ],
+        "dimensions": [
+          0.105,
+          0.03,
+          0.065
+        ],
+        "radius": 0.0525,
+        "height": 0.03
+      },
+      "stacking": {
+        "compatible": true,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.03,
+          0
+        ],
+        "footprint": [
+          0.105,
+          0.065
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.03,
+          -0.0325
+        ],
+        "grip": [
+          0,
+          0.0156,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_JamJar",
+      "version": 1,
+      "panel": 9,
+      "label": "Hill Jam",
+      "family": "jar",
+      "dimensions": [
+        0.08,
+        0.11,
+        0.08
+      ],
+      "ink": "#753243",
+      "paper": "#f0dfc7",
+      "recipe": "jam",
+      "wall": 0.0035,
+      "stackable": false,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "screw",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_JamJar",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0035,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.055,
+          0
+        ],
+        "dimensions": [
+          0.08,
+          0.11,
+          0.08
+        ],
+        "radius": 0.04,
+        "height": 0.11
+      },
+      "stacking": {
+        "compatible": false,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.11,
+          0
+        ],
+        "footprint": [
+          0.08,
+          0.08
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.11,
+          0
+        ],
+        "grip": [
+          0,
+          0.0572,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_PickleJar",
+      "version": 1,
+      "panel": 10,
+      "label": "Farm Pickles",
+      "family": "jar",
+      "dimensions": [
+        0.095,
+        0.16,
+        0.095
+      ],
+      "ink": "#58632d",
+      "paper": "#ece0bd",
+      "recipe": "pickles",
+      "wall": 0.0035,
+      "stackable": false,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "screw",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_PickleJar",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.0035,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.08,
+          0
+        ],
+        "dimensions": [
+          0.095,
+          0.16,
+          0.095
+        ],
+        "radius": 0.0475,
+        "height": 0.16
+      },
+      "stacking": {
+        "compatible": false,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.16,
+          0
+        ],
+        "footprint": [
+          0.095,
+          0.095
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.16,
+          0
+        ],
+        "grip": [
+          0,
+          0.08320000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_SauceBottle",
+      "version": 1,
+      "panel": 11,
+      "label": "Camp Sauce",
+      "family": "bottle",
+      "dimensions": [
+        0.065,
+        0.22,
+        0.065
+      ],
+      "ink": "#a64e2b",
+      "paper": "#f3dcba",
+      "recipe": "sauce",
+      "wall": 0.003,
+      "stackable": false,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "screw",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_SauceBottle",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.003,
+      "collider": {
+        "type": "cylinder",
+        "center": [
+          0,
+          0.11,
+          0
+        ],
+        "dimensions": [
+          0.065,
+          0.22,
+          0.065
+        ],
+        "radius": 0.0325,
+        "height": 0.22
+      },
+      "stacking": {
+        "compatible": false,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.22,
+          0
+        ],
+        "footprint": [
+          0.065,
+          0.065
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.22,
+          0
+        ],
+        "grip": [
+          0,
+          0.1144,
+          0
+        ]
+      }
+    },
+    {
+      "id": "PRES_PreserveContainer",
+      "version": 1,
+      "panel": 12,
+      "label": "Store Preserve",
+      "family": "clamp",
+      "dimensions": [
+        0.11,
+        0.14,
+        0.11
+      ],
+      "ink": "#a45a25",
+      "paper": "#f0dfbd",
+      "recipe": "preserve",
+      "wall": 0.004,
+      "stackable": false,
+      "lodSegments": [
+        40,
+        24,
+        12
+      ],
+      "closure": "hinged",
+      "materialSlots": [
+        "shell",
+        "closure",
+        "label",
+        "contents"
+      ],
+      "hostDefinitionId": null,
+      "assetId": "PRES_PreserveContainer",
+      "origin": "base-center",
+      "front": "+Z",
+      "wallThicknessM": 0.004,
+      "collider": {
+        "type": "box",
+        "center": [
+          0,
+          0.07,
+          0
+        ],
+        "dimensions": [
+          0.11,
+          0.14,
+          0.11
+        ],
+        "radius": 0.055,
+        "height": 0.14
+      },
+      "stacking": {
+        "compatible": false,
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0.14,
+          0
+        ],
+        "footprint": [
+          0.11,
+          0.11
+        ]
+      },
+      "pivots": {
+        "closure": [
+          0,
+          0.14,
+          -0.055
+        ],
+        "grip": [
+          0,
+          0.0728,
+          0
+        ]
+      }
+    }
+  ]
+}
