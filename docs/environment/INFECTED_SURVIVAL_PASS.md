@@ -1,0 +1,7 @@
+# Native infected and apartment survival pass
+
+Eight persistent road patrols use the supplied civilian clothing collection's anatomical fitting body and 19-joint rig. They are interim characters, not a replacement claim for the realistic infected models in the legacy repository. Three combinations of original clothing have dirt/wear condition and native skeletal poses. No GLB is loaded at runtime. Actors are mounted within 23m, released beyond 31m, and never deal damage until mounted. Ten-hertz AI follows the authoritative collision system; sight checks reject walls, attacks have a warning/hit window, and movement stays within the authored road habitat. Q performs a facing/range/line-of-sight checked melee action with stamina and cooldown; a carried workshop tool increases in-game damage. Actor health/death survives save/reload.
+
+The apartment models already contain detailed furniture and per-room floor metadata. The new adapter exposes stable searchable fixtures, with distinct floor heights and persistent contents. The actual authored furniture is reused instead of adding duplicate meshes. Current loot balance is provisional.
+
+Limitations: no navmesh route planning around obstacles, infected door opening, final character face artwork, player melee animation, or complete advanced combat. The oak kitchen and donor character transfer remain separate. Production release requires browser and build verification. The previous crocodile build has already completed the seven-scene browser gate.

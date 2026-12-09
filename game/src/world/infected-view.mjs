@@ -1,0 +1,46 @@
+/* First native infected character pass. The existing clothing kit's 19-joint
+ * fitting body is explicitly an interim art asset; no GLB or external models. */
+import * as T from '../vendor/three.mjs';
+import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
+import {infectedSites,ensureInfected,stepInfected,melee} from '../gameplay/infected-state.mjs';
+const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05']];
+export function makeInfectedModel(variant,pool){
+ const outfit=buildOutfit(outfits[variant%outfits.length],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
+ // Muted, mottled skin on the supplied anatomical form. No claims of a final face sculpt.
+ for(const part of Object.values(body.parts))for(let i=0;i<part.color.length;i+=3){const y=part.position[i+1],v=.86+.12*Math.sin(i*1.23+y*13);part.color[i]=.39*v;part.color[i+1]=.43*v;part.color[i+2]=.35*v;}
+ const leases=[createSkinnedAsset(T,body,rig,pool),...outfit.garments.map(g=>createSkinnedAsset(T,g,rig,pool))];
+ const root=rig.group;let disposed=false,triangles=0;
+ root.traverse(o=>{if(o.isSkinnedMesh){triangles+=o.geometry.index.count/3;o.frustumCulled=false;o.castShadow=true;}});
+ function pose(a){
+  const b=rig.bones,walk=['walk','chase'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t),stride=running?.50:.29;
+  for(const j of b)j.rotation.set(0,0,0);
+  b[0].position.set(0,.87+(walk?.018*Math.abs(s):.004*Math.sin(t)),0);
+  b[1].rotation.x=.12;b[2].rotation.z=.035*Math.sin(t*.57);b[4].rotation.z=.07;
+  for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){b[u].rotation.x=walk?sign*s*stride:0;b[u+1].rotation.x=walk?Math.max(0,-sign*s)*.5:0;b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.6;b[k].rotation.x=-(running?.72:.38)+(walk?sign*s*.10:0);b[k].rotation.z=sign*.09;b[k+1].rotation.x=-.22;}
+  if(a.mode==='strike'){const swing=Math.sin(Math.PI*Math.min(1,a.elapsed/1.15));b[5].rotation.x=-.65-swing*.9;b[8].rotation.x=-.72-swing*.8;b[1].rotation.x=.12+swing*.23;}
+  if(a.mode==='stagger')b[1].rotation.x=-.18*Math.sin(Math.PI*Math.min(1,a.elapsed/.55));
+  root.position.fromArray(a.position);root.rotation.set(0,a.yaw,0);
+  if(a.mode==='dead'){root.rotation.x=-Math.PI/2;root.position.y+=.19;}
+ }
+ return {root,rig,pose,triangles,dispose(){if(disposed)return;disposed=true;root.removeFromParent();for(const h of leases)h.dispose();rig.skeleton.dispose();root.clear();}};
+}
+export function createInfectedSystem({parent,onError=()=>{}}={}){
+ const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set();let closed=false,acc=0,stateRef=null,notice='',noticeTime=0;
+ function remove(id){const o=live.get(id);if(o){o.model.dispose();live.delete(id);}}
+ function tick(state,world,dt,noise){
+  if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
+  if(acc<.1)return;const elapsed=Math.min(.2,acc);acc=0;
+  const p=state.player.position;
+  for(const s of infectedSites){
+   const a=ensureInfected(state,s),d=Math.hypot(p[0]-a.position[0],p[2]-a.position[2]);
+   if(d>31){remove(s.id);continue;}if(!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
+    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s});model.pose(a);}catch(e){failed.add(s.id);onError('infected',s.id,e);}
+   }
+   const o=live.get(s.id);if(o)stepInfected(state,world,s,elapsed,{noise});
+  }
+ }
+ function render(){if(!stateRef)return;for(const [id,o] of live)o.model.pose(stateRef.world.actors[id]);}
+ function attack(state,world){const result=melee(state,world,[...live.keys()].map(id=>state.world.actors[id]));notice=result.reason;noticeTime=1.35;return result;}
+ function markers(){return [...live.keys()].map(id=>{const a=stateRef.world.actors[id];return {id,x:a.position[0],z:a.position[2],yaw:a.yaw,health:a.health,mode:a.mode};});}
+ return {tick,render,attack,markers,warning:()=>noticeTime>0?notice:[...live.keys()].some(id=>['chase','strike'].includes(stateRef.world.actors[id].mode))?'Infected nearby':'',stats:()=>({active:live.size,triangles:[...live.values()].reduce((n,o)=>n+o.model.triangles,0),actors:markers()}),close(){if(closed)return;closed=true;for(const id of [...live.keys()])remove(id);pool.dispose();group.removeFromParent();group.clear();}};
+}

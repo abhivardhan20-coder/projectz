@@ -25,6 +25,8 @@ async function scenarios(){
   const night=all.at(-1).state;night.world.time=1*3600;night.player.inventory.flashlight=1;night.player.inventory.battery=1;night.player.flashlight={on:false,charge:54};
   // Stand on the dry bank outside the crocodile's attack corridor, looking east.
   seed('estuary-wildlife',[272,heightAt(272,150),150],[283,0,150]);
+  seed('infected-road',[154,heightAt(154,113),113],[154,0,125]);
+  all.at(-1).state.player.inventory.tool=1;
  }finally{workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
@@ -41,6 +43,7 @@ async function scenarios(){
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().vista?.trees>15,null,{timeout:60000});
     if(scene.name==='supermarket')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout:90000});
     if(scene.name==='estuary-wildlife'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().wildlife?.active>=1,null,{timeout:60000});const info=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.equal(info.wildlife.atlas,512);assert.equal(info.health,100);}
+    if(scene.name==='infected-road'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.active>=1,null,{timeout:60000});const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(d.infected.triangles>1000);assert.ok(d.infected.actors.some(a=>a.id==='infected:0'));}
     if(scene.name==='farm')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='G01'&&s.wildlife===4),null,{timeout:60000});
     if(scene.name==='residential-street')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().town?.placed>=5,null,{timeout:90000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().shading?.patches>0,null,{timeout:60000});

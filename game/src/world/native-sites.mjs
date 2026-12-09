@@ -6,6 +6,7 @@ import {ApartmentBuildingFactory,Model} from '../assets/architecture/apartment.m
 import {SupermarketAssetFactory,MarketModel} from '../assets/retail/market.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 import {utilityLoot} from './workshop-detail.mjs';
+import {apartmentLoot} from './apartment-loot.mjs';
 const frontYaw=Object.freeze({N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2});
 export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apartment','market'].includes(s.family)).map(s=>s.id));
 // A showcase's 100x100 m display pad must not overlap independently authored town parcels.
@@ -64,6 +65,7 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
         collision:()=>group.getCollisionShapes?.()??group.getCollision?.()??group.userData.utility?.collisionShapes??[],navigation:()=>group.getNavigation?.()??(group.userData.utility?{nodes:group.userData.utility.navigationNodes,edges:group.userData.utility.navigationEdges,surfaces:group.userData.utility.walkableSurfaces}:null),
         dispose(){if(live.get(id)!==entryState)return;live.delete(id);group.removeFromParent();release();}};
       if(s.family==='utility')entryState.furnishings=utilityLoot(entryState);
+      if(s.family==='apartment')entryState.furnishings=apartmentLoot(entryState);
       live.set(id,entryState);return entryState;
     }catch(e){release();throw e;}
   }
