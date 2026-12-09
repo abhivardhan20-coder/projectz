@@ -1,0 +1,10 @@
+{
+  "name": "projectz-hillview-alpha",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/layout.test.mjs",
+    "validate:world": "node --test tests/layout.test.mjs"
+  }
+}
