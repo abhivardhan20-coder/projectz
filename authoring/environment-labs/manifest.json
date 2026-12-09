@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "category": "water",
+      "sourceFile": "PROJECT_Z_PZ_SIM_001_Water_Physics_Laboratory_V100(1).html",
+      "path": "authoring/environment-labs/water/source/PROJECT_Z_PZ_SIM_001_Water_Physics_Laboratory_V100.html",
+      "sourceSha256": "d7d13d5a2838fbc66893c3fda5a71041a467f63ad1ce59894caf9bd8cb26a589",
+      "archiveSha256": "d7d13d5a2838fbc66893c3fda5a71041a467f63ad1ce59894caf9bd8cb26a589",
+      "sourceBytes": 1218789,
+      "archiveBytes": 1218789,
+      "referenceStillRemoved": false
+    },
+    {
+      "category": "grassland",
+      "sourceFile": "PZ_Interactive_Grassland_V3(1).html",
+      "path": "authoring/environment-labs/grassland/source/PZ_Interactive_Grassland_V3.html",
+      "sourceSha256": "e44d0651dc523cb02d9ca83c638b602477138a3bc5ac65bbb778607e7d229611",
+      "archiveSha256": "e44d0651dc523cb02d9ca83c638b602477138a3bc5ac65bbb778607e7d229611",
+      "sourceBytes": 36773,
+      "archiveBytes": 36773,
+      "referenceStillRemoved": false
+    },
+    {
+      "category": "woodland",
+      "sourceFile": "PZ_Interactive_Woodland_Trees_V1(1).html",
+      "path": "authoring/environment-labs/woodland/source/PZ_Interactive_Woodland_Trees_V1.html",
+      "sourceSha256": "551832c20ccce02587d7fd69f31d4875412cff89d40fdecf3c77773271243479",
+      "archiveSha256": "551832c20ccce02587d7fd69f31d4875412cff89d40fdecf3c77773271243479",
+      "sourceBytes": 89994,
+      "archiveBytes": 89994,
+      "referenceStillRemoved": false
+    },
+    {
+      "category": "conifers",
+      "sourceFile": "PZ_Interactive_Pine_V1(1).html",
+      "path": "authoring/environment-labs/conifers/source/PZ_Interactive_Pine_V1.html",
+      "sourceSha256": "5abc5b62fcc0b8727f873eb401666ef9ae8dbd1b752c2af72f61162b23a3f780",
+      "archiveSha256": "5abc5b62fcc0b8727f873eb401666ef9ae8dbd1b752c2af72f61162b23a3f780",
+      "sourceBytes": 96007,
+      "archiveBytes": 96007,
+      "referenceStillRemoved": false
+    },
+    {
+      "category": "bamboo",
+      "sourceFile": "PZ_Interactive_Bamboo_V1(1).html",
+      "path": "authoring/environment-labs/bamboo/source/PZ_Interactive_Bamboo_V1.html",
+      "sourceSha256": "0ded8863b1193b1909f8b6c4289ef8c6cf841b86145fe1e5605b03a0bcea2e84",
+      "archiveSha256": "0ded8863b1193b1909f8b6c4289ef8c6cf841b86145fe1e5605b03a0bcea2e84",
+      "sourceBytes": 119236,
+      "archiveBytes": 119236,
+      "referenceStillRemoved": false
+    }
+  ]
+}
