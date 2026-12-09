@@ -18,9 +18,15 @@ const load={
 };
 export const packKeys=Object.freeze(Object.keys(load));
 export function loadPack(key){if(!Object.hasOwn(load,key))throw Error('Unknown Hillview pack '+key);return load[key]();}
-export function createWaveLibrary(){
+export function createWaveLibrary({grassTrail=null}={}){
  const pools=new Map(),pending=new Map(),instances=new Set();let closed=false;
  function getPool(key,create){if(!pools.has(key))pools.set(key,create());return pools.get(key);}
+ function grassPool(m){return getPool('grassland',()=>{
+  const field=grassTrail&&{size:grassTrail.size,data:grassTrail.data,extent:grassTrail.extent,origin:[0,0],clear(){},tick(){}};
+  const lib=new m.Runtime.BotanicalLibrary(T,{atlasTile:64,...(field?{field}:{})});
+  if(field)lib.uniforms.vegField.value=grassTrail.texture;
+  return lib;
+ });}
  function moduleFor(key){if(!pending.has(key))pending.set(key,loadPack(key));return pending.get(key);}
  async function create(key,id,opts={}){
   if(closed)throw Error('Wave library closed');
@@ -30,7 +36,7 @@ export function createWaveLibrary(){
   if(!m.models.some(x=>x.id===id))throw Error('Unknown model '+key+':'+id);
   let h,tick,blocks=[];
   if(key==='grassland'){
-   const lib=getPool(key,()=>new m.Runtime.BotanicalLibrary(T,{atlasTile:64})), mesh=lib.createAsset(id,{...settings,lod:level});
+   const lib=grassPool(m),mesh=lib.createAsset(id,{...settings,lod:level});
    h={group:mesh,dispose(){mesh.removeFromParent();}};tick=(dt)=>lib.update(dt);
   }else if(key==='woodland-r03'){
    h=m.createBlueprintWoodlandTree(T,{id,...settings,lod});blocks=h.collider?[{...h.collider,base:[0,0,0]}]:[];
@@ -66,5 +72,24 @@ export function createWaveLibrary(){
    dispose(){if(!live)return;live=false;instances.delete(result);group.removeFromParent();h.dispose?.();}};
   instances.add(result);return result;
  }
- return {create,async close(){if(closed)return;closed=true;await Promise.allSettled([...pending.values()]);for(const h of [...instances])h.dispose();for(const p of pools.values())p.dispose?.();pools.clear();pending.clear();}};
+ async function grassBatch(id,points){
+  if(closed)throw Error('Wave library closed');
+  const m=await moduleFor('grassland');if(closed)throw Error('Wave library closed');
+  const lib=grassPool(m),dummy=new T.Object3D(),color=new T.Color();
+  const mesh=new T.InstancedMesh(lib.geometry(id,{lod:2}),lib.materials[1],points.length);
+  mesh.name='Streamed meadow '+id;mesh.customDepthMaterial=lib.depthMaterials[1];mesh.receiveShadow=true;
+  for(let i=0;i<points.length;i++){
+   const p=points[i];dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.size);dummy.updateMatrix();
+   mesh.setMatrixAt(i,dummy.matrix);color.setRGB(p.tint,p.tint,p.tint);mesh.setColorAt(i,color);
+  }
+  mesh.computeBoundingSphere();mesh.boundingSphere.radius+=1.7;
+  let live=true;const result={group:mesh,dispose(){if(!live)return;live=false;instances.delete(result);mesh.removeFromParent();mesh.dispose();}};
+  instances.add(result);return result;
+ }
+ function advanceGrass(time,wind,angle,gust){
+  const lib=pools.get('grassland');if(!lib)return;
+  lib.uniforms.vegTime.value=time;
+  lib.setWind(wind,angle,gust);
+ }
+ return {create,grassBatch,advanceGrass,async close(){if(closed)return;closed=true;await Promise.allSettled([...pending.values()]);for(const h of [...instances])h.dispose();for(const p of pools.values())p.dispose?.();pools.clear();pending.clear();}};
 }

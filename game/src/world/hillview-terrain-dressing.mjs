@@ -1,7 +1,8 @@
 import * as T from '../vendor/three.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
-import {heightAt} from './civil-mesh.mjs';
+import {heightAt,surfaceAt,WORLD_METRES} from './civil-mesh.mjs';
+import {createInteractiveVegetation,createVegetationMotion} from '../systems/vegetation/interactive-vegetation.mjs';
 
 const span=scale*chunkSize, envelopes=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
 const hits=(x,z,pad,[x0,z0,x1,z1])=>x+pad>x0&&x-pad<x1&&z+pad>z0&&z-pad<z1;
@@ -26,17 +27,37 @@ export function dressingPlan(cell){
  }
  return out;
 }
-export function createTerrainDressing({onError=()=>{},library=createWaveLibrary()}={}){
+export function grassPatchPlan(cell){
+ const [ix,iz]=cell.split(':').map(Number);
+ if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid grass cell '+cell);
+ const rand=rng(0x4193+14197*ix+18371*iz),points=[];
+ // Grass nodes are only placed inside an existing meadow/woodland surface.
+ // A world-space reserve also keeps the maximum wobble clear of paved areas.
+ for(let i=0;i<288&&points.length<64;i++){
+  const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
+  if((type!=='grass'&&type!=='woodland')||envelopes.some(e=>hits(x,z,1.2,e)))continue;
+  const y=heightAt(x,z);if(y<.23)continue;
+  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.38+rand()*.30,tint:.73+rand()*.28});
+ }
+ return {points,id:['G2-02','G7-01','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
+}
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true}={}){
+ const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
+ library??=createWaveLibrary({grassTrail:ecology?.trail});
  const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>setTimeout(resolve,0)):null;
  const byCell=new Map();let current=null,closed=false;
- function register(tile){byCell.set(tile.id,{tile,assets:[],blocks:[],loaded:false,cancelled:false});}
+ function register(tile){byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,loaded:false,cancelled:false});}
  function remove(id){
   const c=byCell.get(id);if(!c)return;c.cancelled=true;byCell.delete(id);
-  for(const a of c.assets)a.dispose();c.assets.length=0;c.blocks.length=0;
+  for(const m of c.motion)m.dispose();c.motion.length=0;
+  for(const a of c.assets)a.dispose();c.assets.length=0;c.blocks.length=0;c.batch=null;
  }
- function tick(active){
-  if(closed||current)return;
-  const c=active.map(tile=>byCell.get(tile.id)).find(c=>c&&!c.loaded&&!c.cancelled);
+ function tick(active,dt,environment){
+  if(closed)return;
+  const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);
+  ecology?.advance(dt,environment,cells,library);
+  if(current)return;
+  const c=cells.find(c=>!c.loaded&&!c.cancelled);
   if(!c)return;c.loaded=true;
   // Let the host paint the first playable frame. Build at most one cell at a time.
   current=(async()=>{await new Promise(resolve=>setTimeout(resolve,0));
@@ -53,6 +74,7 @@ export function createTerrainDressing({onError=()=>{},library=createWaveLibrary(
       h.dispose();continue;
      }
      c.tile.group.add(h.group);c.assets.push(h);
+     const motion=ecology&&createVegetationMotion(h,p.key);if(motion)c.motion.push(motion);
      for(const b of h.blocks){
       if(!(b.radius>0)||!(b.height>0))continue;
       const v=h.group.localToWorld(new T.Vector3(...(b.base??[0,0,0])));
@@ -60,6 +82,14 @@ export function createTerrainDressing({onError=()=>{},library=createWaveLibrary(
      }
     }catch(error){onError('decoration',c.tile.id,error);}
    }
+   if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
+    const {points,id,x,z}=grassPatchPlan(c.tile.id);
+    if(points.length){
+     const h=await library.grassBatch(id,points);
+     if(c.cancelled||closed){h.dispose();return;}
+     c.tile.group.add(h.group);c.assets.push(h);c.batch={asset:h,count:points.length,x,z};
+    }
+   }catch(error){onError('grass batch',c.tile.id,error);}
   })().finally(()=>{current=null;});
  }
  function obstructs(active,p,{radius,height,from=null}){
@@ -76,6 +106,6 @@ export function createTerrainDressing({onError=()=>{},library=createWaveLibrary(
    }
   return false;
  }
- return {register,remove,tick,obstructs,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
-  async close(){closed=true;for(const id of [...byCell.keys()])remove(id);await current;await library.close();}};
+ return {register,remove,tick,obstructs,vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+  async close(){closed=true;for(const id of [...byCell.keys()])remove(id);await current;try{await library.close();}finally{ecology?.close();}}};
 }

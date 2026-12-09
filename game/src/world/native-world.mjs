@@ -20,11 +20,11 @@ function restore(id,a,save){
  if(save.kind==='utility'&&g.restoreState){g.restoreState(save.state);return;}
  if(save.kind!=='static')throw Error('Site state kind mismatch: '+id);
 }
-export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,onError=()=>{}}={}){
+export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,interactiveVegetation=true,onError=()=>{}}={}){
  const root=new T.Group();root.name='HillviewAlphaWorld';parent?.add(root);
  const mats=civilMaterials??MATERIALS.map(name=>new T.MeshStandardMaterial({name,color:palette[name],roughness:.94}));
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
- const library=makeSiteLibrary(siteOptions);const dressing=dressTerrain?createTerrainDressing({onError}):null;
+ const library=makeSiteLibrary(siteOptions);const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation}):null;
  const stream=createWorldStream({...streamOptions,supportedSites:nativeSiteIds,onError,
   loadTerrain:async(id)=>{const [i,j]=id.split(':').map(Number),mesh=new T.Mesh(createCivilGeometry(T,i,j),mats);mesh.name='Civil:'+id;mesh.receiveShadow=true;mesh.visible=false;root.add(mesh);const tile={id,group:mesh};dressing?.register(tile);return tile;},
   unloadTerrain:async(id,v)=>{dressing?.remove(id);v.group.removeFromParent();v.group.geometry.dispose();},
@@ -32,6 +32,6 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
   unloadSite:async(_id,v)=>v.dispose(),captureState:capture,restoreState:restore,setVisible:(v,visible)=>{v.group.visible=visible;}
  });
  let closeJob;
- return {root,stream,dressing,obstructs:(p,config)=>dressing?.obstructs(stream.activeTerrain(),p,config)??false,update:(x,z)=>stream.update(x,z),tick(dt,camera){dressing?.tick(stream.activeTerrain());library.tick(dt,camera);for(const a of stream.activeBuildings()){const g=a.group;g.update?.(dt);g.animate?.(dt);if(camera)g.updateLOD?.(camera);}},
+ return {root,stream,dressing,obstructs:(p,config)=>dressing?.obstructs(stream.activeTerrain(),p,config)??false,update:(x,z)=>stream.update(x,z),tick(dt,camera,environment){dressing?.tick(stream.activeTerrain(),dt,environment);library.tick(dt,camera);for(const a of stream.activeBuildings()){const g=a.group;g.update?.(dt);g.animate?.(dt);if(camera)g.updateLOD?.(camera);}},
  close(){if(!closeJob)closeJob=stream.close().finally(async()=>{await dressing?.close();library.dispose();if(!civilMaterials)for(const m of mats)m.dispose();root.removeFromParent();root.clear();});return closeJob;}};
 }
