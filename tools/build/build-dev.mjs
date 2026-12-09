@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../../',import.meta.url)),dst=path.join(root,'dist');const registry=JSON.parse(await fs.readFile(path.join(root,'game/data/native-registry.json'),'utf8'));const native=path.join(root,'public/assets/native');const files=new Set();for(const a of registry.assets){for(const n of [a.manifest,a.geometryBuffer,...a.images])files.add(n);}for(const name of files){const p=path.join(native,name),bytes=await fs.readFile(p);const digest=name.match(/^([0-9a-f]{64})\./)?.[1];if(digest&&createHash('sha256').update(bytes).digest('hex')!==digest)throw Error('Asset digest mismatch '+name);}
+await fs.rm(dst,{recursive:true,force:true});await fs.mkdir(path.join(dst,'game/data'),{recursive:true});await fs.copyFile(path.join(root,'index.html'),path.join(dst,'index.html'));await fs.cp(path.join(root,'game/src'),path.join(dst,'game/src'),{recursive:true,filter:p=>!/(?:medical|food-equipment)\.mjs$/.test(p)});await fs.copyFile(path.join(root,'game/data/native-registry.json'),path.join(dst,'game/data/native-registry.json'));await fs.cp(native,path.join(dst,'assets/native'),{recursive:true});console.log('Local development build generated:',dst,files.size,'native files; not cleared for public deployment');
