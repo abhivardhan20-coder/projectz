@@ -5,6 +5,7 @@
 import * as T from '../vendor/three.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
+import {makeSurfaceTexture} from './surface-detail.mjs';
 export const extensionSiteIds=Object.freeze(['C01','G01']);
 const yawByEntry={N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2};
 function assembly(id){
@@ -12,6 +13,9 @@ function assembly(id){
  group.name=id;
  const material=(name,color,extra={})=>{if(!mats.has(name))mats.set(name,new T.MeshStandardMaterial({name,color,roughness:.86,...extra}));return mats.get(name);};
  const mat={floor:material('floor',0xb9b5a4),concrete:material('concrete',0x8c8d82),wall:material('painted masonry',0xd2cbbb),partition:material('clinical walls',0xdbdcd1),trim:material('trim',0x506269),roof:material('weathered roofing',0x555c59),door:material('clinic doors',0x899e9a),glass:material('window glazing',0x92b4bf,{transparent:true,opacity:.34,depthWrite:false}),soil:material('garden soil',0x69533c),metal:material('roof edge',0x7b8179),sign:material('clinic cross',0xa83b32),white:material('sign backing',0xe9e4d8),crop:material('planted beds',0x63743d)};
+ const textured=(name,kind,repeat,color=0xffffff,extra={})=>{
+  const t=makeSurfaceTexture(kind);t.repeat.set(...repeat);resources.push(()=>t.dispose());return material(name,color,{map:t,...extra});
+ };
  const box=(name,center,size,mat,collision=false,parent=group)=>{
   const key=size.join(':');let geometry=geos.get(key);if(!geometry){geometry=new T.BoxGeometry(...size);geos.set(key,geometry);}
   const mesh=new T.Mesh(geometry,mat);mesh.name=name;mesh.position.fromArray(center);mesh.receiveShadow=true;parent.add(mesh);
@@ -58,13 +62,14 @@ function assembly(id){
   return {id,group,bounds,dimensions,entry:{position:local(entryPos),direction:new T.Vector3(...entry).applyQuaternion(group.quaternion).toArray()},coverage:'native authored district extension',furnishings,localToWorld:local,worldToLocal,collision:()=>[...solids,...doors.filter(d=>d.state==='closed').map(d=>({id:d.id,center:d.center,size:d.axis==='x'?[d.w,2.1,.075]:[.075,2.1,d.w]}))],navigation:()=>({surfaces,nodes:[],edges:[]}),dispose};
  };
  function dispose(){if(dead)return;dead=true;for(const f of leases.reverse())f();for(const f of resources.reverse())f();for(const g of geos.values())g.dispose();for(const m of mats.values())m.dispose();group.removeFromParent();group.clear();}
- return {group,mat,box,solids,surfaces,furnishings,resources,leases,addProp,door,wallX,wallZ,finalize,dispose};
+ return {group,mat,material,textured,box,solids,surfaces,furnishings,resources,leases,addProp,door,wallX,wallZ,finalize,dispose};
 }
 export async function createClinic(){
- const a=assembly('C01'),{group,mat,box,wallX,wallZ,door,addProp,surfaces,resources}=a;
+ const a=assembly('C01'),{group,mat,box,wallX,wallZ,door,addProp,surfaces,resources,material,textured}=a;
  try{
   const w=18,d=9.6;
-  box('Clinic slab',[0,.02,0],[w+.28,.24,d+.28],mat.floor);surfaces.push({id:'clinic-floor',x0:-w/2,x1:w/2,z0:-d/2,z1:d/2,y:.14});
+  const floor=textured('clinic terrazzo','clinicFloor',[30,16]),ceiling=textured('suspended ceiling','clinicCeiling',[30,16],0xffffff,{emissive:0xc5c9c0,emissiveIntensity:.42}),light=material('diffused fluorescent',0xf1f4ed,{emissive:0xe9f1e8,emissiveIntensity:1.15});
+  box('Clinic slab',[0,.02,0],[w+.28,.24,d+.28],floor);surfaces.push({id:'clinic-floor',x0:-w/2,x1:w/2,z0:-d/2,z1:d/2,y:.14});
   wallX(-d/2,-w/2,w/2,[[-6.4,2.15,.88,2.18],[0,1.7,0,2.15],[5.9,2.25,.88,2.18]],.22,mat.wall);
   wallX(d/2,-w/2,w/2,[[-6.6,1.65,1.05,2.22],[-2.2,1.65,1.05,2.22],[2.2,1.65,1.05,2.22],[6.6,1.65,1.05,2.22]],.22,mat.wall);
   wallZ(-w/2,-d/2,d/2,mat.wall);wallZ(w/2,-d/2,d/2,mat.wall);
@@ -73,12 +78,26 @@ export async function createClinic(){
   for(const x of [-4.5,0,4.5])wallZ(x,.15,d/2);
   door('MAIN_ENTRY',0,-d/2,'x',1.7);for(const [i,x] of centers.entries())door('ROOM_'+(i+1),x,.15,'x',1.12);
   box('roof slab',[0,3.12,0],[w+.35,.18,d+.35],mat.roof);
+  box('Suspended clinic ceiling',[0,2.99,0],[w-.25,.08,d-.25],ceiling);
   for(const x of [-w/2,w/2])box('roof parapet',[x,3.42,0],[.14,.42,d+.35],mat.metal);
   for(const z of [-d/2,d/2])box('roof parapet',[0,3.42,z],[w+.35,.42,.14],mat.metal);
   box('entrance canopy',[0,2.63,-d/2-.62],[4,.13,1.4],mat.trim);box('entry step',[0,.07,-d/2-.47],[2.9,.14,.78],mat.concrete);
   box('clinic sign backing',[0,2.91,-d/2-.135],[1.1,.63,.045],mat.white);
   box('red cross vertical',[0,2.91,-d/2-.169],[.15,.48,.04],mat.sign);box('red cross horizontal',[0,2.91,-d/2-.171],[.48,.15,.04],mat.sign);
-  for(const x of [-6.75,-2.25,2.25,6.75])box('ceiling light',[x,2.94,2.55],[1.25,.035,.23],mat.white);
+  for(const x of [-6.75,-2.25,2.25,6.75])for(const z of [-2.4,2.55]){
+   box('Fluorescent housing',[x,2.91,z],[1.3,.09,.29],mat.trim);
+   box('Fluorescent diffuser',[x,2.855,z],[1.22,.025,.22],light);
+  }
+  const skirting=material('clinical skirting',0x58746f,{emissive:0x35433e,emissiveIntensity:.07});
+  for(const x of [-8.86,8.86])box('Hygienic wall base',[x,.2,0],[.045,.12,9.28],skirting);
+  for(const z of [-4.67,4.67]){if(z<0){box('Hygienic wall base',[-4.98,.2,z],[7.98,.12,.045],skirting);box('Hygienic wall base',[4.98,.2,z],[7.98,.12,.045],skirting);}else box('Hygienic wall base',[0,.2,z],[17.7,.12,.045],skirting);}
+  // Room signage uses only a small texture atlas when a real browser canvas exists.
+  if(typeof document!=='undefined'){
+   const cv=document.createElement('canvas');cv.width=512;cv.height=256;const ctx=cv.getContext('2d');
+   if(ctx){const labels=['EXAM 01','EXAM 02','TREATMENT','SUPPLIES'];ctx.fillStyle='#dfe7de';ctx.fillRect(0,0,512,256);ctx.font='bold 34px sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#36554f';labels.forEach((label,i)=>ctx.fillText(label,13,32+i*64));const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;resources.push(()=>tex.dispose());
+    for(let i=0;i<4;i++){const geometry=new T.PlaneGeometry(.96,.12),uv=geometry.attributes.uv;for(let k=0;k<uv.count;k++)uv.setY(k,uv.getY(k)*.25+(3-i)*.25);const m=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});const mesh=new T.Mesh(geometry,m);mesh.name='Clinic room identification';mesh.position.set(centers[i],2.40,.045);mesh.rotation.y=Math.PI;group.add(mesh);resources.push(()=>{geometry.dispose();m.dispose();});}
+   }
+  }
   const {createMedicalAssetKit}=await import('../assets/equipment/medical.mjs');
   const kit=createMedicalAssetKit({THREE:T,mode:'host'});resources.push(()=>kit.dispose());
   const medical=(id,name,p,loot={},blocking=true,yaw=0)=>addProp(id,kit.create(id,{instanceId:'C01:'+name,lod:2,seed:118,cosmeticCondition:'clean'}),name,p,{loot,blocking,yaw});
@@ -101,7 +120,7 @@ export async function createClinic(){
  }catch(error){a.dispose();throw error;}
 }
 export async function createFarm(nativeLibrary){
- const a=assembly('G01'),{mat,box,group,addProp,resources,surfaces,leases}=a;
+ const a=assembly('G01'),{mat,box,group,addProp,resources,surfaces,leases,textured}=a;
  try{
   const {M_UtilityStructuresFactory}=await import('../assets/architecture/utility.mjs'),utility=new M_UtilityStructuresFactory.UtilityStructuresFactory({THREE:T,quality:'mobile'});resources.push(()=>utility.dispose());
   addProp('UTIL_U01',utility.create('UTIL_U01',{instanceId:'G01:coop',seed:880,lod:2}),'coop',[-6,0,4.5],{loot:{egg:4}});
@@ -110,8 +129,17 @@ export async function createFarm(nativeLibrary){
   // Open 2m passage at the west-facing entrance; continuous remaining perimeter.
   for(const x of [-6,-2,2,6]){fence(x,6,0,4);if(x!==-2)fence(x,-6,0,4);else{fence(-3.5,-6,0,1);fence(-.5,-6,0,1);}}
   for(const x of [-8,8])for(const z of [-4,0,4])fence(x,z,Math.PI/2,4);
-  box('chicken run',[0,.018,0],[15.8,.035,11.8],mat.soil);
-  for(let i=0;i<5;i++){const x=-6+i*3;box('garden bed',[x,.035,9.5],[2.35,.07,4.6],mat.soil);for(let j=0;j<3;j++)box('garden row',[x-.76+j*.76,.11,9.5],[.28,.12,4.2],mat.crop);}
+  const runSoil=textured('compacted chicken run','soil',[10,8]),bedSoil=textured('cultivated loam','soil',[2,4],0xd0c6ad);
+  box('chicken run',[0,.018,0],[15.8,.035,11.8],runSoil);
+  for(let i=0;i<5;i++){const x=-6+i*3;box('garden bed',[x,.035,9.5],[2.35,.07,4.6],bedSoil);for(let j=0;j<3;j++)box('garden furrow',[x-.76+j*.76,.083,9.5],[.32,.10,4.2],bedSoil);}
+  // New procedural crop foliage where no compatible crop model is supplied.
+  // 5 beds x 3 rows x 7 plants x 5 leaves, one shared geometry/material batch.
+  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute([0,0,0,-.075,.10,.07,-.09,.20,.19,0,.31,.28,.09,.20,.19,.075,.10,.07,0,.16,.13],3));geometry.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);geometry.computeVertexNormals();
+  const cropMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,side:T.DoubleSide,emissive:0x26341b,emissiveIntensity:.08}),leaves=new T.InstancedMesh(geometry,cropMat,525),dummy=new T.Object3D(),color=new T.Color();let leaf=0;
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++)for(let k=0;k<7;k++)for(let l=0;l<5;l++){
+   dummy.position.set(-6+i*3-.76+j*.76,.135,7.65+k*.60);dummy.rotation.y=l*2.399+(i*13+j*7+k)*.47;dummy.scale.setScalar(.77+.23*Math.sin((i*23+j*11+k*7+l)*3.41));dummy.updateMatrix();leaves.setMatrixAt(leaf,dummy.matrix);color.setHex([0x5b743a,0x708e45,0x3d632c,0x8a9c58][(i+j+k+l)%4]);leaves.setColorAt(leaf++,color);
+  }
+  leaves.name='Cultivated crop leaves';leaves.instanceMatrix.needsUpdate=true;if(leaves.instanceColor)leaves.instanceColor.needsUpdate=true;leaves.computeBoundingSphere();group.add(leaves);resources.push(()=>{leaves.removeFromParent();leaves.dispose();geometry.dispose();cropMat.dispose();});
   const {createResourceAssetKit}=await import('../assets/equipment/resources.mjs'),res=createResourceAssetKit({THREE:T});resources.push(()=>res.dispose());
   addProp('RES_FirewoodBundle',res.create('RES_FirewoodBundle',{instanceId:'G01:wood',lod:2}),'wood-pile',[-8.6,0,3],{loot:{wood:4}});
   const {createWorkshopToolKit}=await import('../assets/equipment/workshop.mjs'),tools=createWorkshopToolKit({THREE:T});resources.push(()=>tools.dispose());

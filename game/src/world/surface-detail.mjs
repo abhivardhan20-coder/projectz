@@ -2,7 +2,7 @@
 import * as T from '../vendor/three.mjs';
 import {MATERIALS,makeCivilChunk,heightAt} from './civil-mesh.mjs';
 import {roads,scale,roadNodes} from './layout.mjs';
-const spec={grass:[[100,116,71],23,9],woodland:[[73,88,54],28,12],asphalt:[[63,66,65],12,4],verge:[[116,123,79],24,7],sidewalk:[[157,151,136],10,4],shore:[[142,125,98],21,8],'estuary-bed':[[83,98,92],16,7]};
+const spec={grass:[[100,116,71],23,9],woodland:[[73,88,54],28,12],asphalt:[[63,66,65],12,4],verge:[[116,123,79],24,7],sidewalk:[[157,151,136],10,4],shore:[[142,125,98],21,8],'estuary-bed':[[83,98,92],16,7],soil:[[108,82,56],43,14],clinicFloor:[[180,181,172],13,5],clinicCeiling:[[216,219,212],5,2]};
 const hash=(x,y,seed=0)=>{let a=Math.imul(x+seed*173,374761393)+Math.imul(y+seed*31,668265263);a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967295;};
 export function makeSurfaceTexture(name,n=128){
  const [base,grain,macro]=spec[name],data=new Uint8Array(n*n*4),repeat=(i)=>((i%n)+n)%n;
@@ -10,7 +10,7 @@ export function makeSurfaceTexture(name,n=128){
  const h=(i,j)=>hash((i+m)%m,(j+m)%m,5),a=h(x0,y0)*(1-u)+h(x0+1,y0)*u,b=h(x0,y0+1)*(1-u)+h(x0+1,y0+1)*u;return a*(1-v)+b*v;}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const fine=(hash(x,y,3)-.5)*grain,variation=(smoothNoise(x,y,16)-.5)*macro*4;
-  const joint=name==='sidewalk'&&(repeat(x)%64<2||repeat(y)%32<2)?-22:0;
+  const joint=name==='sidewalk'&&(repeat(x)%64<2||repeat(y)%32<2)?-22:name==='clinicFloor'&&(x<2||y<2)?-14:name==='clinicCeiling'&&(x<2||y<2)?-28:0;
   const p=(y*n+x)*4;for(let k=0;k<3;k++)data[p+k]=Math.max(0,Math.min(255,base[k]+fine+variation+joint));data[p+3]=255;
  }
  const texture=new T.DataTexture(data,n,n,T.RGBAFormat);texture.name='Hillview:'+name;texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
