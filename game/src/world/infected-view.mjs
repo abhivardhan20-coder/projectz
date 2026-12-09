@@ -1,6 +1,7 @@
 /* First native infected character pass. The existing clothing kit's 19-joint
  * fitting body is explicitly an interim art asset; no GLB or external models. */
 import * as T from '../vendor/three.mjs';
+import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
 import {infectedSites,ensureInfected,stepInfected,melee} from '../gameplay/infected-state.mjs';
 const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05']];
