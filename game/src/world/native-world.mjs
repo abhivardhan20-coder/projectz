@@ -19,7 +19,7 @@ function restore(id,a,save){
  if(save.kind==='utility'&&g.restoreState){g.restoreState(save.state);return;}
  if(save.kind!=='static')throw Error('Site state kind mismatch: '+id);
 }
-export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},onError=()=>{}}={}){
+export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,onError=()=>{}}={}){
  const root=new T.Group();root.name='HillviewAlphaWorld';parent?.add(root);
  const mats=civilMaterials??MATERIALS.map(name=>new T.MeshStandardMaterial({name,color:palette[name],roughness:.94}));
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
@@ -27,7 +27,7 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  const stream=createWorldStream({...streamOptions,supportedSites:nativeSiteIds,onError,
   loadTerrain:async(id)=>{const [i,j]=id.split(':').map(Number),mesh=new T.Mesh(createCivilGeometry(T,i,j),mats);mesh.name='Civil:'+id;mesh.receiveShadow=true;mesh.visible=false;root.add(mesh);return {id,group:mesh};},
   unloadTerrain:async(_id,v)=>{v.group.removeFromParent();v.group.geometry.dispose();},
-  loadSite:async(id)=>{const a=library.instantiate(id,{lod:1});if(!a.collision().length){a.dispose();throw Error('Native site has no collision shapes: '+id);}a.group.visible=false;root.add(a.group);return a;},
+  loadSite:async(id)=>{const a=library.instantiate(id,{lod:1});try{if(decorateSite)await decorateSite(a);if(!a.collision().length)throw Error('Native site has no collision shapes: '+id);a.group.visible=false;root.add(a.group);return a;}catch(e){a.dispose();throw e;}},
   unloadSite:async(_id,v)=>v.dispose(),captureState:capture,restoreState:restore,setVisible:(v,visible)=>{v.group.visible=visible;}
  });
  let closeJob;
