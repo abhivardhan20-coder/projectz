@@ -1,0 +1,7 @@
+import {validateSave} from '../gameplay/survival-state.mjs';
+export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-hillview-alpha-v1'}={}){
+ let pending=null;
+ function open(){if(!indexedDB)return Promise.reject(Error('IndexedDB unavailable'));if(!pending)pending=new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('saves'))r.result.createObjectStore('saves');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>{pending=null;reject(r.error??Error('Database open failed'));};r.onblocked=()=>{pending=null;reject(Error('Save database blocked'));};});return pending;}
+ async function transaction(mode,work){const db=await open();return new Promise((resolve,reject)=>{const tx=db.transaction('saves',mode),store=tx.objectStore('saves');let value;try{const r=work(store);if(r)r.onsuccess=()=>{value=r.result;};}catch(e){tx.abort();reject(e);return;}tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(tx.error??Error('Save transaction aborted'));tx.onerror=()=>reject(tx.error??Error('Save transaction failed'));});}
+ return {async save(state){const v=validateSave(state);await transaction('readwrite',s=>s.put(v,'current'));return true;},async load(){const v=await transaction('readonly',s=>s.get('current'));return v==null?null:validateSave(v);},async clear(){await transaction('readwrite',s=>s.delete('current'));},async close(){if(pending){const db=await pending;db.close();pending=null;}}};
+}
