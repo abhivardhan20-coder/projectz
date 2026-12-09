@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "key": "bamboo-r01",
+      "sourceFile": "PZ_Bamboo_Vegetation_R01(1).html",
+      "sourceSha256": "c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159",
+      "bytes": 53808,
+      "module": "game/src/assets/environment/vegetation/bamboo-r01/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "bedroom-foundry-r02",
+      "sourceFile": "PZ_Bedroom_Showcase (1)(1).html",
+      "sourceSha256": "e112733b9201f52c0e879e710b711c4fd150e6f3c5be6c724f7e2f439597686f",
+      "bytes": 709059,
+      "module": "game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "bedroom-lab",
+      "sourceFile": "PZ-Bedroom-Asset-Lab(1).html",
+      "sourceSha256": "fa7af2e0f2cead8ac925fb67369bf61679981be5d9da133925a4d31a461a6745",
+      "bytes": 74171,
+      "module": "game/src/assets/interiors/bedroom/bedroom-lab/index.mjs",
+      "revisionStatus": "historical"
+    },
+    {
+      "key": "bedroom-realistic-r02",
+      "sourceFile": "PZ-Bedroom-Realistic-R2(1).html",
+      "sourceSha256": "aeb9c42e815984939c2b1053ea56aa9bc260228d55220e228ad60d374d2e622c",
+      "bytes": 86223,
+      "module": "game/src/assets/interiors/bedroom/bedroom-realistic-r02/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "climbing-r01",
+      "sourceFile": "PZ_Climbing_Vegetation_R01(1).html",
+      "sourceSha256": "e187046aa3783faff55190c078ae152df33eb01f579cfaa4fb7139eab32e0095",
+      "bytes": 56879,
+      "module": "game/src/assets/environment/vegetation/climbing-r01/index.mjs",
+      "revisionStatus": "historical"
+    },
+    {
+      "key": "climbing-r02",
+      "sourceFile": "PZ_Climbing_Vegetation_R02(1).html",
+      "sourceSha256": "bd676ad68bad4d047a985b08fc4ebe958018f263031e982636fe9dde6dca0651",
+      "bytes": 60880,
+      "module": "game/src/assets/environment/vegetation/climbing-r02/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "clothing-r01",
+      "sourceFile": "PZ_Civilian_Clothing_R01(1).html",
+      "sourceSha256": "d1ab70816c6c8d6bfa1c230024e267a1a5a3d1461791fbae34947947323670ca",
+      "bytes": 69679,
+      "module": "game/src/assets/characters/clothing/clothing-r01/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "conifer-r02",
+      "sourceFile": "PZ_Conifer_Showcase (2)(1).html",
+      "sourceSha256": "63d6d50e6b95e21cdde5b373169828efe5dfd026be0205e85278d08dea5f14ba",
+      "bytes": 741978,
+      "module": "game/src/assets/environment/vegetation/conifer-r02/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "grassland",
+      "sourceFile": "PZ_Grassland_Showcase(1).html",
+      "sourceSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
+      "bytes": 691042,
+      "module": "game/src/assets/environment/vegetation/grassland/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "ground-clutter",
+      "sourceFile": "PZ_Ground_Clutter_Showcase(1).html",
+      "sourceSha256": "ce7139553b42044a5ba4283f2184ae414ae830f457e07c1fcbb7d22fd55aa65f",
+      "bytes": 741451,
+      "module": "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "office-r01",
+      "sourceFile": "PZ_Office_Showcase(2).html",
+      "sourceSha256": "747c3597c7e8dcd74a93578d2b96da91063a526f9f503355798464f3a59b3be7",
+      "bytes": 737153,
+      "module": "game/src/assets/interiors/office/office-r01/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "shrubs-r02",
+      "sourceFile": "PZ_Shrub_Showcase (1)(1).html",
+      "sourceSha256": "730f6e3fad56a2b21b7b40d2988b6e6ea37cc5e81c0e97ed5d192eafed2c1b2e",
+      "bytes": 742832,
+      "module": "game/src/assets/environment/vegetation/shrubs-r02/index.mjs",
+      "revisionStatus": "candidate"
+    },
+    {
+      "key": "woodland-r03",
+      "sourceFile": "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+      "sourceSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
+      "bytes": 61929,
+      "module": "game/src/assets/environment/vegetation/woodland-r03/index.mjs",
+      "revisionStatus": "candidate"
+    }
+  ]
+}

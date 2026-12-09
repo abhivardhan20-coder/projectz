@@ -1,0 +1,19 @@
+import fs from 'node:fs/promises';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../../',import.meta.url)),file='game/data/assets/registry.json';
+const read=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
+const src=await read('game/data/assets/hillview-wave-02-sources.json'),registry=await read(file);
+const strategies={
+ 'bedroom-lab':'historical', 'bedroom-realistic-r02':'alternative','climbing-r01':'historical',
+ 'clothing-r01':'inspection-rig-only',
+ 'office-r01':'selected assets in A05 study','bedroom-foundry-r02':'selected assets in A01 front bedroom',
+};
+registry.hillviewWave2={schema:1,collections:[]};
+for(const a of src.packs){
+ const m=await import(pathToFileURL(path.join(root,a.module)));
+ const models=m.models.map(x=>({id:x.id,registryId:`wave2.${a.key}.${x.id.toLowerCase()}`,name:x.name??x.label??x.form??x.id,family:x.family, ...(x.primary===undefined?{}:{primary:x.primary})}));
+ registry.hillviewWave2.collections.push({...a,status:strategies[a.key]??'selected variants in streamed terrain',models});
+}
+await fs.writeFile(path.join(root,file),JSON.stringify(registry,null,2)+'\n');
+console.log(registry.hillviewWave2.collections.reduce((s,p)=>s+p.models.length,0)+' revision-qualified catalog entries');

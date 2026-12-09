@@ -1,0 +1,81 @@
+import * as T from '../vendor/three.mjs';
+import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
+import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
+import {heightAt} from './civil-mesh.mjs';
+
+const span=scale*chunkSize, envelopes=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
+const hits=(x,z,pad,[x0,z0,x1,z1])=>x+pad>x0&&x-pad<x1&&z+pad>z0&&z-pad<z1;
+function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+const cover=[['grassland','G2-02',.7],['grassland','G7-01',.6],['grassland','G8-01',.8],['ground-clutter','GC-09-01',.4],['ground-clutter','GC-02-01',.7],['shrubs-r02','SW-05-01',1.05]];
+export function dressingPlan(cell){
+ const [ix,iz]=cell.split(':').map(Number);if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid decoration cell '+cell);
+ const rand=rng(0x5179+137*ix+3497*iz);
+ const groups=ix===0?[
+  ['woodland-r03','T1-02',6],['woodland-r03','T2-03',5],['conifer-r02','C1-02',4],['shrubs-r02','SW-08-01',1.5],...cover
+ ]:ix===8||ix===9?[
+  ['bamboo-r01','B4-02',2.5],['bamboo-r01','B2-02',1.5],['shrubs-r02','SW-05-01',1],...cover
+ ]:[
+  ...(iz<5&&ix<5?[['woodland-r03','T4-01',3.4],['climbing-r02','CV-03-01',1.8]]:[]),
+  ['shrubs-r02','SW-04-01',1.3],...cover
+ ];
+ const out=[];
+ for(const [key,id,pad] of groups)for(let i=0;i<65;i++){
+  const x=ix*span+2+rand()*(span-4),z=iz*span+2+rand()*(span-4),y=heightAt(x,z);
+  if(y<.16||envelopes.some(e=>hits(x,z,pad+.4,e))||out.some(p=>Math.hypot(x-p.x,z-p.z)<p.pad+pad+.45))continue;
+  out.push({key,id,pad,x,y,z,yaw:rand()*Math.PI*2,lod:key==='woodland-r03'?3:2});break;
+ }
+ return out;
+}
+export function createTerrainDressing({onError=()=>{},library=createWaveLibrary()}={}){
+ const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>setTimeout(resolve,0)):null;
+ const byCell=new Map();let current=null,closed=false;
+ function register(tile){byCell.set(tile.id,{tile,assets:[],blocks:[],loaded:false,cancelled:false});}
+ function remove(id){
+  const c=byCell.get(id);if(!c)return;c.cancelled=true;byCell.delete(id);
+  for(const a of c.assets)a.dispose();c.assets.length=0;c.blocks.length=0;
+ }
+ function tick(active){
+  if(closed||current)return;
+  const c=active.map(tile=>byCell.get(tile.id)).find(c=>c&&!c.loaded&&!c.cancelled);
+  if(!c)return;c.loaded=true;
+  // Let the host paint the first playable frame. Build at most one cell at a time.
+  current=(async()=>{await new Promise(resolve=>setTimeout(resolve,0));
+   for(const p of dressingPlan(c.tile.id)){
+    if(c.cancelled||closed)break;
+    if(worldPaint)await worldPaint();
+    if(c.cancelled||closed)break;
+    try{
+     const h=await library.create(p.key,p.id,{lod:p.lod});if(c.cancelled||closed){h.dispose();break;}
+     h.group.position.set(p.x,p.y,p.z);h.group.rotation.y=p.yaw;h.group.updateWorldMatrix(true,true);
+     const bounds=new T.Box3().setFromObject(h.group,true);
+     if(bounds.isEmpty()||bounds.min.x<0||bounds.min.z<0||bounds.max.x>300||bounds.max.z>300||
+       envelopes.some(([x0,z0,x1,z1])=>bounds.min.x<x1+.15&&bounds.max.x>x0-.15&&bounds.min.z<z1+.15&&bounds.max.z>z0-.15)){
+      h.dispose();continue;
+     }
+     c.tile.group.add(h.group);c.assets.push(h);
+     for(const b of h.blocks){
+      if(!(b.radius>0)||!(b.height>0))continue;
+      const v=h.group.localToWorld(new T.Vector3(...(b.base??[0,0,0])));
+      c.blocks.push({x:v.x,y:v.y,z:v.z,radius:b.radius,height:b.height});
+     }
+    }catch(error){onError('decoration',c.tile.id,error);}
+   }
+  })().finally(()=>{current=null;});
+ }
+ function obstructs(active,p,{radius,height,from=null}){
+  const [x,y,z]=p;
+  for(const tile of active)for(const b of byCell.get(tile.id)?.blocks??[])
+   if(y+height>b.y&&y+.025<b.y+b.height){
+    const distance=Math.hypot(x-b.x,z-b.z);
+    if(distance>=radius+b.radius)continue;
+    // A pre-wave save or streaming player can already overlap a newly loaded
+    // trunk. Permit only movement that strictly escapes that overlap.
+    if(from&&from[1]+height>b.y&&from[1]+.025<b.y+b.height&&
+      distance>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;
+    return true;
+   }
+  return false;
+ }
+ return {register,remove,tick,obstructs,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+  async close(){closed=true;for(const id of [...byCell.keys()])remove(id);await current;await library.close();}};
+}
