@@ -33,10 +33,10 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
  a.elapsed+=dt;a.phase=(a.phase+dt)%10000;a.cooldown=Math.max(0,a.cooldown-dt);
  const d=distance(a.position,p),seen=d<(noise>1?16:noise>.1?11:7)&&Math.abs(p[1]-a.position[1])<1.1&&distance(p,[site.x,0,site.z])<24&&clearSight(world,a.position,p);
  if(a.mode==='strike'){
-  if(!a.hit&&a.elapsed>=.62){a.hit=true;if(d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&p.health>0)damage(state,12,8);}
+  if(!a.hit&&a.elapsed>=.62){a.hit=true;if(d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);}
   if(a.elapsed>=1.15){a.cooldown=1.25;mode(a,'idle');}
  }else if(a.mode==='stagger'){if(a.elapsed>=.55)mode(a,'idle');}
- else if(seen&&p.health>0){
+ else if(seen&&state.player.health>0){
   const targetYaw=Math.atan2(p[0]-a.position[0],p[2]-a.position[2]);a.yaw=angle(a.yaw+clamp(angle(targetYaw-a.yaw),-4*dt,4*dt));
   if(d<1.30&&a.cooldown===0&&Math.abs(angle(targetYaw-a.yaw))<.7)mode(a,'strike');
   else if(d>1.25){mode(a,'chase');walk(world,a,site,p,1.65,dt);}
