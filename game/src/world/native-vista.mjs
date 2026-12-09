@@ -8,7 +8,7 @@ import {heightAt,surfaceAt} from './civil-mesh.mjs';
 import {dressingPlan} from './hillview-terrain-dressing.mjs';
 import {townPlan} from './town-dressing.mjs';
 const envelopes=sites.map(s=>s.bounds.map(v=>v*scale)).concat(roads.map(physicalRoadBounds));
-const ids=['T1-02','T2-03','T4-01'];
+const ids=['T3-04','T4-01','T4-09'];
 const overlaps=(x,z,p,b)=>x+p>b[0]&&x-p<b[2]&&z+p>b[1]&&z-p<b[3];
 function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
 export function vistaPlan(specs){

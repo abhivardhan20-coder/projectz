@@ -1,0 +1,45 @@
+/* Isolated browser QA. Seeds only this test browser's local database with
+ * valid, authored positions. Does not add a teleport feature to the game. */
+const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const root=path.resolve('dist'),types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
+const server=createServer(async(req,res)=>{try{const src=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!src.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(src)]??'application/octet-stream');res.end(await fs.readFile(src));}catch{res.statusCode=404;res.end();}});
+async function scenarios(){
+ const {heightAt}=await import('../../game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import('../../game/src/world/native-sites.mjs'),{createClinic,createFarm}=await import('../../game/src/world/district-extensions.mjs'),{canOccupy,groundAt}=await import('../../game/src/player/navigation.mjs'),{planMarketStock,marketContainers}=await import('../../game/src/world/interior-detail.mjs'),{preservedFood}=await import('../../game/src/assets/equipment/food-equipment.mjs'),{installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
+ const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64}),all=[];
+ const yaw=(p,q)=>Math.atan2(-(q[0]-p[0]),-(q[2]-p[2]));
+ const seed=(name,p,q,site=null)=>{const s=newGame(p);s.player.yaw=yaw(p,q);s.world.time=12*3600;all.push({name,state:s,site});};
+ const near=(site,target,radii)=>{
+  const world={stream:{activeBuildings:()=>[site],canEnterCell:()=>true}};
+  for(const r of radii)for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=target[0]+r*Math.sin(angle),z=target[2]+r*Math.cos(angle),y=groundAt(world,x,z,heightAt(x,z)+.23),p=[x,y,z];if(canOccupy(world,p))return p;}
+  throw Error('No safe test position for '+site.id);
+ };
+ let market,clinic,farm;try{
+  seed('residential-street',[53,heightAt(53,100.5),100.5],[135,0,103.8],'A01');
+  market=lib.instantiate('D01');const stock=planMarketStock(market.group,preservedFood.definitions),containers=marketContainers(stock,market.group),target=market.localToWorld(containers[0].localPosition);seed('supermarket',near(market,target,[1.0,1.25,1.5,1.7]),target,'D01');
+  clinic=await createClinic();const cp=clinic.localToWorld([0,.14,-2.7]),cq=clinic.localToWorld([-6.4,.14,-2.4]);seed('clinic',near(clinic,cp,[.01,.65,1.2]),cq,'C01');
+  farm=await createFarm();const fp=farm.localToWorld([0,0,-3]),fq=farm.localToWorld([0,0,1.8]);seed('farm',near(farm,fp,[.01,.6,1.1]),fq,'G01');
+  seed('woodland',[15,heightAt(15,142),142],[10,0,95]);
+ }finally{farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
+ return all;
+}
+(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
+ const report=[];try{
+  const scenes=await scenarios();browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
+  for(const scene of scenes){
+   const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1}),errors=[],bad=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
+   try{
+    await page.goto(url+'/?envDiagnostics=1&weather=clear');await page.evaluate(async state=>{const {createSaveStore}=await import('./game/src/persistence/save-store.mjs');const store=createSaveStore();await store.save(state);await store.close();},scene.state);
+    const start=Date.now();await page.getByRole('button',{name:'Continue saved game'}).click();
+    await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:90000});assert.equal(await page.locator('#status').textContent(),'Playable development scene initialized');const startMs=Date.now()-start;
+    if(scene.site)await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id===id),scene.site,{timeout:60000});
+    await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().vista?.trees>15,null,{timeout:60000});
+    if(scene.name==='supermarket')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout:90000});
+    if(scene.name==='farm')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='G01'&&s.wildlife===4),null,{timeout:60000});
+    if(scene.name==='residential-street')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().town?.placed>=5,null,{timeout:90000});
+    await page.waitForTimeout(1500);
+    const benchmark=await page.evaluate(()=>new Promise(resolve=>{let start=null,last=null,frames=0,samples=[];function next(t){if(start===null)start=t;if(last!==null){samples.push(t-last);frames++;}last=t;if(t-start>=1500){const sorted=samples.slice().sort((a,b)=>a-b);resolve({fps:frames*1000/(t-start),p95Ms:sorted[Math.floor((sorted.length-1)*.95)]??null});}else requestAnimationFrame(next);}requestAnimationFrame(next);}));
+    const diagnostics=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());await page.screenshot({path:'qa-artifacts/'+scene.name+'.png'});const entry={scene:scene.name,startMs,benchmark,diagnostics,errors,bad};report.push(entry);console.log('SCENE',JSON.stringify(entry));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+   }catch(error){console.error('SCENE FAIL',scene.name,error.message,JSON.stringify({errors,bad,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics?.()??null).catch(()=>null),status:await page.locator('#status').textContent().catch(()=>null)}));await page.screenshot({path:'qa-artifacts/'+scene.name+'-failed.png'}).catch(()=>{});throw error;}finally{await page.close();}
+  }
+ }finally{await fs.writeFile('qa-artifacts/district-tour.json',JSON.stringify(report,null,2));await browser?.close();await new Promise(resolve=>server.close(resolve));}
+})().catch(e=>{console.error(e);process.exitCode=1;});

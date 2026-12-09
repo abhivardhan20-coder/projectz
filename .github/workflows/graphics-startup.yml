@@ -7,7 +7,7 @@ on:
       - 'index.html'
       - 'tests/**'
       - 'tools/build/**'
-      - 'tools/qa/graphics-startup.cjs'
+      - 'tools/qa/**'
       - '.github/workflows/graphics-startup.yml'
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -29,6 +29,7 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tools/qa/graphics-startup.cjs
+      - run: node tools/qa/district-tour.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -11,6 +11,12 @@ const packs=['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-lab'];
 const foodKinds=Object.freeze({PRES_CannedBeans:'beans',PRES_CannedSoup:'soup',PRES_CannedTomatoes:'tomatoes',PRES_CannedVegetables:'vegetables',PRES_CannedFruit:'fruit',PRES_TunaCan:'tuna',PRES_CannedMeat:'meat'});
 const leaseRelease=h=>(h.release??h.dispose)?.call(h);
 const zero=new T.Matrix4().makeScale(0,0,0);
+// These native labels are authored for close-up asset inspection. The gameplay
+// view has much smaller projected packages; keep one 512px texture per label.
+export function reduceLabelResolution(root,maxEdge=512){
+ const textures=new Set();root.traverse(m=>{if(m.isMesh)for(const mat of Array.isArray(m.material)?m.material:[m.material])if(mat?.map?.isCanvasTexture)textures.add(mat.map);});
+ for(const texture of textures){const source=texture.image;if(!source||Math.max(source.width,source.height)<=maxEdge||typeof document==='undefined')continue;const factor=maxEdge/Math.max(source.width,source.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(source.width*factor));c.height=Math.max(1,Math.round(source.height*factor));const ctx=c.getContext('2d');if(!ctx)continue;ctx.drawImage(source,0,0,c.width,c.height);texture.image=c;texture.anisotropy=Math.min(4,texture.anisotropy);texture.needsUpdate=true;}
+}
 export function fitVisual(root,collider,{minimumScale=.85}={}){
  if(!root?.isObject3D||!collider?.size?.every(v=>Number.isFinite(v)&&v>0)||!collider?.center?.every(Number.isFinite))return null;
  const [w,h,d]=collider.size,[x,y,z]=collider.center;
@@ -77,7 +83,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
      if(closed||o.cancelled)break;
      await new Promise(resolve=>setTimeout(resolve,0));if(closed||o.cancelled)break;
      const template=kit.create(id,{instanceId:'D01:template:'+id,lod:2,seed:217});
-     const source=template.root;source.updateMatrixWorld(true);const meshes=[];source.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&!m.isSkinnedMesh&&!Array.isArray(m.material))meshes.push(m);});
+     const source=template.root;reduceLabelResolution(source);source.updateMatrixWorld(true);const meshes=[];source.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&!m.isSkinnedMesh&&!Array.isArray(m.material))meshes.push(m);});
      if(!meshes.length){leaseRelease(template);continue;}
      const group=new T.Group();group.name='Native shelf stock '+id;const inverse=source.matrixWorld.clone().invert(),batches=meshes.map(m=>{
       const batch=new T.InstancedMesh(m.geometry,m.material,rows.length),relative=new T.Matrix4().multiplyMatrices(inverse,m.matrixWorld);batch.castShadow=false;batch.receiveShadow=true;group.add(batch);return {batch,relative};
@@ -103,6 +109,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    else lease=await nativeLibrary.acquire(task.id);
    if(closed||o.cancelled){leaseRelease(lease);return;}
    const f=task.f,original=site.group.getObjectByName(f.id),root=lease.root??lease.group;
+   if(task.type==='food'&&root)reduceLabelResolution(root);
    if(!original||!root||!f.collider){leaseRelease(lease);o.skipped++;return;}
    let visual;
    if(task.type==='replace'){
