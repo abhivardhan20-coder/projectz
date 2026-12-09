@@ -33,11 +33,11 @@ export function grassPatchPlan(cell){
  const rand=rng(0x4193+14197*ix+18371*iz),points=[];
  // Grass nodes are only placed inside an existing meadow/woodland surface.
  // A world-space reserve also keeps the maximum wobble clear of paved areas.
- for(let i=0;i<288&&points.length<64;i++){
+ for(let i=0;i<576&&points.length<144;i++){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
   if((type!=='grass'&&type!=='woodland')||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
-  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.38+rand()*.30,tint:.73+rand()*.28});
+  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.52+rand()*.42,tint:.69+rand()*.32});
  }
  return {points,id:['G2-02','G7-01','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
