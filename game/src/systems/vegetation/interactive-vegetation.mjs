@@ -176,7 +176,7 @@ export function createInteractiveVegetation({extent=300,size=384,terrainHeight=n
    if(lod===2&&d<t2-2)lod=1;
    if(lod===1&&d<t1-2)lod=0;
    c.batch.lod=lod;
-   mesh.count=Math.max(1,Math.ceil(count*dense*[1,.62,.35][lod]));
+   mesh.count=Math.max(1,Math.min(quality==='low'?64:count,Math.ceil(count*dense*[1,.62,.35][lod])));
   }
  }
  return {trail,advance,close(){lastActor=null;lastStamp=null;activeSet=[];leaves?.dispose();trail.dispose();},

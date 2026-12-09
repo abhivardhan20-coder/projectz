@@ -29,7 +29,9 @@ await fs.rm(dst,{recursive:true,force:true});
 await fs.mkdir(path.join(dst,'game/data'),{recursive:true});
 await fs.mkdir(path.join(dst,'assets/native'),{recursive:true});
 await fs.copyFile(path.join(root,'index.html'),path.join(dst,'index.html'));
-await fs.cp(path.join(root,'game/src'),path.join(dst,'game/src'),{recursive:true,filter:p=>!/(?:medical|food-equipment)\.mjs$/.test(p)});
+const rights=JSON.parse(await fs.readFile(path.join(root,'game/data/assets/public-rights.json'),'utf8'));
+for(const [file,digest] of Object.entries(rights.embeddedFactories??{})){if(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex')!==digest)throw Error('Embedded factory digest mismatch '+file);}
+await fs.cp(path.join(root,'game/src'),path.join(dst,'game/src'),{recursive:true});
 await fs.copyFile(registryPath,path.join(dst,'game/data/native-registry.json'));
 for(const [name,bytes] of files)await fs.writeFile(path.join(dst,'assets/native',name),bytes);
 console.log('Public-source alpha build ready:',entries.size,'cleared converted assets;',files.size,'native payloads');

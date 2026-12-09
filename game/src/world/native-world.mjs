@@ -6,6 +6,7 @@ import {createTerrainDressing} from './hillview-terrain-dressing.mjs';
 import {makeSiteLibrary,nativeSiteIds} from './native-sites.mjs';
 import {createGroundMaterials,createFarGround} from './surface-detail.mjs';
 import {createTownDressing} from './town-dressing.mjs';
+import {createExtensionSite,extensionSiteIds} from './district-extensions.mjs';
 const palette={grass:0x687c50,woodland:0x46563a,asphalt:0x42464a,verge:0x778557,sidewalk:0xb1aea5,shore:0x938367,'estuary-bed':0x53696b};
 function capture(id,a){
  const g=a.group,h=g.userData.houseModel;
@@ -22,7 +23,7 @@ function restore(id,a,save){
  if(save.kind==='utility'&&g.restoreState){g.restoreState(save.state);return;}
  if(save.kind!=='static')throw Error('Site state kind mismatch: '+id);
 }
-export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,interactiveVegetation=true,richTown=false,onError=()=>{}}={}){
+export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,interactiveVegetation=true,richTown=false,districtExtensions=false,nativeAssetLibrary=null,onError=()=>{}}={}){
  const root=new T.Group();root.name='HillviewAlphaWorld';parent?.add(root);
  const surface=richTown&&!civilMaterials?createGroundMaterials():null;
  const mats=civilMaterials??surface?.materials??MATERIALS.map(name=>new T.MeshStandardMaterial({name,color:palette[name],roughness:.94}));
@@ -30,10 +31,10 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  const far=richTown?createFarGround(mats):null;if(far)root.add(far);
  const town=richTown?createTownDressing({onError}):null;
  const library=makeSiteLibrary(siteOptions);const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?144:64}):null;
- const stream=createWorldStream({...streamOptions,supportedSites:nativeSiteIds,onError,
+ const stream=createWorldStream({...streamOptions,supportedSites:districtExtensions?[...nativeSiteIds,...extensionSiteIds]:nativeSiteIds,onError,
   loadTerrain:async(id)=>{const [i,j]=id.split(':').map(Number),mesh=new T.Mesh(createCivilGeometry(T,i,j),mats);mesh.name='Civil:'+id;mesh.receiveShadow=true;mesh.visible=false;root.add(mesh);const tile={id,group:mesh};dressing?.register(tile);town?.registerTile(tile);return tile;},
   unloadTerrain:async(id,v)=>{dressing?.remove(id);town?.removeTile(id);v.group.removeFromParent();v.group.geometry.dispose();},
-  loadSite:async(id)=>{const a=library.instantiate(id,{lod:1});try{if(decorateSite)await decorateSite(a);if(!a.collision().length)throw Error('Native site has no collision shapes: '+id);a.group.visible=false;root.add(a.group);town?.registerSite(a);return a;}catch(e){a.dispose();throw e;}},
+  loadSite:async(id)=>{const a=extensionSiteIds.includes(id)&&districtExtensions?await createExtensionSite(id,nativeAssetLibrary):library.instantiate(id,{lod:1});try{if(decorateSite)await decorateSite(a);if(!a.collision().length)throw Error('Native site has no collision shapes: '+id);a.group.visible=false;root.add(a.group);town?.registerSite(a);return a;}catch(e){a.dispose();throw e;}},
   unloadSite:async(id,v)=>{town?.removeSite(id);v.dispose();},captureState:capture,restoreState:restore,setVisible:(v,visible)=>{v.group.visible=visible;}
  });
  let closeJob;

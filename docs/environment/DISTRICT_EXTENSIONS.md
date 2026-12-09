@@ -1,0 +1,6 @@
+# C01 clinic and G01 farm extension
+
+- C01 uses a compact four-room clinic floor plan adapted from the supplied blueprint, with reception/waiting area and a treatment room, two exam rooms and storage. All five doors use the existing nearest-door/state persistence APIs. The native medical kit supplies beds, IV stands, carts, cases, bags and waste/medicine assets. The office factory provides reception/waiting furniture. Loot container IDs are stable.
+- G01 uses the native utility shed, Alpha boundary chain-link panels, resource and workshop tool kits. The run is open at a deliberate passage. Four independently animated native R08 LOD2 chickens share one converted geometry template and keep independent rigs. Farm movement is ambient, not a complete animal survival simulation. Eggs are supplied through a persistent coop container.
+- Both sites are loaded only on entry to their streamed region. They are enabled by the game host and use canonical site IDs. Geometry, collision, animation and persistence tests are separate from browser visual QA.
+- The existing owner's rights manifest permits the two embedded factories. The public build now verifies both exact SHA-256 hashes before serving them as on-demand modules. No original archives are exposed.
