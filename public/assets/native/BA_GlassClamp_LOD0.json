@@ -1,0 +1,460 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_GlassClamp_LOD0",
+  "source": "bath-atelier-assets.zip!public/exports/BA_GlassClamp_LOD0.glb",
+  "sourceSHA256": "9cba430fa3427fd5f939e1813a7bdb6edb51df28aec10bc03f0f29431fe86b94",
+  "geometryBuffer": "d6cdcb03ae6b3fd1749ed548b9ae693055abad963ff9ef11bf99765ffe2c5f8d.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 900,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.019999999552965164,
+        -0.02250000089406967,
+        -0.004000000189989805
+      ],
+      "max": [
+        0.019999999552965164,
+        0.02250000089406967,
+        0.004000000189989805
+      ]
+    },
+    {
+      "offset": 10800,
+      "count": 900,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 21600,
+      "count": 900,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 28800,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.017000000923871994,
+        -0.019500000402331352,
+        -0.0044999998062849045
+      ],
+      "max": [
+        0.017000000923871994,
+        0.019500000402331352,
+        0.0044999998062849045
+      ]
+    },
+    {
+      "offset": 29088,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 29376,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 29568,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 29640,
+      "count": 196,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.004999999888241291,
+        -0.0005000000237487257,
+        -0.004999999888241291
+      ],
+      "max": [
+        0.004999999888241291,
+        0.0005000000237487257,
+        0.004999999888241291
+      ]
+    },
+    {
+      "offset": 31992,
+      "count": 196,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 34344,
+      "count": 196,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 35912,
+      "count": 384,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        195
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 300,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 3,
+        "NORMAL": 4,
+        "TEXCOORD_0": 5
+      },
+      "index": 6,
+      "material": 1,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 7,
+        "NORMAL": 8,
+        "TEXCOORD_0": 9
+      },
+      "index": 10,
+      "material": 2,
+      "triangleCount": 128,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_GlassClamp",
+      "children": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_GlassClamp",
+        "instanceId": "export_BA_GlassClamp"
+      }
+    },
+    {
+      "name": "clamp_back",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        -0.008
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_GlassClamp",
+        "instanceId": "export_BA_GlassClamp",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "clamp_front",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.008
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_GlassClamp",
+        "instanceId": "export_BA_GlassClamp",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "rubber_gasket",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_GlassClamp",
+        "instanceId": "export_BA_GlassClamp",
+        "materialSlot": "rubber"
+      }
+    },
+    {
+      "name": "fastener",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.0125
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_GlassClamp",
+        "instanceId": "export_BA_GlassClamp",
+        "materialSlot": "brushed"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.057805430183792694,
+          0.07036009568874305,
+          0.06662593863608139,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.88
+      },
+      "name": "rubber"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.46778379610254284,
+          0.5209955731953768,
+          0.5028864580233624,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.31
+      },
+      "name": "brushed"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 440,
+    "nodes": 5,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

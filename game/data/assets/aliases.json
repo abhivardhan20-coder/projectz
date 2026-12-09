@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "native": {
+    "BA_BasinFaucet_LOD0": {
+      "assetId": "interiors.bathroom.basin-faucet",
+      "representation": "BA_BasinFaucet_LOD0"
+    },
+    "BA_BasinFaucet_LOD1": {
+      "assetId": "interiors.bathroom.basin-faucet",
+      "representation": "BA_BasinFaucet_LOD1"
+    },
+    "BA_BasinFaucet_LOD2": {
+      "assetId": "interiors.bathroom.basin-faucet",
+      "representation": "BA_BasinFaucet_LOD2"
+    },
+    "BA_Bathroom": {
+      "assetId": "interiors.bathroom.bathroom",
+      "representation": "BA_Bathroom"
+    },
+    "BA_Bathroom_Complete": {
+      "assetId": "interiors.bathroom.bathroom-complete",
+      "representation": "BA_Bathroom_Complete"
+    },
+    "BA_Bathtub_LOD0": {
+      "assetId": "interiors.bathroom.bathtub",
+      "representation": "BA_Bathtub_LOD0"
+    },
+    "BA_Bathtub_LOD1": {
+      "assetId": "interiors.bathroom.bathtub",
+      "representation": "BA_Bathtub_LOD1"
+    },
+    "BA_Bathtub_LOD2": {
+      "assetId": "interiors.bathroom.bathtub",
+      "representation": "BA_Bathtub_LOD2"
+    },
+    "BA_Bathtub_open": {
+      "assetId": "interiors.bathroom.bathtub",
+      "representation": "BA_Bathtub_open"
+    },
+    "BA_CabinetHinge_LOD0": {
+      "assetId": "interiors.bathroom.cabinet-hinge",
+      "representation": "BA_CabinetHinge_LOD0"
+    },
+    "BA_CabinetHinge_LOD1": {
+      "assetId": "interiors.bathroom.cabinet-hinge",
+      "representation": "BA_CabinetHinge_LOD1"
+    },
+    "BA_CabinetHinge_LOD2": {
+      "assetId": "interiors.bathroom.cabinet-hinge",
+      "representation": "BA_CabinetHinge_LOD2"
+    },
+    "BA_Containers_LOD0": {
+      "assetId": "interiors.bathroom.containers",
+      "representation": "BA_Containers_LOD0"
+    },
+    "BA_Containers_LOD1": {
+      "assetId": "interiors.bathroom.containers",
+      "representation": "BA_Containers_LOD1"
+    },
+    "BA_Containers_LOD2": {
+      "assetId": "interiors.bathroom.containers",
+      "representation": "BA_Containers_LOD2"
+    },
+    "BA_CurvedTrap_LOD0": {
+      "assetId": "interiors.bathroom.curved-trap",
+      "representation": "BA_CurvedTrap_LOD0"
+    },
+    "BA_CurvedTrap_LOD1": {
+      "assetId": "interiors.bathroom.curved-trap",
+      "representation": "BA_CurvedTrap_LOD1"
+    },
+    "BA_CurvedTrap_LOD2": {
+      "assetId": "interiors.bathroom.curved-trap",
+      "representation": "BA_CurvedTrap_LOD2"
+    },
+    "BA_DrainFitting_LOD0": {
+      "assetId": "interiors.bathroom.drain-fitting",
+      "representation": "BA_DrainFitting_LOD0"
+    },
+    "BA_DrainFitting_LOD1": {
+      "assetId": "interiors.bathroom.drain-fitting",
+      "representation": "BA_DrainFitting_LOD1"
+    },
+    "BA_DrainFitting_LOD2": {
+      "assetId": "interiors.bathroom.drain-fitting",
+      "representation": "BA_DrainFitting_LOD2"
+    },
+    "BA_Escutcheon_LOD0": {
+      "assetId": "interiors.bathroom.escutcheon",
+      "representation": "BA_Escutcheon_LOD0"
+    },
+    "BA_Escutcheon_LOD1": {
+      "assetId": "interiors.bathroom.escutcheon",
+      "representation": "BA_Escutcheon_LOD1"
+    },
+    "BA_Escutcheon_LOD2": {
+      "assetId": "interiors.bathroom.escutcheon",
+      "representation": "BA_Escutcheon_LOD2"
+    },
+    "BA_FloorDrain_LOD0": {
+      "assetId": "interiors.bathroom.floor-drain",
+      "representation": "BA_FloorDrain_LOD0"
+    },
+    "BA_FloorDrain_LOD1": {
+      "assetId": "interiors.bathroom.floor-drain",
+      "representation": "BA_FloorDrain_LOD1"
+    },
+    "BA_FloorDrain_LOD2": {
+      "assetId": "interiors.bathroom.floor-drain",
+      "representation": "BA_FloorDrain_LOD2"
+    },
+    "BA_FloorDrain_open": {
+      "assetId": "interiors.bathroom.floor-drain",
+      "representation": "BA_FloorDrain_open"
+    },
+    "BA_FoldedTowels_LOD0": {
+      "assetId": "interiors.bathroom.folded-towels",
+      "representation": "BA_FoldedTowels_LOD0"
+    },
+    "BA_FoldedTowels_LOD1": {
+      "assetId": "interiors.bathroom.folded-towels",
+      "representation": "BA_FoldedTowels_LOD1"
+    },
+    "BA_FoldedTowels_LOD2": {
+      "assetId": "interiors.bathroom.folded-towels",
+      "representation": "BA_FoldedTowels_LOD2"
+    },
+    "BA_GlassClamp_LOD0": {
+      "assetId": "interiors.bathroom.glass-clamp",
+      "representation": "BA_GlassClamp_LOD0"
+    },
+    "BA_GlassClamp_LOD1": {
+      "assetId": "interiors.bathroom.glass-clamp",
+      "representation": "BA_GlassClamp_LOD1"
+    },
+    "BA_GlassClamp_LOD2": {
+      "assetId": "interiors.bathroom.glass-clamp",
+      "representation": "BA_GlassClamp_LOD2"
+    },
+    "BA_HangingTowel_LOD0": {
+      "assetId": "interiors.bathroom.hanging-towel",
+      "representation": "BA_HangingTowel_LOD0"
+    },
+    "BA_HangingTowel_LOD1": {
+      "assetId": "interiors.bathroom.hanging-towel",
+      "representation": "BA_HangingTowel_LOD1"
+    },
+    "BA_HangingTowel_LOD2": {
+      "assetId": "interiors.bathroom.hanging-towel",
+      "representation": "BA_HangingTowel_LOD2"
+    },
+    "BA_MedicineCabinet_LOD0": {
+      "assetId": "interiors.bathroom.medicine-cabinet",
+      "representation": "BA_MedicineCabinet_LOD0"
+    },
+    "BA_MedicineCabinet_LOD1": {
+      "assetId": "interiors.bathroom.medicine-cabinet",
+      "representation": "BA_MedicineCabinet_LOD1"
+    },
+    "BA_MedicineCabinet_LOD2": {
+      "assetId": "interiors.bathroom.medicine-cabinet",
+      "representation": "BA_MedicineCabinet_LOD2"
+    },
+    "BA_MedicineCabinet_open": {
+      "assetId": "interiors.bathroom.medicine-cabinet",
+      "representation": "BA_MedicineCabinet_open"
+    },
+    "BA_MirrorCabinet_LOD0": {
+      "assetId": "interiors.bathroom.mirror-cabinet",
+      "representation": "BA_MirrorCabinet_LOD0"
+    },
+    "BA_MirrorCabinet_LOD1": {
+      "assetId": "interiors.bathroom.mirror-cabinet",
+      "representation": "BA_MirrorCabinet_LOD1"
+    },
+    "BA_MirrorCabinet_LOD2": {
+      "assetId": "interiors.bathroom.mirror-cabinet",
+      "representation": "BA_MirrorCabinet_LOD2"
+    },
+    "BA_MirrorCabinet_open": {
+      "assetId": "interiors.bathroom.mirror-cabinet",
+      "representation": "BA_MirrorCabinet_open"
+    },
+    "BA_MountingRail_LOD0": {
+      "assetId": "interiors.bathroom.mounting-rail",
+      "representation": "BA_MountingRail_LOD0"
+    },
+    "BA_MountingRail_LOD1": {
+      "assetId": "interiors.bathroom.mounting-rail",
+      "representation": "BA_MountingRail_LOD1"
+    },
+    "BA_MountingRail_LOD2": {
+      "assetId": "interiors.bathroom.mounting-rail",
+      "representation": "BA_MountingRail_LOD2"
+    },
+    "BA_ShowerEnclosure_LOD0": {
+      "assetId": "interiors.bathroom.shower-enclosure",
+      "representation": "BA_ShowerEnclosure_LOD0"
+    },
+    "BA_ShowerEnclosure_LOD1": {
+      "assetId": "interiors.bathroom.shower-enclosure",
+      "representation": "BA_ShowerEnclosure_LOD1"
+    },
+    "BA_ShowerEnclosure_LOD2": {
+      "assetId": "interiors.bathroom.shower-enclosure",
+      "representation": "BA_ShowerEnclosure_LOD2"
+    },
+    "BA_ShowerEnclosure_open": {
+      "assetId": "interiors.bathroom.shower-enclosure",
+      "representation": "BA_ShowerEnclosure_open"
+    },
+    "BA_ShowerHead_LOD0": {
+      "assetId": "interiors.bathroom.shower-head",
+      "representation": "BA_ShowerHead_LOD0"
+    },
+    "BA_ShowerHead_LOD1": {
+      "assetId": "interiors.bathroom.shower-head",
+      "representation": "BA_ShowerHead_LOD1"
+    },
+    "BA_ShowerHead_LOD2": {
+      "assetId": "interiors.bathroom.shower-head",
+      "representation": "BA_ShowerHead_LOD2"
+    },
+    "BA_ShowerHinge_LOD0": {
+      "assetId": "interiors.bathroom.shower-hinge",
+      "representation": "BA_ShowerHinge_LOD0"
+    },
+    "BA_ShowerHinge_LOD1": {
+      "assetId": "interiors.bathroom.shower-hinge",
+      "representation": "BA_ShowerHinge_LOD1"
+    },
+    "BA_ShowerHinge_LOD2": {
+      "assetId": "interiors.bathroom.shower-hinge",
+      "representation": "BA_ShowerHinge_LOD2"
+    },
+    "BA_ShowerMixer_LOD0": {
+      "assetId": "interiors.bathroom.shower-mixer",
+      "representation": "BA_ShowerMixer_LOD0"
+    },
+    "BA_ShowerMixer_LOD1": {
+      "assetId": "interiors.bathroom.shower-mixer",
+      "representation": "BA_ShowerMixer_LOD1"
+    },
+    "BA_ShowerMixer_LOD2": {
+      "assetId": "interiors.bathroom.shower-mixer",
+      "representation": "BA_ShowerMixer_LOD2"
+    },
+    "BA_SinkVanity_LOD0": {
+      "assetId": "interiors.bathroom.sink-vanity",
+      "representation": "BA_SinkVanity_LOD0"
+    },
+    "BA_SinkVanity_LOD1": {
+      "assetId": "interiors.bathroom.sink-vanity",
+      "representation": "BA_SinkVanity_LOD1"
+    },
+    "BA_SinkVanity_LOD2": {
+      "assetId": "interiors.bathroom.sink-vanity",
+      "representation": "BA_SinkVanity_LOD2"
+    },
+    "BA_SinkVanity_open": {
+      "assetId": "interiors.bathroom.sink-vanity",
+      "representation": "BA_SinkVanity_open"
+    },
+    "BA_StorageShelf_LOD0": {
+      "assetId": "interiors.bathroom.storage-shelf",
+      "representation": "BA_StorageShelf_LOD0"
+    },
+    "BA_StorageShelf_LOD1": {
+      "assetId": "interiors.bathroom.storage-shelf",
+      "representation": "BA_StorageShelf_LOD1"
+    },
+    "BA_StorageShelf_LOD2": {
+      "assetId": "interiors.bathroom.storage-shelf",
+      "representation": "BA_StorageShelf_LOD2"
+    },
+    "BA_SupplyValve_LOD0": {
+      "assetId": "interiors.bathroom.supply-valve",
+      "representation": "BA_SupplyValve_LOD0"
+    },
+    "BA_SupplyValve_LOD1": {
+      "assetId": "interiors.bathroom.supply-valve",
+      "representation": "BA_SupplyValve_LOD1"
+    },
+    "BA_SupplyValve_LOD2": {
+      "assetId": "interiors.bathroom.supply-valve",
+      "representation": "BA_SupplyValve_LOD2"
+    },
+    "BA_Toilet_LOD0": {
+      "assetId": "interiors.bathroom.toilet",
+      "representation": "BA_Toilet_LOD0"
+    },
+    "BA_Toilet_LOD1": {
+      "assetId": "interiors.bathroom.toilet",
+      "representation": "BA_Toilet_LOD1"
+    },
+    "BA_Toilet_LOD2": {
+      "assetId": "interiors.bathroom.toilet",
+      "representation": "BA_Toilet_LOD2"
+    },
+    "BA_Toilet_open": {
+      "assetId": "interiors.bathroom.toilet",
+      "representation": "BA_Toilet_open"
+    },
+    "BA_TowelRack_LOD0": {
+      "assetId": "interiors.bathroom.towel-rack",
+      "representation": "BA_TowelRack_LOD0"
+    },
+    "BA_TowelRack_LOD1": {
+      "assetId": "interiors.bathroom.towel-rack",
+      "representation": "BA_TowelRack_LOD1"
+    },
+    "BA_TowelRack_LOD2": {
+      "assetId": "interiors.bathroom.towel-rack",
+      "representation": "BA_TowelRack_LOD2"
+    },
+    "BA_TubMixer_LOD0": {
+      "assetId": "interiors.bathroom.tub-mixer",
+      "representation": "BA_TubMixer_LOD0"
+    },
+    "BA_TubMixer_LOD1": {
+      "assetId": "interiors.bathroom.tub-mixer",
+      "representation": "BA_TubMixer_LOD1"
+    },
+    "BA_TubMixer_LOD2": {
+      "assetId": "interiors.bathroom.tub-mixer",
+      "representation": "BA_TubMixer_LOD2"
+    },
+    "CHICKEN_R08_LOD0": {
+      "assetId": "animals.poultry.chicken-r08",
+      "representation": "CHICKEN_R08_LOD0"
+    },
+    "CHICKEN_R08_LOD1": {
+      "assetId": "animals.poultry.chicken-r08",
+      "representation": "CHICKEN_R08_LOD1"
+    },
+    "CHICKEN_R08_LOD2": {
+      "assetId": "animals.poultry.chicken-r08",
+      "representation": "CHICKEN_R08_LOD2"
+    },
+    "LU_Washer_FrontLoad_LOD0": {
+      "assetId": "interiors.laundry.washer-front-load",
+      "representation": "LU_Washer_FrontLoad_LOD0"
+    },
+    "LR_AssembledRoom_LOD1": {
+      "assetId": "interiors.living-room.assembled-room",
+      "representation": "LR_AssembledRoom_LOD1"
+    },
+    "LR_Sofa_3Seat_LOD0": {
+      "assetId": "interiors.living-room.sofa-3-seat",
+      "representation": "LR_Sofa_3Seat_LOD0"
+    }
+  },
+  "modules": {
+    "game/src/assets/factories/electrical.mjs": "game/src/assets/infrastructure/electrical.mjs",
+    "game/src/assets/factories/clutter.mjs": "game/src/assets/environment/clutter.mjs",
+    "game/src/assets/factories/street.mjs": "game/src/assets/infrastructure/street.mjs",
+    "game/src/assets/factories/food-equipment.mjs": "game/src/assets/equipment/food-equipment.mjs",
+    "game/src/assets/factories/wearable.mjs": "game/src/assets/equipment/wearable.mjs",
+    "game/src/assets/factories/house.mjs": "game/src/assets/architecture/house.mjs",
+    "game/src/assets/factories/crocodile.mjs": "game/src/assets/animals/crocodile.mjs",
+    "game/src/assets/factories/roads.mjs": "game/src/assets/infrastructure/roads.mjs",
+    "game/src/assets/factories/terrain.mjs": "game/src/assets/environment/terrain.mjs",
+    "game/src/assets/factories/utility.mjs": "game/src/assets/architecture/utility.mjs",
+    "game/src/assets/factories/medical.mjs": "game/src/assets/equipment/medical.mjs",
+    "game/src/assets/factories/portable-lighting.mjs": "game/src/assets/equipment/portable-lighting.mjs",
+    "game/src/assets/factories/dumpster.mjs": "game/src/assets/infrastructure/dumpster.mjs",
+    "game/src/assets/factories/boundary.mjs": "game/src/assets/architecture/boundary.mjs",
+    "game/src/assets/factories/resources.mjs": "game/src/assets/equipment/resources.mjs",
+    "game/src/assets/factories/traffic.mjs": "game/src/assets/infrastructure/traffic.mjs",
+    "game/src/assets/factories/drainage.mjs": "game/src/assets/infrastructure/drainage.mjs",
+    "game/src/assets/factories/workshop.mjs": "game/src/assets/equipment/workshop.mjs",
+    "game/src/assets/factories/apartment.mjs": "game/src/assets/architecture/apartment.mjs",
+    "game/src/assets/factories/market.mjs": "game/src/assets/retail/market.mjs",
+    "game/src/assets/factories/shelving.mjs": "game/src/assets/retail/shelving.mjs",
+    "game/src/assets/factories/checkout-shelving.mjs": "game/src/assets/retail/checkout-shelving.mjs",
+    "game/src/assets/factories/checkout.mjs": "game/src/assets/retail/checkout.mjs"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_Escutcheon_LOD0",
+  "source": "bath-atelier-assets.zip!public/exports/BA_Escutcheon_LOD0.glb",
+  "sourceSHA256": "aea4446485db3ffc87c0483cc611d42413cc2f6f717d66bcd980c741adb6fe26",
+  "geometryBuffer": "38039fb861cd607dfa53973a76bd2269195eaf20be61aca6e525d705817dfeb6.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 768,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.027000000700354576,
+        -1.6532731724078184e-18,
+        -0.027000000700354576
+      ],
+      "max": [
+        0.027000000700354576,
+        0.007000000216066837,
+        0.027000000700354576
+      ]
+    },
+    {
+      "offset": 9216,
+      "count": 768,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.027000000700354576,
+        -0.027000000700354576
+      ],
+      "max": [
+        0.027000000700354576,
+        1
+      ]
+    },
+    {
+      "offset": 15360,
+      "count": 768,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9951847195625305,
+        -1,
+        -0.9951847195625305
+      ],
+      "max": [
+        0.9951847195625305,
+        1,
+        0.9951847195625305
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "TEXCOORD_0": 1,
+        "NORMAL": 2
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 256,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_Escutcheon",
+      "children": [
+        1
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Escutcheon",
+        "instanceId": "export_BA_Escutcheon"
+      }
+    },
+    {
+      "name": "cover",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Escutcheon",
+        "instanceId": "export_BA_Escutcheon",
+        "materialSlot": "chrome"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 256,
+    "nodes": 2,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

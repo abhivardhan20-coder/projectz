@@ -1,0 +1,1739 @@
+{
+  "schema": 1,
+  "readOnlyCatalog": true,
+  "assets": [
+    {
+      "id": "animals.crocodile.factory",
+      "name": "Crocodile factory",
+      "category": "animals",
+      "kind": "procedural-factory",
+      "sourcePackage": "estuary_crocodile_R04.html",
+      "module": "game/src/assets/animals/crocodile.mjs",
+      "legacyModule": "game/src/assets/factories/crocodile.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "animals.poultry.chicken-r08",
+      "name": "Chicken R08",
+      "category": "animals/poultry",
+      "kind": "native-conversion-family",
+      "sourcePackage": "chicken-r08-three.html",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "CHICKEN_R08_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "CHICKEN_R08_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "CHICKEN_R08_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "architecture.apartment.factory",
+      "name": "Apartment factory",
+      "category": "architecture",
+      "kind": "procedural-factory",
+      "sourcePackage": "residential_apartment_building_aaa_v1.6.html",
+      "module": "game/src/assets/architecture/apartment.mjs",
+      "legacyModule": "game/src/assets/factories/apartment.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "architecture.boundary.factory",
+      "name": "Boundary factory",
+      "category": "architecture",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Modular_Boundary_Construction_Kit.html",
+      "module": "game/src/assets/architecture/boundary.mjs",
+      "legacyModule": "game/src/assets/factories/boundary.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "architecture.house.factory",
+      "name": "House factory",
+      "category": "architecture",
+      "kind": "procedural-factory",
+      "sourcePackage": "modular_suburban_house_shell_kit_R02.html",
+      "module": "game/src/assets/architecture/house.mjs",
+      "legacyModule": "game/src/assets/factories/house.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "architecture.utility.factory",
+      "name": "Utility factory",
+      "category": "architecture",
+      "kind": "procedural-factory",
+      "sourcePackage": "small_utility_structures_r02.html",
+      "module": "game/src/assets/architecture/utility.mjs",
+      "legacyModule": "game/src/assets/factories/utility.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "environment.clutter.factory",
+      "name": "Clutter factory",
+      "category": "environment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Environmental_Clutter_Kit.html",
+      "module": "game/src/assets/environment/clutter.mjs",
+      "legacyModule": "game/src/assets/factories/clutter.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "environment.terrain.factory",
+      "name": "Terrain factory",
+      "category": "environment",
+      "kind": "procedural-factory",
+      "sourcePackage": "modular_terrain_tile_kit.html",
+      "module": "game/src/assets/environment/terrain.mjs",
+      "legacyModule": "game/src/assets/factories/terrain.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.food-equipment.factory",
+      "name": "Food Equipment factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_ThreeJS_Viewer_R03.html",
+      "module": "game/src/assets/equipment/food-equipment.mjs",
+      "legacyModule": "game/src/assets/factories/food-equipment.mjs",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.medical.factory",
+      "name": "Medical factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_HVR09_Medical_Props_R04.html",
+      "module": "game/src/assets/equipment/medical.mjs",
+      "legacyModule": "game/src/assets/factories/medical.mjs",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.portable-lighting.factory",
+      "name": "Portable Lighting factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_HVR10_Portable_Lighting_R01.html",
+      "module": "game/src/assets/equipment/portable-lighting.mjs",
+      "legacyModule": "game/src/assets/factories/portable-lighting.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.resources.factory",
+      "name": "Resources factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Resource_Assets.html",
+      "module": "game/src/assets/equipment/resources.mjs",
+      "legacyModule": "game/src/assets/factories/resources.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.wearable.factory",
+      "name": "Wearable factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Wearable_Storage_Viewer_R05.html",
+      "module": "game/src/assets/equipment/wearable.mjs",
+      "legacyModule": "game/src/assets/factories/wearable.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "equipment.workshop.factory",
+      "name": "Workshop factory",
+      "category": "equipment",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Workshop_Tools_R03.html",
+      "module": "game/src/assets/equipment/workshop.mjs",
+      "legacyModule": "game/src/assets/factories/workshop.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.drainage.factory",
+      "name": "Drainage factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Urban_Drainage_Network_Kit_R04_Optimized.html",
+      "module": "game/src/assets/infrastructure/drainage.mjs",
+      "legacyModule": "game/src/assets/factories/drainage.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.dumpster.factory",
+      "name": "Dumpster factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_HVR14_Urban_Dumpster_R05.html",
+      "module": "game/src/assets/infrastructure/dumpster.mjs",
+      "legacyModule": "game/src/assets/factories/dumpster.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.electrical.factory",
+      "name": "Electrical factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Electrical_Utility_Infrastructure_Kit.html",
+      "module": "game/src/assets/infrastructure/electrical.mjs",
+      "legacyModule": "game/src/assets/factories/electrical.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.roads.factory",
+      "name": "Roads factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "modular_road_system_aaa.html",
+      "module": "game/src/assets/infrastructure/roads.mjs",
+      "legacyModule": "game/src/assets/factories/roads.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.street.factory",
+      "name": "Street factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Street_Furniture_Kit_R03.html",
+      "module": "game/src/assets/infrastructure/street.mjs",
+      "legacyModule": "game/src/assets/factories/street.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "infrastructure.traffic.factory",
+      "name": "Traffic factory",
+      "category": "infrastructure",
+      "kind": "procedural-factory",
+      "sourcePackage": "Project_Z_Traffic_Infrastructure_Kit.html",
+      "module": "game/src/assets/infrastructure/traffic.mjs",
+      "legacyModule": "game/src/assets/factories/traffic.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "interiors.bathroom.basin-faucet",
+      "name": "Basin Faucet",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_BasinFaucet_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_BasinFaucet_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_BasinFaucet_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.bathroom",
+      "name": "Bathroom",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Bathroom",
+          "lod": null,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.bathroom-complete",
+      "name": "Bathroom Complete",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Bathroom_Complete",
+          "lod": null,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.bathtub",
+      "name": "Bathtub",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Bathtub_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Bathtub_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Bathtub_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Bathtub_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.cabinet-hinge",
+      "name": "Cabinet Hinge",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_CabinetHinge_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_CabinetHinge_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_CabinetHinge_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.containers",
+      "name": "Containers",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Containers_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Containers_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Containers_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.curved-trap",
+      "name": "Curved Trap",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_CurvedTrap_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_CurvedTrap_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_CurvedTrap_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.drain-fitting",
+      "name": "Drain Fitting",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_DrainFitting_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_DrainFitting_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_DrainFitting_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.escutcheon",
+      "name": "Escutcheon",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Escutcheon_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Escutcheon_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Escutcheon_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.floor-drain",
+      "name": "Floor Drain",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_FloorDrain_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_FloorDrain_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_FloorDrain_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_FloorDrain_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.folded-towels",
+      "name": "Folded Towels",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_FoldedTowels_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_FoldedTowels_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_FoldedTowels_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.glass-clamp",
+      "name": "Glass Clamp",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_GlassClamp_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_GlassClamp_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_GlassClamp_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.hanging-towel",
+      "name": "Hanging Towel",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_HangingTowel_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_HangingTowel_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_HangingTowel_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.medicine-cabinet",
+      "name": "Medicine Cabinet",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_MedicineCabinet_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MedicineCabinet_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MedicineCabinet_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MedicineCabinet_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.mirror-cabinet",
+      "name": "Mirror Cabinet",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_MirrorCabinet_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MirrorCabinet_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MirrorCabinet_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MirrorCabinet_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.mounting-rail",
+      "name": "Mounting Rail",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_MountingRail_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MountingRail_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_MountingRail_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.shower-enclosure",
+      "name": "Shower Enclosure",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_ShowerEnclosure_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerEnclosure_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerEnclosure_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerEnclosure_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.shower-head",
+      "name": "Shower Head",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_ShowerHead_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerHead_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerHead_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.shower-hinge",
+      "name": "Shower Hinge",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_ShowerHinge_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerHinge_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerHinge_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.shower-mixer",
+      "name": "Shower Mixer",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_ShowerMixer_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerMixer_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_ShowerMixer_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.sink-vanity",
+      "name": "Sink Vanity",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_SinkVanity_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_SinkVanity_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_SinkVanity_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_SinkVanity_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.storage-shelf",
+      "name": "Storage Shelf",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_StorageShelf_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_StorageShelf_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_StorageShelf_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.supply-valve",
+      "name": "Supply Valve",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_SupplyValve_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_SupplyValve_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_SupplyValve_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.toilet",
+      "name": "Toilet",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_Toilet_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Toilet_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Toilet_LOD2",
+          "lod": 2,
+          "variant": "default"
+        },
+        {
+          "id": "BA_Toilet_open",
+          "lod": null,
+          "variant": "open"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.towel-rack",
+      "name": "Towel Rack",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_TowelRack_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_TowelRack_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_TowelRack_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.bathroom.tub-mixer",
+      "name": "Tub Mixer",
+      "category": "interiors/bathroom",
+      "kind": "native-conversion-family",
+      "sourcePackage": "bath-atelier-assets.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "BA_TubMixer_LOD0",
+          "lod": 0,
+          "variant": "default"
+        },
+        {
+          "id": "BA_TubMixer_LOD1",
+          "lod": 1,
+          "variant": "default"
+        },
+        {
+          "id": "BA_TubMixer_LOD2",
+          "lod": 2,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.laundry.washer-front-load",
+      "name": "Washer Front Load",
+      "category": "interiors/laundry",
+      "kind": "native-conversion-family",
+      "sourcePackage": "laundry-utility-kit.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "LU_Washer_FrontLoad_LOD0",
+          "lod": 0,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.living-room.assembled-room",
+      "name": "Assembled Room",
+      "category": "interiors/living-room",
+      "kind": "native-conversion-family",
+      "sourcePackage": "living-room-kit.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "LR_AssembledRoom_LOD1",
+          "lod": 1,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "interiors.living-room.sofa-3-seat",
+      "name": "Sofa 3 Seat",
+      "category": "interiors/living-room",
+      "kind": "native-conversion-family",
+      "sourcePackage": "living-room-kit.zip",
+      "rightsStatus": "owner-confirmed",
+      "integrationStatus": "published-resource-not-necessarily-placed",
+      "validationStatus": "descriptors-and-hashes-checked",
+      "representations": [
+        {
+          "id": "LR_Sofa_3Seat_LOD0",
+          "lod": 0,
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "id": "retail.checkout-shelving.factory",
+      "name": "Checkout Shelving factory",
+      "category": "retail",
+      "kind": "procedural-factory",
+      "sourcePackage": "supermarket_interior_asset_pack_checkout_R02_1.html",
+      "module": "game/src/assets/retail/checkout-shelving.mjs",
+      "legacyModule": "game/src/assets/factories/checkout-shelving.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "retail.checkout.factory",
+      "name": "Checkout factory",
+      "category": "retail",
+      "kind": "procedural-factory",
+      "sourcePackage": "supermarket_interior_asset_pack_checkout_R02_1.html",
+      "module": "game/src/assets/retail/checkout.mjs",
+      "legacyModule": "game/src/assets/factories/checkout.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "retail.market.factory",
+      "name": "Market factory",
+      "category": "retail",
+      "kind": "procedural-factory",
+      "sourcePackage": "small_town_supermarket_equipment_v5.html",
+      "module": "game/src/assets/retail/market.mjs",
+      "legacyModule": "game/src/assets/factories/market.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    },
+    {
+      "id": "retail.shelving.factory",
+      "name": "Shelving factory",
+      "category": "retail",
+      "kind": "procedural-factory",
+      "sourcePackage": "retail_shelving_system_aaa.html",
+      "module": "game/src/assets/retail/shelving.mjs",
+      "legacyModule": "game/src/assets/factories/shelving.mjs",
+      "rightsStatus": "already-in-public-repository",
+      "integrationStatus": "published-source",
+      "validationStatus": "catalogued-not-individually-rendered"
+    }
+  ],
+  "packages": [
+    {
+      "name": "bath-atelier-assets.zip",
+      "category": "interiors/bathroom",
+      "sha256": "7855e79c59d2d816b05401a4956011edaac5ada1090e8a6f280b10a8b980be03",
+      "bytes": 3155573,
+      "nestedFiles": 171,
+      "nativeConversions": 81,
+      "noticePaths": [],
+      "sources": [],
+      "status": "catalogued"
+    },
+    {
+      "name": "chicken-r08-three.html",
+      "category": "animals/poultry",
+      "sha256": "26ae070094ae8b319a1c5f64af8c291cda09116203a4296fb6b6613e7c9d7950",
+      "bytes": 3731126,
+      "nestedFiles": 0,
+      "nativeConversions": 3,
+      "noticePaths": [],
+      "sources": [],
+      "status": "catalogued"
+    },
+    {
+      "name": "estuary_crocodile_R04.html",
+      "category": "animals",
+      "sha256": "ba138cab1e778ffc05c753fc3dcc687178bdc27f2f3617487fd5b75009f2b046",
+      "bytes": 63182,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/animals/crocodile.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "a4afdbcd6e37f9a49e871323fd6ca343afbb777271304c2ec408302ccb0b5860",
+          "chosenSha256": "a4afdbcd6e37f9a49e871323fd6ca343afbb777271304c2ec408302ccb0b5860",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "laundry-utility-kit.zip",
+      "category": "interiors/laundry",
+      "sha256": "238a95ec20973cd5e0dc0d84a631edf95ec64fec94335c7d7478db6ff67aa595",
+      "bytes": 3508131,
+      "nestedFiles": 42,
+      "nativeConversions": 1,
+      "noticePaths": [
+        "laundry-utility-kit/THIRD_PARTY_NOTICES.md",
+        "laundry-utility-kit/public/licenses/fflate.txt",
+        "laundry-utility-kit/public/licenses/three.txt"
+      ],
+      "sources": [
+        {
+          "path": "authoring/laundry-utility-kit/appliances.ts",
+          "role": "authoring",
+          "checkpointSha256": "38706fc68103efa8564f6c8dda47a1d89b6dc6549d0e2c40ea12085bd87d03eb"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/connections.ts",
+          "role": "authoring",
+          "checkpointSha256": "c536c0762a51d2d2253ecbe39fdce32ccc0da667f12d25ef2cfda7a12077ad38"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/core.ts",
+          "role": "authoring",
+          "checkpointSha256": "7e816f633de772f89c28c8984d249c36cd95e4eb5647a8d1e4169b7e1b5a3911"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/definitions.ts",
+          "role": "authoring",
+          "checkpointSha256": "5a3a2da939ef31092cc159a55441bf7547f9835a84978250fcf63f3c1df1af51"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/materials.ts",
+          "role": "authoring",
+          "checkpointSha256": "a7fe178145523ec76d7b2bc0254251e9050d71d432b0bdcb89659818d8815091"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/props.ts",
+          "role": "authoring",
+          "checkpointSha256": "0b9a37b26dfd7f97818a2a7fb62d9351e29ccbce07010a0a361b8bd6bc82815d"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/room.ts",
+          "role": "authoring",
+          "checkpointSha256": "2392e995d9790ca4407657d98e3492dd51a557e16fbb9e1f0ba1602b04a59807"
+        },
+        {
+          "path": "authoring/laundry-utility-kit/types.ts",
+          "role": "authoring",
+          "checkpointSha256": "cfc1a364e76e10138c0aa49a4ebea18ba2437a34b9a3d5bf82d5aa8a6d491636"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "living-room-kit.zip",
+      "category": "interiors/living-room",
+      "sha256": "ceef7af9fe1f3dae24e38aa1f378dcf5b456f53c584ea091ff6272cb5d13386e",
+      "bytes": 8334284,
+      "nestedFiles": 49,
+      "nativeConversions": 2,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "authoring/living-room-kit/adapters.ts",
+          "role": "authoring",
+          "checkpointSha256": "58d3f3e692fd09eaad8b6708c94911acc2198ca2824123ee540e5dad9fdd160d"
+        },
+        {
+          "path": "authoring/living-room-kit/decor.ts",
+          "role": "authoring",
+          "checkpointSha256": "0fabf7f4ef707621061efb5468dd81b990893e9090ca12009fed2502472acefc"
+        },
+        {
+          "path": "authoring/living-room-kit/export.ts",
+          "role": "authoring",
+          "checkpointSha256": "48cc9ade9bf2675813af42e38bc8ac2bdffe499c9d33f219039589f14cc9f048"
+        },
+        {
+          "path": "authoring/living-room-kit/furniture.ts",
+          "role": "authoring",
+          "checkpointSha256": "bd15ff6c72093fee8063f3336595caa392f52fab937e4a645b282391b43f8c61"
+        },
+        {
+          "path": "authoring/living-room-kit/geometry.ts",
+          "role": "authoring",
+          "checkpointSha256": "3e0d01d2115b872d97f1687d400df1d8c104acf8f482c1ac96a48618dc44f59b"
+        },
+        {
+          "path": "authoring/living-room-kit/index.ts",
+          "role": "authoring",
+          "checkpointSha256": "bdf7da084017afe9daf364b5b4def077174465575b9baa7eded8da5293b74178"
+        },
+        {
+          "path": "authoring/living-room-kit/registry.ts",
+          "role": "authoring",
+          "checkpointSha256": "537fef45688fb7786c51c680eadc660b03e48decfc1cc2b825f7caa31fef6b33"
+        },
+        {
+          "path": "authoring/living-room-kit/resources.ts",
+          "role": "authoring",
+          "checkpointSha256": "34fe3293b60374b8dab8d6fb764a7ff6ecfd040a98acb74106327fad97238323"
+        },
+        {
+          "path": "authoring/living-room-kit/room.ts",
+          "role": "authoring",
+          "checkpointSha256": "2c032be2ee4a2944d98b86e713f70eb38714f71abda9f4d34327b320204f05ee"
+        },
+        {
+          "path": "authoring/living-room-kit/types.ts",
+          "role": "authoring",
+          "checkpointSha256": "92e7b8af035ba886a9094771a922ee678da3571075584109e71d53db2190c153"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "modular_road_system_aaa.html",
+      "category": "infrastructure",
+      "sha256": "27420f8067e5d610efb219c6337fd3fd912e6e78e37da6a0c44cb0c06fb4659f",
+      "bytes": 92355,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/roads.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "88235c9f7af395896ec5d2ebaa5268cd287c005448034aba3f46e534066c69e3",
+          "chosenSha256": "88235c9f7af395896ec5d2ebaa5268cd287c005448034aba3f46e534066c69e3",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "modular_suburban_house_shell_kit_R02.html",
+      "category": "architecture",
+      "sha256": "00b0a288408aa88a1ee6d57f4ac9e1ceb81428c9730e4bfc8ca6abb232503772",
+      "bytes": 107724,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/architecture/house.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "2dd07aa9c7c67899a0fc13d1be552b7f3ea560a7a597e0c612b6a0f295e063b9",
+          "chosenSha256": "2dd07aa9c7c67899a0fc13d1be552b7f3ea560a7a597e0c612b6a0f295e063b9",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "modular_terrain_tile_kit.html",
+      "category": "environment",
+      "sha256": "6b25f8e87889a1023bbb134fc0db1d4a8394dc2b1ca906281aac326a7e3433ad",
+      "bytes": 118977,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/environment/terrain.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "5b9163a142b6512954f94b36d9c3f4974a1ffcf3b7235e7fbef530f17a4204e7",
+          "chosenSha256": "5b9163a142b6512954f94b36d9c3f4974a1ffcf3b7235e7fbef530f17a4204e7",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "oak-kitchen-showcase.html",
+      "category": "interiors/kitchen",
+      "sha256": "3e7a649a3e658f457ef4e2c95c36292ee77458d5de9d8aa230384f2f0e9dd04e",
+      "bytes": 5206369,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [],
+      "status": "extraction-incomplete"
+    },
+    {
+      "name": "project-z-groceries-source.zip",
+      "category": "equipment/groceries",
+      "sha256": "2c745c594657f0a1ad6f2ba0721a33201041ac0f65f98e371d799b17b1c70b4e",
+      "bytes": 3185024,
+      "nestedFiles": 8,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "authoring/project-z-groceries-source/kit.ts",
+          "role": "authoring",
+          "checkpointSha256": "8887021fba6d3b0eeac7421cec22f78e7a92c837846c3d371190f1dc038f0428"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Electrical_Utility_Infrastructure_Kit.html",
+      "category": "infrastructure",
+      "sha256": "8aaf43b19c12596324c533cba2e6a3ed7271a9b1428ab85c59fb1868d8d109cc",
+      "bytes": 814026,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/electrical.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "24dc765a9f286aeaa86f61dc40fa0606d9588218169cb8c695817ed63b232daf",
+          "chosenSha256": "24dc765a9f286aeaa86f61dc40fa0606d9588218169cb8c695817ed63b232daf",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Environmental_Clutter_Kit.html",
+      "category": "environment",
+      "sha256": "37a7f991e49b00c4720789e4b1e4cdc46dc1257f9e82aff4faa594363bd8605f",
+      "bytes": 817454,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/environment/clutter.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "b7eef8141f1cb7bf6fda9e9dd45600ee9c11d36c7c109159a4af5312e190294a",
+          "chosenSha256": "b7eef8141f1cb7bf6fda9e9dd45600ee9c11d36c7c109159a4af5312e190294a",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_HVR09_Medical_Props_R04.html",
+      "category": "equipment",
+      "sha256": "d2d12afec0ceccb611fcf67adb59aeb59f8a7b04532c7f696f8966cc97f087e5",
+      "bytes": 2571653,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/medical.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
+          "chosenSha256": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_HVR10_Portable_Lighting_R01.html",
+      "category": "equipment",
+      "sha256": "201dc6666847beb809a93a19cf8a07a57871278476a795861629a15b2ce251a8",
+      "bytes": 1033294,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/portable-lighting.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
+          "chosenSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_HVR14_Urban_Dumpster_R05.html",
+      "category": "infrastructure",
+      "sha256": "4947be9e62b25d7246321d3d3419cbfdef1cc838c95a6402bc68df8565332786",
+      "bytes": 711230,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/dumpster.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "af36b8430348528c4270bdf628b09cfa06c16a3091f7c9ef203597c093c1f1b5",
+          "chosenSha256": "af36b8430348528c4270bdf628b09cfa06c16a3091f7c9ef203597c093c1f1b5",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Modular_Boundary_Construction_Kit.html",
+      "category": "architecture",
+      "sha256": "5b38b407087a5fd7bc37a2a8fbd8b2d3fce0c52eed13ffa1724bd98afb4de5b2",
+      "bytes": 898505,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/architecture/boundary.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "354645ad45321934af7a45e2de583216869b400c9bd087a44da7d13e1cbd9be1",
+          "chosenSha256": "354645ad45321934af7a45e2de583216869b400c9bd087a44da7d13e1cbd9be1",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Preserved_Food_R01.zip",
+      "category": "equipment/preserved-food",
+      "sha256": "c81dafce60cb1fe45c8c63ac9bfd22b870bccc53a124e4607b279cedf553bc12",
+      "bytes": 3882922,
+      "nestedFiles": 19,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/manifest.json",
+          "role": "authoring",
+          "checkpointSha256": "ccc724b2d2960b913135d4b9964236896d33b982ad3d64e6ecede6fd1b619ed5"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/state.mjs",
+          "role": "authoring",
+          "checkpointSha256": "01cc5f88073bcf5437d78f3ca579e1d5de74231c5d47892ad6b7f4259ddb15dc"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/shelf.mjs",
+          "role": "authoring",
+          "checkpointSha256": "154a5d823a55e9232770c11eb0d3907d37ede63d73dbc2ebe102c9b8f3017723"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/geometry.mjs",
+          "role": "authoring",
+          "checkpointSha256": "2466074bba3d6776d9d163f5c936cb78e12a1363065a8d9a59864e387be505be"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/host-bridge.mjs",
+          "role": "authoring",
+          "checkpointSha256": "a18fd329e2b27abd039f75bf94c3ea176ed7abd00055ae03bd19240815a7c895"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/definitions.mjs",
+          "role": "authoring",
+          "checkpointSha256": "a726acfe413119a50bb463cb4ef22e560015d3cb3cca8eab9e1427ecc3c6993a"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/contents.mjs",
+          "role": "authoring",
+          "checkpointSha256": "ad186f9d703639955dec5717af08d22bc6283b52d618b25b1ce145f168630bde"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/export.mjs",
+          "role": "authoring",
+          "checkpointSha256": "786b0d7295916233bbe27a6f35d9e54553eedceba12618e72a2110c468eb715c"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/labels.mjs",
+          "role": "authoring",
+          "checkpointSha256": "51cad629d5c4980cc3f07767e94972be52c8ed2fa8c72f06ff802b2102a9e127"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/kit.mjs",
+          "role": "authoring",
+          "checkpointSha256": "ac5c2a9b9d04f848b036449761a87a70b75c41c011bb0bcc719b9c84a4fbbb5b"
+        },
+        {
+          "path": "authoring/Project_Z_Preserved_Food_R01/index.mjs",
+          "role": "authoring",
+          "checkpointSha256": "37b28f2d0ddf2d9f505ab72ea0c67cf659187937e4fe05a30278c63c2dd135b2"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Resource_Assets.html",
+      "category": "equipment",
+      "sha256": "f226903d65f13942ffa7e463f3cafacbd76ac238bcddfb9094d2dc5d6db641dd",
+      "bytes": 860362,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/resources.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "740dba71a803d74021e9c93cb7cd048103dd6a8565d085f83bacf1bd3563d578",
+          "chosenSha256": "740dba71a803d74021e9c93cb7cd048103dd6a8565d085f83bacf1bd3563d578",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Street_Furniture_Kit_R03.html",
+      "category": "infrastructure",
+      "sha256": "ea91fb074840fb4a7b75a18eff9725d11d89e9cfae00c14ef3ee8338f636c408",
+      "bytes": 744224,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/street.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "2ad4405e74e9e1a799391c14eda8e518d37f0550540330cfc4bece9e9a90e541",
+          "chosenSha256": "2ad4405e74e9e1a799391c14eda8e518d37f0550540330cfc4bece9e9a90e541",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_ThreeJS_Viewer_R03.html",
+      "category": "equipment",
+      "sha256": "02ed0537867e3bb0fe36f31456054f700c1177342e3149950fb1740ff5e18edf",
+      "bytes": 1809720,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/food-equipment.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
+          "chosenSha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Traffic_Infrastructure_Kit.html",
+      "category": "infrastructure",
+      "sha256": "5744dce75102b73619f6ce395d185cbdfbf1a31b81114dace6bebb5311271a70",
+      "bytes": 815855,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/traffic.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
+          "chosenSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Urban_Drainage_Network_Kit_R04_Optimized.html",
+      "category": "infrastructure",
+      "sha256": "d8581287aed58c6d3ccb0f4f345d223393391be082ce127b3c90da49048f0408",
+      "bytes": 1671327,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/infrastructure/drainage.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "e3d8deaeeaeaea67201ebbdd07f35838c98e106c5adddcac8f939b37c6e641f5",
+          "chosenSha256": "e3d8deaeeaeaea67201ebbdd07f35838c98e106c5adddcac8f939b37c6e641f5",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Wearable_Storage_Viewer_R05.html",
+      "category": "equipment",
+      "sha256": "2a5ed0d15b0d4225c6ff734937fb908997ce58b1e2fcc29d1bc69475a0a58f68",
+      "bytes": 885467,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/wearable.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+          "chosenSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "Project_Z_Workshop_Tools_R03.html",
+      "category": "equipment",
+      "sha256": "aee632462049c86fa5ce3b4cea19b76f679a3e7ebcbf52fc2ddd4551a4cf25db",
+      "bytes": 999158,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/equipment/workshop.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "6b2e7788109934b5d5bd2ee541200dffdd3b2d39aae2c0d091ad795ce377a75e",
+          "chosenSha256": "6b2e7788109934b5d5bd2ee541200dffdd3b2d39aae2c0d091ad795ce377a75e",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "residential_apartment_building_aaa_v1.6.html",
+      "category": "architecture",
+      "sha256": "e842c7c15a522cb4227b9a370201be28dbd70e6e586b78a6cbc3499d6b24d536",
+      "bytes": 221345,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/architecture/apartment.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "17bdd62f14ca823c62474f9d1adb9dcf60746bf5a43aa417fa592c1ea4c190b9",
+          "chosenSha256": "17bdd62f14ca823c62474f9d1adb9dcf60746bf5a43aa417fa592c1ea4c190b9",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "retail_shelving_system_aaa.html",
+      "category": "retail",
+      "sha256": "2756faf04352824a1e54ad02a850fbe187edde247265e96e68db2b00d2f22d00",
+      "bytes": 93696,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/retail/shelving.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "bc845a0573ce30dee3fbcc79fe526abe7fffbe1f0ef3fd70e0e62b533eedbfe5",
+          "chosenSha256": "bc845a0573ce30dee3fbcc79fe526abe7fffbe1f0ef3fd70e0e62b533eedbfe5",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "small_town_supermarket_equipment_v5.html",
+      "category": "retail",
+      "sha256": "5e62b0a59605e634c7a62d5b97de12e17023abdd45d5e84380ad87a74965662a",
+      "bytes": 199059,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/retail/market.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "0bb222ff33fd24d6c2edcd5df2f9e6e413a865a4ca19e18a967faabe9474754a",
+          "chosenSha256": "1dec4f373845c677fc27a31cde096662cf6c31d2d8c907b4f8a8122286b5d48d",
+          "checkpointComparison": "retained-current-runtime; checkpoint remains in Library"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "small_utility_structures_r02.html",
+      "category": "architecture",
+      "sha256": "9aa7c6bad672a64d023bf534389d1516613d393222fa710f58021819a6d105ff",
+      "bytes": 1115206,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/architecture/utility.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
+          "chosenSha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    },
+    {
+      "name": "supermarket_interior_asset_pack_checkout_R02_1.html",
+      "category": "retail",
+      "sha256": "17ea7cd9782858018c67cc554be81e8f47bf4df6d77266732c6c0bd49c96f321",
+      "bytes": 165507,
+      "nestedFiles": 0,
+      "nativeConversions": 0,
+      "noticePaths": [],
+      "sources": [
+        {
+          "path": "game/src/assets/retail/checkout-shelving.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "1fff92a95fe71e0798772b826ca0c06762298a554fc245c0c76c51b98d7f2017",
+          "chosenSha256": "1fff92a95fe71e0798772b826ca0c06762298a554fc245c0c76c51b98d7f2017",
+          "checkpointComparison": "same-bytes"
+        },
+        {
+          "path": "game/src/assets/retail/checkout.mjs",
+          "role": "procedural-factory",
+          "checkpointSha256": "f86b4e16c6b4b7c06fb566435c07e157b78951e422133f33aeda73e488361fee",
+          "chosenSha256": "f86b4e16c6b4b7c06fb566435c07e157b78951e422133f33aeda73e488361fee",
+          "checkpointComparison": "same-bytes"
+        }
+      ],
+      "status": "catalogued"
+    }
+  ]
+}

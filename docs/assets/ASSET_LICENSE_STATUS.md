@@ -1,0 +1,4 @@
+# Rights and attribution
+On 2026-12-09 the repository owner explicitly confirmed that the original meshes, textures, animations and embedded resources for all 87 checkpoint native representations and both medical and food-equipment factories are cleared to publish. The [rights manifest](../../game/data/assets/public-rights.json) records exact hashes. Archive provenance and original notices remain intact; older pending-review labels reflect the historical snapshot. No separate legal determination is asserted. This does not extend to unrelated legacy models or the old crocodile viewer.
+
+The two cleared embedded factories are source assets, not newly placed or actively served by the existing production build. Vendored Three.js and the existing [upstream/laundry notices](../../references/notices/) remain preserved.

@@ -1,0 +1,2198 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_Toilet_LOD2",
+  "source": "bath-atelier-assets.zip!public/exports/BA_Toilet_LOD2.glb",
+  "sourceSHA256": "cd7516eecd94266fde39a5f81a368dbcd5ca29a4294dbac26719b1e0d59b9903",
+  "geometryBuffer": "a474795fca266b1d033f58cbc43a7bc041ab683a28e2174053b2f4010600e78a.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.17749999463558197,
+        -0.010999999940395355,
+        -0.09799999743700027
+      ],
+      "max": [
+        0.17749999463558197,
+        0.010999999940395355,
+        0.09799999743700027
+      ]
+    },
+    {
+      "offset": 288,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 576,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 768,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 840,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.015216904692351818,
+        -0.0005000000237487257,
+        -0.01600000075995922
+      ],
+      "max": [
+        0.015216904692351818,
+        0.0005000000237487257,
+        0.01600000075995922
+      ]
+    },
+    {
+      "offset": 1608,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2376,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2888,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 3128,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.012363734655082226,
+        -0.0005000000237487257,
+        -0.013000000268220901
+      ],
+      "max": [
+        0.012363734655082226,
+        0.0005000000237487257,
+        0.013000000268220901
+      ]
+    },
+    {
+      "offset": 3896,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 4664,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 5176,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 5416,
+      "count": 189,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.18250000476837158,
+        0,
+        -0.2290000021457672
+      ],
+      "max": [
+        0.18250000476837158,
+        0.012000000104308128,
+        0.2290000021457672
+      ]
+    },
+    {
+      "offset": 7684,
+      "count": 189,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 9196,
+      "count": 189,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9327381253242493,
+        -1,
+        -0.931861937046051
+      ],
+      "max": [
+        0.9319093823432922,
+        0.9985060691833496,
+        0.931861937046051
+      ]
+    },
+    {
+      "offset": 11464,
+      "count": 960,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        188
+      ]
+    },
+    {
+      "offset": 13384,
+      "count": 86,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.1850000023841858,
+        0,
+        -0.2304999977350235
+      ],
+      "max": [
+        0.1850000023841858,
+        0.014999999664723873,
+        0.2304999977350235
+      ]
+    },
+    {
+      "offset": 14416,
+      "count": 86,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 15104,
+      "count": 86,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9330384135246277,
+        -1,
+        -0.9013221263885498
+      ],
+      "max": [
+        0.9311161041259766,
+        1,
+        0.9013221263885498
+      ]
+    },
+    {
+      "offset": 16136,
+      "count": 480,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        85
+      ]
+    },
+    {
+      "offset": 17096,
+      "count": 631,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.1899999976158142,
+        0,
+        -0.22300000488758087
+      ],
+      "max": [
+        0.1899999976158142,
+        0.41600000858306885,
+        0.3499999940395355
+      ]
+    },
+    {
+      "offset": 24668,
+      "count": 631,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 29716,
+      "count": 631,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.999847412109375,
+        -1,
+        -0.9989039301872253
+      ],
+      "max": [
+        0.9997222423553467,
+        0.9997279644012451,
+        0.9962518811225891
+      ]
+    },
+    {
+      "offset": 37288,
+      "count": 3540,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        630
+      ]
+    },
+    {
+      "offset": 44368,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.11749999970197678,
+        -0.07750000059604645,
+        -0.10000000149011612
+      ],
+      "max": [
+        0.11749999970197678,
+        0.07750000059604645,
+        0.10000000149011612
+      ]
+    },
+    {
+      "offset": 44656,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 44944,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45136,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 45208,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.17100000381469727,
+        -0.16099999845027924,
+        -0.09600000083446503
+      ],
+      "max": [
+        0.17100000381469727,
+        0.16099999845027924,
+        0.09600000083446503
+      ]
+    },
+    {
+      "offset": 45496,
+      "count": 24,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45784,
+      "count": 24,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 45976,
+      "count": 36,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        23
+      ]
+    },
+    {
+      "offset": 46048,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.01141267828643322,
+        -0.0024999999441206455,
+        -0.012000000104308128
+      ],
+      "max": [
+        0.01141267828643322,
+        0.0024999999441206455,
+        0.012000000104308128
+      ]
+    },
+    {
+      "offset": 46816,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 47584,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 48096,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 48336,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.016167961061000824,
+        -0.003000000026077032,
+        -0.017000000923871994
+      ],
+      "max": [
+        0.016167961061000824,
+        0.003000000026077032,
+        0.017000000923871994
+      ]
+    },
+    {
+      "offset": 49104,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 49872,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 50384,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 50624,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.008559508249163628,
+        -0.0215000007301569,
+        -0.008999999612569809
+      ],
+      "max": [
+        0.008559508249163628,
+        0.0215000007301569,
+        0.008999999612569809
+      ]
+    },
+    {
+      "offset": 51392,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 52160,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 52672,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 52912,
+      "count": 41,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.04349999874830246,
+        -3.673940475037442e-18,
+        -0.05999999865889549
+      ],
+      "max": [
+        0.04349999874830246,
+        3.673940475037442e-18,
+        0.05999999865889549
+      ]
+    },
+    {
+      "offset": 53404,
+      "count": 41,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        1,
+        6.123234262925839e-17
+      ],
+      "max": [
+        0,
+        1,
+        6.123234262925839e-17
+      ]
+    },
+    {
+      "offset": 53896,
+      "count": 41,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.04349999874830246,
+        -0.05999999865889549
+      ],
+      "max": [
+        0.04349999874830246,
+        0.05999999865889549
+      ]
+    },
+    {
+      "offset": 54224,
+      "count": 117,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        40
+      ]
+    },
+    {
+      "offset": 54460,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.02377641201019287,
+        -0.04500000178813934,
+        -0.02500000037252903
+      ],
+      "max": [
+        0.02377641201019287,
+        0.04500000178813934,
+        0.02500000037252903
+      ]
+    },
+    {
+      "offset": 55228,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 55996,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 56508,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 56748,
+      "count": 63,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.1522042602300644,
+        0.29802754521369934,
+        -0.32998600602149963
+      ],
+      "max": [
+        -0.12215308845043182,
+        0.4471086859703064,
+        -0.27282440662384033
+      ]
+    },
+    {
+      "offset": 57504,
+      "count": 63,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9991700649261475,
+        -0.36543339490890503,
+        -0.8706106543540955
+      ],
+      "max": [
+        0.9991700649261475,
+        0.36543339490890503,
+        0.8706106543540955
+      ]
+    },
+    {
+      "offset": 58260,
+      "count": 63,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 58764,
+      "count": 288,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        62
+      ]
+    },
+    {
+      "offset": 59340,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.009510565549135208,
+        -0.010999999940395355,
+        -0.009999999776482582
+      ],
+      "max": [
+        0.009510565549135208,
+        0.010999999940395355,
+        0.009999999776482582
+      ]
+    },
+    {
+      "offset": 60108,
+      "count": 64,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 60876,
+      "count": 64,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 61388,
+      "count": 120,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        63
+      ]
+    },
+    {
+      "offset": 61628,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 61636,
+      "count": 2,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.10400000214576721,
+        0.7739999890327454,
+        -0.25
+      ],
+      "max": [
+        0.10400000214576721,
+        0.7789999842643738,
+        -0.25
+      ]
+    },
+    {
+      "offset": 61660,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 61668,
+      "count": 2,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.6427876353263855,
+        0,
+        0,
+        0.7660444378852844
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "offset": 61700,
+      "count": 2,
+      "size": 1,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        0.6499999761581421
+      ]
+    },
+    {
+      "offset": 61708,
+      "count": 2,
+      "size": 4,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.6946583986282349,
+        0,
+        0,
+        0.7193397879600525
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 1,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 2,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 12,
+        "TEXCOORD_0": 13,
+        "NORMAL": 14
+      },
+      "index": 15,
+      "material": 3,
+      "triangleCount": 320,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 16,
+        "TEXCOORD_0": 17,
+        "NORMAL": 18
+      },
+      "index": 19,
+      "material": 3,
+      "triangleCount": 160,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 20,
+        "TEXCOORD_0": 21,
+        "NORMAL": 22
+      },
+      "index": 23,
+      "material": 0,
+      "triangleCount": 1180,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 24,
+        "NORMAL": 25,
+        "TEXCOORD_0": 26
+      },
+      "index": 27,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 28,
+        "NORMAL": 29,
+        "TEXCOORD_0": 30
+      },
+      "index": 31,
+      "material": 0,
+      "triangleCount": 12,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 32,
+        "NORMAL": 33,
+        "TEXCOORD_0": 34
+      },
+      "index": 35,
+      "material": 0,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 36,
+        "NORMAL": 37,
+        "TEXCOORD_0": 38
+      },
+      "index": 39,
+      "material": 1,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 40,
+        "NORMAL": 41,
+        "TEXCOORD_0": 42
+      },
+      "index": 43,
+      "material": 1,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 44,
+        "NORMAL": 45,
+        "TEXCOORD_0": 46
+      },
+      "index": 47,
+      "material": 4,
+      "triangleCount": 39,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 48,
+        "NORMAL": 49,
+        "TEXCOORD_0": 50
+      },
+      "index": 51,
+      "material": 5,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 52,
+        "NORMAL": 53,
+        "TEXCOORD_0": 54
+      },
+      "index": 55,
+      "material": 2,
+      "triangleCount": 96,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 56,
+        "NORMAL": 57,
+        "TEXCOORD_0": 58
+      },
+      "index": 59,
+      "material": 1,
+      "triangleCount": 40,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        5
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        6
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        7
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        8
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        9
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        10
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        11
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        12
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        13
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        14
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_Toilet",
+      "children": [
+        1,
+        3,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet"
+      }
+    },
+    {
+      "name": "pivot.tankLid",
+      "children": [
+        2
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.758,
+        -0.252
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "porcelain.tankLid",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.011,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "pivot.flush",
+      "children": [
+        4,
+        5
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.104,
+        0.779,
+        -0.25
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "chrome.flush-rim",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "chrome.flush-control",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.0005,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "pivot.seat",
+      "children": [
+        7
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.418,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "seat.open-ring",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.225
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "enamel"
+      }
+    },
+    {
+      "name": "pivot.lid",
+      "children": [
+        9
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.434,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "lid.solid-cover",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.225
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "enamel"
+      }
+    },
+    {
+      "name": "porcelain.bowl-and-base",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "porcelain.rear-neck",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.374,
+        -0.197
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "porcelain.tank",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.594,
+        -0.254
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "mount.floor-fixing.-0.11",
+      "children": [],
+      "model": 8,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.11,
+        0.027,
+        -0.097
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "mount.floor-fixing.0.11",
+      "children": [],
+      "model": 8,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.11,
+        0.027,
+        -0.097
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "ceramic"
+      }
+    },
+    {
+      "name": "hinge.plate.-0.086",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.086,
+        0.418,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "hinge.pin.-0.086",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.086,
+        0.43,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "hinge.plate.0.086",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.086,
+        0.418,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "hinge.pin.0.086",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.086,
+        0.43,
+        -0.125
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "bowl.water",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.249,
+        0.037
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "water"
+      }
+    },
+    {
+      "name": "waste.throat",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0.184,
+        0.007
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "interior"
+      }
+    },
+    {
+      "name": "supply.flexible-hose",
+      "children": [],
+      "model": 13,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "brushed"
+      }
+    },
+    {
+      "name": "supply.wall-stub",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.14,
+        0.3,
+        -0.339
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_Toilet",
+        "instanceId": "export_BA_Toilet",
+        "materialSlot": "chrome"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [
+    {
+      "name": "export_BA_Toilet_flush",
+      "tracks": [
+        {
+          "node": 3,
+          "property": "position",
+          "times": 60,
+          "values": 61,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "export_BA_Toilet_seat",
+      "tracks": [
+        {
+          "node": 6,
+          "property": "quaternion",
+          "times": 62,
+          "values": 63,
+          "interpolation": "LINEAR"
+        }
+      ]
+    },
+    {
+      "name": "export_BA_Toilet_lid",
+      "tracks": [
+        {
+          "node": 8,
+          "property": "quaternion",
+          "times": 64,
+          "values": 65,
+          "interpolation": "LINEAR"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9111392925369802,
+          0.8942046519163948,
+          0.828573669072375,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.208,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0
+        }
+      },
+      "name": "ceramic:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.46778379610254284,
+          0.5209955731953768,
+          0.5028864580233624,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.31
+      },
+      "name": "brushed"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9366302392703728,
+          0.927919015330175,
+          0.8855121870519918,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.258
+      },
+      "name": "enamel:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.46207699964472876,
+          0.6938717612856897,
+          0.6583748172725346,
+          0.47
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.15
+      },
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "water"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.76052450467022,
+          0.7379104087672317,
+          0.6514056374127929,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.65
+      },
+      "name": "interior"
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "glaze"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "images": [
+    {
+      "file": "bdf1ae28a23beba5405970ba5da970c04e80bcb3038f86df60dbec9228e7d880.png",
+      "mime": "image/png",
+      "name": ""
+    }
+  ],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 2111,
+    "nodes": 23,
+    "joints": 0,
+    "clips": 3,
+    "images": 1
+  }
+}

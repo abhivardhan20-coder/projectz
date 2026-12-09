@@ -1,0 +1,1118 @@
+{
+  "format": "PZ-native-v1",
+  "id": "BA_TubMixer_LOD1",
+  "source": "bath-atelier-assets.zip!public/exports/BA_TubMixer_LOD1.glb",
+  "sourceSHA256": "90728e5c5209d0e03d35dd831c99aaec04d5551b7d9ffb3622ba3d4558c4c51a",
+  "geometryBuffer": "cf1311939171c8d777fb849d5598299b4aca53bb7030d724fe459def481e2f89.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.026589808985590935,
+        -0.006000000052154064,
+        -0.027000000700354576
+      ],
+      "max": [
+        0.026589808985590935,
+        0.006000000052154064,
+        0.027000000700354576
+      ]
+    },
+    {
+      "offset": 1344,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 2688,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 3584,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 4016,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.01280250120908022,
+        -0.02500000037252903,
+        -0.013000000268220901
+      ],
+      "max": [
+        0.01280250120908022,
+        0.02500000037252903,
+        0.013000000268220901
+      ]
+    },
+    {
+      "offset": 5360,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 6704,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 7600,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 8032,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.024620193988084793,
+        -0.10000000149011612,
+        -0.02500000037252903
+      ],
+      "max": [
+        0.024620193988084793,
+        0.10000000149011612,
+        0.02500000037252903
+      ]
+    },
+    {
+      "offset": 9376,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 10720,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 11616,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 12048,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.02757461741566658,
+        -0.014000000432133675,
+        -0.02800000086426735
+      ],
+      "max": [
+        0.02757461741566658,
+        0.014000000432133675,
+        0.02800000086426735
+      ]
+    },
+    {
+      "offset": 13392,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 14736,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 15632,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 16064,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.005908846389502287,
+        -0.02199999988079071,
+        -0.006000000052154064
+      ],
+      "max": [
+        0.005908846389502287,
+        0.02199999988079071,
+        0.006000000052154064
+      ]
+    },
+    {
+      "offset": 17408,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 18752,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 19648,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 20080,
+      "count": 190,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.013155696913599968,
+        -0.039693981409072876,
+        0.07171270251274109
+      ],
+      "max": [
+        0.014000000432133675,
+        0.01134421955794096,
+        0.1970532387495041
+      ]
+    },
+    {
+      "offset": 22360,
+      "count": 190,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9396926164627075,
+        -0.9848069548606873,
+        -0.9178574085235596
+      ],
+      "max": [
+        1,
+        0.9848069548606873,
+        0.9178574085235596
+      ]
+    },
+    {
+      "offset": 24640,
+      "count": 190,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 26160,
+      "count": 972,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        189
+      ]
+    },
+    {
+      "offset": 28104,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.014279711991548538,
+        -0.004999999888241291,
+        -0.014499999582767487
+      ],
+      "max": [
+        0.014279711991548538,
+        0.004999999888241291,
+        0.014499999582767487
+      ]
+    },
+    {
+      "offset": 29448,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 30792,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 31688,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    },
+    {
+      "offset": 32120,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.010832885280251503,
+        -0.0005000000237487257,
+        -0.010999999940395355
+      ],
+      "max": [
+        0.010832885280251503,
+        0.0005000000237487257,
+        0.010999999940395355
+      ]
+    },
+    {
+      "offset": 33464,
+      "count": 112,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9848077297210693,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9848077297210693,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 34808,
+      "count": 112,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 35704,
+      "count": 216,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        111
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2
+      },
+      "index": 3,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6
+      },
+      "index": 7,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10
+      },
+      "index": 11,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 12,
+        "NORMAL": 13,
+        "TEXCOORD_0": 14
+      },
+      "index": 15,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 16,
+        "NORMAL": 17,
+        "TEXCOORD_0": 18
+      },
+      "index": 19,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 20,
+        "NORMAL": 21,
+        "TEXCOORD_0": 22
+      },
+      "index": 23,
+      "material": 0,
+      "triangleCount": 324,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 24,
+        "NORMAL": 25,
+        "TEXCOORD_0": 26
+      },
+      "index": 27,
+      "material": 0,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 28,
+        "NORMAL": 29,
+        "TEXCOORD_0": 30
+      },
+      "index": 31,
+      "material": 1,
+      "triangleCount": 72,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        5
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        6
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        7
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "export_BA_TubMixer",
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer"
+      }
+    },
+    {
+      "name": "escutcheon_-1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.075,
+        0,
+        0.006
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "supply_stem_-1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.075,
+        0,
+        0.037
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "escutcheon_1",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.075,
+        0,
+        0.006
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "supply_stem_1",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.075,
+        0,
+        0.037
+      ],
+      "quaternion": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "mixer_barrel",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0.068
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "tap_-1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.108,
+        0,
+        0.068
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "tap_lever_-1",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        -0.108,
+        0.04,
+        0.068
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "tap_1",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.108,
+        0,
+        0.068
+      ],
+      "quaternion": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "tap_lever_1",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0.108,
+        0.04,
+        0.068
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "bath_spout",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "aerator",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.037,
+        0.185
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "chrome"
+      }
+    },
+    {
+      "name": "nozzle_interior",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        -0.0425,
+        0.185
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "BA_TubMixer",
+        "instanceId": "export_BA_TubMixer",
+        "materialSlot": "dark"
+      }
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.7591383622206206,
+          0.7974030888117462,
+          0.7815190334466832,
+          1
+        ],
+        "metallicFactor": 1,
+        "roughnessFactor": 0.178
+      },
+      "name": "chrome:reference:10:10"
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.033104766565152086,
+          0.04518620437910499,
+          0.04373502925049377,
+          1
+        ],
+        "metallicFactor": 0.55,
+        "roughnessFactor": 0.58
+      },
+      "name": "dark"
+    }
+  ],
+  "textures": [],
+  "samplers": [],
+  "images": [],
+  "extras": {},
+  "extensions": [],
+  "stats": {
+    "triangles": 828,
+    "nodes": 13,
+    "joints": 0,
+    "clips": 0,
+    "images": 0
+  }
+}

@@ -1,0 +1,4062 @@
+{
+  "format": "PZ-native-v1",
+  "id": "LR_Sofa_3Seat_LOD0",
+  "source": "living-room-kit.zip!living-room-kit/public/samples/LR_Sofa_3Seat_LOD0.glb",
+  "sourceSHA256": "ef47eb6a09b43df6765dd77528e16ce007e9f045d4d65a77a5c1c607279eb279",
+  "geometryBuffer": "24a5d9f0a730cade3904bbd0ba554a9c244b8ec030fab2b09440f4013f0af495.bin",
+  "arrays": [
+    {
+      "offset": 0,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0800000429153442,
+        -0.10249999910593033,
+        -0.4300000071525574
+      ],
+      "max": [
+        1.0800000429153442,
+        0.10249999910593033,
+        0.4300000071525574
+      ]
+    },
+    {
+      "offset": 3888,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 7776,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.055999994277954,
+        -0.42297056317329407
+      ],
+      "max": [
+        1.055999994277954,
+        0.42297056317329407
+      ]
+    },
+    {
+      "offset": 10368,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9813681840896606,
+        0.978868842124939,
+        0.9772782921791077
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 14256,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0399999618530273,
+        -0.0044999998062849045,
+        -0.3799999952316284
+      ],
+      "max": [
+        1.0399999618530273,
+        0.0044999998062849045,
+        0.3799999952316284
+      ]
+    },
+    {
+      "offset": 18144,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 22032,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0390000343322754,
+        -0.37970709800720215
+      ],
+      "max": [
+        1.0390000343322754,
+        0.37970709800720215
+      ]
+    },
+    {
+      "offset": 24624,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9829639792442322,
+        0.9806786179542542,
+        0.9792243242263794
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 28512,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0750000476837158,
+        -0.02250000089406967,
+        -0.014000000432133675
+      ],
+      "max": [
+        1.0750000476837158,
+        0.02250000089406967,
+        0.014000000432133675
+      ]
+    },
+    {
+      "offset": 32400,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 36288,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.065000057220459,
+        -0.012500000186264515
+      ],
+      "max": [
+        1.065000057220459,
+        0.012500000186264515
+      ]
+    },
+    {
+      "offset": 38880,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9826913475990295,
+        0.9803694486618042,
+        0.9788918495178223
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 42768,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0774999856948853,
+        -0.26750001311302185,
+        -0.07000000029802322
+      ],
+      "max": [
+        1.0774999856948853,
+        0.26750001311302185,
+        0.07000000029802322
+      ]
+    },
+    {
+      "offset": 46656,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 50544,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0525000095367432,
+        -0.24250000715255737
+      ],
+      "max": [
+        1.0525000095367432,
+        0.24250000715255737
+      ]
+    },
+    {
+      "offset": 53136,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9809482097625732,
+        0.978392481803894,
+        0.9767661094665527
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 57024,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0584863424301147,
+        0.29248151183128357,
+        -0.4496067762374878
+      ],
+      "max": [
+        1.0584863424301147,
+        0.7775184512138367,
+        -0.4482499957084656
+      ]
+    },
+    {
+      "offset": 61416,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510531425476074,
+        -0.9510564804077148,
+        -0.80901700258255
+      ],
+      "max": [
+        0.9510531425476074,
+        0.9510564804077148,
+        1
+      ]
+    },
+    {
+      "offset": 65808,
+      "count": 366,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 68736,
+      "count": 1800,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        365
+      ]
+    },
+    {
+      "offset": 72336,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0499999523162842,
+        -0.0044999998062849045,
+        -0.006000000052154064
+      ],
+      "max": [
+        1.0499999523162842,
+        0.0044999998062849045,
+        0.006000000052154064
+      ]
+    },
+    {
+      "offset": 76224,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 80112,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1.0470000505447388,
+        -0.005121320486068726
+      ],
+      "max": [
+        1.0470000505447388,
+        0.005121320486068726
+      ]
+    },
+    {
+      "offset": 82704,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9833540916442871,
+        0.9811211228370667,
+        0.9797001481056213
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 86592,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.10000000149011612,
+        -0.2524999976158142,
+        -0.44999998807907104
+      ],
+      "max": [
+        0.10000000149011612,
+        0.2524999976158142,
+        0.44999998807907104
+      ]
+    },
+    {
+      "offset": 90480,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 94368,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.439162939786911,
+        -0.24166294932365417
+      ],
+      "max": [
+        0.439162939786911,
+        0.24166294932365417
+      ]
+    },
+    {
+      "offset": 96960,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9813272356987,
+        0.9788223505020142,
+        0.9772282838821411
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 100848,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.0970841720700264,
+        0.6011101007461548,
+        -0.4344336688518524
+      ],
+      "max": [
+        0.0970841720700264,
+        0.6031000018119812,
+        0.4344336688518524
+      ]
+    },
+    {
+      "offset": 105240,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510564804077148,
+        -0.80901700258255,
+        -0.9510371685028076
+      ],
+      "max": [
+        0.9510564804077148,
+        1,
+        0.9510371685028076
+      ]
+    },
+    {
+      "offset": 109632,
+      "count": 366,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 112560,
+      "count": 1800,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        365
+      ]
+    },
+    {
+      "offset": 116160,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.008500000461935997,
+        -0.03999999910593033,
+        -0.25
+      ],
+      "max": [
+        0.008500000461935997,
+        0.03999999910593033,
+        0.25
+      ]
+    },
+    {
+      "offset": 120048,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 123936,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.24882842600345612,
+        -0.03882842883467674
+      ],
+      "max": [
+        0.24882842600345612,
+        0.03882842883467674
+      ]
+    },
+    {
+      "offset": 126528,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9807642102241516,
+        0.9781838059425354,
+        0.9765416979789734
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 130416,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.2930000126361847,
+        -0.07500000298023224,
+        -0.3199999928474426
+      ],
+      "max": [
+        0.2930000126361847,
+        0.07500000298023224,
+        0.3199999928474426
+      ]
+    },
+    {
+      "offset": 165408,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 200400,
+      "count": 2916,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.30725914239883423,
+        -0.2802591323852539
+      ],
+      "max": [
+        0.30725914239883423,
+        0.2802591323852539
+      ]
+    },
+    {
+      "offset": 223728,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9817982912063599,
+        0.979356586933136,
+        0.9778028130531311
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 258720,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.2922523617744446,
+        0.04902917891740799,
+        -0.3194207549095154
+      ],
+      "max": [
+        0.2922523617744446,
+        0.05119999870657921,
+        0.3194207549095154
+      ]
+    },
+    {
+      "offset": 263112,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510564804077148,
+        -0.80901700258255,
+        -0.9510564804077148
+      ],
+      "max": [
+        0.9510564804077148,
+        1,
+        0.9510564804077148
+      ]
+    },
+    {
+      "offset": 267504,
+      "count": 366,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 270432,
+      "count": 1800,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        365
+      ]
+    },
+    {
+      "offset": 274032,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.29059651494026184,
+        -0.05264721438288689,
+        -0.3180466592311859
+      ],
+      "max": [
+        0.29059651494026184,
+        -0.05119999870657921,
+        0.3180466592311859
+      ]
+    },
+    {
+      "offset": 278424,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510565400123596,
+        -0.80901700258255,
+        -0.9510565400123596
+      ],
+      "max": [
+        0.9510565400123596,
+        1,
+        0.9510565400123596
+      ]
+    },
+    {
+      "offset": 282816,
+      "count": 366,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 285744,
+      "count": 1800,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        365
+      ]
+    },
+    {
+      "offset": 289344,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.2919999957084656,
+        -0.20000000298023224,
+        -0.09749999642372131
+      ],
+      "max": [
+        0.2919999957084656,
+        0.20000000298023224,
+        0.09749999642372131
+      ]
+    },
+    {
+      "offset": 324336,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 359328,
+      "count": 2916,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.2754368782043457,
+        -0.18139895796775818
+      ],
+      "max": [
+        0.2754368782043457,
+        0.18139895796775818
+      ]
+    },
+    {
+      "offset": 382656,
+      "count": 2916,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9808821082115173,
+        0.9783175587654114,
+        0.9766855239868164
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 417648,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.28502514958381653,
+        -0.1919679492712021,
+        0.07411008328199387
+      ],
+      "max": [
+        0.28502514958381653,
+        0.1919679492712021,
+        0.07609999924898148
+      ]
+    },
+    {
+      "offset": 422040,
+      "count": 366,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.9510549902915955,
+        -0.9510564208030701,
+        -0.80901700258255
+      ],
+      "max": [
+        0.9510549902915955,
+        0.9510564208030701,
+        1
+      ]
+    },
+    {
+      "offset": 426432,
+      "count": 366,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 429360,
+      "count": 1800,
+      "size": 1,
+      "type": "Uint16Array",
+      "normalized": false,
+      "min": [
+        0
+      ],
+      "max": [
+        365
+      ]
+    },
+    {
+      "offset": 432960,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.026000000536441803,
+        -0.0560000017285347,
+        -0.026000000536441803
+      ],
+      "max": [
+        0.026000000536441803,
+        0.0560000017285347,
+        0.026000000536441803
+      ]
+    },
+    {
+      "offset": 436848,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 440736,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.055121321231126785,
+        -0.02512132003903389
+      ],
+      "max": [
+        0.055121321231126785,
+        0.02512132003903389
+      ]
+    },
+    {
+      "offset": 443328,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9826788902282715,
+        0.9803553223609924,
+        0.9788767099380493
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 447216,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.02449999935925007,
+        -0.004000000189989805,
+        -0.02449999935925007
+      ],
+      "max": [
+        0.02449999935925007,
+        0.004000000189989805,
+        0.02449999935925007
+      ]
+    },
+    {
+      "offset": 451104,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "offset": 454992,
+      "count": 324,
+      "size": 2,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        -0.024207105860114098,
+        -0.024207105860114098
+      ],
+      "max": [
+        0.024207105860114098,
+        0.024207105860114098
+      ]
+    },
+    {
+      "offset": 457584,
+      "count": 324,
+      "size": 3,
+      "type": "Float32Array",
+      "normalized": false,
+      "min": [
+        0.9840734601020813,
+        0.9819369316101074,
+        0.9805773496627808
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "geometries": [
+    {
+      "attributes": {
+        "POSITION": 0,
+        "NORMAL": 1,
+        "TEXCOORD_0": 2,
+        "COLOR_0": 3
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 4,
+        "NORMAL": 5,
+        "TEXCOORD_0": 6,
+        "COLOR_0": 7
+      },
+      "index": null,
+      "material": 1,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 8,
+        "NORMAL": 9,
+        "TEXCOORD_0": 10,
+        "COLOR_0": 11
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 12,
+        "NORMAL": 13,
+        "TEXCOORD_0": 14,
+        "COLOR_0": 15
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 16,
+        "NORMAL": 17,
+        "TEXCOORD_0": 18
+      },
+      "index": 19,
+      "material": 2,
+      "triangleCount": 600,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 20,
+        "NORMAL": 21,
+        "TEXCOORD_0": 22,
+        "COLOR_0": 23
+      },
+      "index": null,
+      "material": 1,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 24,
+        "NORMAL": 25,
+        "TEXCOORD_0": 26,
+        "COLOR_0": 27
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 28,
+        "NORMAL": 29,
+        "TEXCOORD_0": 30
+      },
+      "index": 31,
+      "material": 2,
+      "triangleCount": 600,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 32,
+        "NORMAL": 33,
+        "TEXCOORD_0": 34,
+        "COLOR_0": 35
+      },
+      "index": null,
+      "material": 1,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 36,
+        "NORMAL": 37,
+        "TEXCOORD_0": 38,
+        "COLOR_0": 39
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 972,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 40,
+        "NORMAL": 41,
+        "TEXCOORD_0": 42
+      },
+      "index": 43,
+      "material": 2,
+      "triangleCount": 600,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 44,
+        "NORMAL": 45,
+        "TEXCOORD_0": 46
+      },
+      "index": 47,
+      "material": 2,
+      "triangleCount": 600,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 48,
+        "NORMAL": 49,
+        "TEXCOORD_0": 50,
+        "COLOR_0": 51
+      },
+      "index": null,
+      "material": 0,
+      "triangleCount": 972,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 52,
+        "NORMAL": 53,
+        "TEXCOORD_0": 54
+      },
+      "index": 55,
+      "material": 2,
+      "triangleCount": 600,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 56,
+        "NORMAL": 57,
+        "TEXCOORD_0": 58,
+        "COLOR_0": 59
+      },
+      "index": null,
+      "material": 3,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    },
+    {
+      "attributes": {
+        "POSITION": 60,
+        "NORMAL": 61,
+        "TEXCOORD_0": 62,
+        "COLOR_0": 63
+      },
+      "index": null,
+      "material": 4,
+      "triangleCount": 108,
+      "morphs": [],
+      "extras": {}
+    }
+  ],
+  "models": [
+    {
+      "name": "",
+      "parts": [
+        0
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        1
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        2
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        3
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        4
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        5
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        6
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        7
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        8
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        9
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        10
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        11
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        12
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        13
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        14
+      ],
+      "weights": [],
+      "extras": {}
+    },
+    {
+      "name": "",
+      "parts": [
+        15
+      ],
+      "weights": [],
+      "extras": {}
+    }
+  ],
+  "nodes": [
+    {
+      "name": "LR_Sofa_3Seat",
+      "children": [
+        1
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "assetId": "LR_Sofa_3Seat",
+        "version": "1.0.0",
+        "seed": 42
+      }
+    },
+    {
+      "name": "LOD0",
+      "children": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        25,
+        29,
+        32,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "upholstered_base",
+      "children": [
+        3,
+        4,
+        5
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.15,
+          0.08
+        ],
+        "assemblyPosition": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "load_bearing_frame",
+      "children": [],
+      "model": 0,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.2125,
+        0.02,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "underside_dust_cover",
+      "children": [],
+      "model": 1,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.113,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "front_rolled_edge",
+      "children": [],
+      "model": 2,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.286,
+        0.434,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "upholstered_back",
+      "children": [
+        7,
+        8,
+        9
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.12,
+          -0.28
+        ],
+        "assemblyPosition": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "back_frame",
+      "children": [],
+      "model": 3,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.5275,
+        -0.38,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "rear_panel_seam",
+      "children": [],
+      "model": 4,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_lower_welt",
+      "children": [],
+      "model": 5,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.275,
+        -0.444,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_left",
+      "children": [
+        11,
+        12,
+        13
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.9999999999999999,
+        0,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          -0.28,
+          0.05,
+          0
+        ],
+        "assemblyPosition": [
+          -0.9999999999999999,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "arm_structure",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3625,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_top_piping",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_inner_connection",
+      "children": [],
+      "model": 8,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.09100000000000001,
+        0.286,
+        0.07,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_right",
+      "children": [
+        15,
+        16,
+        17
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.9999999999999999,
+        0,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0.28,
+          0.05,
+          0
+        ],
+        "assemblyPosition": [
+          0.9999999999999999,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "arm_structure",
+      "children": [],
+      "model": 6,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3625,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_top_piping",
+      "children": [],
+      "model": 7,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "arm_inner_connection",
+      "children": [],
+      "model": 8,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.09100000000000001,
+        0.286,
+        0.07,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "seat_cushion_0",
+      "children": [
+        19,
+        20,
+        21
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.6,
+        0.375,
+        0.1,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          0.12
+        ],
+        "assemblyPosition": [
+          -0.6,
+          0.375,
+          0.1
+        ]
+      }
+    },
+    {
+      "name": "seat_pad",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "upper_piping",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "lower_piping",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_cushion_0",
+      "children": [
+        23,
+        24
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9955749387854181,
+        -0.09397095967590703,
+        0,
+        0,
+        0.09397095967590703,
+        0.9955749387854181,
+        0,
+        -0.6,
+        0.6470368984502581,
+        -0.275,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          -0.17
+        ],
+        "assemblyPosition": [
+          -0.6,
+          0.6470368984502581,
+          -0.275
+        ]
+      }
+    },
+    {
+      "name": "back_pad",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_piping",
+      "children": [],
+      "model": 13,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "seat_cushion_1",
+      "children": [
+        26,
+        27,
+        28
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.375,
+        0.1,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          0.12
+        ],
+        "assemblyPosition": [
+          0,
+          0.375,
+          0.1
+        ]
+      }
+    },
+    {
+      "name": "seat_pad",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "upper_piping",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "lower_piping",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_cushion_1",
+      "children": [
+        30,
+        31
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9959550523041563,
+        -0.0898528451960498,
+        0,
+        0,
+        0.0898528451960498,
+        0.9959550523041563,
+        0,
+        0,
+        0.647129512534506,
+        -0.275,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          -0.17
+        ],
+        "assemblyPosition": [
+          0,
+          0.647129512534506,
+          -0.275
+        ]
+      }
+    },
+    {
+      "name": "back_pad",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_piping",
+      "children": [],
+      "model": 13,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "seat_cushion_2",
+      "children": [
+        33,
+        34,
+        35
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.6,
+        0.375,
+        0.1,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          0.12
+        ],
+        "assemblyPosition": [
+          0.6,
+          0.375,
+          0.1
+        ]
+      }
+    },
+    {
+      "name": "seat_pad",
+      "children": [],
+      "model": 9,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "upper_piping",
+      "children": [],
+      "model": 10,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "lower_piping",
+      "children": [],
+      "model": 11,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_cushion_2",
+      "children": [
+        37,
+        38
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9957869888604078,
+        -0.09169663470554403,
+        0,
+        0,
+        0.09169663470554403,
+        0.9957869888604078,
+        0,
+        0.6,
+        0.6470876220428152,
+        -0.275,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          0.25,
+          -0.17
+        ],
+        "assemblyPosition": [
+          0.6,
+          0.6470876220428152,
+          -0.275
+        ]
+      }
+    },
+    {
+      "name": "back_pad",
+      "children": [],
+      "model": 12,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "back_piping",
+      "children": [],
+      "model": 13,
+      "skin": null,
+      "weights": null,
+      "matrix": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_-0.99_-0.34",
+      "children": [
+        40,
+        41
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.9899999999999999,
+        0,
+        -0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          -0.9899999999999999,
+          0,
+          -0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_-0.99_0.34",
+      "children": [
+        43,
+        44
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.9899999999999999,
+        0,
+        0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          -0.9899999999999999,
+          0,
+          0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_0.00_-0.34",
+      "children": [
+        46,
+        47
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        -0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          0,
+          0,
+          -0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_0.00_0.34",
+      "children": [
+        49,
+        50
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          0,
+          0,
+          0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_0.99_-0.34",
+      "children": [
+        52,
+        53
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.9899999999999999,
+        0,
+        -0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          0.9899999999999999,
+          0,
+          -0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "foot_0.99_0.34",
+      "children": [
+        55,
+        56
+      ],
+      "model": null,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.9899999999999999,
+        0,
+        0.342,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {
+        "explodeVector": [
+          0,
+          -0.16,
+          0
+        ],
+        "assemblyPosition": [
+          0.9899999999999999,
+          0,
+          0.342
+        ]
+      }
+    },
+    {
+      "name": "oak_foot",
+      "children": [],
+      "model": 14,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.064,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    },
+    {
+      "name": "floor_pad",
+      "children": [],
+      "model": 15,
+      "skin": null,
+      "weights": null,
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.004,
+        0,
+        1
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "instances": null,
+      "extras": {}
+    }
+  ],
+  "roots": [
+    0
+  ],
+  "skins": [],
+  "clips": [],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "roughnessFactor": 0.91,
+        "metallicRoughnessTexture": {
+          "index": 0,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                3.5,
+                3.5
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                3.5,
+                3.5
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "name": "fabric",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0
+        }
+      }
+    },
+    {
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "roughnessFactor": 0.95,
+        "metallicRoughnessTexture": {
+          "index": 3,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                3.5,
+                3.5
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 4,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                3.5,
+                3.5
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 5,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              3.5,
+              3.5
+            ]
+          }
+        }
+      },
+      "name": "fabricDark",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0
+        }
+      }
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.1844749944900301,
+          0.16826940017946088,
+          0.13286832154414627,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.94
+      },
+      "name": "seam",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0
+        }
+      }
+    },
+    {
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "roughnessFactor": 0.66,
+        "metallicRoughnessTexture": {
+          "index": 6,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                1.3,
+                1.3
+              ]
+            }
+          }
+        },
+        "baseColorTexture": {
+          "index": 7,
+          "texCoord": 0,
+          "extensions": {
+            "KHR_texture_transform": {
+              "scale": [
+                1.3,
+                1.3
+              ]
+            }
+          }
+        }
+      },
+      "normalTexture": {
+        "index": 8,
+        "texCoord": 0,
+        "extensions": {
+          "KHR_texture_transform": {
+            "scale": [
+              1.3,
+              1.3
+            ]
+          }
+        }
+      },
+      "name": "oakDark",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0
+        }
+      }
+    },
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.011612245176281512,
+          0.015208514418949472,
+          0.012983032338510335,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.38
+      },
+      "name": "black",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0,
+      "name": "procedural_fabric_roughness"
+    },
+    {
+      "sampler": 1,
+      "source": 1,
+      "name": "procedural_fabric_color"
+    },
+    {
+      "sampler": 2,
+      "source": 2,
+      "name": "procedural_fabric_normal"
+    },
+    {
+      "sampler": 3,
+      "source": 3,
+      "name": "procedural_fabric_roughness"
+    },
+    {
+      "sampler": 4,
+      "source": 4,
+      "name": "procedural_fabric_color"
+    },
+    {
+      "sampler": 5,
+      "source": 5,
+      "name": "procedural_fabric_normal"
+    },
+    {
+      "sampler": 6,
+      "source": 6,
+      "name": "procedural_oak_roughness"
+    },
+    {
+      "sampler": 7,
+      "source": 7,
+      "name": "procedural_oak_color"
+    },
+    {
+      "sampler": 8,
+      "source": 8,
+      "name": "procedural_oak_normal"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    },
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "images": [
+    {
+      "file": "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "f8833718322a482c9d1839f564e5d15e35e7bde0e6e5de9a4f8627147942d2d6.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "332ff09aaeab4138fc12dc434a1c991ac0c389fb66231cedf69f963341ec6856.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "c5970385fbb5b4338aba607c07ac9dada18c402d70f62470593b7caa43219c8f.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "03d2ca06ac24b79fe7b2dc7c93ddaa6a847b3affdf06a0b4d7f90ca414520dc8.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "7ccb71b9599541f5f219015c4ab0b81800509b5cd4bece42736c4f08178f3015.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "c9494fd38ebf88a2a3fbf85066e29acb5232f61dca14f7d9fa0eb094bd50e553.png",
+      "mime": "image/png",
+      "name": ""
+    },
+    {
+      "file": "58b51b9b1b764563f9b8408afa19e8fe5909a13508e83cc2453763ac6b2793ce.png",
+      "mime": "image/png",
+      "name": ""
+    }
+  ],
+  "extras": {},
+  "extensions": [
+    "KHR_texture_transform",
+    "KHR_materials_emissive_strength"
+  ],
+  "stats": {
+    "triangles": 5916,
+    "nodes": 57,
+    "joints": 0,
+    "clips": 0,
+    "images": 9
+  }
+}

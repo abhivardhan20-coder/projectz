@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const readJSON=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
+const file=p=>fs.readFile(path.join(root,p));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const safe=p=>typeof p==='string'&&!path.posix.isAbsolute(p)&&!p.split('/').some(x=>x==='..'||x==='.'||x==='')&&!p.includes('\\');
+
+export async function validateCatalog(){
+ const prefix='game/data/assets/';
+ const [catalog,aliases,graph,rights,pub]=await Promise.all([
+  readJSON(prefix+'registry.json'),readJSON(prefix+'aliases.json'),readJSON(prefix+'dependencies.json'),
+  readJSON(prefix+'public-rights.json'),readJSON('game/data/public-native-registry.json')]);
+ const packages=new Set(catalog.packages.map(p=>p.name));
+ assert.equal(packages.size,catalog.packages.length,'duplicate package');
+ const entries=new Map(), publicById=new Map(pub.assets.map(x=>[x.id,x]));
+ assert.equal(publicById.size,pub.assets.length,'duplicate public representation');
+ const native=new Set(),modules=new Set();
+ for(const a of catalog.assets){
+  assert.match(a.id,/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/);
+  assert.ok(!entries.has(a.id)&&packages.has(a.sourcePackage),a.id);entries.set(a.id,a);
+  if(a.kind==='procedural-factory'){
+   assert.ok(safe(a.module)&&safe(a.legacyModule));
+   assert.equal(aliases.modules[a.legacyModule],a.module);
+   assert.equal(graph.resources[a.id].module,a.module);
+   const [bytes,shim]=await Promise.all([file(a.module),file(a.legacyModule)]);
+   const ref=path.posix.relative(path.posix.dirname(a.legacyModule),a.module);
+   assert.ok(shim.toString().includes(JSON.stringify(ref)),a.legacyModule);
+   if(rights.embeddedFactories[a.module])assert.equal(hash(bytes),rights.embeddedFactories[a.module],a.id);
+   modules.add(a.legacyModule);
+  }else{
+   assert.equal(a.kind,'native-conversion-family');
+   const slots=new Set();
+   for(const r of a.representations){
+    assert.ok(!native.has(r.id)&&!slots.has(`${r.variant}:${r.lod}`),r.id);
+    native.add(r.id);slots.add(`${r.variant}:${r.lod}`);
+    assert.deepEqual(aliases.native[r.id],{assetId:a.id,representation:r.id});
+    const e=graph.resources[r.id],published=publicById.get(r.id);
+    for(const value of [e.descriptor,e.geometry,...e.images])assert.ok(safe(value)&&!value.includes('/'),value);
+    if(!published){assert.notEqual(e.storedIn,'public/assets/native');continue;}
+    assert.equal(published.rights,'cleared-for-public-release');
+    assert.equal(rights.nativeDescriptors[r.id],e.descriptorSha256);
+    assert.equal(published.descriptorSHA256,e.descriptorSha256);
+    assert.equal(published.manifest,e.descriptor);assert.equal(published.geometryBuffer,e.geometry);
+    assert.deepEqual([...new Set(e.images)].sort(),[...published.images].sort());
+   }
+  }
+ }
+ assert.deepEqual([...modules].sort(),Object.keys(aliases.modules).sort());
+ assert.deepEqual([...native].sort(),Object.keys(aliases.native).sort());
+ assert.ok([...publicById.keys()].every(id=>native.has(id)),'unindexed public descriptors');
+ for(const p of catalog.packages)for(const item of p.sources)if(item.path){
+  assert.ok(safe(item.path));
+  const data=await file(item.path);
+  assert.equal(hash(data),item.chosenSha256??item.checkpointSha256,item.path+' differs from its selected source');
+ }
+ console.log(`Validated ${packages.size} packages, ${entries.size} catalog entries and ${native.size} native IDs`);
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await validateCatalog();

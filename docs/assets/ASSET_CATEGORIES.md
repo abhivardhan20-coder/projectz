@@ -1,0 +1,2 @@
+# Categories
+Canonical factory source sits under `game/src/assets/{animals,architecture,environment,equipment,infrastructure,retail}/`. Original authoring kits remain under `authoring/`. The catalog adds narrower semantic categories for converted models without breaking relative URLs. Content-addressed geometry and images remain together under `public/assets/native/`. No gallery files are in the game build.

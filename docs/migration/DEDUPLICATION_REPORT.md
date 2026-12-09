@@ -1,0 +1,2 @@
+# Deduplication
+The recursive audit found 36 SHA-256 duplicate groups across all archive layers and 0 among the 210 native runtime files. Repeated originals and notices are mostly cross-layer copies. They were not blindly imported or deleted. Existing hash-addressed storage already shares identical runtime buffers. Similar assets, LODs, poses and historical alternatives were not collapsed based on names, bounds or appearances. Pixel-semantic, skeleton and visual equivalence were not used as deletion criteria.
