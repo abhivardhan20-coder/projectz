@@ -5,7 +5,7 @@ const root=path.resolve('dist'),types={'.mjs':'text/javascript','.html':'text/ht
 const server=createServer(async(req,res)=>{try{const src=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!src.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(src)]??'application/octet-stream');res.end(await fs.readFile(src));}catch{res.statusCode=404;res.end();}});
 async function scenarios(){
  const {heightAt}=await import('../../game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import('../../game/src/world/native-sites.mjs'),{createClinic,createFarm}=await import('../../game/src/world/district-extensions.mjs'),{canOccupy,groundAt}=await import('../../game/src/player/navigation.mjs'),{planMarketStock,marketContainers}=await import('../../game/src/world/interior-detail.mjs'),{preservedFood}=await import('../../game/src/assets/equipment/food-equipment.mjs'),{installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
- const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64}),all=[];
+ const {newGame}=await import('../../game/src/gameplay/survival-state.mjs');let reset=installCanvasDouble();const lib=makeSiteLibrary({textureSize:64}),all=[];
  const yaw=(p,q)=>Math.atan2(-(q[0]-p[0]),-(q[2]-p[2]));
  const seed=(name,p,q,site=null)=>{const s=newGame(p);s.player.yaw=yaw(p,q);s.world.time=12*3600;all.push({name,state:s,site});};
  const near=(site,target,radii)=>{
@@ -16,8 +16,9 @@ async function scenarios(){
  let market,clinic,farm;try{
   seed('residential-street',[53,heightAt(53,100.5),100.5],[135,0,103.8],'A01');
   market=lib.instantiate('D01');const stock=planMarketStock(market.group,preservedFood.definitions),containers=marketContainers(stock,market.group),target=market.localToWorld(containers[0].localPosition);seed('supermarket',near(market,target,[1.0,1.25,1.5,1.7]),target,'D01');
-  clinic=await createClinic();const cp=clinic.localToWorld([0,.14,-2.7]),cq=clinic.localToWorld([-6.4,.14,-2.4]);seed('clinic',near(clinic,cp,[.01,.65,1.2]),cq,'C01');
-  farm=await createFarm();const fp=farm.localToWorld([0,0,-3]),fq=farm.localToWorld([0,0,1.8]);seed('farm',near(farm,fp,[.01,.6,1.1]),fq,'G01');
+  // Clinic's embedded texture loader needs the document-free Node path for geometry-only position selection.
+  reset();reset=()=>{};clinic=await createClinic();const cp=clinic.localToWorld([0,.14,-2.7]),cq=clinic.localToWorld([-6.4,.14,-2.4]);seed('clinic',near(clinic,cp,[.01,.65,1.2]),cq,'C01');
+  reset=installCanvasDouble();farm=await createFarm();const fp=farm.localToWorld([0,0,-3]),fq=farm.localToWorld([0,0,1.8]);seed('farm',near(farm,fp,[.01,.6,1.1]),fq,'G01');
   seed('woodland',[15,heightAt(15,142),142],[10,0,95]);
  }finally{farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
