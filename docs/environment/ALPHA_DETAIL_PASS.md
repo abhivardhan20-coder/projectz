@@ -1,0 +1,7 @@
+# Alpha detail and atmospheric pass
+
+- Original native Alpha bathroom, sofa and laundry representations and authored bedroom variants replace older fixtures progressively near the player. Replacement geometry must fit completely inside the existing collision volume; mismatched assets are retained in the catalog rather than forced into walls. Save IDs, collision, and loot are unchanged. Optional surface detail uses existing tabletop bounds.
+- Supermarket stock is selected from existing shelf product slots, not piled on top of merchandise. The native preserved-food source supplies distinct cans in shared instance batches. Persistent container IDs and item quantities are integrated with the existing inventory. A depleted container hides its corresponding native stock. No placeholder meshes are removed before native creation succeeds.
+- Woodland scenery uses three supplied low-detail native woodland templates with instancing, deterministic land reservations and solid trunk collision. A small atmospheric shader replaces the plain background. The older terrain and house placement coordinates remain canonical.
+- Cached static floor surfaces eliminate full navigation rebuilds on each player movement substep.
+- On-demand decoration may continue filling in after the first playable frame. The source and build retain the existing rights boundaries. Crocodile release approval and all-district visual and hardware performance certification are not asserted.

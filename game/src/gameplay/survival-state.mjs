@@ -1,5 +1,5 @@
 /* Versioned authoritative state for the first playable development integration. */
-export const items=Object.freeze({water:{name:'Water bottle',weight:.52,drink:28},beans:{name:'Canned beans',weight:.42,food:26},bandage:{name:'Bandage',weight:.06,heal:18},scrap:{name:'Metal scrap',weight:.35},wood:{name:'Wood',weight:.5},cloth:{name:'Cloth',weight:.08},tool:{name:'Workshop tool',weight:.8},egg:{name:'Egg',weight:.06,food:8}});
+export const items=Object.freeze({water:{name:'Water bottle',weight:.52,drink:28},beans:{name:'Canned beans',weight:.42,food:26},soup:{name:'Canned soup',weight:.42,food:22},tomatoes:{name:'Canned tomatoes',weight:.42,food:16},vegetables:{name:'Canned vegetables',weight:.4,food:18},fruit:{name:'Canned fruit',weight:.42,food:20},tuna:{name:'Canned tuna',weight:.14,food:19},meat:{name:'Canned meat',weight:.29,food:28},bandage:{name:'Bandage',weight:.06,heal:18},scrap:{name:'Metal scrap',weight:.35},wood:{name:'Wood',weight:.5},cloth:{name:'Cloth',weight:.08},tool:{name:'Workshop tool',weight:.8},egg:{name:'Egg',weight:.06,food:8}});
 export const recipes=Object.freeze({bandage:{inputs:{cloth:2},outputs:{bandage:1}},tool:{inputs:{scrap:3,wood:1},outputs:{tool:1}}});
 const clamp=n=>Math.min(100,Math.max(0,n));
 const safeId=s=>typeof s==='string'&&/^[A-Za-z0-9_.:-]{1,100}$/.test(s)&&!['__proto__','constructor','prototype'].includes(s);

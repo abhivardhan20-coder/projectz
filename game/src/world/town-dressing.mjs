@@ -59,7 +59,7 @@ export function yardPlan(site){
  if(s.family==='house'){
   const frontZ=front==='S'?d-1.2:b+1.2,backZ=front==='S'?b+2.5:d-2.5;
   add('street','URBAN_CurbsideMailbox',entry[0]+2.8,frontZ,.35,front==='S'?Math.PI:0,{block:.22});
-  add('wave:woodland-r03',['T4-01','T1-02','T2-03'][index%3],a+4,backZ+((front==='S')?1:-1),3.4,index*.7,{tree:true});
+  for(const [i,[x,z]] of [[a+4.5,front==='S'?b+4.5:d-4.5],[c-4.5,front==='S'?d-4.5:b+4.5]].entries())add('wave:woodland-r03',['T4-01','T1-02','T2-03'][(index+i)%3],x,z,3.4,index*.7+i,{tree:true});
   add('wave:shrubs-r02','SW-04-01',c-1.7,frontZ,1.05,index);
   add('wave:shrubs-r02','SW-05-01',a+1.7,frontZ,1.05,index+1);
   const side=a+1.8,fenceZ=(b+d)/2;

@@ -1,0 +1,137 @@
+/* Collision-preserving, on-demand use of the supplied Alpha interior models.
+ * Authoritative containers and movement descriptors belong to the existing world.
+ * The first playable frame never waits for this visual layer.
+ */
+import * as T from '../vendor/three.mjs';
+import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
+import {sites} from './layout.mjs';
+const nativeIds=Object.freeze({FUR19:'LR_Sofa_3Seat_LOD0',FUR12:'BA_ShowerEnclosure_LOD2',FUR11:'BA_Toilet_LOD2',FUR09:'BA_SinkVanity_LOD2',FUR05:'LU_Washer_FrontLoad_LOD0'});
+const bedroomIds=Object.freeze({FUR17:'BR-02-01',FUR06:'BR-07-01',FUR08:'BR-06-01'});
+const packs=['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-lab'];
+const foodKinds=Object.freeze({PRES_CannedBeans:'beans',PRES_CannedSoup:'soup',PRES_CannedTomatoes:'tomatoes',PRES_CannedVegetables:'vegetables',PRES_CannedFruit:'fruit',PRES_TunaCan:'tuna',PRES_CannedMeat:'meat'});
+const leaseRelease=h=>(h.release??h.dispose)?.call(h);
+const zero=new T.Matrix4().makeScale(0,0,0);
+export function fitVisual(root,collider,{minimumScale=.85}={}){
+ if(!root?.isObject3D||!collider?.size?.every(v=>Number.isFinite(v)&&v>0)||!collider?.center?.every(Number.isFinite))return null;
+ const [w,h,d]=collider.size,[x,y,z]=collider.center;
+ root.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(root,true),size=b.getSize(new T.Vector3()),center=b.getCenter(new T.Vector3());
+ if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0))return null;
+ let best=null;for(const yaw of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+  const swapped=Math.abs(Math.sin(yaw))>.5,factor=Math.min(1,(w-.002)/(swapped?size.z:size.x),(d-.002)/(swapped?size.x:size.z),(h-.002)/size.y);
+  if(factor>=minimumScale&&(!best||factor>best.factor+1e-6))best={yaw,factor};
+ }
+ if(!best)return null;
+ const anchor=new T.Group();anchor.name='Native visual replacement';anchor.add(root);
+ anchor.rotation.y=best.yaw;anchor.scale.setScalar(best.factor);center.y=b.min.y;center.multiplyScalar(best.factor).applyAxisAngle(new T.Vector3(0,1,0),best.yaw);anchor.position.set(x-center.x,y-h/2-center.y,z-center.z);
+ anchor.updateMatrixWorld(true);const result=new T.Box3().setFromObject(anchor,true);
+ if(result.min.x<x-w/2-.002||result.max.x>x+w/2+.002||result.min.y<y-h/2-.002||result.max.y>y+h/2+.002||result.min.z<z-d/2-.002||result.max.z>z+d/2+.002){root.removeFromParent();return null;}
+ return {root:anchor,bounds:result,scale:best.factor};
+}
+// Reserve actual, already-authored merchandise slots. There is no second object on top of an existing can.
+export function planMarketStock(group,definitions,limit=48){
+ const eligible=definitions.filter(d=>Object.hasOwn(foodKinds,d.id)),byFixture=new Map();
+ for(const batch of group.productMeshes??[])for(const [index,p] of batch.ps.entries()){
+  if(p.zone!=='Aisles'||p.kind!==0||!p.fixture||!eligible.length)continue;
+  const fit=eligible.filter(d=>{const [w,h,z]=d.dimensions;return w<=p.w+.012&&h<=p.h+.008&&z<=p.d+.012;});if(!fit.length)continue;
+  const key=p.fixture,rows=byFixture.get(key)??[];if(rows.length>=6)continue;
+  if(rows.some(q=>Math.hypot(q.p.x-p.x,q.p.z-p.z,q.p.y-p.y)<.10))continue;
+  const choice=fit[(rows.length+byFixture.size)%fit.length],ratio=Math.min(1,p.w/choice.dimensions[0],p.d/choice.dimensions[2],p.h/choice.dimensions[1]);if(ratio<.85)continue;
+  rows.push({batch,index,p,asset:choice.id,item:foodKinds[choice.id],ratio,id:'D01:stock:'+key});byFixture.set(key,rows);
+ }
+ const out=[];for(const rows of byFixture.values()){if(out.length>=limit)break;out.push(...rows.slice(0,limit-out.length));}return out;
+}
+export function marketContainers(plan,group){
+ const map=new Map();for(const row of plan){let f=map.get(row.id);if(!f){const fixture=group.model.fixtures.find(f=>f.id===row.p.fixture);f={id:row.id,asset:'native-market-stock',localPosition:[fixture?.x??row.p.x,.15,fixture?.z??row.p.z],loot:{}};map.set(row.id,f);}f.loot[row.item]=(f.loot[row.item]??0)+1;}
+ return [...map.values()];
+}
+export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}={}){
+ const live=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null;
+ const food=()=>foodPromise??=import('../assets/equipment/food-equipment.mjs').then(m=>({module:m,kit:m.createPreservedFoodKit(T,{glassQuality:'standard'})}));
+ function register(site){
+  if(!enabled)return;
+  const tasks=[],index=sites.findIndex(s=>s.id===site.id),house=site.group.userData.houseModel;
+  if(house)for(const f of site.furnishings??[]){
+   if(nativeIds[f.asset]&&nativeLibrary?.entries.has(nativeIds[f.asset]))tasks.push({type:'replace',f,id:nativeIds[f.asset]});
+   else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:packs[Math.max(0,index)%packs.length]});
+   // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
+   if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
+   if(f.id.endsWith(':coffee-table'))tasks.push({type:'food',f,id:'PRES_CannedBeans'});
+   if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
+  }
+  if(site.id==='D01')tasks.push({type:'market'});
+  if(tasks.length)live.set(site.id,{site,tasks,index:0,leases:[],models:new Set(),stock:[],cancelled:false,skipped:0});
+ }
+ function remove(id){
+  const o=live.get(id);if(!o)return;o.cancelled=true;live.delete(id);
+  for(const release of o.leases.reverse())release();o.leases=[];o.stock=[];
+ }
+ async function mount(o,task){
+  const {site}=o;if(task.type==='market'){
+   const {module,kit}=await food();if(closed||o.cancelled)return;
+   const plan=planMarketStock(site.group,module.preservedFood.definitions,48);
+   // Create the native item meshes before removing any placeholder merchandise.
+   const byAsset=new Map();for(const row of plan){const rows=byAsset.get(row.asset)??[];rows.push(row);byAsset.set(row.asset,rows);}
+   const mounted=[],accepted=[];
+   try{
+    for(const [id,rows] of byAsset){
+     if(closed||o.cancelled)break;
+     await new Promise(resolve=>setTimeout(resolve,0));if(closed||o.cancelled)break;
+     const template=kit.create(id,{instanceId:'D01:template:'+id,lod:2,seed:217});
+     const source=template.root;source.updateMatrixWorld(true);const meshes=[];source.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&!m.isSkinnedMesh&&!Array.isArray(m.material))meshes.push(m);});
+     if(!meshes.length){leaseRelease(template);continue;}
+     const group=new T.Group();group.name='Native shelf stock '+id;const inverse=source.matrixWorld.clone().invert(),batches=meshes.map(m=>{
+      const batch=new T.InstancedMesh(m.geometry,m.material,rows.length),relative=new T.Matrix4().multiplyMatrices(inverse,m.matrixWorld);batch.castShadow=false;batch.receiveShadow=true;group.add(batch);return {batch,relative};
+     });
+     const transforms=rows.map(r=>new T.Matrix4().compose(new T.Vector3(r.p.x,r.p.y-r.p.h/2,r.p.z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),r.p.ry??0),new T.Vector3().setScalar(r.ratio)));
+     // Capture original matrices so an interrupted or unloaded detail layer can be safely removed.
+     const previous=rows.map(r=>{const m=new T.Matrix4();r.batch.mesh.getMatrixAt(r.index,m);return m;});
+     const record={rows,batches,transforms,group,previous,last:null};mounted.push({record,release(){for(const {batch} of batches)batch.dispose();group.removeFromParent();leaseRelease(template);}});
+     for(const {batch,relative} of batches){for(let i=0;i<rows.length;i++)batch.setMatrixAt(i,new T.Matrix4().multiplyMatrices(transforms[i],relative));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();}
+     accepted.push(...rows);
+    }
+    if(closed||o.cancelled){for(const h of mounted)h.release();return;}
+    for(const {record} of mounted){for(const r of record.rows){r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}site.group.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);}
+    const containers=marketContainers(accepted,site.group);site.furnishings=[...(site.furnishings??[]),...containers];
+    // The host registers these IDs with the existing persistent inventory API.
+    o.leases.push(()=>{for(const h of mounted){for(const [i,r] of h.record.rows.entries()){r.batch.mesh.setMatrixAt(r.index,h.record.previous[i]);r.batch.mesh.instanceMatrix.needsUpdate=true;}h.release();}site.furnishings=site.furnishings.filter(f=>!containers.includes(f));});
+   }catch(error){for(const h of mounted)h.release();throw error;}
+   return;
+  }
+  let lease;try{
+   if(task.pack)lease=await wave.create(task.pack,task.id,{lod:2});
+   else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:site.id+':'+task.f.id+':can',lod:2,seed:119});
+   else lease=await nativeLibrary.acquire(task.id);
+   if(closed||o.cancelled){leaseRelease(lease);return;}
+   const f=task.f,original=site.group.getObjectByName(f.id),root=lease.root??lease.group;
+   if(!original||!root||!f.collider){leaseRelease(lease);o.skipped++;return;}
+   let visual;
+   if(task.type==='replace'){
+    const fit=fitVisual(root,f.collider);if(!fit){leaseRelease(lease);o.skipped++;return;}
+    visual=fit.root;original.visible=false;f.visualAsset=task.id;f.visualPack=task.pack??'converted-alpha';
+   }else{
+    root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3()),[x,y,z]=f.collider.center,[w,h,d]=f.collider.size,[dx,dz]=task.offset??[.05,.02];
+    if(Math.abs(dx)+size.x/2>w/2-.025||Math.abs(dz)+size.z/2>d/2-.025||size.y>.65||![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0)){leaseRelease(lease);o.skipped++;return;}
+    center.y=box.min.y;visual=new T.Group();visual.add(root);visual.position.set(x+dx-center.x,y+h/2+.002-center.y,z+dz-center.z);
+   }
+   visual.name='Alpha detail:'+task.id+':'+f.id;site.group.add(visual);o.models.add(task.id);
+   o.leases.push(()=>{visual.removeFromParent();if(task.type==='replace'){original.visible=true;delete f.visualAsset;delete f.visualPack;}leaseRelease(lease);});
+  }catch(error){if(lease)leaseRelease(lease);throw error;}
+ }
+ function syncStock(containers){
+  if(!containers)return;
+  for(const o of live.values())for(const record of o.stock){
+   // Preserve stock identities and reflect the exact persistent quantity. Remaining
+   // stock is allocated deterministically within each fixture, never respawned.
+   const used=new Map(),mask=record.rows.map(r=>{const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const contents=containers[r.id];return contents===undefined||n<(contents[r.item]??0);});
+   const signature=mask.map(v=>v?'1':'0').join('');if(signature===record.last)continue;record.last=signature;
+   for(const {batch,relative} of record.batches){for(let i=0;i<mask.length;i++)batch.setMatrixAt(i,mask[i]?new T.Matrix4().multiplyMatrices(record.transforms[i],relative):zero);batch.instanceMatrix.needsUpdate=true;}
+  }
+ }
+ function tick(active,environment={}){
+  if(closed||!enabled)return;syncStock(environment.containers);if(current||!environment.actorPosition)return;
+  const p=environment.actorPosition,list=active.map(s=>live.get(s.id)).filter(o=>o&&!o.cancelled&&o.index<o.tasks.length).map(o=>({o,d:Math.hypot(Math.max(o.site.bounds.min.x-p[0],0,p[0]-o.site.bounds.max.x),Math.max(o.site.bounds.min.z-p[2],0,p[2]-o.site.bounds.max.z))})).filter(v=>v.d<=8).sort((a,b)=>a.d-b.d);
+  if(!list.length)return;const o=list[0].o,task=o.tasks[o.index++];
+  current=new Promise(resolve=>setTimeout(resolve,0)).then(()=>{if(!closed&&!o.cancelled)return mount(o,task);}).catch(error=>{o.skipped++;onError('interior detail',o.site.id+':'+(task.id??task.type),error);}).finally(()=>{current=null;});
+ }
+ return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}}};
+}
