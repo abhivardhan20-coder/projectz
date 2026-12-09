@@ -22,6 +22,7 @@ function intersectsBox(from,to,shape){
  return hi>1e-5&&lo<1-1e-5;
 }
 export function clearSight(world,from,to){
+ if(!Array.isArray(from)||!Array.isArray(to)||from.length!==3||to.length!==3||!from.every(Number.isFinite)||!to.every(Number.isFinite))return false;
  if(Math.abs(from[1]-to[1])>1.1)return false;
  const a=[from[0],from[1]+.85,from[2]],b=[to[0],to[1]+.85,to[2]],d=distance(from,to);
  for(const site of world.stream.activeBuildings()){
@@ -69,7 +70,7 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
 export function melee(state,world,actors){
  const p=state.player;if(p.health<=0||p.stamina<9||(p.meleeCooldown??0)>0)return {hit:false,reason:'Not ready'};
  const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=(p.inventory.tool??0)>0,reach=tool?1.95:1.55;
- let best=null;for(const a of actors){if(a.health<=0)continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p,a.position))continue;if(!best||d<best.d)best={a,d};}
+ let best=null;for(const a of actors){if(a.health<=0)continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
  p.stamina=clamp(p.stamina-9,0,100);p.meleeCooldown=tool?.85:.7;
  if(!best)return {hit:false,reason:'Miss'};
  best.a.health=Math.max(0,best.a.health-(tool?46:26));mode(best.a,best.a.health?'stagger':'dead');best.a.cooldown=1.3;
