@@ -1,0 +1,45 @@
+name: One-time merged branch cleanup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prune-merged-branches-once.yml']
+permissions:
+  contents: write
+jobs:
+  prune:
+    if: github.repository == 'abhivardhan20-coder/projectz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Delete only the three reviewed merged branch tips
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin --prune
+          args=()
+          refs=()
+          while read -r branch expected; do
+            ref="refs/heads/$branch"
+            actual="$(git ls-remote --heads origin "$ref" | cut -f1)"
+            if [ -z "$actual" ]; then
+              echo "Already absent: $branch"
+              continue
+            fi
+            [ "$actual" = "$expected" ] || { echo "Branch advanced: $branch; stop"; exit 1; }
+            git merge-base --is-ancestor "$actual" origin/main || { echo "Unmerged branch: $branch; stop"; exit 1; }
+            args+=("--force-with-lease=$ref:$expected")
+            refs+=(":$ref")
+          done <<'BRANCHES'
+          chore/asset-library-reorganization 4aa3fe6ad33515ffb42595620727351670171347
+          hillview-alpha-integration 8e7b2ef05352191ca1354c9db8c4deafbe22f72a
+          preview/hillview-alpha-0866a6e 0866a6e004ef92780081c74b44aff2548a52e76f
+          BRANCHES
+          if [ "${#refs[@]}" -gt 0 ]; then
+            # Lease guards deletion against concurrent changes; no branch history is rewritten.
+            git push --atomic "${args[@]}" origin "${refs[@]}"
+          fi
+          git ls-remote --heads origin
