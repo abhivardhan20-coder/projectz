@@ -1,0 +1,25 @@
+/* Shared day/night lighting and bounded, opt-in directional shadow map. */
+import * as T from '../vendor/three.mjs';
+export function daylightAt(hour,rain=0){
+ const angle=(hour-6)*Math.PI/12,s=Math.sin(angle),day=Math.max(0,s),wet=Math.max(0,Math.min(1,rain));
+ const sunDirection=new T.Vector3(-Math.cos(angle),Math.max(.12,s),-.42).normalize();
+ return {day,sunDirection,direct:(.07+day*2.05)*(1-wet*.55),ambient:.28+day*1.04+wet*.15,warm:Math.min(1,Math.max(0,1-day*2.1))};
+}
+export function createWorldLighting(scene,renderer,sun,hemi){
+ const target=sun.target;scene.add(target);sun.shadow.mapSize.set(1024,1024);const c=sun.shadow.camera;c.left=-30;c.right=30;c.top=30;c.bottom=-30;c.near=.5;c.far=145;c.updateProjectionMatrix();sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;sun.shadow.radius=2;
+ const warm=new T.Color(0xffcb96),neutral=new T.Color(0xfff4db),night=new T.Color(0x809fc8),daySky=new T.Color(0xe1edff),nightSky=new T.Color(0x879dc9);
+ let enabled=false,lastUpdate=-Infinity,lastKey='';
+ function update(camera,hour,weather={},quality='auto',now=0){
+  const v=daylightAt(hour,weather.rain??0);sun.intensity=v.direct;sun.color.copy(neutral).lerp(warm,v.warm*.65).lerp(night,1-Math.min(1,v.day*6));hemi.intensity=v.ambient;hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
+  const high=quality==='high'&&v.day>.04;
+  if(high!==enabled){enabled=high;sun.castShadow=enabled;renderer.shadowMap.enabled=enabled;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.needsUpdate=enabled;lastUpdate=-Infinity;}
+  // The light direction follows the same solar angle as the sky. The shadow box
+  // follows the player in 4 m increments instead of rendering the whole map.
+  const x=Math.round(camera.position.x/4)*4,z=Math.round(camera.position.z/4)*4,y=Math.round(camera.position.y/4)*4;
+  target.position.set(x,y,z);sun.position.copy(target.position).addScaledVector(v.sunDirection,68);
+  const key=x+':'+y+':'+z+':'+Math.floor(hour*12);
+  if(enabled&&(now-lastUpdate>=750||key!==lastKey)){renderer.shadowMap.needsUpdate=true;sun.shadow.needsUpdate=true;lastUpdate=now;lastKey=key;}
+  return v;
+ }
+ return {update,stats:()=>({directionalShadows:enabled,shadowMapSize:enabled?1024:0}),dispose(){target.removeFromParent();sun.shadow.dispose();sun.castShadow=false;renderer.shadowMap.enabled=false;}};
+}

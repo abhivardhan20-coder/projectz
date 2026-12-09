@@ -5,6 +5,7 @@
 import * as T from '../vendor/three.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {sites} from './layout.mjs';
+import {decorateWorkshop} from './workshop-detail.mjs';
 const nativeIds=Object.freeze({FUR19:'LR_Sofa_3Seat_LOD0',FUR12:'BA_ShowerEnclosure_LOD2',FUR11:'BA_Toilet_LOD2',FUR09:'BA_SinkVanity_LOD2',FUR05:'LU_Washer_FrontLoad_LOD0'});
 const bedroomIds=Object.freeze({FUR17:'BR-02-01',FUR06:'BR-07-01',FUR08:'BR-06-01'});
 const packs=['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-lab'];
@@ -51,7 +52,8 @@ export function marketContainers(plan,group){
  return [...map.values()];
 }
 export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}={}){
- const live=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null;
+ const live=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null,bagPromise=null;
+ const bags=()=>bagPromise??=import('../assets/equipment/wearable.mjs').then(m=>m.createWearableStorageKit(T,{preview:false,maxTemplates:6}));
  const food=()=>foodPromise??=import('../assets/equipment/food-equipment.mjs').then(m=>({module:m,kit:m.createPreservedFoodKit(T,{glassQuality:'standard'})}));
  function register(site){
   if(!enabled)return;
@@ -61,10 +63,12 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:packs[Math.max(0,index)%packs.length]});
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
-   if(f.id.endsWith(':coffee-table'))tasks.push({type:'food',f,id:'PRES_CannedBeans'});
+   if(f.id.endsWith(':coffee-table'))tasks.push({type:'food',f,id:'PRES_CannedBeans',offset:[-.12,-.10]});
+   if(site.id==='A01'&&f.id.endsWith(':coffee-table'))tasks.push({type:'bag',f,id:'BAG_SmallCivilianBackpack',offset:[.12,.08]});
    if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
   }
   if(site.id==='D01')tasks.push({type:'market'});
+  if(site.id==='E01')tasks.push({type:'workshop'});
   if(tasks.length)live.set(site.id,{site,tasks,index:0,leases:[],models:new Set(),stock:[],cancelled:false,skipped:0});
  }
  function remove(id){
@@ -72,7 +76,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   for(const release of o.leases.reverse())release();o.leases=[];o.stock=[];
  }
  async function mount(o,task){
-  const {site}=o;if(task.type==='market'){
+  const {site}=o;if(task.type==='workshop'){const h=await decorateWorkshop(site);if(closed||o.cancelled){h.dispose();return;}o.leases.push(()=>h.dispose());if(h.count)o.models.add('workshop-tools');return;}if(task.type==='market'){
    const {module,kit}=await food();if(closed||o.cancelled)return;
    const plan=planMarketStock(site.group,module.preservedFood.definitions,48);
    // Create the native item meshes before removing any placeholder merchandise.
@@ -105,6 +109,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   }
   let lease;try{
    if(task.pack)lease=await wave.create(task.pack,task.id,{lod:2});
+   else if(task.type==='bag')lease=(await bags()).create(task.id,{instanceId:site.id+':'+task.f.id+':bag',lod:2,fullness:.7,wear:.28});
    else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:site.id+':'+task.f.id+':can',lod:2,seed:119});
    else lease=await nativeLibrary.acquire(task.id);
    if(closed||o.cancelled){leaseRelease(lease);return;}
@@ -140,5 +145,5 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   if(!list.length)return;const o=list[0].o,task=o.tasks[o.index++];
   current=new Promise(resolve=>setTimeout(resolve,0)).then(()=>{if(!closed&&!o.cancelled)return mount(o,task);}).catch(error=>{o.skipped++;onError('interior detail',o.site.id+':'+(task.id??task.type),error);}).finally(()=>{current=null;});
  }
- return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}}};
+ return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}}};
 }

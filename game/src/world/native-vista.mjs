@@ -45,5 +45,5 @@ export function createVista({parent,onError=()=>{}}={}){
  }
  function tick(){if(!closed&&!job)job=build().catch(error=>onError('vista','woodland',error));}
  function obstructs(p,{radius,height,from=null}){for(const b of plan){if(p[1]+height<=b.y||p[1]+.025>=b.y+b.height)continue;const d=Math.hypot(p[0]-b.x,p[2]-b.z);if(d>=radius+b.radius)continue;if(from&&d>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;return true;}return false;}
- return {tick,obstructs,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];group.removeFromParent();group.clear();}};
+ return {tick,obstructs,placements:()=>plan,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];group.removeFromParent();group.clear();}};
 }
