@@ -1,0 +1,30 @@
+name: Graphics startup regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'game/src/**'
+      - 'index.html'
+      - 'tests/renderer-startup.test.mjs'
+      - 'tools/qa/graphics-startup.cjs'
+      - '.github/workflows/graphics-startup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run validate:assets
+      - run: npm test
+      - run: npm run build:public
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/qa/graphics-startup.cjs
