@@ -13,14 +13,17 @@ async function scenarios(){
   for(const r of radii)for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=target[0]+r*Math.sin(angle),z=target[2]+r*Math.cos(angle),y=groundAt(world,x,z,heightAt(x,z)+.23),p=[x,y,z];if(canOccupy(world,p))return p;}
   throw Error('No safe test position for '+site.id);
  };
- let market,clinic,farm;try{
+ let market,clinic,farm,workshop;try{
   seed('residential-street',[53,heightAt(53,100.5),100.5],[135,0,103.8],'A01');
   market=lib.instantiate('D01');const stock=planMarketStock(market.group,preservedFood.definitions),containers=marketContainers(stock,market.group),target=market.localToWorld(containers[0].localPosition);seed('supermarket',near(market,target,[1.0,1.25,1.5,1.7]),target,'D01');
   // Clinic's embedded texture loader needs the document-free Node path for geometry-only position selection.
   reset();reset=()=>{};clinic=await createClinic();const cp=clinic.localToWorld([0,.14,-2.7]),cq=clinic.localToWorld([-6.4,.14,-2.4]);seed('clinic',near(clinic,cp,[.01,.65,1.2]),cq,'C01');
   reset=installCanvasDouble();farm=await createFarm();const fp=farm.localToWorld([0,0,-3]),fq=farm.localToWorld([0,0,1.8]);seed('farm',near(farm,fp,[.01,.6,1.1]),fq,'G01');
   seed('woodland',[15,heightAt(15,142),142],[10,0,95]);
- }finally{farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
+  workshop=lib.instantiate('E01');const bench=workshop.group.userData.utility.craftingAnchors.find(a=>a.id==='REPAIR_BENCH'),storage=workshop.furnishings.find(a=>a.id==='E01:BENCH_STORAGE'),targetBench=workshop.localToWorld(bench.localPosition),approach=workshop.localToWorld(storage.localPosition);
+  seed('workshop-night',near(workshop,approach,[.01,.3,.6,.9]),targetBench,'E01');
+  const night=all.at(-1).state;night.world.time=1*3600;night.player.inventory.flashlight=1;night.player.inventory.battery=1;night.player.flashlight={on:false,charge:54};
+ }finally{workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
@@ -37,9 +40,23 @@ async function scenarios(){
     if(scene.name==='supermarket')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout:90000});
     if(scene.name==='farm')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='G01'&&s.wildlife===4),null,{timeout:60000});
     if(scene.name==='residential-street')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().town?.placed>=5,null,{timeout:90000});
+    await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().shading?.patches>0,null,{timeout:60000});
+    if(scene.name==='workshop-night'){
+     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.models.includes('workshop-tools'),null,{timeout:60000});
+     await page.keyboard.press('KeyF');await page.waitForFunction(()=>{const f=window.hillviewEnvironmentDiagnostics().flashlight;return f?.on&&f.nativeModel;},null,{timeout:30000});
+     await page.screenshot({path:'qa-artifacts/workshop-torch.png'});
+     await page.keyboard.press('KeyF');await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().flashlight.on);
+     await page.keyboard.press('KeyI');await page.getByRole('button',{name:'Replace battery'}).click();await page.getByRole('button',{name:'Replace battery'}).waitFor();await page.locator('#close').click();await page.keyboard.press('KeyF');
+     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().flashlight.on&&document.querySelector('#stats').textContent.includes('Torch 100%'),null,{timeout:30000});
+    }
     await page.waitForTimeout(2500);
     const benchmark=await page.evaluate(()=>new Promise(resolve=>{let start=null,last=null,frames=0,samples=[];function next(t){if(start===null)start=t;if(last!==null){samples.push(t-last);frames++;}last=t;if((t-start>=1500&&frames>=5)||t-start>=12000){const sorted=samples.slice().sort((a,b)=>a-b);resolve({fps:frames*1000/(t-start),p95Ms:sorted[Math.floor((sorted.length-1)*.95)]??null,frames});}else requestAnimationFrame(next);}requestAnimationFrame(next);}));
     const diagnostics=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());await page.screenshot({path:'qa-artifacts/'+scene.name+'.png'});const entry={scene:scene.name,startMs,benchmark,diagnostics,errors,bad};report.push(entry);console.log('SCENE',JSON.stringify(entry));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+    if(scene.name==='residential-street'){
+     await page.locator('#pause').click();await page.getByRole('button',{name:'Change',exact:true}).click();await page.getByRole('button',{name:'Change',exact:true}).click();await page.locator('#close').click();
+     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().lighting?.directionalShadows===true,null,{timeout:60000});
+     await page.screenshot({path:'qa-artifacts/residential-high-shadows.png'});assert.deepEqual(errors,[]);console.log('HIGH_SHADOWS',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().lighting)));
+    }
    }catch(error){console.error('SCENE FAIL',scene.name,error.message,JSON.stringify({errors,bad,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics?.()??null).catch(()=>null),status:await page.locator('#status').textContent().catch(()=>null)}));await page.screenshot({path:'qa-artifacts/'+scene.name+'-failed.png'}).catch(()=>{});throw error;}finally{await page.close();}
   }
  }finally{await fs.writeFile('qa-artifacts/district-tour.json',JSON.stringify(report,null,2));await browser?.close();await new Promise(resolve=>server.close(resolve));}
