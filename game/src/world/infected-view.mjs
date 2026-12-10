@@ -4,6 +4,7 @@ import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
 import {infectedSites,ensureInfected,stepInfected,melee} from '../gameplay/infected-state.mjs';
+import {mixAngle} from '../host/smooth-presentation.mjs';
 const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05'],['DJ-03','JN-03','BT-01'],['RJ-02','TR-05','BT-04'],['TF-03','SH-02','SN-02']];
 export function makeInfectedModel(variant,pool){
  const outfit=buildOutfit(outfits[variant%outfits.length],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
@@ -26,11 +27,11 @@ export function makeInfectedModel(variant,pool){
  return {root,rig,pose,triangles,dispose(){if(disposed)return;disposed=true;root.removeFromParent();for(const h of leases)h.dispose();rig.skeleton.dispose();root.clear();}};
 }
 export function createInfectedSystem({parent,onError=()=>{}}={}){
- const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set();let closed=false,acc=0,stateRef=null,notice='',noticeTime=0;
+ const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set();let closed=false,acc=0,lastStep=.1,stateRef=null,notice='',noticeTime=0;
  function remove(id){const o=live.get(id);if(o){o.model.dispose();live.delete(id);}}
  function tick(state,world,dt,noise){
   if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
-  if(acc<.1)return;const elapsed=Math.min(.2,acc);acc=0;
+  if(acc<.1-1e-9)return;const elapsed=Math.min(.2,acc);lastStep=elapsed;acc=0;
   const p=state.player.position;
   const candidates=infectedSites.map(s=>{const a=ensureInfected(state,s);return {s,a,d:Math.hypot(p[0]-a.position[0],p[2]-a.position[2])};}).filter(v=>v.d<31).sort((a,b)=>a.d-b.d||a.s.id.localeCompare(b.s.id));
   const wanted=new Set(candidates.slice(0,4).map(v=>v.s.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
@@ -38,10 +39,10 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
    if(!created&&!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
     try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s});model.pose(a);created=true;}catch(e){failed.add(s.id);onError('infected',s.id,e);}
    }
-   const o=live.get(s.id);if(o)stepInfected(state,world,s,elapsed,{noise});
+   const o=live.get(s.id);if(o){o.previous={position:a.position.slice(),yaw:a.yaw,phase:a.phase,elapsed:a.elapsed,mode:a.mode};stepInfected(state,world,s,elapsed,{noise});}
   }
  }
- function render(){if(!stateRef)return;for(const [id,o] of live){const a=stateRef.world.actors[id],stamp=a.mode+':'+Math.floor(a.phase*20)+':'+a.health;if(o.stamp===stamp)continue;o.stamp=stamp;o.model.pose(a);}}
+ function render(residual=0){if(!stateRef)return;const t=Math.max(0,Math.min(1,(acc+residual)/lastStep));for(const [id,o] of live){const a=stateRef.world.actors[id],p=o.previous??a,phaseDelta=(a.phase-p.phase+10000)%10000;const same=p.mode===a.mode;o.model.pose({...a,position:a.position.map((v,i)=>p.position[i]+(v-p.position[i])*t),yaw:mixAngle(p.yaw,a.yaw,t),phase:(p.phase+phaseDelta*t)%10000,elapsed:same?p.elapsed+(a.elapsed-p.elapsed)*t:a.elapsed});}}
  function attack(state,world){const result=melee(state,world,[...live.keys()].map(id=>state.world.actors[id]));notice=result.reason;noticeTime=1.35;return result;}
  function markers(){return [...live.keys()].map(id=>{const a=stateRef.world.actors[id];return {id,x:a.position[0],z:a.position[2],yaw:a.yaw,health:a.health,mode:a.mode};});}
  return {tick,render,attack,markers,warning:()=>noticeTime>0?notice:[...live.keys()].some(id=>['chase','strike'].includes(stateRef.world.actors[id].mode))?'Infected nearby':'',stats:()=>({active:live.size,triangles:[...live.values()].reduce((n,o)=>n+o.model.triangles,0),actors:markers()}),close(){if(closed)return;closed=true;for(const id of [...live.keys()])remove(id);pool.dispose();group.removeFromParent();group.clear();}};

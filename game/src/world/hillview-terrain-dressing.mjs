@@ -45,7 +45,7 @@ export function grassPatchPlan(cell,maxPoints=64){
 export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
- const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>setTimeout(resolve,0)):null;
+ const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0))):null;
  const byCell=new Map();let current=null,closed=false;
  function register(tile){byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,loaded:false,cancelled:false});}
  function remove(id){

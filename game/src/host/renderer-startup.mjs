@@ -1,6 +1,8 @@
 /* One WebGL2 context at a time. New canvases isolate failed context attempts. */
 export const contextProfiles=Object.freeze([
+ Object.freeze({powerPreference:'high-performance',antialias:true}),
  Object.freeze({powerPreference:'high-performance',antialias:false}),
+ Object.freeze({powerPreference:'low-power',antialias:true}),
  Object.freeze({powerPreference:'low-power',antialias:false}),
  Object.freeze({powerPreference:'default',antialias:false})
 ]);

@@ -36,7 +36,7 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
  const far=richTown?createTiledFarGround(mats):null;if(far)root.add(far.group);
  const modularRoads=richTown&&roadRenderer?createModularRoadSystem({parent:root,renderer:roadRenderer}):null;
- const town=richTown?createTownDressing({onError,modularRoads:!!modularRoads}):null;
+ const town=richTown?createTownDressing({onError,modularRoads:!!modularRoads,roadSurface:modularRoads?.heightAt}):null;
  const interiors=richInteriors?createInteriorDetail(nativeAssetLibrary,{onError}):null;
  const vista=woodlandVista?createVista({parent:root,onError}):null;
  const shading=groundShading?createGroundShading(root):null;

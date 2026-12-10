@@ -65,8 +65,8 @@ class GameplayRoadMaterials extends MaterialLibrary{
   make('iron',[68,60,51],.68,1.1,0,'metal',128,{metalness:.55});make('rust',[105,68,37],.88,.7,0,'metal',128,{metalness:.22});
   make('tactile',[181,141,46],.86,.7,0,'concrete');this.add('tactileDome',0xb48b33,.84);
   this.add('drainDark',0x1c1a17,1);const gt=this.canvas(128),gx=gt.getContext('2d');gx.fillStyle='#24211d';gx.fillRect(0,0,128,128);gx.fillStyle='#6b5541';for(let i=0;i<10;i++)gx.fillRect(0,i*13+2,128,4);gx.strokeStyle='#77604b';gx.lineWidth=9;gx.strokeRect(0,0,128,128);this.add('grateTexture',0xffffff,.78,{map:this.texture(gt,true,.65),metalness:.25});
-  this.add('vegetation',0xffffff,.95);for(const k of ['yellow','white'])this.add(k+'2',0xffffff,.75,{map:this.paint(k,2),alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-  this.setQuality('high');
+  this.add('vegetation',0xffffff,.95);for(const k of ['yellow','white'])this.add(k+'2',0xffffff,.75,{map:this.paint(k,2),alphaTest:.42,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3});
+  this.setQuality('ultra');
  }
 }
 function geometry(b){
@@ -85,7 +85,7 @@ export function createModularRoadSystem({parent,renderer,materials=null,sectorSi
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';parent?.add(root);
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
- const sectors=new Map(),heightIndex=new Map(),features={};let disposed=false,wet=false,triangles=0,plantCount=0,draws=0;
+ const sectors=new Map(),heightIndex=new Map(),features={},details=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0;
  try{
   for(const q of plan){
    const key=Math.floor(q.x/sectorSize)+':'+Math.floor(q.z/sectorSize);let sector=sectors.get(key);if(!sector){sector={buffers:new Map(),veg:[],group:new T.Group()};sector.group.name='Road sector '+key;sectors.set(key,sector);}
@@ -101,13 +101,13 @@ export function createModularRoadSystem({parent,renderer,materials=null,sectorSi
   }
   for(const s of sectors.values()){for(const [k,b] of s.buffers){
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
-   const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;s.group.add(mesh);triangles+=b.i.length/3;draws++;
-  }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);s.group.add(v);triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);}
+   const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
+  }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);}
  }catch(error){dispose();throw error;}
  function heightAt(x,z){
   let best=null;for(const {p,a,b,c,den} of heightIndex.get(binKey(x,z))??[]){const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den,w=1-u-v;if(u>=-1e-5&&v>=-1e-5&&w>=-1e-5){const y=u*p[a+1]+v*p[b+1]+w*p[c+1];if(best===null||y>best)best=y;}}return best;
  }
- function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;library?.setWet(wet);}}
- function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();library?.dispose();}
- return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,wet}),dispose};
+ function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
+ function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();details.length=0;library?.dispose();}
+ return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,wet}),dispose};
 }

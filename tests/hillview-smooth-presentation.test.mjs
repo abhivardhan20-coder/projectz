@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as T from '../game/src/vendor/three.mjs';
+import {createCameraPresentation,createSamplingPolicy,mixAngle} from '../game/src/host/smooth-presentation.mjs';
+test('render camera interpolates at arbitrary refresh rates with no input-state mutation',()=>{
+ const c=createCameraPresentation(),p=[0,2,0];c.reset(p);
+ c.beforeStep(p);const next=[.1,2,0],a=c.sample(next,1.62,0,1/144),b=c.sample(next,1.62,.5,1/144),d=c.sample(next,1.62,1,1/144);
+ assert.ok(Math.abs(a[0])<1e-8&&Math.abs(b[0]-.05)<1e-8&&Math.abs(d[0]-.1)<1e-8);assert.deepEqual(next,[.1,2,0]);
+ c.beforeStep(next);const rise=c.sample([.2,2.15,0],1.62,1,1/60);assert.ok(rise[1]>3.62&&rise[1]<3.77);c.reset([40,8,40]);assert.deepEqual(c.sample([40,8,40],1.62,1,0),[40,9.62,40]);assert.ok(Math.abs(Math.abs(mixAngle(Math.PI-.1,-Math.PI+.1,.5))-Math.PI)<1e-8);
+});
+test('multisample alpha coverage and anisotropy apply once without changing interaction textures',()=>{
+ const tex=new T.Texture();tex.generateMipmaps=true;tex.minFilter=T.NearestMipmapLinearFilter;tex.magFilter=T.NearestFilter;
+ const interaction=new T.DataTexture(new Uint8Array(4),1,1);const mat=new T.MeshStandardMaterial({map:tex,alphaTest:.38,bumpMap:interaction}),g=new T.Group(),mesh=new T.Mesh(new T.BoxGeometry(),mat);g.add(mesh);
+ const policy=createSamplingPolicy({getContext:()=>({SAMPLES:0x80a9,getContextAttributes:()=>({antialias:true}),getParameter:()=>4}),capabilities:{getMaxAnisotropy:()=>16}});
+ try{policy.tune(g);assert.equal(mat.alphaToCoverage,true);assert.equal(tex.anisotropy,8);assert.equal(tex.minFilter,T.LinearMipmapLinearFilter);assert.equal(interaction.minFilter,T.NearestFilter);const version=mat.version,tv=tex.version;policy.tune(g);assert.equal(mat.version,version);assert.equal(tex.version,tv);assert.deepEqual(policy.stats(),{antialias:true,samples:4,alphaCoverage:true,anisotropy:8,filtered:1,cutouts:1});}finally{mesh.geometry.dispose();mat.dispose();tex.dispose();interaction.dispose();}
+});
+test('non-multisampled fallback does not enable alpha coverage',()=>{const mat=new T.MeshStandardMaterial({alphaTest:.4}),mesh=new T.Mesh(new T.BoxGeometry(),mat);const p=createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>2}});try{p.tune(mesh);assert.equal(mat.alphaToCoverage,false);assert.equal(p.stats().alphaCoverage,false);}finally{mesh.geometry.dispose();mat.dispose();}});
