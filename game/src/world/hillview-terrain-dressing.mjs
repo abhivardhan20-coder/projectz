@@ -1,5 +1,6 @@
 import * as T from '../vendor/three.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
+import {createHostYield} from '../core/host-yield.mjs';
 import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
 import {heightAt,surfaceAt,WORLD_METRES,terrainAllowsVegetation} from './civil-mesh.mjs';
 import {createInteractiveVegetation,createVegetationMotion} from '../systems/vegetation/interactive-vegetation.mjs';
@@ -42,16 +43,16 @@ export function grassPatchPlan(cell,maxPoints=64){
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
-export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64}={}){
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
- const worldPaint=typeof requestAnimationFrame==='function'?()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0))):null;
- const byCell=new Map();let current=null,closed=false;
- function register(tile){byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,loaded:false,cancelled:false});}
+ const byCell=new Map();let current=null,closed=false,closeJob=null;
+ function register(tile){if(closed)throw Error('Terrain dressing closed');if(byCell.has(tile.id))throw Error('Duplicate terrain dressing '+tile.id);byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,loaded:false,cancelled:false,controller:new AbortController()});}
  function remove(id){
-  const c=byCell.get(id);if(!c)return;c.cancelled=true;byCell.delete(id);
-  for(const m of c.motion)m.dispose();c.motion.length=0;
-  for(const a of c.assets)a.dispose();c.assets.length=0;c.blocks.length=0;c.batch=null;
+  const c=byCell.get(id);if(!c)return;c.cancelled=true;c.controller.abort();byCell.delete(id);
+  const errors=[];for(const m of c.motion)try{m.dispose();}catch(error){errors.push(error);}c.motion.length=0;
+  for(const a of c.assets)try{a.dispose();}catch(error){errors.push(error);}c.assets.length=0;c.blocks.length=0;c.batch=null;
+  if(errors.length)throw new AggregateError(errors,'Terrain dressing cell disposal failed: '+id);
  }
  function tick(active,dt,environment){
   if(closed)return;
@@ -61,10 +62,10 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   const c=cells.find(c=>!c.loaded&&!c.cancelled);
   if(!c)return;c.loaded=true;
   // Let the host paint the first playable frame. Build at most one cell at a time.
-  current=(async()=>{await new Promise(resolve=>setTimeout(resolve,0));
+  current=(async()=>{if(!await yieldTask(c.controller.signal))return;
    for(const p of dressingPlan(c.tile.id)){
     if(c.cancelled||closed)break;
-    if(worldPaint)await worldPaint();
+    if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))break;
     if(c.cancelled||closed)break;
     try{
      const h=await library.create(p.key,p.id,{lod:p.lod});if(c.cancelled||closed){h.dispose();break;}
@@ -91,7 +92,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
      c.tile.group.add(h.group);c.assets.push(h);c.batch={asset:h,count:points.length,x,z};
     }
    }catch(error){onError('grass batch',c.tile.id,error);}
-  })().finally(()=>{current=null;});
+  })().catch(error=>onError('terrain dressing scheduler',c.tile.id,error)).finally(()=>{current=null;});
  }
  function obstructs(active,p,{radius,height,from=null}){
   const [x,y,z]=p;
@@ -108,5 +109,9 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   return false;
  }
  return {register,remove,tick,obstructs,vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
-  async close(){closed=true;for(const id of [...byCell.keys()])remove(id);await current;try{await library.close();}finally{ecology?.close();}}};
+  close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{
+   const errors=[];for(const id of [...byCell.keys()])try{remove(id);}catch(error){errors.push(error);}
+   try{await current;}catch(error){errors.push(error);}try{await library.close();}catch(error){errors.push(error);}try{ecology?.close();}catch(error){errors.push(error);}
+   if(errors.length)throw new AggregateError(errors,'Terrain dressing close failed');
+  })();return closeJob;}};
 }
