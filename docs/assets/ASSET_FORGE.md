@@ -49,3 +49,10 @@ release instead of embedding a self-referential Git SHA in its own file.
 Run the [world survey](forge-world-foundations.md), [materials board](forge-materials.md),
 [sedan inspection](forge-sedan.md) or [grass validation](../../authoring/blueprints/forge/vegetation/G33-grass-r01-validation.md).
 These authoring tools reuse the vendored engine and do not deploy anything.
+
+## F29 vehicle continuation
+
+The [SUV and pickup](forge-f29.md) share F28's vehicle axis/lifecycle conventions
+but have independent shells, interiors, cargo access and saves. They live in the
+authoring studio only. An offline export presents real renders by default, so the
+models are still visible when local WebGL cannot initialize.

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project Z · SUV & Pickup</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#142027;color:#eef5f6}*{box-sizing:border-box}body{margin:0}button,select{background:#243941;color:inherit;border:1px solid #718b88;border-radius:5px;padding:7px;cursor:pointer}
+button[aria-pressed=true],#launch{background:#a7ddca;color:#142b26;font-weight:bold}button:focus-visible,canvas:focus-visible{outline:3px solid #96dfcc}
+#preview{position:fixed;inset:0;z-index:4;background:#142027;padding:clamp(14px,4vw,44px);overflow:auto}#preview[hidden],#photos[hidden]{display:none}
+#preview section{max-width:1200px;margin:auto}#preview h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}#preview p{margin:10px 0 16px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:12px;margin-top:18px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:8px}figcaption{padding:6px 0 12px}
+#studio{display:grid;grid-template-columns:minmax(254px,290px) 1fr;height:100dvh}aside{padding:12px;background:#203139;overflow:auto;min-height:0}main{position:relative;min-height:410px;min-width:0}canvas{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;border:1px solid #668483;margin:8px 0}label{display:flex;align-items:center;gap:4px}output{white-space:pre-wrap;font:12px ui-monospace,monospace}#error{color:#ffc1ae}
+@media(max-width:715px){#studio{display:flex;flex-direction:column-reverse;height:auto}main{min-height:53dvh}}
+</style></head><body>
+<div id="preview"><section>
+<h1>Project Z · F29 Civilian SUV & Pickup</h1><p>Native model renders. The images remain visible even if interactive 3D is unavailable.</p>
+<button id="launch">Start interactive 3D</button> <span id="status" role="status"></span>
+<noscript><p>JavaScript is off. You can still see the rendered models below.</p></noscript>
+<div class="gallery">
+<figure><img width="1000" height="650" src="../../authoring/blueprints/forge/vehicles/f29-evidence/suv-perspective.jpg" alt="Slate olive SUV rendered from the actual Three.js model"><figcaption>Mid-size SUV</figcaption></figure>
+<figure><img width="1000" height="650" src="../../authoring/blueprints/forge/vehicles/f29-evidence/pickup-perspective.jpg" alt="Rust-red pickup rendered from the actual Three.js model"><figcaption>Crew-cab pickup</figcaption></figure>
+<figure><img width="1000" height="650" src="../../authoring/blueprints/forge/vehicles/f29-evidence/suv-open.jpg" alt="SUV doors, hood and hatch open"><figcaption>SUV openings</figcaption></figure>
+<figure><img width="1000" height="650" src="../../authoring/blueprints/forge/vehicles/f29-evidence/pickup-open.jpg" alt="Pickup doors, hood and tailgate open"><figcaption>Pickup openings</figcaption></figure>
+</div></section></div>
+<div id="studio"><aside>
+<button id="photos" hidden>Back to rendered views</button><h2>F29 Vehicle Studio</h2>
+<p>Drag to orbit, Shift-drag to pan, scroll to zoom. Driving physics are not included.</p>
+<fieldset><legend>Model</legend><label>Body <select id="vehicle"><option value="suv">SUV</option><option value="pickup">Pickup</option></select></label><label>LOD <select id="lod"><option>0</option><option>1</option><option>2</option></select></label></fieldset>
+<fieldset id="cameras"><legend>Camera</legend><button data-camera="perspective">3/4</button><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="rear">Rear</button><button data-camera="cargo">Cargo 3/4</button><button data-camera="top">Top</button><button id="reset">Reset</button></fieldset>
+<fieldset id="doors"><legend>Openings</legend></fieldset>
+<fieldset><legend>Controls</legend><label>Steer <input id="steer" type="range" min="-1" max="1" value="0" step=".01"></label><label>Wheel speed <input id="speed" type="range" min="0" max="14" value="0" step=".1"></label><label><input type="checkbox" id="lamps">Headlights</label><label><input type="checkbox" id="brake">Brake lights</label><label><input type="checkbox" id="wipers">Wipers</label><label>Signals <select id="signals"><option>off</option><option>left</option><option>right</option><option>hazard</option></select></label></fieldset>
+<fieldset><legend>Inspect</legend><label><input id="grid" type="checkbox" checked>Grid</label><label><input id="wire" type="checkbox">Wireframe</label><label><input id="collision" type="checkbox">Collision</label><label>Component <select id="isolation"><option value="">All</option></select></label><button id="capture">Screenshot</button></fieldset>
+<p id="error" role="alert"></p><output id="measure"></output>
+</aside><main><canvas id="view" tabindex="0" aria-label="Interactive Project Z vehicle preview"></canvas></main></div>
+<script type="module" src="./f29-viewer.mjs"></script></body></html>

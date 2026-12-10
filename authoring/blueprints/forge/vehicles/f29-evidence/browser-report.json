@@ -1,0 +1,135 @@
+{
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "startMs": 499,
+  "offline": false,
+  "models": {
+    "suv": {
+      "lods": {
+        "0": {
+          "render": {
+            "frame": 201,
+            "calls": 107,
+            "triangles": 46226,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 30147,
+          "modelMeshes": 109,
+          "materials": 13,
+          "geometryBytes": 1194384
+        },
+        "1": {
+          "render": {
+            "frame": 204,
+            "calls": 101,
+            "triangles": 38018,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 27266,
+          "modelMeshes": 103,
+          "materials": 13,
+          "geometryBytes": 1077388
+        },
+        "2": {
+          "render": {
+            "frame": 206,
+            "calls": 50,
+            "triangles": 10906,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 9474,
+          "modelMeshes": 48,
+          "materials": 11,
+          "geometryBytes": 359880
+        }
+      },
+      "openActuators": {
+        "doorFL": 1,
+        "doorFR": 0,
+        "doorRL": 1,
+        "doorRR": 0,
+        "hood": 1,
+        "hatch": 1,
+        "benchFold": 0,
+        "spareCover": 0
+      }
+    },
+    "pickup": {
+      "lods": {
+        "0": {
+          "render": {
+            "frame": 396,
+            "calls": 138,
+            "triangles": 70728,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 43764,
+          "modelMeshes": 131,
+          "materials": 19,
+          "geometryBytes": 1726068
+        },
+        "1": {
+          "render": {
+            "frame": 398,
+            "calls": 125,
+            "triangles": 54448,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 36441,
+          "modelMeshes": 118,
+          "materials": 19,
+          "geometryBytes": 1435956
+        },
+        "2": {
+          "render": {
+            "frame": 400,
+            "calls": 67,
+            "triangles": 14674,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 9724,
+          "modelMeshes": 60,
+          "materials": 15,
+          "geometryBytes": 372512
+        }
+      },
+      "openActuators": {
+        "doorFL": 1,
+        "doorFR": 0,
+        "doorRL": 1,
+        "doorRR": 0,
+        "hood": 1,
+        "tailgate": 1
+      }
+    }
+  }
+}

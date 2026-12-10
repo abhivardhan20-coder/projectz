@@ -79,7 +79,7 @@
     {
       "id": "F29",
       "title": "SUV and Pickup Truck",
-      "status": "QUEUED",
+      "status": "FUNCTIONAL_QA",
       "dependencies": [
         "F28"
       ],
@@ -88,9 +88,60 @@
         "Mid-size civilian SUV.",
         "Four-door pickup truck."
       ],
-      "artifacts": {},
-      "knownLimitations": "No asset accepted in this checkpoint.",
-      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+      "artifacts": {
+        "blueprint": [
+          "authoring/blueprints/forge/vehicles/F29-suv-r01.png",
+          "authoring/blueprints/forge/vehicles/F29-pickup-r01.png"
+        ],
+        "imagePrompt": "authoring/blueprints/forge/vehicles/F29-image-prompts.md",
+        "modelingPrompt": "authoring/blueprints/forge/vehicles/F29-modeling.md",
+        "source": [
+          "game/src/assets/vehicles/suv.mjs",
+          "game/src/assets/vehicles/pickup.mjs"
+        ],
+        "viewer": "asset-gallery/forge/f29.html",
+        "validation": [
+          "docs/assets/forge-f29.md",
+          "tests/forge-suv.test.mjs",
+          "tests/forge-pickup.test.mjs",
+          "tests/forge-f29-family.test.mjs",
+          "tools/qa/forge-f29.cjs"
+        ],
+        "evidence": [
+          "authoring/blueprints/forge/vehicles/f29-evidence/browser-report.json",
+          "authoring/blueprints/forge/vehicles/f29-evidence/offline-report.json"
+        ]
+      },
+      "knownLimitations": "Two articulated native models tested in the studio; original art is a visual reference, and no Hillview placement, driving, damage simulation or reference-GPU acceptance is claimed.",
+      "nextAction": "After review, apply this vehicle convention to F30, then measure parking fit and opening sweeps against authored usable spaces.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged",
+      "models": [
+        {
+          "id": "PZ-VEH-SUV-001",
+          "revision": "R01",
+          "dimensionsMetres": [
+            4.68,
+            1.87,
+            1.73
+          ],
+          "wheelbaseMetres": 2.82,
+          "tireDiameterMetres": 0.73,
+          "cargo": "hatch"
+        },
+        {
+          "id": "PZ-VEH-PICKUP-001",
+          "revision": "R01",
+          "dimensionsMetres": [
+            5.08,
+            1.89,
+            1.79
+          ],
+          "wheelbaseMetres": 3.16,
+          "tireDiameterMetres": 0.76,
+          "cargo": "tailgate"
+        }
+      ]
     },
     {
       "id": "F30",
