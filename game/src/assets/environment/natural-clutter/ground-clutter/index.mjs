@@ -246,32 +246,84 @@ return {createMesh,stats};
 })();
 const Textures=(()=>{
 const {clamp,mix,hash,rng} = Maths;
-const fract=x=>x-Math.floor(x), smooth=x=>x*x*(3-2*x);
+const smooth=x=>x*x*(3-2*x);
 function h(x,y,s){let v=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,1274126177);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295;}
-function noise(x,y,s){let a=Math.floor(x),b=Math.floor(y),u=smooth(fract(x)),v=smooth(fract(y));return mix(mix(h(a,b,s),h(a+1,b,s),u),mix(h(a,b+1,s),h(a+1,b+1,s),u),v);}
-function fb(x,y,s){return .53*noise(x,y,s)+.26*noise(x*2.03,y*2.03,s+7)+.14*noise(x*4.07,y*4.07,s+13)+.07*noise(x*8.11,y*8.11,s+31);}
-function cellular(x,y,s){let a=Math.floor(x),b=Math.floor(y),first=99,second=99;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){let dx=a+i+.15+.7*h(a+i,b+j,s)-x,dy=b+j+.15+.7*h(a+i,b+j,s+9)-y,v=dx*dx+dy*dy;if(v<first){second=first;first=v}else if(v<second)second=v;}return [Math.sqrt(first),Math.sqrt(second)-Math.sqrt(first)];}
+// Coordinates and lattice corners repeat along every row and column. Keep
+// double precision and the original operation order for byte-identical maps.
+function noiseGrid(w,height,sx,sy,s,octave=1){
+ const stride=Math.ceil(sx*octave)+1,rows=Math.ceil(sy*octave)+1,corners=new Float64Array(stride*rows);
+ for(let y=0;y<rows;y++)for(let x=0;x<stride;x++)corners[y*stride+x]=h(x,y,s);
+ const ix=new Uint16Array(w),iy=new Uint32Array(height),u=new Float64Array(w),v=new Float64Array(height);
+ for(let x=0;x<w;x++){const at=(x/w*sx)*octave,k=Math.floor(at);ix[x]=k;u[x]=smooth(at-k);}
+ for(let y=0;y<height;y++){const at=(y/height*sy)*octave,k=Math.floor(at);iy[y]=k*stride;v[y]=smooth(at-k);}
+ return (x,y)=>{const k=ix[x]+iy[y],t=u[x];return mix(mix(corners[k],corners[k+1],t),mix(corners[k+stride],corners[k+stride+1],t),v[y]);};
+}
+function fractalGrid(w,height,sx,sy,s){
+ const a=noiseGrid(w,height,sx,sy,s),b=noiseGrid(w,height,sx,sy,s+7,2.03),c=noiseGrid(w,height,sx,sy,s+13,4.07),d=noiseGrid(w,height,sx,sy,s+31,8.11);
+ return (x,y)=>.53*a(x,y)+.26*b(x,y)+.14*c(x,y)+.07*d(x,y);
+}
+// The authored materials only sample coordinates in [0, maxX] and [0, maxY].
+// Include a one-cell border for the original 3×3 nearest-feature search.
+function cellGrid(maxX,maxY,s){
+ const stride=maxX+3,rows=maxY+3,cx=new Float64Array(stride*rows),cy=new Float64Array(cx.length);
+ for(let y=-1;y<=maxY+1;y++)for(let x=-1;x<=maxX+1;x++){
+  const k=(y+1)*stride+x+1;cx[k]=x+.15+.7*h(x,y,s);cy[k]=y+.15+.7*h(x,y,s+9);
+ }
+ return (x,y)=>{
+  const a=Math.floor(x),b=Math.floor(y),k=b*stride+a;let first=99,second=99;
+  for(let j=0;j<3;j++)for(let i=0;i<3;i++){
+   const idx=k+j*stride+i,dx=cx[idx]-x,dy=cy[idx]-y,d=dx*dx+dy*dy;
+   if(d<first){second=first;first=d;}else if(d<second)second=d;
+  }
+  const root=Math.sqrt(first);return [root,Math.sqrt(second)-root];
+ };
+}
 const cache=new Map();
 const MATERIAL_KEYS=['river','granite','basalt','sandstone','slate','quartz','oak','maple','birch','pine','spruce','endgrain','leaf','moss','soil','cap','amanita','gills','stem','inner','cone','patch'];
 function materialPixels(key){if(cache.has(key))return cache.get(key);const w=256,H=256,n=w*H,s=hash(key)%9999,heights=new Float32Array(n),a=new Uint8Array(n*4),normal=new Uint8Array(n*4),roughness=new Uint8Array(n*4);let wrap= !['endgrain','leaf','cap','amanita','patch'].includes(key);let stone=['river','granite','basalt','sandstone','slate','quartz'].includes(key),bark=['oak','maple','birch','pine','spruce'].includes(key);let r=rng(s),spots=Array.from({length:26},()=>[r(),r(),.012+r()*.033]);
-for(let y=0;y<H;y++)for(let x=0;x<w;x++){let u=x/w,v=y/H,g=fb(u*7,v*7,s),fine=h(x,y,s),f=fb(u*38,v*38,s+5),value=.65,ht=.5,col=[1,1,1],alpha=255,rough=.85;
-if(stone){let [dist,edge]=cellular(u*8+g*.65,v*8+f*.45,s);let vein=Math.exp(-edge*36),grain=.40+.32*g+.22*f+.12*fine,band=.5+.5*Math.sin(v*57+g*4);let cracks=key==='river'?vein*.045:vein*(key==='granite'?.20:.14);value=.62+grain*.48-cracks+.09*(fine-.5);ht=.24+.39*g+.20*f+.07*fine-cracks*.8;if(key==='sandstone'||key==='slate'){value*=.83+.19*band;ht+=.055*band;}if(key==='granite'||key==='quartz'){let mineral=noise(u*54,v*54,s+25);value*=.66+.58*mineral;col=[1.05,1,.92+.12*g];}rough=key==='river'?.78:.93;}
-else if(bark){let bx=u*16+1.25*fb(u*6,v*3,s),by=v*(key==='pine'?6:10),[d,e]=cellular(bx,by,s),fiss=Math.exp(-e*28),ridge=.5+.5*Math.sin(bx*10+g*5);value=.57+.36*g+.14*fine+.13*ridge-.40*fiss;ht=.45+.28*ridge+.15*f-.37*fiss;if(key==='birch'){let lent=Math.pow(.5+.5*Math.sin(v*190+g*7),18)*Math.max(0,noise(u*9,v*19,s+18)-.28)*1.9;value=.87+.15*g-lent*.72;ht=.52+.13*f-lent*.26;}rough=.94;}
+const gGrid=fractalGrid(w,H,7,7,s),fGrid=fractalGrid(w,H,38,38,s+5);
+const mineralGrid=(key==='granite'||key==='quartz')&&noiseGrid(w,H,54,54,s+25);
+const warpGrid=bark&&fractalGrid(w,H,6,3,s),lentGrid=key==='birch'&&noiseGrid(w,H,9,19,s+18),spotGrid=key==='leaf'&&fractalGrid(w,H,13,17,s+81);
+const cell=stone?cellGrid(9,9,s):bark?cellGrid(18,10,s):key==='moss'?cellGrid(54,54,s):null;
+for(let y=0;y<H;y++)for(let x=0;x<w;x++){let u=x/w,v=y/H,g=gGrid(x,y),fine=h(x,y,s),f=fGrid(x,y),value=.65,ht=.5,col=[1,1,1],alpha=255,rough=.85;
+if(stone){let [dist,edge]=cell(u*8+g*.65,v*8+f*.45);let vein=Math.exp(-edge*36),grain=.40+.32*g+.22*f+.12*fine,band=.5+.5*Math.sin(v*57+g*4);let cracks=key==='river'?vein*.045:vein*(key==='granite'?.20:.14);value=.62+grain*.48-cracks+.09*(fine-.5);ht=.24+.39*g+.20*f+.07*fine-cracks*.8;if(key==='sandstone'||key==='slate'){value*=.83+.19*band;ht+=.055*band;}if(key==='granite'||key==='quartz'){let mineral=mineralGrid(x,y);value*=.66+.58*mineral;col=[1.05,1,.92+.12*g];}rough=key==='river'?.78:.93;}
+else if(bark){let bx=u*16+1.25*warpGrid(x,y),by=v*(key==='pine'?6:10),[d,e]=cell(bx,by),fiss=Math.exp(-e*28),ridge=.5+.5*Math.sin(bx*10+g*5);value=.57+.36*g+.14*fine+.13*ridge-.40*fiss;ht=.45+.28*ridge+.15*f-.37*fiss;if(key==='birch'){let lent=Math.pow(.5+.5*Math.sin(v*190+g*7),18)*Math.max(0,lentGrid(x,y)-.28)*1.9;value=.87+.15*g-lent*.72;ht=.52+.13*f-lent*.26;}rough=.94;}
 else if(key==='endgrain'){let dx=(u-.48)*2,dy=(v-.52)*2,rad=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);let warped=rad+.025*Math.sin(angle*3+rad*9)+.015*Math.sin(angle*7-rad*15);let ring=Math.pow(.5+.5*Math.sin(111*warped+2*Math.sin(rad*21)),13),crack=Math.pow(.5+.5*Math.cos(angle*5+.3),85)*clamp((rad-.48)*3)*(.65+.35*g);value=.96-.32*ring-.39*crack+.11*(fine-.5);ht=.55-.16*ring-.24*crack;col=[1,.88,.69];rough=.91;}
-else if(key==='leaf'){let mid=Math.exp(-Math.abs(u-.5)*90),vein=Math.exp(-Math.abs(Math.sin(v*37-Math.abs(u-.5)*9))*15)*.75,spot=clamp((fb(u*13,v*17,s+81)-.60)*5);value=.64+.32*g+.15*f+.16*mid+.12*vein-.24*spot;ht=.5+.22*mid+.09*vein+.10*f;col=[1,.93,.80];rough=.93;}
-else if(key==='moss'){let [d,e]=cellular(u*54,v*54,s);value=.40+.40*g+.17*f+.23*Math.max(0,1-d*2);ht=.23+.45*Math.max(0,1-d*1.6)+.20*f;col=[.88,1,.78];rough=.98;}
+else if(key==='leaf'){let mid=Math.exp(-Math.abs(u-.5)*90),vein=Math.exp(-Math.abs(Math.sin(v*37-Math.abs(u-.5)*9))*15)*.75,spot=clamp((spotGrid(x,y)-.60)*5);value=.64+.32*g+.15*f+.16*mid+.12*vein-.24*spot;ht=.5+.22*mid+.09*vein+.10*f;col=[1,.93,.80];rough=.93;}
+else if(key==='moss'){let [d,e]=cell(u*54,v*54);value=.40+.40*g+.17*f+.23*Math.max(0,1-d*2);ht=.23+.45*Math.max(0,1-d*1.6)+.20*f;col=[.88,1,.78];rough=.98;}
 else if(key==='soil'||key==='patch'){value=.49+.42*g+.18*f+.11*fine;ht=.35+.3*f+.15*fine;col=[1,.92,.80];if(key==='patch'){let r0=Math.hypot((u-.5)*2,(v-.5)*2);alpha=clamp((1-r0+(g-.5)*.25)*12)*255;}}
 else if(key==='cap'||key==='amanita'){value=.80+.17*g+.09*f;ht=.48+.11*f;rough=.64;if(key==='amanita'){let m=0;for(let [a,b,r] of spots)m=Math.max(m,clamp((r-Math.hypot(u-a,v-b))*300));col=[.78+.20*m,.15+.77*m,.09+.79*m];value=.77+.20*g;ht+=.22*m;}}
 else if(key==='gills'){let band=.5+.5*Math.sin(u*200+g*.2);value=.55+.40*band;ht=.4+.35*band;col=[1,.94,.81];rough=.92;}
 else if(key==='stem'||key==='inner'){let band=.5+.5*Math.sin(u*105+g*2);value=.81+.18*g+.10*band;ht=.4+.22*band+.09*f;col=key==='inner'?[1,.88,.7]:[1,.98,.89];}
 else if(key==='cone'){value=.53+.40*f;ht=.45+.32*f;}
-let i=y*w+x;heights[i]=ht;for(let j=0;j<3;j++)a[i*4+j]=Math.round(clamp(value*col[j])*255);a[i*4+3]=alpha;let rv=Math.round(rough*255);roughness.set([rv,rv,rv,255],i*4);
-}for(let y=0;y<H;y++)for(let x=0;x<w;x++){let i=y*w+x,dx=(heights[y*w+(x+1)%w]-heights[y*w+(x+w-1)%w])*2.1,dy=(heights[((y+1)%H)*w+x]-heights[((y+H-1)%H)*w+x])*2.1,z=1,L=Math.hypot(dx,dy,z);normal.set([Math.round(127.5*(1-dx/L)),Math.round(127.5*(1-dy/L)),Math.round(127.5*(1+z/L)),255],i*4);}const wrapInfo={width:w,height:H,wrap};const out={albedo:{...wrapInfo,data:a},normal:{...wrapInfo,data:normal},roughness:{...wrapInfo,data:roughness}};cache.set(key,out);return out;}
+let i=y*w+x;heights[i]=ht;for(let j=0;j<3;j++)a[i*4+j]=Math.round(clamp(value*col[j])*255);a[i*4+3]=alpha;let rv=Math.round(rough*255);roughness[i*4]=roughness[i*4+1]=roughness[i*4+2]=rv;roughness[i*4+3]=255;
+}for(let y=0;y<H;y++)for(let x=0;x<w;x++){let i=y*w+x,dx=(heights[y*w+(x+1)%w]-heights[y*w+(x+w-1)%w])*2.1,dy=(heights[((y+1)%H)*w+x]-heights[((y+H-1)%H)*w+x])*2.1,z=1,L=Math.hypot(dx,dy,z);normal[i*4]=Math.round(127.5*(1-dx/L));normal[i*4+1]=Math.round(127.5*(1-dy/L));normal[i*4+2]=Math.round(127.5*(1+z/L));normal[i*4+3]=255;}const wrapInfo={width:w,height:H,wrap};const out={albedo:{...wrapInfo,data:a},normal:{...wrapInfo,data:normal},roughness:{...wrapInfo,data:roughness}};cache.set(key,out);return out;}
 function textureFrom(T,p,space=false){let t=new T.DataTexture(p.data,p.width,p.height,T.RGBAFormat);t.colorSpace=space?T.SRGBColorSpace:(T.NoColorSpace??'');t.wrapS=t.wrapT=p.wrap?T.RepeatWrapping:T.ClampToEdgeWrapping;t.magFilter=T.LinearFilter;t.minFilter=(T.LinearMipmapLinearFilter??1008);t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;}
 function pixelsFor(mesh){return Object.fromEntries(Object.keys(mesh).map(k=>[k,materialPixels(k).albedo]));}
 // A shared padded texture atlas for static merged chunk rendering. Power-of-two layout.
 let atlasCache=null;
-function buildMaterialAtlas(){if(atlasCache)return atlasCache;const tile=256,pad=6,cols=8,rows=4,width=cols*tile,height=rows*tile;let out={};for(let name of ['albedo','normal','roughness'])out[name]={width,height,wrap:false,data:new Uint8Array(width*height*4)};for(let i=0;i<MATERIAL_KEYS.length;i++){let p=materialPixels(MATERIAL_KEYS[i]),tx=(i%cols)*tile,ty=Math.floor(i/cols)*tile;for(let k of Object.keys(out)){let src=p[k],dst=out[k].data;for(let y=0;y<tile;y++)for(let x=0;x<tile;x++){let xx=Math.round(clamp((x-pad)/(tile-pad*2-1))*255),yy=Math.round(clamp((y-pad)/(tile-pad*2-1))*255),j=(yy*256+xx)*4,off=((ty+y)*width+tx+x)*4;dst.set(src.data.subarray(j,j+4),off);}}}atlasCache=out;return out;}
+function buildMaterialAtlas(){
+ if(atlasCache)return atlasCache;
+ const tile=256,pad=6,cols=8,rows=4,width=cols*tile,height=rows*tile,out={},pixels={};
+ const positions=Uint8Array.from({length:tile},(_,x)=>Math.round(clamp((x-pad)/(tile-pad*2-1))*255));
+ for(const name of ['albedo','normal','roughness']){
+  const data=new Uint8Array(width*height*4);
+  out[name]={width,height,wrap:false,data};pixels[name]=new Uint32Array(data.buffer);
+ }
+ for(const [i,key] of MATERIAL_KEYS.entries()){
+  const maps=materialPixels(key),tx=(i%cols)*tile,ty=Math.floor(i/cols)*tile;
+  // Copy whole RGBA pixels without allocating a four-byte view for each one.
+  // Both views use the same native byte order, so no channel conversion occurs.
+  for(const name of Object.keys(out)){
+   const data=maps[name].data,src=new Uint32Array(data.buffer,data.byteOffset,data.byteLength/4),dst=pixels[name];
+   for(let y=0;y<tile;y++){
+    const from=positions[y]*tile,to=(ty+y)*width+tx;
+    for(let x=0;x<tile;x++)dst[to+x]=src[from+positions[x]];
+   }
+  }
+ }
+ atlasCache=out;return out;
+}
 
 return {MATERIAL_KEYS,materialPixels,textureFrom,pixelsFor,buildMaterialAtlas};
 })();

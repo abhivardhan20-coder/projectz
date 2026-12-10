@@ -58,6 +58,10 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    const gl=await p.evaluate(()=>{const c=document.getElementById('view'),g=c.getContext('webgl2');return g?{backend:g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??g.RENDERER),width:g.drawingBufferWidth,height:g.drawingBufferHeight}:null;});
    assert.ok(gl?.width&&gl?.height);const boot={label:name,ms:Math.round(performance.now()-at),...gl};
    report.traces.push(boot);console.log('START',JSON.stringify(boot));
+   if(process.env.PZ_TEST_GROUND_CLUTTER==='1'){
+    await p.waitForFunction(()=>window.hillviewEnvironmentDiagnostics()?.town?.models.some(id=>id.startsWith('GC-')),null,{timeout});
+    boot.groundClutter=await p.evaluate(()=>window.hillviewEnvironmentDiagnostics().town.models.filter(id=>id.startsWith('GC-')));
+   }
   };
   const fps=()=>p.evaluate(()=>new Promise(resolve=>{
    const rows=[];let begin=0,last=0;const pump=t=>{if(!begin)begin=t;if(last)rows.push(t-last);last=t;if(t-begin<2600)requestAnimationFrame(pump);else{
