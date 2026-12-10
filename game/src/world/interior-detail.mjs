@@ -111,7 +111,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   let lease;try{
    if(task.pack)lease=await wave.create(task.pack,task.id,{lod:2});
    else if(task.type==='bag')lease=(await bags()).create(task.id,{instanceId:site.id+':'+task.f.id+':bag',lod:2,fullness:.7,wear:.28});
-   else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:site.id+':'+task.f.id+':can',lod:2,seed:119});
+   else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:task.f.id+':'+task.id,lod:2,seed:119});
    else lease=await nativeLibrary.acquire(task.id);
    if(closed||o.cancelled){leaseRelease(lease);return;}
    const f=task.f,original=site.group.getObjectByName(f.id),root=lease.root??lease.group;
