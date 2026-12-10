@@ -115,13 +115,13 @@ export function attachUtilityAssembly(group,factory,records,{extraCollision=[],e
  group.restoreState=save=>{
   // Legacy site states had just one preview asset. Carry matching controller
   // state, never the old world transform or small demo construction options.
-  if(save?.schemaVersion===3){if(save.siteId!==group.name)throw Error('Utility site save mismatch');for(const v of save.parts??[]){const r=byKey.get(v.key);if(!r?.asset.serialize)throw Error('Unknown utility part '+v.key);const current=r.asset.serialize();r.asset.restoreState({...current,states:v.state.states,powered:!!v.state.powered});}group.setPowerState(!!save.powered);}
+  if(save?.schemaVersion===3){if(save.siteId!==group.name)throw Error('Utility site save mismatch');for(const v of save.parts??[]){const r=byKey.get(v.key);if(!r?.asset.serialize)throw Error('Unknown utility part '+v.key);const current=r.asset.serialize();r.asset.restoreState({...current,states:v.key==='waste'&&r.asset.getMetadata().anchors.R05_WASTE_BODY?v.state.states.filter(s=>s.id!=='DUMPSTER_01'):v.state.states,powered:!!v.state.powered});}group.setPowerState(!!save.powered);}
   else if(save?.states){const r=primary?.asset;if(r?.serialize){const current=r.serialize(),old=new Map(save.states.map(d=>[d.id,d]));r.restoreState({...current,states:current.states.map(d=>old.has(d.id)&&old.get(d.id).kind===d.kind?{...d,progress:old.get(d.id).progress,target:old.get(d.id).target,locked:old.get(d.id).locked,jammed:old.get(d.id).jammed,destroyed:old.get(d.id).destroyed}:d),powered:!!save.powered});}group.setPowerState(!!save.powered);}
  };
  group.updateUtilityLOD=(camera,quality='auto')=>{for(const r of records){const a=r.asset;if(!a.setLOD)continue;const p=a.getWorldPosition(new T.Vector3()),d=p.distanceTo(camera.position),l=a.getMetadata().currentLOD,next=quality==='high'&&d<(l===0?18:14)?0:d>(l===2?29:37)?2:1;if(l!==next)a.setLOD(next);}};
  return {metadata,controls,records};
 }
-export function createHillviewUtility(factory,id,{seed,lod=1}={}){
+export function createHillviewUtility(factory,id,{seed,lod=1,serviceWaste=false}={}){
  const root=new T.Group();root.name=id;const records=[],extraCollision=[],extraSurfaces=[],owned=[],props=[];
  const mount=(kind,assetId,key,socket,{yaw=0,blocking=true,interior=true,options={},stock=null}={})=>{const h=factory.propProvider({kind,id:id+':'+key,assetId,lod:2,options,dimensions:[socket.width,socket.height??3,socket.depth],THREE:T});if(!h)throw Error('Missing utility prop '+assetId);if(kind==='office'&&assetId.startsWith('FIL-')){h.handle.set('drawer-1',0);}const box=fitUtilityProp(h,socket,yaw);if(!box){h.release();throw Error('Utility prop exceeds authored socket '+key);}h.assetId=assetId;h.interior=interior;h.stock=stock;if(stock){h.stockQty=stock.max;h.stockVisible=true;}h.object.name=id+':'+key;root.add(h.object);props.push(h);owned.push(()=>h.release());if(blocking)extraCollision.push({id:h.object.name,...box});return h;};
  const add=(key,family,p,opts={},yaw=0)=>{const asset=factory.create(family,{seed:seed+records.length*101,instanceId:id+':'+key,lod,vegetationDensity:0,clutterDensity:0,...opts});position(asset,p);asset.rotation.y=yaw;asset.updateMatrix();root.add(asset);records.push({key,asset});return asset;};
@@ -132,7 +132,7 @@ export function createHillviewUtility(factory,id,{seed,lod=1}={}){
    const desk=mount('office','DESK-03','office-desk',sockets.OFFICE_DESK,{yaw:P});mount('office','CHR-01','office-chair',sockets.OFFICE_CHAIR,{yaw:0});mount('office','FIL-02','office-file',sockets.OFFICE_FILE,{yaw:-P/2});
    const deskTop=new T.Box3().setFromObject(desk.object,true).max.y;mount('office','MON-01','office-monitor',{localPosition:[-11.78,deskTop,-4.55],width:.66,depth:.34,height:.6},{yaw:P,blocking:false});mount('office','DOC-02','office-paper',{localPosition:[-11.10,deskTop,-4.40],width:.35,depth:.36,height:.10},{blocking:false});
    mount('resource','RES_TimberPlank','material-planks',sockets.MATERIAL_STORAGE,{blocking:false,options:{arrangement:'stack',quantity:3},stock:{cid:'E01:SHELF_5',item:'wood',max:3}});mount('resource','RES_SheetMetal','material-sheets',sockets.SHEET_STORAGE,{blocking:false,options:{arrangement:'stack',quantity:2,variantId:'flat'},stock:{cid:'E01:SHELF_5',item:'scrap',max:2}});
-   add('waste','UTIL_U07',p.waste,{width:3.6,depth:3.4,condition:'D3',fillLevel:'partial',clutterDensity:.15});
+   add('waste','UTIL_U07',p.waste,{width:3.6,depth:3.4,condition:'D3',fillLevel:'partial',clutterDensity:.15,hostExternalWaste:serviceWaste});
   }else if(id==='F01'){
    const p=UTILITY_SITE_PLAN.F01,w=p.width,d=p.depth,gw=p.gateWidth,geometry=factory.geometry.box(w,.06,d),material=factory.materials.get('concrete',.58),pad=new T.Mesh(geometry,material);
    pad.name='F01 service pad';pad.position.y=.03;pad.receiveShadow=true;root.add(pad);

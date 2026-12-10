@@ -31,6 +31,9 @@ export function createCompatibilityRenderer(canvas){
    }
    for(const f of a.furnishings??[]){if(!Object.values(state.world.containers[f.id]??f.loot??{}).some(n=>n>0))continue;const q=a.localToWorld(f.localPosition);if(Math.abs(q[1]-y)>1.5)continue;c.fillStyle='#efd27a';c.beginPath();c.arc(q[0],q[2],.23,0,Math.PI*2);c.fill();}
   }
+  // The existing 2D accessibility fallback depicts the same live R05
+  // footprints and saved lid targets, never a second container or simulation.
+  for(const a of world.waste?.markers()??[]){const [wx,wy,wz]=a.position;if(Math.abs(wy-y)>1.5)continue;c.save();c.translate(wx,wz);c.rotate(-a.yaw);rect(-1.015,-.465,2.03,.93,'#243c30');rect(-.89,-.42,.87,.84,a.left>.25?'#142b25':'#60755e');rect(.02,-.42,.87,.84,a.right>.25?'#142b25':'#60755e');c.restore();}
   for(const a of world.infectedMarkers?.()??[]){c.fillStyle=a.health<=0?'#555c53':a.mode==='chase'||a.mode==='strike'?'#bb5b44':'#a18c68';c.beginPath();c.arc(a.x,a.z,a.health<=0?.35:.28,0,Math.PI*2);c.fill();}
   for(const a of world.wildlifeMarkers?.()??[]){c.save();c.translate(a.x,a.z);c.rotate(-a.heading);c.fillStyle=['alert','approach','bite'].includes(a.mode)?'#bc6646':'#53654a';c.strokeStyle='#243c30';c.lineWidth=.1;c.beginPath();c.ellipse(0,0,2.2,.43,0,0,Math.PI*2);c.fill();c.stroke();c.restore();}
   c.restore();c.fillStyle='#f8e6a2';c.strokeStyle='#17221a';c.lineWidth=2;c.beginPath();c.moveTo(width/2,height/2-11);c.lineTo(width/2+7,height/2+8);c.lineTo(width/2,height/2+4);c.lineTo(width/2-7,height/2+8);c.closePath();c.fill();c.stroke();

@@ -8,6 +8,7 @@ import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
+import {wasteReserved} from './waste-layout.mjs';
 const loaders={
  street:async()=>{const m=await import('../assets/infrastructure/street.mjs');return m.createStreetFurnitureKit(T,{lightBudget:0});},
  electrical:async()=>{const m=await import('../assets/infrastructure/electrical.mjs');return m.createUtilityInfrastructureKit(T);},
@@ -94,7 +95,6 @@ export function yardPlan(site){
 
  }else{
   for(const [x,z] of [[a+1.8,b+1.8],[c-1.8,d-1.8],[a+1.8,d-1.8]])add('wave:shrubs-r02','SW-05-01',x,z,1.15,index);
-  if(site.id!=='E01'&&site.id!=='F01')add('dumpster','HVR14_Dumpster_R05',c-2,b+2,1.3,0,{block:1.05});
   add('clutter','CLUTTER_BrokenCardboardBox',c-4,b+1.5,.4,1);
   add('clutter','CLUTTER_GarbageBag_Torn',c-2,b+4,.55,.7);
   add('clutter','CLUTTER_DiscardedNewspaper',c-4,b+3,.28,2.1);
@@ -107,11 +107,11 @@ export function yardPlan(site){
    add('workshop','TOOL_RepairSupplies',a+2,b+5,.5,0);
   }
  }
- return out;
+ return out.filter(p=>!wasteReserved(site,p));
 }
 // Merge non-animated factory meshes by material and attribute layout. Keep native materials
 // (including generated textures) and leases alive. Unsupported mesh types stay untouched.
-function compact(group){
+export function compact(group){
  group.updateMatrixWorld(true);const meshes=[];let supported=true;
  group.traverse(o=>{if(!o.isMesh)return;if(o.isInstancedMesh||o.isSkinnedMesh||Array.isArray(o.material)||!o.geometry?.getAttribute('position')||o.geometry.drawRange.count!==Infinity){supported=false;return;}meshes.push(o);});
  if(!supported||meshes.length<8)return null;
