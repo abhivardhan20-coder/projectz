@@ -23,7 +23,8 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
  function getPool(key,create){if(!pools.has(key))pools.set(key,create());return pools.get(key);}
  function grassPool(m){return getPool('grassland',()=>{
   const field=grassTrail&&{size:grassTrail.size,data:grassTrail.data,extent:grassTrail.extent,origin:[0,0],clear(){},tick(){}};
-  const lib=new m.Runtime.BotanicalLibrary(T,{atlasTile:64,...(field?{field}:{})});
+  const atlasCanvas=m.Runtime.buildRuntimeGrassAtlas?.();
+  const lib=new m.Runtime.BotanicalLibrary(T,{atlasTile:64,atlasCanvas,...(field?{field}:{})});
   if(field)lib.uniforms.vegField.value=grassTrail.texture;
   return lib;
  });}
