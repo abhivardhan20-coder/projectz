@@ -67,3 +67,27 @@ test('all eleven supported Hillview placements on actual native furniture, no ne
  finally{f.dispose();lib.dispose();reset();}
  assert.equal(all.length,11);assert.equal(new Set(all.map(r=>r.asset)).size,8);assert.equal(new Set(all.map(r=>r.id)).size,11);for(const r of all)assert.ok(r.support&&r.center.every(Number.isFinite)&&r.approach.every(Number.isFinite));
 });
+
+test('opaque batching preserves donor shadow participation and restores the original meshes',()=>{
+ const root=new T.Group(),geo=new T.BoxGeometry(.1,.1,.1),mat=new T.MeshStandardMaterial();
+ for(let i=0;i<4;i++){const m=new T.Mesh(geo,mat);m.position.x=i*.2;m.castShadow=i<2;m.receiveShadow=i<2;root.add(m);}
+ const original=[...root.children],batch=batchStoredLamp({root});
+ try{const merged=root.children.at(-1).children;assert.equal(merged.length,2);assert.deepEqual(merged.map(m=>[m.castShadow,m.receiveShadow]),[[true,true],[false,false]]);assert.ok(original.every(m=>!m.visible));}
+ finally{batch.dispose();geo.dispose();mat.dispose();}
+ assert.ok(original.every(m=>m.visible));assert.equal(root.children.length,4);
+});
+test('idle held lamp skips redundant pose updates, follows camera and invalidates changed optical range',()=>{
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.1,100);scene.add(camera);camera.position.set(30,1.6,30);
+ const world={root:scene,stream:{activeBuildings:()=>[]}},s=newGame([30,0,30]);s.player.inventory.flashlight=1;s.player.flashlight={on:false,charge:100};
+ const view=createPortableLightingView(camera,{scene,world});
+ try{view.bindState(s);const id='light:legacy:player:0';assert.ok(view.mount(id,'hand'));view.update(s,.016);
+  const root=camera.children.find(x=>x.name==='Player portable '+id);assert.ok(root);const local=root.position.clone();let calls=0;const original=root.updateWorldMatrix;
+  root.updateWorldMatrix=function(...args){calls++;return original.apply(this,args);};
+  view.update(s,.016);assert.equal(calls,0);assert.ok(root.position.equals(local));
+  assert.ok(view.control(id,{type:'setMode',mode:'high'}));view.update(s,.016);assert.equal(view.stats().active,1);
+  const spot=scene.children.find(o=>o.isSpotLight);assert.ok(spot);const old=spot.position.clone();const range=spot.distance===4?7:4;
+  const record=s.world.portableLights[id];record.visual={...record.visual,range};view.update(s,.016);assert.equal(spot.distance,range);
+  camera.position.x+=1;view.update(s,.016);assert.ok(Math.abs(spot.position.x-old.x-1)<1e-6);assert.ok(root.position.equals(local));
+  assert.ok(view.control(id,{type:'setMode',mode:'off'}));view.update(s,.016);assert.equal(view.stats().active,0);
+ }finally{view.close();}
+});

@@ -12,8 +12,12 @@ export function lightBounds(asset,state,lod=2,yaw=0){
 function localWorld(site){return {stream:{activeBuildings:()=>[site],canEnterCell:()=>true}};}
 function fit(site,id,asset,visual,{center,range,floor,parent=site.group,object=site.group,support,container=null,offsets=[[0,0]],preferred=null,yaws=[0,P/2,P,-P/2]}){
  const world=localWorld(site);
+ // Reuse the donor's posed metric bounds for every candidate offset/yaw.
+ // Rotating this exact same source AABB preserves the previous contact test.
+ const base=lightBounds(asset,visual,2),boundsByYaw=new Map();
  for(const [dx,dz] of offsets)for(const yaw of yaws){
-  const b=lightBounds(asset,visual,2,yaw),p=[center[0]+dx,center[1],center[2]+dz];
+  let b=boundsByYaw.get(yaw);if(!b){const box=base.box.clone().applyMatrix4(new T.Matrix4().makeRotationY(yaw));b={box,size:box.getSize(new T.Vector3()),center:box.getCenter(new T.Vector3())};boundsByYaw.set(yaw,b);}
+  const p=[center[0]+dx,center[1],center[2]+dz];
   const y=flatSupport(site,object,p,[b.size.x*.96,b.size.z*.96],range);if(y===null)continue;
   const a=preferred?[preferred]:dirs.flatMap(([x,z])=>[.46,.68,.88,1.08].map(d=>[p[0]+x*d,floor,p[2]+z*d]));
   const approach=a.find(q=>{const w=site.localToWorld(q);return canOccupy(world,w)&&Math.abs(groundAt(world,w[0],w[2],w[1],.06)-w[1])<.11&&Math.hypot(q[0]-p[0],q[2]-p[2])<=1.35&&Math.abs(y-floor)<2.1;});

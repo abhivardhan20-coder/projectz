@@ -1,5 +1,6 @@
-/* Actual playable browser checks at the audited Pack 16 supports.
- * npm run build:public && node tools/qa/wearable-r05-browser.cjs [baseline-dist] */
+/* Actual playable browser checks at the audited Pack 17 supports.
+ * npm run build:public && QA_SITE=A01 node tools/qa/portable-light-r01-browser.cjs [baseline-dist]
+ * Repeat with QA_ORDER=after-first when comparing builds to expose order bias. */
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
 (async()=>{
@@ -12,9 +13,12 @@ const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html
  const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64,utilityQuality:'mobile'}),f=createHomeFurnisher(null,{useConverted:false,useWave:false}),targets=[];
  function add(a){const p=lightPlans(a).find(r=>a.id==='E01'?r.id==='light:E01:work':true);assert.ok(p,a.id);targets.push({site:a.id,id:p.id,position:a.localToWorld(p.approach),target:a.localToWorld([p.center[0],p.center[1]+.05,p.center[2]])});}
  for(const id of ['A01','E01','F01','G01-HOUSE']){const a=lib.instantiate(id);if(a.group.userData.houseModel)await f.furnish(a);if(!process.env.QA_SITE||process.env.QA_SITE===id)add(a);a.dispose();}f.dispose();lib.dispose();reset();if(!process.env.QA_SITE||process.env.QA_SITE==='C01'){const c=await createClinic();add(c);c.dispose();}
+ const frameCount=Number(process.env.QA_FRAMES??60),warmupFrames=Number(process.env.QA_WARMUP_FRAMES??15);
+ if(!Number.isInteger(frameCount)||frameCount<20||frameCount>600||!Number.isInteger(warmupFrames)||warmupFrames<5||warmupFrames>120)throw Error('Invalid frame sample configuration');
  const output=process.env.QA_OUTPUT??'qa-artifacts/portable-light-r01',report=[];await fs.mkdir(output,{recursive:true});
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- try{for(const [build,root] of [['after',path.resolve('dist')],...(process.argv[2]?[['before',path.resolve(process.argv[2])]]:[])]){
+ const builds=[['after',path.resolve('dist')],...(process.argv[2]?[['before',path.resolve(process.argv[2])]]:[])];if(process.env.QA_ORDER!=='after-first')builds.reverse();
+ try{for(const [build,root] of builds){
   const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   try{for(const t of targets.filter(t=>!process.env.QA_SITE||t.site===process.env.QA_SITE)){
@@ -32,9 +36,9 @@ const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html
     const aim=Math.atan2((t.position[1]+1.65)-t.target[1],Math.hypot(t.position[0]-t.target[0],t.position[2]-t.target[2]));
     result.pointerLock=await page.evaluate(y=>{if(document.pointerLockElement){document.dispatchEvent(new MouseEvent('mousemove',{movementX:0,movementY:Math.round(y/.0023)}));return true;}return false;},aim);
     await page.waitForTimeout(350);
-    const frames=await page.evaluate(()=>new Promise(resolve=>{const a=[];let prev=performance.now();function next(now){a.push(now-prev);prev=now;if(a.length>=9)resolve(a.slice(1));else requestAnimationFrame(next);}requestAnimationFrame(next);}));
-    const sorted=frames.slice().sort((a,b)=>a-b);result.frameMedianMs=sorted[Math.floor(sorted.length/2)];result.frameP95Ms=sorted[Math.ceil(sorted.length*.95)-1];
-    const diag=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());result.lighting=diag.flashlight??null;result.renderer=diag.renderer;
+    const frames=await page.evaluate(({warmupFrames,frameCount})=>new Promise((resolve,reject)=>{const a=[];let prev=null,seen=0;const timer=setTimeout(()=>reject(Error('Frame sampling timed out')),180000);function next(now){if(prev!==null&&seen++>=warmupFrames)a.push(now-prev);prev=now;if(a.length>=frameCount){clearTimeout(timer);resolve(a);}else requestAnimationFrame(next);}requestAnimationFrame(next);}),{warmupFrames,frameCount});
+    const sorted=frames.slice().sort((a,b)=>a-b),mid=Math.floor(sorted.length/2);result.frameMedianMs=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;result.frameP95Ms=sorted[Math.ceil(sorted.length*.95)-1];result.frameSample={warmupFrames,frameCount,intervalsMs:frames,order:builds.map(([name])=>name),renderer:'Chromium SwiftShader'};
+    const diag=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());result.lighting=diag.flashlight??null;result.renderer=diag.renderer;result.renderBudget=diag.renderBudget??null;
     console.log('LIGHT_READY',build,t.site,result.startMs,result.frameMedianMs);if(process.env.QA_CAPTURE==='1')try{await page.screenshot({path:output+'/'+t.site+'-'+build+'.jpg',type:'jpeg',quality:76,timeout:10000});}catch(e){result.captureError=e.message;}
     if(build==='after'){
      await page.keyboard.press('KeyL');await page.getByRole('button',{name:'Take lamp',exact:true}).first().waitFor({timeout:10000});

@@ -49,22 +49,22 @@ export function clipPortableRange(world,position,forward,range,angle){
  * donor's vertices, normals, UVs, transparent optics or semantic sockets. */
 export function batchStoredLamp(handle){
  const groups=new Map(),root=handle.root;root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert();
- root.traverseVisible(o=>{if(o.isMesh&&o.geometry.index&&!Array.isArray(o.material)&&!o.material.transparent&&o.geometry.attributes.normal&&o.geometry.attributes.uv){const list=groups.get(o.material)??[];list.push(o);groups.set(o.material,list);}});
+ root.traverseVisible(o=>{if(o.isMesh&&o.geometry.index&&!Array.isArray(o.material)&&!o.material.transparent&&o.geometry.attributes.normal&&o.geometry.attributes.uv){const key=[o.material.id,o.castShadow,o.receiveShadow,o.renderOrder,o.layers.mask,o.frustumCulled].join(':');const entry=groups.get(key)??{material:o.material,meshes:[]};entry.meshes.push(o);groups.set(key,entry);}});
  const batch=new T.Group(),hidden=[],v=new T.Vector3(),n=new T.Vector3();
- for(const [material,meshes] of groups){if(meshes.length<2)continue;const positions=[],normals=[],uvs=[],indices=[];let offset=0;
+ for(const {material,meshes} of groups.values()){if(meshes.length<2)continue;const positions=[],normals=[],uvs=[],indices=[];let offset=0;
   for(const m of meshes){const g=m.geometry,a=g.attributes,matrix=inverse.clone().multiply(m.matrixWorld),normal=new T.Matrix3().getNormalMatrix(matrix);
    for(let i=0;i<a.position.count;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(matrix);n.fromBufferAttribute(a.normal,i).applyNormalMatrix(normal);positions.push(v.x,v.y,v.z);normals.push(n.x,n.y,n.z);uvs.push(a.uv.getX(i),a.uv.getY(i));}
    for(let i=0;i<g.index.count;i++)indices.push(offset+g.index.getX(i));offset+=a.position.count;
    hidden.push(m);m.visible=false;
   }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeBoundingBox();g.computeBoundingSphere();const m=new T.Mesh(g,material);m.castShadow=m.receiveShadow=true;batch.add(m);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeBoundingBox();g.computeBoundingSphere();const m=new T.Mesh(g,material),source=meshes[0];m.castShadow=source.castShadow;m.receiveShadow=source.receiveShadow;m.renderOrder=source.renderOrder;m.layers.mask=source.layers.mask;m.frustumCulled=source.frustumCulled;batch.add(m);
  }
  root.add(batch);return {dispose(){for(const m of hidden)m.visible=true;for(const m of batch.children)m.geometry.dispose();batch.removeFromParent();}};
 }
 export function createPortableLightingView(camera,{scene,world,onError=()=>{},render=true}={}){
  const manager=render?new ADAPTER.PortableLightManager(T,scene,{budget:PORTABLE_BUDGET,shadowBudget:0}):null;
  const kit=render?ADAPTER.createPortableLightingKit({THREE:T,mode:'host',lightManager:manager}):null;
- const plans=new Map(),live=new Map(),errors=new Set();let state=null,closed=false,initialized=false,nextPlan=0,held=null,elapsed=0,peak=0,clipped=0,occlusionCache=new Map();
+ const plans=new Map(),planIndex=new Map(),live=new Map(),errors=new Set();let state=null,closed=false,initialized=false,nextPlan=0,held=null,elapsed=0,peak=0,clipped=0,occlusionCache=new Map();
  function fail(id,e){if(!errors.has(id)){errors.add(id);onError('portable-light',id,e);}}
  function release(id){const v=live.get(id);if(!v)return;v.batch?.dispose();v.handle.dispose();live.delete(id);occlusionCache.delete(id);}
  function releaseHeld(){if(held){held.handle.dispose();occlusionCache.delete(held.id);held=null;}}
@@ -75,14 +75,15 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
   for(let i=0;i<=5;i++){const k=i/5,r=p.map((v,j)=>v+(q[j]-v)*k);if(!canOccupy(world,r))return false;}return true;
  }
  function refreshPlans(){
-  const sites=world.stream.activeBuildings(),active=new Set(sites.map(s=>s.id));for(const [id,v] of plans)if(!active.has(id)){plans.delete(id);}
+  const sites=world.stream.activeBuildings(),active=new Set(sites.map(s=>s.id));let changed=false;for(const id of plans.keys())if(!active.has(id)){plans.delete(id);changed=true;}
   for(const s of sites){const p=state.player.position;if(s.bounds.distanceToPoint(new T.Vector3(...p))>16)continue;const parent=s.group.floorFurniture?s.group.floorFurniture(0):s.group;
    if(!parent)continue;const old=plans.get(s.id);if(old?.site===s&&old.parent===parent)continue;
-   try{const rows=lightPlans(s);plans.set(s.id,{site:s,parent,rows});for(const row of rows)if(own(LIGHT_HOMES,row.id)){seedLight(state,row.id);const spec=LIGHT_HOMES[row.id],item=BATTERY_ITEMS[LIGHT_DEFS[row.asset].battery];if(spec.spares&&item)registerContainer(state,'spares:'+row.id,{[item]:spec.spares});}}catch(e){fail(s.id,e);}
+   try{const rows=lightPlans(s);plans.set(s.id,{site:s,parent,rows});changed=true;for(const row of rows)if(own(LIGHT_HOMES,row.id)){seedLight(state,row.id);const spec=LIGHT_HOMES[row.id],item=BATTERY_ITEMS[LIGHT_DEFS[row.asset].battery];if(spec.spares&&item)registerContainer(state,'spares:'+row.id,{[item]:spec.spares});}}catch(e){fail(s.id,e);}
   }
+  if(changed){planIndex.clear();for(const {site,rows} of plans.values())for(const row of rows)planIndex.set(row.id,{site,row});}
  }
- function planEntries(){return [...plans.values()].flatMap(v=>v.rows.map(row=>({site:v.site,row})));}
- function getPlan(id){return planEntries().find(x=>x.row.id===id);}
+ function planEntries(){return [...planIndex.values()];}
+ function getPlan(id){return planIndex.get(id);}
  function planForRecord(id,r){
   const p=getPlan(id);if(!p)return null;
   if(r.location==='home'||r.location==='stock'&&p.row.container===r.container)return p;return null;
@@ -109,7 +110,10 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
  function syncHeld(){
   const e=equippedLight(state);if(!kit||!e){releaseHeld();return;}
   const [id,r]=e;release(id);if(!held||held.id!==id||held.mount!==r.mount){releaseHeld();let h;try{h=kit.create(r.visual.assetId,{instanceId:id,lod:0,condition:r.visual.condition});h.root.name='Player portable '+id;camera.add(h.root);held={id,mount:r.mount,handle:h};h.root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;}});}catch(e){h?.dispose();fail(id,e);return;}}
-  const h=held.handle;if(!h.syncHostState(r.visual)){fail(id,Error('Rejected equipped host state'));return;}
+  // The host ledger replaces visual records on commands and charge ticks.
+  // An unchanged record needs no pose/anchor traversal. The camera parent and
+  // light manager still update the world-space emitter every rendered frame.
+  const h=held.handle;if(held.visual===r.visual)return;if(!h.syncHostState(r.visual)){fail(id,Error('Rejected equipped host state'));return;}
   const root=h.root,head=r.mount==='head',socket=h.sockets[head?'SOCKET_HEAD_MOUNT':'SOCKET_GRIP']??h.sockets.SOCKET_CARRY??h.sockets.SOCKET_PICKUP;
   const anchor=socket?.position??new T.Vector3();root.rotation.set(0,Math.PI,0);
   const desired=new T.Vector3(...(head?[0,.115,.015]:[.24,-.24,-.47]));
@@ -117,7 +121,7 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
   // The first-person camera represents the existing player's head. Its
   // own head-mounted geometry is intentionally not rendered across the eyes.
   if(head)root.traverse(o=>{if(o.isMesh)o.visible=false;});
-  root.updateWorldMatrix(true,true);
+  root.updateWorldMatrix(true,true);held.visual=r.visual;
  }
  function activePlaced(id){const r=state.world.portableLights[id],p=planForRecord(id,r),pos=p?p.site.localToWorld(p.row.center):r.position;return !!pos&&dist(pos,state.player.position)<=16&&(r.location==='drop'||p&&isVisible(p.row.parent));}
  function canCharge(){return !!(world.workshop?.nearFixture('charger',world)&&state.world.power&&!state.world.workshopCharging);}
@@ -133,8 +137,8 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
    // Recompute collision cutoff at most 10 times per second per active emitter,
    // or on significant aim movement. Always update optical orientation.
    manager.update(camera.getWorldPosition(new T.Vector3()),held?.handle,{host:true,maxDistance:18,clipRange:(h,p,f,range,angle)=>{
-    const old=occlusionCache.get(h.instanceId);if(old&&elapsed-old.at<.10&&old.p.distanceToSquared(p)<.0025&&(!f&&!old.f||f&&old.f&&f.dot(old.f)>.999))return old.range;
-    const r=clipPortableRange(world,p,f,range,angle);occlusionCache.set(h.instanceId,{at:elapsed,p:p.clone(),f:f?.clone(),range:r});if(r<range-.02)clipped++;return r;
+    const old=occlusionCache.get(h.instanceId);if(old&&old.inputRange===range&&old.angle===angle&&elapsed-old.at<.10&&old.p.distanceToSquared(p)<.0025&&(!f&&!old.f||f&&old.f&&f.dot(old.f)>.999))return old.range;
+    const r=clipPortableRange(world,p,f,range,angle);occlusionCache.set(h.instanceId,{at:elapsed,p:p.clone(),f:f?.clone(),inputRange:range,angle,range:r});if(r<range-.02)clipped++;return r;
    }});peak=Math.max(peak,manager.stats.active);
   }
  }
@@ -149,7 +153,7 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
  function take(id){if(!nearby().some(v=>v.id===id)||!takeLight(state,id,carriedWeight(state)))return false;release(id);return true;}
  function takeSpare(id,item){return spares().some(v=>v.id===id&&v.item===item)&&transfer(state,id,item,1);}
  function takeStock(id,container){const r=state.world.portableLights?.[id];if(!r||r.location!=='stock'||r.container!==container)return false;const ok=takeLight(state,id,carriedWeight(state));if(ok)release(id);return ok;}
- function store(id,container){const ok=storeLight(state,id,container);if(ok)releaseHeld();return ok;}
+ function store(id,container){const ok=storeLight(state,id,container);if(ok&&held?.id===id)releaseHeld();return ok;}
  function drop(id){
   const r=state.world.portableLights?.[id];if(!r||r.location!=='carried')return false;
   const b=lightBounds(r.visual.assetId,r.visual,2),radius=Math.hypot(b.size.x,b.size.z)/2+.045,p=state.player.position;
@@ -158,7 +162,7 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
    if(Math.abs(y-p[1])>.12||!canOccupy(world,q,{radius,height:b.size.y+.035})||!nearApproach(q,1.15))continue;
    if([[-1,-1],[-1,1],[1,-1],[1,1]].some(([sx,sz])=>Math.abs(groundAt(world,x+sx*b.size.x/2,z+sz*b.size.z/2,y,.15)-y)>.045))continue;
    if(lightRecords(state).some(([k,v])=>k!==id&&v.location==='drop'&&Math.abs(v.position[1]-y)<.4&&dist(v.position,q)<radius+.22))continue;
-   if(dropLight(state,id,q)){releaseHeld();nextPlan=0;return true;}
+   if(dropLight(state,id,q)){if(held?.id===id)releaseHeld();nextPlan=0;return true;}
   }return false;
  }
  function control(id,c){return controlLight(state,id,c);}
@@ -169,6 +173,6 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
   rows:()=>carriedLights(state).map(([id,record])=>({id,record,definition:LIGHT_DEFS[record.visual.assetId],mass:LIGHT_MASS[record.visual.assetId]})),
   stock:container=>lightRecords(state).filter(([,r])=>r.location==='stock'&&r.container===container).map(([id,record])=>({id,record,definition:LIGHT_DEFS[record.visual.assetId]})),
   stats:()=>({on:!!held?.handle.isPowered,nativeModel:!!held,held:held?.id??null,active:manager?.stats?.active??0,spots:manager?.stats?.spots??0,points:manager?.stats?.points??0,shadows:manager?.stats?.shadows??0,pool:manager?.stats?.pool??0,peak,clipped,resources:kit?.resources??null,plans:planEntries().map(({row})=>({id:row.id,site:row.site,center:row.center,approach:row.approach,support:row.support})),visible:[...live].map(([id,v])=>({id,lod:v.lod,position:v.position})),carried:carriedLights(state).map(([id,r])=>({id,mount:r.mount,mode:r.visual.mode,charge:r.visual.charge})),failed:[...errors]}),
-  close(){closed=true;releaseHeld();for(const id of live.keys())release(id);kit?.dispose();manager?.dispose();plans.clear();occlusionCache.clear();}
+  close(){closed=true;releaseHeld();for(const id of live.keys())release(id);kit?.dispose();manager?.dispose();plans.clear();planIndex.clear();occlusionCache.clear();}
  };
 }
