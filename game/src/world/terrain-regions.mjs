@@ -2,6 +2,7 @@
  * Existing approved parcel envelopes and metric roads take precedence.
  * Interpreted natural features are identified rather than claimed as survey data. */
 import {size,scale,chunkSize,sites,roads,roadNodes,roadSection,districts,physicalRoadBounds} from './layout.mjs';
+import {districtBSurfaceAt} from './district-b-exterior.mjs';
 import {TYPES,MATS,makeConfig,field,localHeight,surfaceFromField,smooth,clamp,fbm} from '../assets/environment/terrain-foundry-core.mjs';
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){for(const v of Object.values(o))freeze(v);Object.freeze(o);}return o;};
 const copy=o=>JSON.parse(JSON.stringify(o));
@@ -25,8 +26,6 @@ export const terrainRegions=freeze([
  rect('A03-drive','gravel','compacted',[385,274,397,314]),
  rect('A-north-yard','backyard','lawn',[192,200,455,316]),
  rect('A-south-yard','backyard','worn',[193,342,456,448]),
- rect('B-parking','parking','marked',[505,306,742,344]),
- rect('B-court','sidewalk','straight',[600,230,635,309]),
  rect('C-parking','parking','marked',[510,361,565,444]),
  rect('D-east-lot','parking','damaged',[365,511,450,650]),
  rect('D-loading-edge','road','edge',[204,514,227,649],'interpreted'),
@@ -51,7 +50,7 @@ const pads=sites.map(s=>s.bounds.map(v=>v*scale)),corridors=roads.map(physicalRo
 const canonical=legacy=>legacy==='asphalt'?'road':legacy==='sidewalk'?'sidewalk':legacy==='verge'?'grass':legacy==='estuary-bed'||legacy==='shore'?'mud':legacy==='woodland'?'forest':'grass';
 function oneHot(i,moisture=.18,veg=0){const w=new Float32Array(12);w[i]=1;return {w,moisture,wear:1,veg};}
 function blend(a,b,t){if(t<=0)return a;if(t>=1)return b;const w=new Float32Array(12);for(let i=0;i<12;i++)w[i]=a.w[i]*(1-t)+b.w[i]*t;return {w,moisture:a.moisture+(b.moisture-a.moisture)*t,wear:a.wear+(b.wear-a.wear)*t,veg:a.veg+(b.veg-a.veg)*t};}
-function regionAt(x,z,legacy){if(['asphalt','sidewalk','verge','estuary-bed'].includes(legacy))return null;for(const r of terrainRegions)if(atRect(x,z,r.bounds)>=0)return r;return null;}
+function regionAt(x,z,legacy){if(['asphalt','sidewalk','verge','estuary-bed'].includes(legacy))return null;const shared=districtBSurfaceAt(x,z);if(shared)return shared;for(const r of terrainRegions)if(atRect(x,z,r.bounds)>=0)return r;return null;}
 export function terrainTypeFor(x,z,legacy){return regionAt(x,z,legacy)?.type??canonical(legacy);}
 export function foundryFieldAt(x,z,legacy){
  if(legacy==='asphalt')return oneHot(2,.12);
@@ -60,7 +59,7 @@ export function foundryFieldAt(x,z,legacy){
  if(legacy==='estuary-bed')return blend(base,oneHot(10,.97),.72);
  if(legacy==='verge')return base;
  const r=regionAt(x,z,legacy);if(!r)return base;
- const b=r.bounds,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,d=atRect(x,z,b);
+ const b=r.bounds,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,d=r.distance??atRect(x,z,b);
  const f=r.type==='parking'||r.type==='sidewalk'?oneHot(r.type==='parking'?2:6,.18):field(config(r.type,r.variant,r.transition),x-cx,z-cz,true);
  return blend(base,f,smooth(0,Math.min(1.5,(b[2]-b[0])/2,(b[3]-b[1])/2),d));
 }

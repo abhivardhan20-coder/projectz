@@ -25,13 +25,11 @@ export function updateSiteView(site,camera,quality='auto'){
   }
   if(inside)for(const [zone,id] of Object.entries(serviceRooms)){const layer=group.zoneLayers.get(zone),room=group.model.rooms.find(r=>r.id===id);if(!layer||!room)continue;layer.visible=!layer.userData.hidden&&distToRect(local,room.bounds)<(high?19:12);}
   for(const child of group.children)if(child.name.startsWith('Native shelf stock '))child.visible=showInterior;
- }else if(group.layersByKey&&group.model?.cfg?.floors){
-  const key='apartment:'+near+':'+quality;
-  if(modeCache.get(site)!==key){group.interior=near;group.explore=near;group.furniture=near;group.lod=near?(high?0:1):2;group.refreshVisibility();modeCache.set(site,key);}
-  if(near){
-   const local=site.worldToLocal(p),floor=Math.max(0,Math.floor(local[1]/2.6));
-   for(const layer of group.layersByKey.values())if(['furniture','finish'].includes(layer.userData.zone)&&layer.userData.floor>=0)layer.visible=Math.abs(layer.userData.floor-floor)<=1;
-  }
+ }else if(group.floorStats){
+  const local=site.worldToLocal(p),feet=local[1]-1.62-.3,levels=group.model.cfg.floors,floor=Math.max(0,Math.min(levels-1,Math.floor((feet+.08)/3)));
+  const stairs=local[0]>=-3.55&&local[0]<=2.16&&local[2]>=1.65&&local[2]<=5.31;
+  const adjacent=stairs?(feet-floor*3>.35?floor+1:floor-1):null,key='apartment:'+near+':'+quality+':'+floor+':'+adjacent;
+  if(modeCache.get(site)!==key){group.interior=near;group.explore=near;group.exploreFloor=floor;group.furniture=near;group.lod=near?(high?0:1):2;group.setFloorView(floor,near,adjacent);group.refreshVisibility();modeCache.set(site,key);}
  }else{
   group.updateLOD?.(camera);
   if(group.userData.houseModel){

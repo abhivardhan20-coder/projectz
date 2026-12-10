@@ -6,7 +6,8 @@ export function apartmentLoot(site){
  for(const f of m.furnitureItems){const loot=supplies[f.kind],r=rooms.get(f.room);if(!loot||!r)continue;
   const y=r.walkPoint?.[1]??m.nodes.find(n=>n.id===r.id)?.y;if(!Number.isFinite(y))continue;
   const id=site.id+':'+f.id;if(id.length>100)throw Error('Apartment loot ID too long');
-  result.push({id,asset:'apartment:'+f.kind,room:r.id,localPosition:[f.x,y,f.z],loot:{...loot}});
+  const contents=f.condition==='looted'?Object.fromEntries(Object.entries(loot).slice(0,1).map(([k,n])=>[k,Math.min(1,n)])):{...loot};
+  result.push({id,legacyPrefix:site.id+':'+r.id+'_'+f.kind.toUpperCase()+'_',asset:'apartment:'+f.kind,room:r.id,localPosition:[f.x,y,f.z],loot:contents});
  }
  return result;
 }

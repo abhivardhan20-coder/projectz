@@ -8,11 +8,11 @@ const floorCache=new WeakMap();
 function walkableSurfaces(site){if(!floorCache.has(site))floorCache.set(site,site.navigation()?.surfaces??[]);return floorCache.get(site);}
 export function collisionShape(c){if(c.center&&c.size)return {center:c.center,half:c.size.map(n=>n/2),yaw:c.yaw??0};if(c.center&&c.halfSize){const q=c.quaternion??[0,0,0,1];return {center:c.center,half:c.halfSize,yaw:Math.atan2(2*(q[3]*q[1]+q[0]*q[2]),1-2*(q[1]**2+q[2]**2))};}if([c.x,c.y,c.z,c.w,c.h,c.d].every(Number.isFinite))return {center:[c.x,c.y,c.z],half:[c.w/2,c.h/2,c.d/2],yaw:c.ry??0};return null;}
 function polygonContains(x,z,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[2]>z)!==(b[2]>z)&&x<(b[0]-a[0])*(z-a[2])/(b[2]-a[2])+a[0])hit=!hit;}return hit;}
-export function groundAt(world,x,z,feetY,maxRise=.32){let best=heightAt(x,z);const paved=world.modularRoads?.heightAt(x,z);if(Number.isFinite(paved))best=Math.max(best,paved);for(const site of world.stream.activeBuildings()){if(!inside(x,z,site.bounds,1))continue;const q=site.worldToLocal([x,feetY,z]);for(const s of walkableSurfaces(site)){let y;if(s.polygon){if(!polygonContains(q[0],q[2],s.polygon))continue;y=s.height??s.polygon[0][1];}else{if(q[0]<s.x0-.02||q[0]>s.x1+.02||q[2]<s.z0-.02||q[2]>s.z1+.02)continue;y=s.ramp?s.ramp.y0+(s.ramp.y1-s.ramp.y0)*clamp((q[2]-s.ramp.start)/(s.ramp.end-s.ramp.start),0,1):s.y;}if(Number.isFinite(y)){const wy=site.localToWorld([q[0],y,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}}
+export function groundAt(world,x,z,feetY,maxRise=.32){let best=heightAt(x,z);const paved=world.modularRoads?.heightAt(x,z);if(Number.isFinite(paved))best=Math.max(best,paved);for(const site of world.stream.activeBuildings()){if(!inside(x,z,site.bounds,1))continue;const q=site.worldToLocal([x,feetY,z]);for(const s of walkableSurfaces(site)){let y;if(s.polygon){if(!polygonContains(q[0],q[2],s.polygon))continue;y=s.height??s.polygon[0][1];}else{if(q[0]<s.x0-.02||q[0]>s.x1+.02||q[2]<s.z0-.02||q[2]>s.z1+.02)continue;y=s.ramp?s.ramp.y0+(s.ramp.y1-s.ramp.y0)*clamp((q[2]-s.ramp.start)/(s.ramp.end-s.ramp.start),0,1):s.axis&&Number.isFinite(s.rise)&&Math.abs(s.end-s.start)>1e-9?s.y+s.rise*clamp(((s.axis==='x'?q[0]:q[2])-s.start)/(s.end-s.start),0,1):s.y;}if(Number.isFinite(y)){const wy=site.localToWorld([q[0],y,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}}
  // Some furnished markets expose their navigation floor as nodes, not a surface list.
  if(site.id==='D01'&&Math.abs(q[0])<=17.7&&Math.abs(q[2])<=11.7){const wy=site.localToWorld([q[0],.15,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}
  }return best;}
-export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(!p.every(Number.isFinite)||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);for(const c of site.collision()){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy||q[1]+height<=y-hy)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius&&Math.abs(oz)<hz+radius)return false;}}return true;}
+export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(!p.every(Number.isFinite)||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);for(const c of (site.group?.collisionNear?.(q[1],height)??site.collision())){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy||q[1]+height<=y-hy)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius&&Math.abs(oz)<hz+radius)return false;}}return true;}
 export function movePlayer(world,p,dx,dz,{radius=.23,height=1.68,stepHeight=.32,resolveY=null,settle=false}={}){
  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12));let pos=[...p];
  for(let i=0;i<count;i++){
@@ -21,10 +21,24 @@ export function movePlayer(world,p,dx,dz,{radius=.23,height=1.68,stepHeight=.32,
    const nx=pos[0]+x,nz=pos[2]+z;
    const ground=groundAt(world,nx,nz,pos[1],stepHeight),y=resolveY?.(nx,nz,ground,pos[1])??ground;
    if(!Number.isFinite(y)||y>pos[1]+stepHeight+.001)continue;
+   // No teleport down through a stair opening or an unsupported balcony edge.
+   if(pos[1]-y>.45&&world.stream.activeBuildings().some(a=>a.group?.floorStats&&inside(pos[0],pos[2],a.bounds,.3)&&a.worldToLocal(pos)[1]>.45))continue;
    const candidate=[nx,y,nz];
    if(canOccupy(world,candidate,{radius,height,from:pos})){pos=candidate;break;}
   }
  }
  return pos;
 }
-export function nearestDoor(world,p,maxDistance=2.1){let best=null;for(const a of world.stream.activeBuildings()){if(!inside(p[0],p[2],a.bounds,maxDistance))continue;const g=a.group,h=g.userData.houseModel;const items=h?[...h.interactions.values()].filter(i=>i.type.startsWith('D')).map(i=>({id:i.id,pos:i.pos,open:i.state.target>0.5})):g.model?.components?.filter(c=>c.kind==='door').map(c=>({id:c.id,pos:[c.x,c.y,c.z],open:c.state==='open'}))??(g.userData.utility?.doors??[]).filter(d=>['door','gate'].includes(d.kind)&&!d.destroyed&&g.userData.utility.anchors[d.id]?.localPosition).map(d=>({id:d.id,pos:g.userData.utility.anchors[d.id].localPosition,open:d.target>.5}));for(const i of items){const q=a.localToWorld(i.pos),distance=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(distance<=maxDistance&&(!best||distance<best.distance))best={id:i.id,site:a.id,distance,open:i.open,toggle:()=>g.setDoorState(i.id,i.open?'closed':'open')};}}return best;}
+export function nearestDoor(world,p,maxDistance=2.1,{tool=false}={}){
+ let best=null;for(const a of world.stream.activeBuildings()){
+  if(!inside(p[0],p[2],a.bounds,maxDistance))continue;
+  const g=a.group,h=g.userData.houseModel,apartment=!!g.floorStats;
+  const items=h?[...h.interactions.values()].filter(i=>i.type.startsWith('D')).map(i=>({id:i.id,pos:i.pos,open:i.state.target>0.5})):g.model?.components?.filter(c=>c.kind==='door'||apartment&&c.kind==='window').map(c=>({id:c.id,pos:[c.x,c.y+(c.kind==='window'?.3:0),c.z],kind:c.kind,state:c.state,open:c.state==='open'||c.state==='partial'}))??(g.userData.utility?.doors??[]).filter(d=>['door','gate'].includes(d.kind)&&!d.destroyed&&g.userData.utility.anchors[d.id]?.localPosition).map(d=>({id:d.id,pos:g.userData.utility.anchors[d.id].localPosition,open:d.target>.5}));
+  for(const i of items){const q=a.localToWorld(i.pos),distance=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(distance>maxDistance||best&&distance>=best.distance)continue;
+   const kind=i.kind??'door',barred=['boarded','barricaded'].includes(i.state),locked=i.state==='locked',ruined=['broken','destroyed'].includes(i.state),fn=kind==='window'?g.setWindowState:g.setDoorState;
+   if(apartment&&ruined)continue;
+   const prompt=apartment?(barred?(tool?'E · Clear '+kind+' barricade':'Barricaded '+kind+' · workshop tool required'):locked?'Locked '+kind:'E · '+(i.open?'Close':'Open')+' '+kind):undefined;
+   best={id:i.id,site:a.id,distance,open:i.open,kind,prompt,toggle:()=>apartment&&(locked||barred&&!tool)?false:fn.call(g,i.id,barred?'closed':i.open?'closed':'open')};
+  }
+ }return best;
+}

@@ -1,0 +1,81 @@
+/* Host adaptation of the original Apartment Kit V1.6. The donor factory is
+ * untouched. Blueprint four-unit floors use a common, central switchback core. */
+import {Model} from '../assets/architecture/apartment.mjs';
+const pad=n=>String(n).padStart(2,'0');
+const core=Object.freeze({dx:-13.61,dz:3.65,x0:-2.01,x1:2.01,z0:2.15,z1:5.15});
+export const apartmentCore=core;
+const conditions=['occupied','abandoned','looted','barricaded'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+export class HillviewApartmentModel extends Model{
+ constructor(options={}){super({...options,unitsPerFloor:4,roofAccess:false});}
+ stairHole(){return {x0:core.x0,x1:core.x1,z0:core.z0,z1:core.z1};}
+ floorSlab(y,holes,mat){return super.floorSlab(y,holes.length?[this.stairHole()]:[],mat);}
+ floorPlan(level){super.floorPlan(level);this.floors.at(-1).holes=level>0?[this.stairHole()]:[];}
+ // Keep source end-service walls and stable legacy door IDs, not end stair flights.
+ stairCore(s,y,level){super.stairCore(s,y,level,true);const n=this.nodes.find(n=>n.id==='F'+pad(level)+'_STAIR_'+(s<0?'A':'B'));if(n)n.kind='service-alcove';}
+ apartment(spec,y,level){this._rearBalcony=spec.side==='rear';try{const u=super.apartment({...spec,balcony:true},y,level);if(this._rearBalcony){const node=this.nodes.find(n=>n.id===u.id+'_BALCONY_NODE');if(node)node.z=-node.z;}return u;}finally{this._rearBalcony=false;}}
+ balcony(...args){const a=this.parts.length,b=this.solids.length,c=this.surfaces.length;super.balcony(...args);if(!this._rearBalcony)return;for(const p of [...this.parts.slice(a),...this.solids.slice(b)]){p.z=-p.z;if(p.ry!=null)p.ry=-p.ry;}for(const s of this.surfaces.slice(c)){[s.z0,s.z1]=[-s.z1,-s.z0];}}
+ wall(axis,c,a,b,y,h,t,mat,openings=[],opt={}){if(this._corePortal&&axis==='x'&&Math.abs(c-.975)<1e-6&&mat==='plaster')openings=openings.map(o=>({...o,at:-2.72}));return super.wall(axis,c,a,b,y,h,t,mat,openings,opt);}
+ door(id,x,y,z,...args){if(this._corePortal&&id.includes('_service_rear_')&&id.endsWith('_ENTRY'))x=-2.72;return super.door(id,x,y,z,...args);}
+ common(a,b,side,y,level,kind){const central=side==='rear'&&kind==='service'&&a<0&&b>0;this._corePortal=central;try{super.common(a,b,side,y,level,kind);}finally{this._corePortal=false;}if(!central)return;
+  const room=this.rooms.at(-1),id='F'+pad(level)+'_STAIR_C',oldZone=this.zone;
+  // Full approach, switchback and landing are excluded from furniture placement.
+  room.regions=[[a,-3.78,1.05,7.7],[2.40,b,1.05,7.7],[-3.78,2.40,1.05,1.62],[-3.78,2.40,5.52,7.7]];
+  room.area=+room.regions.reduce((n,r)=>n+(r[1]-r[0])*(r[3]-r[2]),0).toFixed(2);
+  this.zone='interior';this.wall('z',-3.55,1.76,5.31,y,2.8,.15,'plaster');this.wall('z',2.16,1.76,5.31,y,2.8,.15,'plaster');this.wall('x',5.31,-3.55,2.16,y,2.8,.15,'plaster');
+  this.node(id,-2.72,y,2.82,'stair');this.edge(room.id,id);this.light(id+'_LIGHT',-2.75,y+2.65,3.65);
+  if(level<this.cfg.floors-1){
+   const m=new Model(this.cfg);m.floor=level;m.zone='stairs';m.buildStairs(1,y,level,false);
+   for(const p of m.parts)this.parts.push({...p,x:p.x+core.dx,z:p.z+core.dz});
+   for(const p of m.solids)this.solids.push({...p,x:p.x+core.dx,z:p.z+core.dz});
+   for(const s of m.surfaces)this.surfaces.push({...s,x0:s.x0+core.dx,x1:s.x1+core.dx,z0:s.z0+core.dz,z1:s.z1+core.dz,...(s.axis==='x'?{start:s.start+core.dx,end:s.end+core.dx}:{})});
+   for(const s of m.stairs)this.stairs.push({...s,id,offsetX:core.dx,offsetZ:core.dz});
+   const rename=s=>s.replace(/_STAIR_B/g,'_STAIR_C');
+   for(const n of m.nodes)this.node(rename(n.id),n.x+core.dx,n.y,n.z+core.dz,n.kind);
+   for(const e of m.edges)this.edge(rename(e.a),rename(e.b),e.component);
+  }
+  this.zone=oldZone;
+ }
+ validate(){const r=super.validate();r.errors=r.errors.filter(e=>!/^((upper )?stair (ramp )?mismatch) F\d+_STAIR_C$/.test(e));for(const st of this.stairs)for(let f=0;f<2;f++)for(let i=0;i<=9;i++){const x=core.dx+(f?14.12-2.52*i/9:11.6+2.52*i/9),z=core.dz+(f?.825:-.825),y=st.from+f*1.5+i/6;if(Math.abs(this.support(x,z,y,.02,.02)-y)>1e-6)r.errors.push('Central stair support mismatch '+st.id);}return r;}
+}
+export function prepareHillviewApartment(spec,seed){
+ const m=new HillviewApartmentModel({floors:spec.storeys,seed,quality:'low',vegetation:0}).build();
+ m.parts=m.parts.filter(p=>!['ground','landscape'].includes(p.zone));m.surfaces=m.surfaces.filter(p=>!['grade','curb','wheelStop'].includes(p.kind));m.anchors=m.anchors.filter(a=>!['parking','landscape','front_sidewalk'].includes(a.id));
+ const unitById=new Map(m.units.map((u,i)=>{u.condition=conditions[(i+u.floor+(spec.id==='B02'?2:0))%4];return [u.id,u];})),roomById=new Map(m.rooms.map(r=>[r.id,r]));
+ const itemById=new Map(m.furnitureItems.map(it=>{it.condition=unitById.get(roomById.get(it.room)?.unit)?.condition??'common';return [it.id,it];}));
+ // Vary small non-colliding belongings; keep every installed kitchen, bed,
+ // bathroom, native furniture family and its clearance-tested collision.
+ m.parts=m.parts.filter(p=>{const it=itemById.get(p.furnitureId);if(!it||it.condition!=='looted'||p.lod<1)return true;return !['book','paper','cardboard','throwFabric'].includes(p.mat);});
+ for(const u of m.units){if(u.condition==='barricaded'){m.setState(u.entry,'barricaded');const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'boarded');}else if(u.condition==='looted'){const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'broken');}}
+ return m;
+}
+function snapshotItem(it){return {motions:Object.fromEntries(Object.entries(it.motions??{}).map(([k,v])=>[k,[v.value,v.target]])),functions:Object.fromEntries(Object.entries(it.functions??{}).map(([k,v])=>[k,!!v.value])),sim:Object.fromEntries(Object.entries(it.sim??{}).filter(([,v])=>typeof v==='boolean'||Number.isFinite(v)))};}
+// Keep all collision/room/fixture descriptors. Instantiate the original
+// batched furniture and moving meshes only for requested floors.
+export function registerHillviewApartment(factory,model,id){
+ const parts=model.parts,items=model.furnitureItems;
+ model.parts=parts.filter(p=>p.zone!=='furniture');model.furnitureItems=[];
+ let shell;try{shell=factory.register(model,false,id);}finally{model.parts=parts;model.furnitureItems=items;}
+ const floors=new Map(),baseline=new Map(items.map(it=>[it.id,JSON.stringify(snapshotItem(it))]));let wanted=[],active=-1,disposed=false,lastBuildMs=0,maxBuildMs=0;
+ const oldAnimate=shell.animate.bind(shell),oldRefresh=shell.refreshVisibility.bind(shell),oldDispose=shell.dispose.bind(shell),oldActive=shell.setActiveFloor.bind(shell),originalCollision=shell.getCollision.bind(shell),oldOperate=shell.operateFurniture.bind(shell),oldDoor=shell.setDoorState.bind(shell),oldWindow=shell.setWindowState.bind(shell);
+ const staticByFloor=new Map(),partsByFloor=new Map(),itemsByFloor=new Map(),componentsByFloor=new Map();const index=(map,array)=>{for(const v of array){const f=v.floor??-1;if(!map.has(f))map.set(f,[]);map.get(f).push(v);}};index(staticByFloor,model.solids);index(partsByFloor,parts.filter(p=>p.zone==='furniture'));index(itemsByFloor,items);index(componentsByFloor,model.components);
+ const unload=f=>{const g=floors.get(f);if(!g)return;floors.delete(f);factory.instances.delete(g);g.dispose();};
+ const visibility=()=>{for(const [f,g] of floors){g.visible=wanted.includes(f)&&shell.interior!==false&&shell.furniture!==false&&(shell.activeFloor<0||f<=shell.activeFloor)&&(!shell.isolate||f===shell.activeFloor);if(g.lod!==shell.lod){g.lod=shell.lod;g.refreshVisibility();}}};
+ const ensure=f=>{if(disposed||f<0||f>=model.cfg.floors||floors.has(f))return;const t=performance.now();const v=Object.assign(Object.create(model),{parts:partsByFloor.get(f)??[],furnitureItems:itemsByFloor.get(f)??[],solids:[],components:[],lights:[],isAsset:true});const g=factory.register(v,true,id+':floor:'+f+':furniture');g.lightPreset=shell.lightPreset;g.position.set(0,0,0);shell.add(g);floors.set(f,g);lastBuildMs=performance.now()-t;maxBuildMs=Math.max(maxBuildMs,lastBuildMs);visibility();};
+ shell.setFloorView=(floor,near=true,adjacent=null)=>{active=near?clamp(floor,0,model.cfg.floors-1):-1;wanted=active<0?[]:[active,...(Number.isInteger(adjacent)&&adjacent>=0&&adjacent<model.cfg.floors&&adjacent!==active?[adjacent]:[])];if(active>=0)ensure(active);for(const f of [...floors.keys()])if(!wanted.includes(f))unload(f);visibility();};
+ shell.floorStats=()=>({floor:active,resident:[...floors.keys()].sort((a,b)=>a-b),furnishedUnits:model.units.length,descriptors:items.length,lastBuildMs,maxBuildMs});
+ shell.refreshVisibility=(camera=null)=>{oldRefresh(camera);visibility();};
+ shell.setActiveFloor=f=>{oldActive(f);if(f>=0)shell.setFloorView(f,true);else shell.setFloorView(0,false);};
+ shell.updateLOD=(camera,force='auto')=>{const p=shell.worldToLocal(camera.position.clone()),near=Math.abs(p.x)<20&&Math.abs(p.z)<13,f=clamp(Math.floor((p.y-1.62-.3)/3),0,model.cfg.floors-1);shell.interior=near;shell.furniture=near;shell.lod=force==='auto'?(near?1:2):+force;shell.setFloorView(f,near);shell.refreshVisibility(camera);};
+ shell.animate=dt=>{if(disposed)return;model.furnitureItems=[];try{oldAnimate(dt);}finally{model.furnitureItems=items;}for(const g of floors.values()){g.lightPreset=shell.lightPreset;g.animate(dt);}const f=wanted.find(f=>!floors.has(f));if(f!==undefined)ensure(f);};
+ shell.operateFurniture=(key,action,walker=null)=>{const result=oldOperate(key,action,walker);if(result.ok){const it=items.find(i=>i.id===key);floors.get(it?.floor)?.syncFurniture(it);}return result;};
+ shell.setDoorState=(key,state)=>{const c=model.components.find(c=>c.id===key);if(c&&['locked','barricaded'].includes(c.state)&&['open','partial'].includes(state))return false;return oldDoor(key,state);};
+ shell.setWindowState=(key,state)=>{const c=model.components.find(c=>c.id===key);if(c&&['locked','boarded','barricaded','broken','destroyed'].includes(c.state)&&['open','partial'].includes(state))return false;return oldWindow(key,state);};
+ shell.getCollision=originalCollision;
+ shell.collisionNear=(y,height=1.68)=>{const lo=Math.floor((y-.35)/3)-1,hi=Math.floor((y+height-.3)/3)+1,range=map=>[...map.entries()].filter(([f])=>f<0&&y<3||f>=lo&&f<=hi).flatMap(([,v])=>v);const full=shell.model;try{shell.model={...full,solids:range(staticByFloor).filter(s=>y+height>s.y-s.h/2&&y+.025<s.y+s.h/2),components:range(componentsByFloor).filter(c=>y+height>c.y&&y+.025<c.y+c.h),furnitureItems:range(itemsByFloor)};return originalCollision();}finally{shell.model=full;}};
+ shell.captureApartmentState=()=>({version:1,furniture:items.flatMap(it=>{const s=snapshotItem(it);return JSON.stringify(s)===baseline.get(it.id)?[]:[{id:it.id,...s}];}),lights:model.lights.filter(l=>l.manualActive!==undefined).map(l=>({id:l.id,active:l.manualActive}))});
+ shell.restoreApartmentState=save=>{if(save?.version!==1)throw Error('Unsupported apartment state');for(const x of save.furniture??[]){const it=items.find(i=>i.id===x.id);if(!it)continue;for(const [k,v] of Object.entries(x.motions??{}))if(it.motions[k]&&Array.isArray(v)&&v.length===2&&v.every(n=>Number.isFinite(n)&&n>=0&&n<=1)){it.motions[k].value=v[0];it.motions[k].target=v[1];}for(const [k,v] of Object.entries(x.functions??{}))if(it.functions[k]&&typeof v==='boolean')it.functions[k].value=v;for(const [k,v] of Object.entries(x.sim??{}))if(Object.hasOwn(it.sim,k)&&(typeof v==='boolean'||Number.isFinite(v)&&Math.abs(v)<1e8))it.sim[k]=v;floors.get(it.floor)?.syncFurniture(it);}for(const l of save.lights??[])if(typeof l.active==='boolean')shell.setLightState(l.id,l.active);};
+ shell.restoreApartmentComponents=rows=>{for(const row of rows){let c=model.components.find(c=>c.id===row.id),state=row.state;if(!c&&row.id==='ROOF_ACCESS')continue;if(!c&&/_AP0[34]_WIN01$/.test(row.id)){c=model.components.find(c=>c.id===row.id.replace(/_WIN01$/,'_BALCONY'));if(state==='broken')state='destroyed';if(state==='boarded')state='barricaded';}if(!c)throw Error('Unknown apartment component '+id+':'+row.id);const fn=c.kind==='door'?oldDoor:oldWindow;if(c.state==='locked'&&['open','partial'].includes(state))fn(c.id,'closed');if(!fn(c.id,state))throw Error('Invalid apartment component '+row.id);c.angle=c.target;shell.syncComponent(c);}};
+ shell.dispose=()=>{if(disposed)return;disposed=true;for(const f of [...floors.keys()])unload(f);oldDispose();};
+ shell.interior=false;shell.furniture=false;shell.lod=2;shell.refreshVisibility();return shell;
+}

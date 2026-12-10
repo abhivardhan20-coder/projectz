@@ -6,6 +6,7 @@ import {heightAt,surfaceAt} from './civil-mesh.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
+import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 const loaders={
  street:async()=>{const m=await import('../assets/infrastructure/street.mjs');return m.createStreetFurnitureKit(T,{lightBudget:0});},
  electrical:async()=>{const m=await import('../assets/infrastructure/electrical.mjs');return m.createUtilityInfrastructureKit(T);},
@@ -54,10 +55,12 @@ for(const [rIndex,r] of roads.entries()){
  const debris=['CLUTTER_EmptyBottle','CLUTTER_CrushedCan','CLUTTER_DiscardedNewspaper','CLUTTER_ScatteredLeaves','CLUTTER_BrokenCardboardBox','CLUTTER_AbandonedClothing'];
  for(let t=15;t<length-9;t+=14){const side=(Math.floor(t/14)+rIndex)%2?1:-1;add('clutter',debris[(rIndex+Math.floor(t/14))%debris.length],t,side*6.9,.48);if(rIndex%2===0)add('clutter','CLUTTER_GarbageBag_Torn',t+1.5,side*7.6,.52);}
 }
+// Place one courtyard population in terrain-cell ownership; preserve all entry paths.
+const [bcx,bcz]=B_EXTERIOR.center;for(const [i,[x,z]] of [[bcx+3,bcz-10],[bcx-3,bcz+10],[bcx-7,bcz-4],[bcx+7,bcz+4]].entries()){if(districtBSurfaceAt(x,z))continue;place('street','URBAN_PublicBench',x,z,i*Math.PI/2,1.1,{block:.7});place('street','URBAN_PublicTrashBin',x+1.8,z,.3,.36,{block:.32});}for(const [i,[x,z]] of [[bcx-6,bcz-12],[bcx+6,bcz+12],[bcx-6,bcz+4],[bcx+6,bcz-4]].entries())if(!districtBSurfaceAt(x,z))place('wave:shrubs-r02',['SW-04-01','SW-05-01'][i%2],x,z,i,1.15);
 export function townPlan(id){return all.filter(p=>cell(p.x,p.z)===id).map(p=>({...p}));}
 const overlap=(b,p)=>p.x+p.pad>b.min.x&&p.x-p.pad<b.max.x&&p.z+p.pad>b.min.z&&p.z-p.pad<b.max.z;
 export function yardPlan(site){
- const s=sites.find(v=>v.id===site.id);if(!s||!site.bounds)return [];
+ const s=sites.find(v=>v.id===site.id);if(!s||!site.bounds||s.family==='apartment')return [];
  const [a,b,c,d]=s.bounds.map(x=>x*scale),out=[],front=s.entry,center=s.center.map(x=>x*scale);
  const entry=site.entry?.position??[center[0],0,center[1]],safe=(x,z,p)=>!overlap(site.bounds,{x,z,pad:p+.3})&&worldOK(x,z,p)&&x-p>=a&&x+p<=c&&z-p>=b&&z+p<=d&&((front==='N'||front==='S')?Math.abs(x-entry[0])>p+2:Math.abs(z-entry[2])>p+2);
  const add=(key,id,x,z,pad,yaw=0,extra={})=>{if(safe(x,z,pad)&&!out.some(p=>Math.hypot(x-p.x,z-p.z)<p.pad+pad+.3))out.push({key,id,x,z,pad,yaw,identity:'yard:'+s.id+':'+out.length,...extra});};

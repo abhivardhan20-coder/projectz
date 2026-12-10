@@ -1655,6 +1655,13 @@
           "checkpointSha256": "17bdd62f14ca823c62474f9d1adb9dcf60746bf5a43aa417fa592c1ea4c190b9",
           "chosenSha256": "17bdd62f14ca823c62474f9d1adb9dcf60746bf5a43aa417fa592c1ea4c190b9",
           "checkpointComparison": "same-bytes"
+        },
+        {
+          "path": "authoring/apartment-kit/source/residential_apartment_building_aaa_v1.6.html",
+          "role": "original-source",
+          "checkpointSha256": "e842c7c15a522cb4227b9a370201be28dbd70e6e586b78a6cbc3499d6b24d536",
+          "chosenSha256": "e842c7c15a522cb4227b9a370201be28dbd70e6e586b78a6cbc3499d6b24d536",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"

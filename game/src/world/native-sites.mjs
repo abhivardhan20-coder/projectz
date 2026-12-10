@@ -2,7 +2,8 @@
 import * as T from '../vendor/three.mjs';
 import {SuburbanHouseFactory} from '../assets/architecture/house.mjs';
 import {M_UtilityStructuresFactory} from '../assets/architecture/utility.mjs';
-import {ApartmentBuildingFactory,Model} from '../assets/architecture/apartment.mjs';
+import {ApartmentBuildingFactory} from '../assets/architecture/apartment.mjs';
+import {prepareHillviewApartment,registerHillviewApartment} from './apartment-hillview.mjs';
 import {SupermarketAssetFactory,MarketModel} from '../assets/retail/market.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 import {utilityLoot} from './workshop-detail.mjs';
@@ -10,13 +11,7 @@ import {apartmentLoot} from './apartment-loot.mjs';
 const frontYaw=Object.freeze({N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2});
 export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apartment','market'].includes(s.family)).map(s=>s.id));
 // A showcase's 100x100 m display pad must not overlap independently authored town parcels.
-export function prepareApartment(s,seed){
-  const m=new Model({floors:s.storeys,unitsPerFloor:4,seed,quality:'low',vegetation:0}).build();
-  m.parts=m.parts.filter(p=>!['ground','landscape'].includes(p.zone));
-  m.surfaces=m.surfaces.filter(p=>p.kind!=='grade');
-  m.anchors=m.anchors.filter(a=>!['parking','landscape'].includes(a.id));
-  return m;
-}
+export const prepareApartment=prepareHillviewApartment;
 export function prepareMarket(seed){
   const m=new MarketModel({checkoutCount:3,storeName:'HILLVIEW SUPERMARKET',seed,quality:'low',vegetation:0}).build();
   // Retain immediate ramps, loading equipment, bins, trolley bay and narrow sidewalks.
@@ -41,7 +36,7 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
     else if(s.family==='utility')group=utility.create(s.variant,{instanceId:id,seed,lod});
     else if(s.family==='apartment'){
       apartments??=new ApartmentBuildingFactory({quality:'low'});registry=apartments.instances;
-      group=apartments.register(prepareApartment(s,seed),false,id);
+      group=registerHillviewApartment(apartments,prepareApartment(s,seed),id);
     }else{
       market??=new SupermarketAssetFactory({quality:'low',seed});registry=market.instances;
       group=market.register(prepareMarket(seed));group.name=id;

@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/extraction/extract-terrain-foundry.mjs --check
+      - run: node tools/extraction/check-apartment-source.mjs
       - run: npm run validate:assets
       - run: npm test
       - run: npm run build:public
