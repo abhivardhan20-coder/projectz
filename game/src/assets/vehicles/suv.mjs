@@ -33,11 +33,19 @@ const frontZ=(x,y,offset=0)=>2.34-.177*(Math.abs(x)/.802)**4-.032*((y-.681)/.345
 const validLOD=n=>Number.isInteger(n)&&n>=0&&n<=2;
 
 /** Native civilian five-door SUV; acts and bounds are visual/authoring data, not driving. */
-export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
+export function createSUV(T,{lod=0,condition='clean',color=0x77796a,conditionParts=false}={}){
  if(!T?.MeshStandardMaterial||!T?.Group)throw new TypeError('Use the host Three.js namespace');
- if(!validLOD(lod)||!conditions.has(condition))throw new RangeError('Invalid SUV options');
+ if(!validLOD(lod)||!conditions.has(condition)||typeof conditionParts!=='boolean')throw new RangeError('Invalid SUV options');
  const root=new T.Group();root.name=metadata.id;root.userData.assetId=metadata.id;
  const geos=new Set(),materials=new Set(),levels=[],alternates=[],cache=new Map(),pivots={},wheels=[],wipers=[],rigids=[];
+ const slots={windshield:null,fender:null,bumper:[],wheels:{}},isolated=new Set();
+ const retain=(name,node)=>{
+  if(conditionParts){
+   if(name==='bumper')slots.bumper.push(node);else slots[name]=node;
+   isolated.add(node);
+  }
+  return node;
+ };
  const makeGroup=(p,n,x=0,y=0,z=0,maxLOD=2)=>{
   const g=new T.Group();g.name=n;g.position.set(x,y,z);g.userData.maxLOD=maxLOD;p.add(g);return g;
  };
@@ -72,8 +80,8 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
  function shell(p,n,m,cols,rows,fn,maxLOD=2){return mesh(p,n,surface(T,cols,rows,fn),m,maxLOD);}
  function panel(p,n,m,pts,maxLOD=2,curve){return mesh(p,n,quad(T,...pts,6,4,curve),m,maxLOD);}
  function glazing(p,n,pts){
-  panel(p,n+' glazed surface',glass,pts,2,(u,v)=>[0,.003*sin(u*PI),.015*sin(u*PI)*sin(v*PI)]);
-  wire(p,n+' bonded seal',rubber,[...pts,pts[0]],.011);
+  const pane=panel(p,n+' glazed surface',glass,pts,2,(u,v)=>[0,.003*sin(u*PI),.015*sin(u*PI)*sin(v*PI)]);
+  wire(p,n+' bonded seal',rubber,[...pts,pts[0]],.011);return pane;
  }
  function part(id,x,y,z){
   const p=makeGroup(root,id,x,y,z);pivots[id]=p;
@@ -112,7 +120,7 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   wire(body,'Load rails '+s,trim,points,.014);
   for(const z of [-1.34,-.73,-.18])tube(body,'Embossed roof rib '+z,paint,[s*.112,1.656,z],[s*.536,1.653,z],.012,6,0);
  }
- glazing(body,'Raked windshield',[[-.853,1.024,.965],[.853,1.024,.965],[.665,1.626,.346],[-.665,1.626,.346]]);
+ retain('windshield',glazing(body,'Raked windshield',[[-.853,1.024,.965],[.853,1.024,.965],[.665,1.626,.346],[-.665,1.626,.346]]));
  for(const s of [-1,1]){
   const v=(x,y,z)=>[x*s,y,z];
   tube(body,'Painted A-post '+s,paint,v(.851,1.018,.959),v(.672,1.615,.341),.025);
@@ -128,14 +136,15 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   glazing(body,'Fixed D-quarter window '+s,qp);
  }
  function fixedSide(s,z0,z1,name){
-  shell(body,name,paint,26,6,(u,v)=>{
+  return shell(body,name,paint,26,6,(u,v)=>{
    const z=lerp(z0,z1,u),y=lerp(opening(z),belt(z)-.004,v);
    return [sideX(s,z,y),y,z];
   });
  }
  for(const s of [-1,1]){
   fixedSide(s,-2.248,-1.473,'Rear-axle quarter wing '+s);
-  fixedSide(s,.969,2.082,'Front-axle sculpted wing '+s);
+  const wing=fixedSide(s,.969,2.082,'Front-axle sculpted wing '+s);
+  if(s<0)retain('fender',wing);
   shell(body,'Hood side shoulder '+s,paint,20,6,(u,v)=>{
    const z=lerp(.947,2.241,u),y=lerp(belt(z)-.004,hoodY(z)-.006,v);
    return [s*lerp(half(z),hoodW(z)+.006,v),y,z];
@@ -151,9 +160,9 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   const x=.804*(u*2-1),y=lerp(.459-.030*(1-(x/.804)**2),.871-.055*(x/.804)**2,v);
   return [x,y,frontZ(x,y)];
  });
- shell(body,'Charcoal front skid valance',trim,22,5,(u,v)=>{
+ retain('bumper',shell(body,'Charcoal front skid valance',trim,22,5,(u,v)=>{
   const x=.789*(u*2-1),y=lerp(.396,.46,v);return [x,y,frontZ(x,y,.001)];
- });
+ }));
  for(const s of [-1,1]){
   const p=(u,v)=>{
    const x0=s*.804,y0=lerp(.447,.816,v),z0=frontZ(x0,y0),z1=2.082,y1=lerp(opening(z1),belt(z1)-.004,v);
@@ -162,8 +171,8 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   shell(body,'Rounded front corner closure '+s,paint,10,8,p);
   frontPanel(body,'Clear swept headlight '+s,head,s*.529,.395,.779,.152,.008);
   frontPanel(body,'Amber outer marker '+s,amber[s>0?1:0],s*.729,.072,.766,.130,.011);
-  frontPanel(body,'Fog lamp molded surround '+s,trim,s*.657,.091,.519,.083,.004,1);
-  frontPanel(body,'Fog lamp insert '+s,head,s*.657,.058,.519,.049,.011,1);
+  retain('bumper',frontPanel(body,'Fog lamp molded surround '+s,trim,s*.657,.091,.519,.083,.004,1));
+  retain('bumper',frontPanel(body,'Fog lamp insert '+s,head,s*.657,.058,.519,.049,.011,1));
   box(body,'Stationary rear corner cladding '+s,trim,s*.79,.468,-2.235,.201,.144,.201,.038);
   const rr=[
    [s*.712,.568,-2.302],[s*.829,.589,-2.259],[s*.830,1.051,-2.199],[s*.761,1.099,-2.237]
@@ -177,7 +186,7 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
  }
  frontPanel(body,'Wide upper grille cutout',trim,0,.631,.770,.149,.004);
  for(let i=0;i<4;i++)frontPanel(body,'Brushed grille rib '+i,alloy,0,.572,.719+i*.034,.009,.009,1);
- frontPanel(body,'Mesh lower air intake',trim,0,1.00,.527,.130,.007);
+ retain('bumper',frontPanel(body,'Mesh lower air intake',trim,0,1.00,.527,.130,.007));
  box(body,'Tail bumper center and cargo threshold',trim,0,.476,-2.241,1.51,.142,.194,.047);
  const bonnet=part('hood',0,1.044,.937);
  for(const [m,dy] of [[paint,0],[metal,-.024]])shell(bonnet,'Full sculpted hood shell '+dy,m,24,15,(u,v)=>{
@@ -339,6 +348,7 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   mesh(bw,'Thirty centimetre rotors',disc,metal);
   box(bw,'Fixed caliper shell',metal,-.026,.117,-.1,.053,.115,.067,.017,1);
   wheels.push({pivot,spin,tiers:vv,front:id[0]==='F'});
+  if(conditionParts)slots.wheels[id]=Object.freeze({pivot,spin,face,rotor:bw,radius:.365});
  }
  for(const x of [-.37,.25]){
   const mount=makeGroup(body,'Cowl wiper base',x,1.059,.963,1);mount.rotation.x=-.747;
@@ -346,7 +356,7 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   tube(p,'Wiper linkage',trim,[0,0,0],[.142,.008,-.269],.006,6);
   tube(p,'Flexible glass contact edge',rubber,[.081,.009,-.103],[.232,.012,-.374],.008,6);
  }
- const protectedNodes=new Set([...rigids,...wheels.flatMap(w=>w.tiers)]);
+ const protectedNodes=new Set([...rigids,...wheels.flatMap(w=>w.tiers),...isolated]);
  function buildBatches(owner){
   root.updateMatrixWorld(true);const inverse=owner.matrixWorld.clone().invert(),bins=new Map();
   function gather(node,limit){
@@ -459,5 +469,6 @@ export function createSUV(T,{lod=0,condition='clean',color=0x77796a}={}){
   geos.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());geos.clear();materials.clear();
  }
  setCondition(condition);setLOD(lod);updatePose();applyLights();
- return {group:root,root,metadata,sockets,colliders,actuators:SUV_ACTUATORS,setActuator,setSteering,setWheelSpeed,setLights,setWipers,setLOD,setCondition,update,serialize,restore,getArticulatedBounds,dispose};
+ return {group:root,root,metadata,sockets,colliders,actuators:SUV_ACTUATORS,setActuator,setSteering,setWheelSpeed,setLights,setWipers,setLOD,setCondition,update,serialize,restore,getArticulatedBounds,dispose,
+  ...(conditionParts?{conditionParts:Object.freeze({...slots,bumper:Object.freeze(slots.bumper),wheels:Object.freeze(slots.wheels),paint,grime})}:{})};
 }

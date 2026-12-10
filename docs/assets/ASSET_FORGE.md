@@ -62,3 +62,9 @@ models are still visible when local WebGL cannot initialize.
 The [delivery van and utility truck](forge-f30.md) add genuine cargo apertures,
 an independent freight/shelving kit, and a self-contained offline viewer.
 They do not alter the running game.
+
+## F31 vehicle condition variants
+
+[The F31 SUV kit](forge-f31.md) adds reversible condition states to the F29
+authoring model. The native parts are isolated for preview use; other vehicle
+platforms and live Hillview remain unchanged.

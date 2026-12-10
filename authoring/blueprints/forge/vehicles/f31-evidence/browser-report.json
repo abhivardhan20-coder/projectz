@@ -1,0 +1,197 @@
+{
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "offline": false,
+  "presets": {
+    "intact": {
+      "state": {
+        "assetId": "PZ-VEH-SUV-001",
+        "family": "F31",
+        "version": 1,
+        "lod": 0,
+        "condition": {
+          "weather": "clean",
+          "glazing": "intact",
+          "tireFL": "normal",
+          "tireRL": "normal",
+          "fender": "intact",
+          "bumper": "attached",
+          "driverDoor": "closed"
+        }
+      },
+      "components": {
+        "nativeGlass": true,
+        "glassRemnant": false,
+        "cracks": false,
+        "foldedWing": false,
+        "bumperDebris": false,
+        "plants": false,
+        "wheels": {
+          "FL": {
+            "normal": true,
+            "flat": false,
+            "hub": false,
+            "y": 0.365
+          },
+          "RL": {
+            "normal": true,
+            "flat": false,
+            "hub": false,
+            "y": 0.365
+          }
+        },
+        "driverYaw": 0
+      },
+      "render": {
+        "frame": 13,
+        "calls": 114,
+        "triangles": 46226,
+        "points": 0,
+        "lines": 58
+      },
+      "buffer": [
+        1000,
+        650
+      ],
+      "camera": {
+        "yaw": -0.84,
+        "polar": 1.2,
+        "distance": 8.9
+      }
+    },
+    "aged": {
+      "state": {
+        "assetId": "PZ-VEH-SUV-001",
+        "family": "F31",
+        "version": 1,
+        "lod": 0,
+        "condition": {
+          "weather": "aged",
+          "glazing": "intact",
+          "tireFL": "normal",
+          "tireRL": "normal",
+          "fender": "intact",
+          "bumper": "attached",
+          "driverDoor": "closed"
+        }
+      },
+      "components": {
+        "nativeGlass": true,
+        "glassRemnant": false,
+        "cracks": false,
+        "foldedWing": false,
+        "bumperDebris": false,
+        "plants": false,
+        "wheels": {
+          "FL": {
+            "normal": true,
+            "flat": false,
+            "hub": false,
+            "y": 0.365
+          },
+          "RL": {
+            "normal": true,
+            "flat": false,
+            "hub": false,
+            "y": 0.365
+          }
+        },
+        "driverYaw": 0
+      },
+      "render": {
+        "frame": 37,
+        "calls": 118,
+        "triangles": 46658,
+        "points": 0,
+        "lines": 58
+      },
+      "buffer": [
+        1000,
+        650
+      ],
+      "camera": {
+        "yaw": -0.84,
+        "polar": 1.2,
+        "distance": 8.9
+      }
+    },
+    "damaged": {
+      "state": {
+        "assetId": "PZ-VEH-SUV-001",
+        "family": "F31",
+        "version": 1,
+        "lod": 0,
+        "condition": {
+          "weather": "overgrown",
+          "glazing": "broken",
+          "tireFL": "flat",
+          "tireRL": "missing",
+          "fender": "dented",
+          "bumper": "detached",
+          "driverDoor": "ajar"
+        }
+      },
+      "components": {
+        "nativeGlass": false,
+        "glassRemnant": true,
+        "cracks": true,
+        "foldedWing": true,
+        "bumperDebris": true,
+        "plants": true,
+        "wheels": {
+          "FL": {
+            "normal": false,
+            "flat": true,
+            "hub": false,
+            "y": 0.302
+          },
+          "RL": {
+            "normal": false,
+            "flat": false,
+            "hub": true,
+            "y": 0.365
+          }
+        },
+        "driverYaw": 0.728849495632832
+      },
+      "render": {
+        "frame": 85,
+        "calls": 126,
+        "triangles": 42752,
+        "points": 0,
+        "lines": 177
+      },
+      "buffer": [
+        1000,
+        650
+      ],
+      "camera": {
+        "yaw": -0.84,
+        "polar": 1.2,
+        "distance": 8.9
+      }
+    }
+  },
+  "lods": {
+    "0": {
+      "frame": 193,
+      "calls": 120,
+      "triangles": 41024,
+      "points": 0,
+      "lines": 177
+    },
+    "1": {
+      "frame": 196,
+      "calls": 114,
+      "triangles": 35532,
+      "points": 0,
+      "lines": 177
+    },
+    "2": {
+      "frame": 199,
+      "calls": 59,
+      "triangles": 11588,
+      "points": 0,
+      "lines": 58
+    }
+  }
+}

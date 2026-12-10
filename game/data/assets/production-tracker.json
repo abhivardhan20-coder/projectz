@@ -209,7 +209,7 @@
     {
       "id": "F31",
       "title": "Abandoned and Damaged Vehicles",
-      "status": "QUEUED",
+      "status": "MODEL_IMPLEMENTED",
       "dependencies": [
         "F28",
         "F29",
@@ -229,9 +229,38 @@
         "Accumulated dirt.",
         "Overgrown condition references."
       ],
-      "artifacts": {},
-      "knownLimitations": "No asset accepted in this checkpoint.",
-      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/vehicles/F31-suv-conditions-r01.png",
+        "imagePrompt": "authoring/blueprints/forge/vehicles/F31-image-prompt.md",
+        "modelingPrompt": "authoring/blueprints/forge/vehicles/F31-modeling.md",
+        "source": [
+          "game/src/assets/vehicles/abandoned-vehicle.mjs",
+          "game/src/assets/vehicles/suv.mjs"
+        ],
+        "viewer": "asset-gallery/forge/f31.html",
+        "validation": [
+          "tests/forge-f31.test.mjs",
+          "tools/qa/forge-f31.cjs",
+          "tools/build/build-f31-offline.mjs",
+          "docs/assets/forge-f31.md"
+        ],
+        "evidence": [
+          "authoring/blueprints/forge/vehicles/f31-evidence/browser-report.json",
+          "authoring/blueprints/forge/vehicles/f31-evidence/offline-report.json"
+        ]
+      },
+      "knownLimitations": "Functional QA covers the F29 SUV only. Sedan, pickup and commercial adapters, physical damage and live placement are not implemented.",
+      "nextAction": "Add independent donor adapters to additional verified vehicles without changing their live save or render contracts.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged",
+      "models": [
+        {
+          "id": "PZ-VEH-SUV-001",
+          "conditionFamily": "F31",
+          "conditionRevision": "R01",
+          "validationStatus": "FUNCTIONAL_QA"
+        }
+      ]
     },
     {
       "id": "F32",
