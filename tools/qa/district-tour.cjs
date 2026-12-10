@@ -34,7 +34,7 @@ async function scenarios(){
 }
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
  const report=[];try{
-  const scenes=await scenarios();scenes.sort((a,b)=>Number(b.name.startsWith('apartment-'))-Number(a.name.startsWith('apartment-')));browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
+  const scenes=await scenarios();const priority=s=>s.name==='supermarket'||s.name.startsWith('market-')?2:s.name.startsWith('apartment-')?1:0;scenes.sort((a,b)=>priority(b)-priority(a));browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
   for(const scene of scenes){
    const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1}),errors=[],bad=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
    try{

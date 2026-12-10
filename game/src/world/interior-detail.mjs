@@ -140,6 +140,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
  }
  function syncStock(containers){
   if(!containers)return;
+  for(const o of live.values())o.site.group.syncMarketStock?.(containers);
   for(const o of live.values())for(const p of o.props){const contents=containers[p.container];p.root.visible=contents===undefined||(contents[p.item]??0)>0;}
   for(const o of live.values())for(const record of o.stock){
    // Preserve stock identities and reflect the exact persistent quantity. Remaining
