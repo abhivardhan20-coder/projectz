@@ -60,6 +60,9 @@ const rect=(x0,x1,z0,z1,y,kind='floor')=>({x0,x1,z0,z1,y,kind});
 const ramp=(x0,x1,z0,z1,axis,start,end)=>({...rect(x0,x1,z0,z1,0,'ramp'),axis,start,end,rise:.15});
 export function prepareHillviewMarket(seed){
  const m=new HillviewMarketModel(seed).build();
+ // One abandoned storefront panel away from customer and fire exits.
+ // Real native glazing state; saved component state takes precedence.
+ if(!m.setState('FRONT_5.8_03','broken'))throw Error('Missing authored damaged storefront panel');
  m.fixtureSockets=m.fixtures.map(f=>({id:'D01:'+f.id,localId:f.id,department:roomIds[f.zone]??f.zone,type:f.type,center:[f.x,.15,f.z],bounds:[f.w,f.h,f.d],yaw:f.orientation??0,owner:'03-market-v5',replacementOwner:ownerFor(f),fallback:ownerFor(f)!=='03-market-v5'}));
  const byId=new Map(),fixtures=new Map(m.fixtures.map(f=>[f.id,f]));for(const p of m.products){const f=fixtures.get(p.fixture);if(!f)continue;let entry=byId.get(f.id);if(!entry){entry={id:'D01:stock:'+f.id,asset:'market-stock',room:roomIds[f.zone]??f.zone,localPosition:[f.x,.15,f.z],loot:{},refrigerated:f.type==='refrigeration'};byId.set(f.id,entry);}p.containerId=entry.id;p.hostItem=itemFor(p);p.stockOrdinal=entry.loot[p.hostItem]??0;entry.loot[p.hostItem]=p.stockOrdinal+1;}
  // Shipping cartons remain physical containers after their inventory is emptied.
