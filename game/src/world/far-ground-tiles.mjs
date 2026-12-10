@@ -1,0 +1,41 @@
+/* Spatially culled distant terrain with exact canonical geometry.
+ * Omit cells that already have their authoritative near mesh. No gameplay
+ * state, terrain heights, material assignments or road positions are changed. */
+import * as T from '../vendor/three.mjs';
+import {MATERIALS,makeCivilChunk} from './civil-mesh.mjs';
+import {size,chunkSize} from './layout.mjs';
+
+export function createTiledFarGround(materials,{span=2}={}){
+ const count=size/chunkSize;
+ if(!Number.isInteger(span)||span<1||span>count||materials.length!==MATERIALS.length)throw Error('Invalid far terrain configuration');
+ const group=new T.Group();group.name='Spatial distant terrain';const tiles=[];let disposed=false;
+ for(let z=0;z<count;z+=span)for(let x=0;x<count;x+=span){
+  const p=[],n=[],uv=[],cells=[];
+  for(let j=z;j<Math.min(z+span,count);j++)for(let i=x;i<Math.min(x+span,count);i++){
+   const d=makeCivilChunk(i,j),offset=p.length/3,parts=MATERIALS.map(()=>null);
+   for(let k=0;k<d.position.length;k+=3)p.push(d.position[k],d.position[k+1]-.07,d.position[k+2]);
+   for(const a of d.normal)n.push(a);for(const a of d.uv)uv.push(a);
+   for(const g of d.groups){const indices=new Uint32Array(g.count);for(let k=0;k<g.count;k++)indices[k]=d.index[g.start+k]+offset;parts[g.materialIndex]=indices;}
+   cells.push({id:d.id,parts});
+  }
+  const length=cells.reduce((sum,c)=>sum+c.parts.reduce((n,a)=>n+(a?.length??0),0),0);
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(n,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  const index=new T.BufferAttribute(new Uint32Array(length),1).setUsage(T.DynamicDrawUsage);geo.setIndex(index);geo.computeBoundingBox();geo.computeBoundingSphere();
+  const mesh=new T.Mesh(geo,materials);mesh.name='Far ground '+x+':'+z;mesh.receiveShadow=true;group.add(mesh);
+  tiles.push({mesh,cells,mask:null,triangles:0});
+ }
+ function setActiveCells(ids){
+  if(disposed)return;const active=new Set(ids??[]);
+  for(const tile of tiles){
+   const mask=tile.cells.map(c=>active.has(c.id)?'1':'0').join('');if(mask===tile.mask)continue;
+   tile.mask=mask;const {mesh,cells}=tile,geo=mesh.geometry,index=geo.index;geo.clearGroups();let cursor=0;
+   for(let m=0;m<MATERIALS.length;m++){
+    const start=cursor;for(let i=0;i<cells.length;i++){if(mask[i]==='1')continue;const src=cells[i].parts[m];if(!src)continue;index.array.set(src,cursor);cursor+=src.length;}
+    if(cursor>start)geo.addGroup(start,cursor-start,m);
+   }
+   geo.setDrawRange(0,cursor);index.needsUpdate=true;mesh.visible=cursor>0;tile.triangles=cursor/3;
+  }
+ }
+ setActiveCells([]);
+ return {group,setActiveCells,stats:()=>({tiles:tiles.length,visibleTiles:tiles.filter(t=>t.mesh.visible).length,triangles:tiles.reduce((n,t)=>n+t.triangles,0)}),dispose(){if(disposed)return;disposed=true;for(const t of tiles)t.mesh.geometry.dispose();group.removeFromParent();group.clear();tiles.length=0;}};
+}

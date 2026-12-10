@@ -4,7 +4,8 @@ import {createCivilGeometry,MATERIALS} from './civil-mesh.mjs';
 import {createWorldStream} from './world-stream.mjs';
 import {createTerrainDressing} from './hillview-terrain-dressing.mjs';
 import {makeSiteLibrary,nativeSiteIds} from './native-sites.mjs';
-import {createGroundMaterials,createFarGround} from './surface-detail.mjs';
+import {createGroundMaterials} from './surface-detail.mjs';
+import {createTiledFarGround} from './far-ground-tiles.mjs';
 import {createTownDressing} from './town-dressing.mjs';
 import {createExtensionSite,extensionSiteIds} from './district-extensions.mjs';
 import {createInteriorDetail} from './interior-detail.mjs';
@@ -32,7 +33,7 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  const surface=richTown&&!civilMaterials?createGroundMaterials():null;
  const mats=civilMaterials??surface?.materials??MATERIALS.map(name=>new T.MeshStandardMaterial({name,color:palette[name],roughness:.94}));
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
- const far=richTown?createFarGround(mats):null;if(far)root.add(far);
+ const far=richTown?createTiledFarGround(mats):null;if(far)root.add(far.group);
  const town=richTown?createTownDressing({onError}):null;
  const interiors=richInteriors?createInteriorDetail(nativeAssetLibrary,{onError}):null;
  const vista=woodlandVista?createVista({parent:root,onError}):null;
@@ -45,6 +46,6 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
   unloadSite:async(id,v)=>{interiors?.remove(id);town?.removeSite(id);v.dispose();},captureState:capture,restoreState:restore,setVisible:(v,visible)=>{v.group.visible=visible;}
  });
  let closeJob,viewAt=0;
- return {root,stream,dressing,town,interiors,vista,shading,obstructs:(p,config)=>(dressing?.obstructs(stream.activeTerrain(),p,config)??false)||(town?.obstructs(stream.activeTerrain(),stream.activeBuildings(),p,config)??false)||(vista?.obstructs(p,config)??false),update:(x,z)=>stream.update(x,z),tick(dt,camera,environment){dressing?.tick(stream.activeTerrain(),dt,environment);town?.tick(stream.activeTerrain(),stream.activeBuildings(),environment);interiors?.tick(stream.activeBuildings(),environment);vista?.tick();library.tick(dt,camera);viewAt-=dt;const refreshView=viewAt<=0;if(refreshView){viewAt=.15;shading?.update(stream.activeBuildings(),vista?.placements()??[],environment?.daylight??1,camera?.position.toArray()??null,environment?.quality??'auto');}for(const a of stream.activeBuildings()){const g=a.group;g.update?.(dt);g.animate?.(dt);if(camera&&refreshView){if(adaptiveVisibility)updateSiteView(a,camera,environment?.quality??'auto');else g.updateLOD?.(camera);}}},
- close(){if(!closeJob)closeJob=stream.close().finally(async()=>{await dressing?.close();await town?.close();await interiors?.close();await vista?.close();shading?.dispose();far?.geometry.dispose();library.dispose();if(surface)surface.dispose();else if(!civilMaterials)for(const m of mats)m.dispose();root.removeFromParent();root.clear();});return closeJob;}};
+ return {root,stream,dressing,town,interiors,vista,shading,farTerrain:far,obstructs:(p,config)=>(dressing?.obstructs(stream.activeTerrain(),p,config)??false)||(town?.obstructs(stream.activeTerrain(),stream.activeBuildings(),p,config)??false)||(vista?.obstructs(p,config)??false),update:async(x,z)=>{const snapshot=await stream.update(x,z);far?.setActiveCells(snapshot.terrain);return snapshot;},tick(dt,camera,environment){dressing?.tick(stream.activeTerrain(),dt,environment);town?.tick(stream.activeTerrain(),stream.activeBuildings(),environment);interiors?.tick(stream.activeBuildings(),environment);vista?.tick();library.tick(dt,camera);viewAt-=dt;const refreshView=viewAt<=0;if(refreshView){viewAt=.15;shading?.update(stream.activeBuildings(),vista?.placements()??[],environment?.daylight??1,camera?.position.toArray()??null,environment?.quality??'auto');}for(const a of stream.activeBuildings()){const g=a.group;g.update?.(dt);g.animate?.(dt);if(camera&&refreshView){if(adaptiveVisibility)updateSiteView(a,camera,environment?.quality??'auto');else g.updateLOD?.(camera);}}},
+ close(){if(!closeJob)closeJob=stream.close().finally(async()=>{await dressing?.close();await town?.close();await interiors?.close();await vista?.close();shading?.dispose();far?.dispose();library.dispose();if(surface)surface.dispose();else if(!civilMaterials)for(const m of mats)m.dispose();root.removeFromParent();root.clear();});return closeJob;}};
 }
