@@ -46,5 +46,6 @@ export function nearestDoor(world,p,maxDistance=2.1,{tool=false}={}){
    const prompt=controlled?(barred?(tool?'E · Clear '+kind+' barricade':'Barricaded '+kind+' · workshop tool required'):locked?'Locked '+kind:eq?'E · '+(heat?(i.open?'Stop heating':'Start heating'):(i.open?'Close':'Open'))+' '+i.id.replaceAll('_',' ').toLowerCase():'E · '+(i.open?'Close':'Open')+' '+kind):undefined;
    best={id:i.id,site:a.id,distance,open:i.open,kind,prompt,toggle:()=>controlled&&(locked||barred&&!tool)?false:fn.call(g,i.id,heat?(i.open?'off':'heating'):barred?'closed':i.open?'closed':'open')};
   }
+  if(g.retail){const local=a.worldToLocal(p);for(const c of g.retail.controls){const q=a.localToWorld(c.pos),distance=Math.hypot(p[0]-q[0],p[1]+.85-q[1],p[2]-q[2]);if(distance>1.55||best&&distance>=best.distance||!g.retail.canUse(c,local)||!marketReachable(a,p,{id:c.id,owner:c.owner,x:c.pos[0],y:c.pos[1],z:c.pos[2],h:0}))continue;const open=!!c.read();best={id:c.id,site:a.id,distance,open,kind:'equipment',prompt:'E · '+(c.key==='BELT'?(open?'Stop ':'Start '):(open?'Close ':'Open '))+c.label,toggle:()=>c.write(!c.read())};}}
  }return best;
 }

@@ -2,6 +2,7 @@
  * +X west after the locked south-facing world transform). No demo site. */
 import * as T from '../vendor/three.mjs';
 import {MarketModel} from '../assets/retail/market.mjs';
+import {makeMarketRetail,mountMarketRetail} from './market-retail-r02.mjs';
 export const MARKET_ENTRY_X=-13;
 export const MARKET_AISLES=Object.freeze([-8.4,-5.4,-2.4,.6,3.6,6.6,9.6]);
 const pad=n=>String(n).padStart(2,'0');
@@ -41,6 +42,7 @@ export class HillviewMarketModel extends MarketModel{
   zone('FrontFacade');B('metal',MARKET_ENTRY_X,3.85,-12.67,6.4,.2,1.25);B('dark',MARKET_ENTRY_X,3.72,-13.29,6.45,.32,.10);this.light(MARKET_ENTRY_X,3.59,-12.75,.65);
   this.fixture=null;
  }
+ cart(...args){const old=this.fixture;this.fixture='V5_CARTS';super.cart(...args);this.fixture=old;}
  site(){
   this.zone='Site';this.slab('concrete',-20,19,-14,-12,.15,.15);this.slab('concrete',-19,19,12,13.6,.02,.07);this.slab('concrete',-20,-18,-12,12,.04,.07);this.slab('concrete',18,20,-12,12,.04,.07);
   this.ramp(MARKET_ENTRY_X,-14.9,3.6,1.8,0);this.ramp(-10,12.85,1.15,1.7,Math.PI);this.ramp(12.9,12.85,1.15,1.7,Math.PI);this.ramp(18.85,8.8,3.05,1.7,-Math.PI/2);for(const x of [-16,-10.5,-6.5,4,10,16])this.bollard(x,-13.15,.15);for(const z of [6.8,10.8])this.bollard(18.9,z,.04);
@@ -68,6 +70,7 @@ export function prepareHillviewMarket(seed){
 }
 const zero=new T.Matrix4().makeScale(0,0,0);
 export function registerHillviewMarket(factory,m){
+ const retail=makeMarketRetail(m);
  const g=factory.register(m);g.name='D01';g.userData.fixtureSockets=m.fixtureSockets;g.userData.marketRevision=3;
  const getNav=g.getNavigation.bind(g);g.getNavigation=()=>({...getNav(),surfaces:m.walkSurfaces});
  const rawDoor=g.setDoorState.bind(g),rawWindow=g.setWindowState.bind(g),rawFixture=g.setFixtureState.bind(g);g.setDoorState=(id,state)=>{const c=g.getComponent(id);if(c&&['locked','barricaded'].includes(c.state)&&state==='open')return false;return rawDoor(id,state);};
@@ -80,5 +83,5 @@ export function registerHillviewMarket(factory,m){
  g.refrigerationStatus=()=>m.fixtures.filter(f=>f.type==='refrigeration').map(f=>({id:f.id,powered:['on','partial'].includes(g.power)&&!['damaged','overturned'].includes(f.state),doors:m.components.filter(c=>c.owner===f.id&&c.kind==='equipment').map(c=>({id:c.id,state:c.state}))}));
  g.marketStats=()=>({revision:3,sockets:m.fixtureSockets.length,checkoutSockets:m.fixtureSockets.filter(s=>s.type==='checkout').length,aisles:m.aislePlan.length,stockroom:m.rooms.find(r=>r.id==='BACKROOM').area,stockInstances:m.products.length,power:g.power,refrigerated:g.refrigerationStatus().filter(f=>f.powered).length,fixtureOwners:[...new Set(m.fixtureSockets.map(f=>f.owner))],stockContainers:m.stockContainers.length});
  g.restoreMarketState=save=>{if(save.power!=null)g.setPowerState(save.power);for(const row of save.components??[]){const c=g.getComponent(row.id);if(!c){if(save.marketRevision===3)throw Error('Unknown D01 component '+row.id);continue;}const fn=c.kind==='door'?rawDoor:c.kind==='window'?rawWindow:g.setEquipmentState.bind(g);if(!fn(row.id,row.state))throw Error('Invalid D01 component '+row.id);c.progress=c.target;g.sync(c);}for(const f of save.fixtures??[]){const current=g.getFixture(f.id);if(!current){if(save.marketRevision===3)throw Error('Unknown D01 fixture '+f.id);continue;}if(current.state!==f.state&&!g.setFixtureState(f.id,f.state))throw Error('Invalid D01 fixture '+f.id);}};
- return g;
+ return mountMarketRetail(g,retail);
 }

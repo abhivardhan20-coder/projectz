@@ -1752,6 +1752,13 @@
           "checkpointSha256": "f86b4e16c6b4b7c06fb566435c07e157b78951e422133f33aeda73e488361fee",
           "chosenSha256": "f86b4e16c6b4b7c06fb566435c07e157b78951e422133f33aeda73e488361fee",
           "checkpointComparison": "same-bytes"
+        },
+        {
+          "path": "authoring/retail-r02/source/supermarket_interior_asset_pack_checkout_R02_1.html",
+          "role": "original-source",
+          "checkpointSha256": "17ea7cd9782858018c67cc554be81e8f47bf4df6d77266732c6c0bd49c96f321",
+          "chosenSha256": "17ea7cd9782858018c67cc554be81e8f47bf4df6d77266732c6c0bd49c96f321",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"

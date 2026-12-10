@@ -19,7 +19,7 @@ const palette={grass:0x687c50,woodland:0x46563a,asphalt:0x42464a,verge:0x778557,
 function capture(id,a){
  const g=a.group,h=g.userData.houseModel;
  if(h)return {version:1,kind:'house',power:h.power,components:g.serialize().interactions};
- if(g.model?.components)return {version:1,kind:'building',components:g.model.components.filter(c=>['door','window'].includes(c.kind)||g.marketStats&&c.kind==='equipment').map(({id,kind,state})=>({id,kind,state})),fixtures:g.model.fixtures?.map(({id,state})=>({id,state}))??[],power:g.power??null,...(g.captureApartmentState?{apartment:g.captureApartmentState()}: {}),...(g.marketStats?{marketRevision:3}: {})};
+ if(g.model?.components)return {version:1,kind:'building',components:g.model.components.filter(c=>['door','window'].includes(c.kind)||g.marketStats&&c.kind==='equipment').map(({id,kind,state})=>({id,kind,state})),fixtures:g.model.fixtures?.map(({id,state})=>({id,state}))??[],power:g.power??null,...(g.captureApartmentState?{apartment:g.captureApartmentState()}: {}),...(g.marketStats?{marketRevision:g.marketStats().revision,retail:g.captureMarketRetail?.()}: {})};
  if(g.serialize&&g.restoreState)return {version:1,kind:'utility',state:g.serialize()};
  return {version:1,kind:'static'};
 }

@@ -25,6 +25,7 @@ export function updateSiteView(site,camera,quality='auto'){
   }
   if(inside)for(const [zone,id] of Object.entries(serviceRooms)){const layer=group.zoneLayers.get(zone),room=group.model.rooms.find(r=>r.id===id);if(!layer||!room)continue;layer.visible=!layer.userData.hidden&&distToRect(local,room.bounds)<(high?19:12);}
   for(const child of group.children)if(child.name.startsWith('Native shelf stock '))child.visible=showInterior;
+  group.retail?.visible(group);
  }else if(group.floorStats){
   const local=site.worldToLocal(p),feet=local[1]-1.62-.3,levels=group.model.cfg.floors,floor=Math.max(0,Math.min(levels-1,Math.floor((feet+.08)/3)));
   const stairs=local[0]>=-3.55&&local[0]<=2.16&&local[2]>=1.65&&local[2]<=5.31;
