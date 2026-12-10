@@ -37,6 +37,12 @@ export function fitVisual(root,collider,{minimumScale=.85}={}){
 // Reserve actual, already-authored merchandise slots. There is no second object on top of an existing can.
 export function planMarketStock(group,definitions,limit=48){
  const eligible=definitions.filter(d=>Object.hasOwn(foodKinds,d.id)),byFixture=new Map();
+ if(group.retail){for(const r of group.retail.rows){if(!r.record.shelving||r.record.zone!=='Aisles'||r.slot.kind!=='can')continue;const d=eligible.find(d=>foodKinds[d.id]===r.item);if(!d)continue;const [w,h,z]=r.slot.dimensions,ratio=Math.min(1,w/d.dimensions[0],h/d.dimensions[1],z/d.dimensions[2]);if(ratio<.85)continue;const p=new T.Vector3(...r.slot.localPosition).applyMatrix4(r.record.asset.matrix),key=r.record.owner,list=byFixture.get(key)??[];if(list.length>=6||list.some(v=>Math.hypot(v.p.x-p.x,v.p.z-p.z,v.p.y-p.y)<.10))continue;
+ const q=new T.Quaternion().setFromRotationMatrix(r.record.asset.matrix).multiply(r.slot.q),yaw=new T.Euler().setFromQuaternion(q,'YXZ').y;
+ list.push({native:r,batch:{get mesh(){return r.mesh;}},get index(){return r.index;},p:{x:p.x,y:p.y+h/2,z:p.z,w,h,d:z,ry:yaw,fixture:key,hostItem:r.item,stockOrdinal:r.ordinal},asset:d.id,item:r.item,ratio,id:r.cid});byFixture.set(key,list);}
+ // Round-robin across SKU variants so the optional detail budget is not swallowed by the first row.
+ const out=[],byItem=new Map();for(const list of byFixture.values())for(const row of list){const rows=byItem.get(row.item)??[];rows.push(row);byItem.set(row.item,rows);}while(out.length<limit&&[...byItem.values()].some(v=>v.length)){for(const list of byItem.values()){if(list.length&&out.length<limit)out.push(list.shift());}}return out;}
+
  for(const batch of group.productMeshes??[])for(const [index,p] of batch.ps.entries()){
   if(p.zone!=='Aisles'||p.kind!==0||!p.fixture||!eligible.length)continue;
   const fit=eligible.filter(d=>{const [w,h,z]=d.dimensions;return (!p.hostItem||foodKinds[d.id]===p.hostItem)&&w<=p.w+.012&&h<=p.h+.008&&z<=p.d+.012;});if(!fit.length)continue;
@@ -106,10 +112,10 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
      accepted.push(...rows);
     }
     if(closed||o.cancelled){for(const h of mounted)h.release();return;}
-    for(const {record} of mounted){for(const r of record.rows){r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}site.group.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);}
+    for(const {record} of mounted){for(const r of record.rows){if(r.native)r.native.nativeReplacement=true;else r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}site.group.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);}
     const containers=site.group.model.stockOwner==='host'?[]:marketContainers(accepted,site.group);site.furnishings=[...(site.furnishings??[]),...containers];
     // The host registers these IDs with the existing persistent inventory API.
-    o.leases.push(()=>{for(const h of mounted){for(const [i,r] of h.record.rows.entries()){delete r.p.nativeReplacement;r.batch.mesh.setMatrixAt(r.index,h.record.previous[i]);r.batch.mesh.instanceMatrix.needsUpdate=true;}h.release();}site.group.syncMarketStock?.(undefined,true);site.furnishings=site.furnishings.filter(f=>!containers.includes(f));});
+    o.leases.push(()=>{for(const h of mounted){for(const [i,r] of h.record.rows.entries()){if(r.native){delete r.native.nativeReplacement;}else{delete r.p.nativeReplacement;r.batch.mesh.setMatrixAt(r.index,h.record.previous[i]);r.batch.mesh.instanceMatrix.needsUpdate=true;}}h.release();}site.group.syncMarketStock?.(undefined,true);site.furnishings=site.furnishings.filter(f=>!containers.includes(f));});
    }catch(error){for(const h of mounted)h.release();throw error;}
    return;
   }
@@ -145,7 +151,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   for(const o of live.values())for(const record of o.stock){
    // Preserve stock identities and reflect the exact persistent quantity. Remaining
    // stock is allocated deterministically within each fixture, never respawned.
-   const used=new Map(),mask=record.rows.map(r=>{const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const contents=containers[r.id];return o.site.group.getFixture?.(r.p.fixture)?.state!=='overturned'&&(contents===undefined||(r.p.stockOrdinal??n)<(contents[r.item]??0));});
+   const used=new Map(),mask=record.rows.map(r=>{const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const contents=containers[r.id];return r.native?r.native.slot.occupied:o.site.group.getFixture?.(r.p.fixture)?.state!=='overturned'&&(contents===undefined||(r.p.stockOrdinal??n)<(contents[r.item]??0));});
    const signature=mask.map(v=>v?'1':'0').join('');if(signature===record.last)continue;record.last=signature;
    for(const {batch,relative} of record.batches){for(let i=0;i<mask.length;i++)batch.setMatrixAt(i,mask[i]?new T.Matrix4().multiplyMatrices(record.transforms[i],relative):zero);batch.instanceMatrix.needsUpdate=true;}
   }

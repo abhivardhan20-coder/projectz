@@ -1681,6 +1681,13 @@
           "checkpointSha256": "bc845a0573ce30dee3fbcc79fe526abe7fffbe1f0ef3fd70e0e62b533eedbfe5",
           "chosenSha256": "bc845a0573ce30dee3fbcc79fe526abe7fffbe1f0ef3fd70e0e62b533eedbfe5",
           "checkpointComparison": "same-bytes"
+        },
+        {
+          "path": "authoring/shelving-aaa/source/retail_shelving_system_aaa.html",
+          "role": "original-source",
+          "checkpointSha256": "2756faf04352824a1e54ad02a850fbe187edde247265e96e68db2b00d2f22d00",
+          "chosenSha256": "2756faf04352824a1e54ad02a850fbe187edde247265e96e68db2b00d2f22d00",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"
