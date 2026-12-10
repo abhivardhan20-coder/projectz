@@ -1,0 +1,132 @@
+{
+  "requestedName": "Project_Z_ThreeJS_Viewer_R03.html",
+  "uploadedName": "Project_Z_ThreeJS_Viewer_R03(1).html",
+  "rawBytes": 1809720,
+  "rawSha256": "02ed0537867e3bb0fe36f31456054f700c1177342e3149950fb1740ff5e18edf",
+  "sourceBytes": 1797956,
+  "sourceSha256": "2e5e2af1ed7d9817107e26194787ebdf6e3ff0c1cd79c0b64ff7ab87042d46c4",
+  "nativeBytes": 1798075,
+  "nativeSha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
+  "sourceRange": [
+    3303,
+    1801259
+  ],
+  "blueprintSha256": "608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea",
+  "sections": [
+    {
+      "module": "food/art.mjs",
+      "sourceOffset": 271,
+      "sourceEnd": 1666137,
+      "sha256": "fb7105e4f9a8dcdca3ee5317f5101e06ab0c7f65ce0e0c4b57e3141466d1625e"
+    },
+    {
+      "module": "food/definitions.mjs",
+      "sourceOffset": 1666137,
+      "sourceEnd": 1668927,
+      "sha256": "298388b4ec9a245a33f717b853926b6350f11e82d3073da497bc673985d9950e"
+    },
+    {
+      "module": "food/export.mjs",
+      "sourceOffset": 1668927,
+      "sourceEnd": 1674465,
+      "sha256": "ed5c8a41f89531d2100b8ca16418046d5c28fff35ccfabecb8eca23f5a8fb22b"
+    },
+    {
+      "module": "food/geometry.mjs",
+      "sourceOffset": 1674465,
+      "sourceEnd": 1678656,
+      "sha256": "2bf6a1738ff9363ff01821151973cfa6b179f250fa2877bbad1a5451d4ca6718"
+    },
+    {
+      "module": "food/contents.mjs",
+      "sourceOffset": 1678656,
+      "sourceEnd": 1684475,
+      "sha256": "77b9112d21fccac909e1963845f91ecebcadeaacd22b3037e0f3b738dd5793a8"
+    },
+    {
+      "module": "food/labels.mjs",
+      "sourceOffset": 1684475,
+      "sourceEnd": 1693834,
+      "sha256": "357ffd64ccc3e5ae047cdb75164c808234846f100175a13fd8c7e58e46280cd1"
+    },
+    {
+      "module": "food/state.mjs",
+      "sourceOffset": 1693834,
+      "sourceEnd": 1699359,
+      "sha256": "721c189f4422f4f080650283dabb60dc32ca04059f9068910b7852861a3f8947"
+    },
+    {
+      "module": "food/kit.mjs",
+      "sourceOffset": 1699359,
+      "sourceEnd": 1713818,
+      "sha256": "47f02b66d24b8c08d8748620fed94501960568d95d9442f0dece6b6e5977be33"
+    },
+    {
+      "module": "food/shelf.mjs",
+      "sourceOffset": 1713818,
+      "sourceEnd": 1719990,
+      "sha256": "e3d8c01ac2568aef98c75946c3ef054160f780c8b3060c059798abedf2fddd69"
+    },
+    {
+      "module": "food/host-bridge.mjs",
+      "sourceOffset": 1719990,
+      "sourceEnd": 1721554,
+      "sha256": "3a74202ed55f7c4bb839f349f581f23381a7dffbac761956e192b6a7f0dd8b9a"
+    },
+    {
+      "module": "equipment/definitions.mjs",
+      "sourceOffset": 1721554,
+      "sourceEnd": 1727447,
+      "sha256": "260b3f386bf5ce400dfd77276283607785b34bc6a0bed4121764b99eafe610d4"
+    },
+    {
+      "module": "equipment/geometry.mjs",
+      "sourceOffset": 1727447,
+      "sourceEnd": 1732111,
+      "sha256": "148711a29bfbe7496da07ea3a0c8d69ee1508ce49761dedf1b02816335bbcfd5"
+    },
+    {
+      "module": "equipment/labels.mjs",
+      "sourceOffset": 1732111,
+      "sourceEnd": 1737540,
+      "sha256": "485443421fa292e9e7f62f8c7a868a477f857d3431712ac4e713caff50bc967c"
+    },
+    {
+      "module": "equipment/materials.mjs",
+      "sourceOffset": 1737540,
+      "sourceEnd": 1740633,
+      "sha256": "e41c3a08bb7b9b0029e63e6ed80e9b608d1e9b843539b1ac75cb01c8711f851f"
+    },
+    {
+      "module": "equipment/export.mjs",
+      "sourceOffset": 1740633,
+      "sourceEnd": 1744588,
+      "sha256": "4da9a59c3f3449d67493a66508532e97cdfa4ad9076c59ee356b40956ee0d0ad"
+    },
+    {
+      "module": "equipment/state.mjs",
+      "sourceOffset": 1744588,
+      "sourceEnd": 1749523,
+      "sha256": "708c6f7739d49e8363a7abe39c992b3ce33f2de4e84806ae2c6a690f5e669a48"
+    },
+    {
+      "module": "equipment/models.mjs",
+      "sourceOffset": 1749523,
+      "sourceEnd": 1782064,
+      "sha256": "f0cd12e82e88558e3af3d4db2cedf6165042bce531e7df111b0fe1ed27b18e54"
+    },
+    {
+      "module": "equipment/kit.mjs",
+      "sourceOffset": 1782064,
+      "sourceEnd": 1793817,
+      "sha256": "ac5a2851d9d9d91fff58bf037c95ce23eab33f8ccd880ebd44f3531f20019ca7"
+    },
+    {
+      "module": "equipment/host-bridge.mjs",
+      "sourceOffset": 1793817,
+      "sourceEnd": 1797956,
+      "sha256": "ba36712c65bf3626dd7d585b240d2e3a8ac8980517fd66c3f3bf3a0ed8d5ff4e"
+    }
+  ],
+  "note": "Original lexical scopes and indexed RGB art preserved. Native extraction = original factory header + stripped asset-source + newline. Module ranges include trailing inter-module exports where present. Original HTML and blueprint retained in separately supplied source archive; redistribution review remains pending."
+}
