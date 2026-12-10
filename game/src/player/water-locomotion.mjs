@@ -14,7 +14,9 @@ export function createWaterLocomotion(){
  function advance(world,water,position,dx,dz,dt,{crouch=false,height=crouch?1.1:1.68}={}){
   const sample=(x,z)=>water?.sample(x,z),before=sample(position[0],position[2]);
   mode=waterMode(mode,before);
-  const scale=mode==='swim'?.54:mode==='wade'?Math.max(.57,1-before.depth*.35):1;
+  const indoors=world.stream.activeBuildings().some(s=>s.bounds&&position[0]>=s.bounds.min.x&&position[0]<=s.bounds.max.x&&position[2]>=s.bounds.min.z&&position[2]<=s.bounds.max.z);
+  const terrain=mode==='dry'&&!indoors?world.terrainTraversalAt?.(position[0],position[2]):null;
+  const scale=mode==='swim'?.54:mode==='wade'?Math.max(.57,1-before.depth*.35):Math.max(.2,terrain?.movementMultiplier??1);
   const [fx=0,fz=0]=mode==='dry'?[]:before.flow??[];
   const drift=mode==='swim'?.85:mode==='wade'?.21:0;
   const horizontal=[dx*scale+fx*dt*drift,dz*scale+fz*dt*drift];

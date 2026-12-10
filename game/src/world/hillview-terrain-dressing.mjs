@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
-import {heightAt,surfaceAt,WORLD_METRES} from './civil-mesh.mjs';
+import {heightAt,surfaceAt,WORLD_METRES,terrainAllowsVegetation} from './civil-mesh.mjs';
 import {createInteractiveVegetation,createVegetationMotion} from '../systems/vegetation/interactive-vegetation.mjs';
 
 const span=scale*chunkSize, envelopes=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
@@ -22,7 +22,7 @@ export function dressingPlan(cell){
  const out=[];
  for(const [key,id,pad] of groups)for(let i=0;i<65;i++){
   const x=ix*span+2+rand()*(span-4),z=iz*span+2+rand()*(span-4),y=heightAt(x,z);
-  if(y<.16||envelopes.some(e=>hits(x,z,pad+.4,e))||out.some(p=>Math.hypot(x-p.x,z-p.z)<p.pad+pad+.45))continue;
+  if(y<.16||!terrainAllowsVegetation(x,z)||envelopes.some(e=>hits(x,z,pad+.4,e))||out.some(p=>Math.hypot(x-p.x,z-p.z)<p.pad+pad+.45))continue;
   out.push({key,id,pad,x,y,z,yaw:rand()*Math.PI*2,lod:key==='woodland-r03'?3:2});break;
  }
  return out;
@@ -36,7 +36,7 @@ export function grassPatchPlan(cell,maxPoints=64){
  // A world-space reserve also keeps the maximum wobble clear of paved areas.
  for(let i=0;i<Math.max(288,maxPoints*4)&&points.length<maxPoints;i++){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
-  if((type!=='grass'&&type!=='woodland')||envelopes.some(e=>hits(x,z,1.2,e)))continue;
+  if((type!=='grass'&&type!=='woodland')||!terrainAllowsVegetation(x,z)||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
   points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.78+rand()*.48,tint:.82+rand()*.27});
  }

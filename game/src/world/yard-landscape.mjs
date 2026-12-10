@@ -1,6 +1,6 @@
 /* Deterministic native parcel landscaping, avoiding the building and door access. */
 import {sites,scale} from './layout.mjs';
-import {heightAt,surfaceAt} from './civil-mesh.mjs';
+import {heightAt,surfaceAt,terrainAllowsVegetation} from './civil-mesh.mjs';
 function seeded(s){let a=2166136261;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296;};}
 export function yardPointAllowed(site,x,z,pad=.65){
  const spec=sites.find(s=>s.id===site.id),b=site.bounds;
@@ -12,7 +12,7 @@ export function yardPointAllowed(site,x,z,pad=.65){
   const along=(x-ex)*dx+(z-ez)*dz,lateral=Math.abs((x-ex)*dz-(z-ez)*dx);
   if(along>=-pad-1&&lateral<pad+1.35)return false;
  }
- return ['grass','woodland'].includes(surfaceAt(x,z))&&heightAt(x,z)>.2;
+ return ['grass','woodland'].includes(surfaceAt(x,z))&&terrainAllowsVegetation(x,z)&&heightAt(x,z)>.2;
 }
 export function yardGrassPlan(site,{limit=320}={}){
  const spec=sites.find(s=>s.id===site.id);if(!spec||spec.family!=='house'||!site.bounds)return [];

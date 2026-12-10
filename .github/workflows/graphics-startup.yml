@@ -1,7 +1,7 @@
 name: Graphics startup regression
 on:
   push:
-    branches: [main]
+    branches: [main, terrain-foundry-integration]
     paths:
       - 'game/src/**'
       - 'index.html'
@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/extraction/extract-terrain-foundry.mjs --check
       - run: npm run validate:assets
       - run: npm test
       - run: npm run build:public

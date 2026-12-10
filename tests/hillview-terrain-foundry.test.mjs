@@ -22,3 +22,19 @@ test('180 adjacent 30m chunk heightfield edges share 65 exact samples',()=>{
  for(let z=0;z<=300;z+=.83)for(let x=0;x<=300;x+=3.1)assert.equal(heightAt(x,z),meshHeightAt(x,z));
  console.log('Shared collision edge samples',points);
 });
+
+import * as T from '../game/src/vendor/three.mjs';
+import {createFoundryGround,createFoundryGeometry,foundryFarChunk} from '../game/src/world/foundry-render.mjs';
+import {createTiledFarGround} from '../game/src/world/far-ground-tiles.mjs';
+test('source PBR channels, one draw per terrain sector and active-cell exclusion',()=>{
+ const g=createFoundryGround({size:64}),mats=Array.from({length:7},()=>new T.MeshBasicMaterial());let far,nearGeo;
+ try{assert.equal(g.stats().materials,1);assert.equal(g.stats().textureChannels,3);assert.equal(g.stats().atlasBytes,64*64*12*4*3);nearGeo=createFoundryGeometry(T,4,3);for(const k of ['mat0','mat1','mat2','terrainAux'])assert.equal(nearGeo.attributes[k].count,nearGeo.attributes.position.count);
+ far=createTiledFarGround(mats,{foundry:g});const before=far.stats().triangles;far.setActiveCells(['4:3']);assert.equal(before-far.stats().triangles,foundryFarChunk(makeCivilChunk(4,3)).index.length/3);assert.ok(far.group.children.every(m=>m.material===g.material&&m.geometry.groups.length<=1));far.setActiveCells([]);assert.equal(far.stats().triangles,before);console.log('Foundry far terrain',far.stats());
+ }finally{nearGeo?.dispose();far?.dispose();g.dispose();for(const m of mats)m.dispose();}
+});
+test('coarse natural terrain retains every fine boundary sample and positive triangle area',()=>{
+ let reduced=0;for(let z=0;z<10;z++)for(let x=0;x<10;x++){const d=makeCivilChunk(x,z),f=foundryFarChunk(d);if(f===d)continue;reduced++;const used=new Set(f.index),nx=d.columns,nz=d.rows;
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)if(!i||!j||i===nx-1||j===nz-1)assert.ok(used.has(j*nx+i));
+ let area=0;for(let k=0;k<f.index.length;k+=3){const a=f.index[k]*3,b=f.index[k+1]*3,c=f.index[k+2]*3,p=f.position,s=((p[b+2]-p[a+2])*(p[c]-p[a])-(p[b]-p[a])*(p[c+2]-p[a+2]))/2;assert.ok(s>0);area+=s;}assert.ok(near(area,900,.02));assert.ok(f.maxSampleError<=.05);}
+ assert.ok(reduced>0,'natural LOD must actually reduce triangles');console.log('Bounded natural far LOD cells',reduced);
+});
