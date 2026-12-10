@@ -22,7 +22,7 @@ export function fitUtilityProp(h,socket,yaw=0){
  if(!h?.object?.isObject3D)return null;const o=h.object;
  o.rotation.y=yaw;o.updateMatrixWorld(true);
  const b=new T.Box3().setFromObject(o,true),s=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());
- if(!s.toArray().every(v=>Number.isFinite(v)&&v>0)||s.x>socket.width+.005||s.z>socket.depth+.005||(socket.height!==undefined&&s.y>socket.height+.005))return null;
+ if(!s.toArray().every(v=>Number.isFinite(v)&&v>0)||s.x>socket.width+.005||s.z>socket.depth+.005||(socket.height!==undefined&&s.y>socket.height+.005)){console.warn('Utility socket mismatch',o.name,s.toArray(),[socket.width,socket.height,socket.depth]);return null;}
  c.y=b.min.y;o.position.add(new T.Vector3(...socket.localPosition).sub(c));o.updateMatrixWorld(true);
  const box=new T.Box3().setFromObject(o,true);return {center:box.getCenter(new T.Vector3()).toArray(),size:box.getSize(new T.Vector3()).toArray()};
 }
