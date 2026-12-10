@@ -1,5 +1,6 @@
 /* Deterministic civil surface mesh. All public positions here are physical metres. */
 import {size,scale,chunkSize,sites,roads} from './layout.mjs';
+import {foundryRelief,foundryFieldAt,terrainTypeFor,fieldTraversal,terrainRegions} from './terrain-regions.mjs';
 export const WORLD_METRES=size*scale, CELL_METRES=chunkSize*scale;
 export const MATERIALS=Object.freeze(['grass','woodland','asphalt','verge','sidewalk','shore','estuary-bed']);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -8,7 +9,7 @@ const baseGrade=x=>clamp(8*(1-x/(92*scale)),0,8);
 const plots=sites.map(s=>({bounds:s.bounds.map(n=>n*scale),h:baseGrade(s.center[0]*scale)}));
 const sections=roads.map(r=>({vertical:r.from[0]===r.to[0],x0:Math.min(r.from[0],r.to[0])*scale,x1:Math.max(r.from[0],r.to[0])*scale,z0:Math.min(r.from[1],r.to[1])*scale,z1:Math.max(r.from[1],r.to[1])*scale,a:r.asphalt/2,v:r.asphalt/2+r.verge,w:r.total/2}));
 export const shorelineAt=z=>275.5+2.2*Math.sin(z/25)+1.7*Math.sin(z/10.7+.4);
-export function heightAt(x,z){
+function baseHeightAt(x,z){
   const base=baseGrade(x);let sum=base,weights=1;
   for(const {bounds:[x0,z0,x1,z1],h} of plots){
     const d=Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1));
@@ -42,17 +43,28 @@ function cuts(axis){
     add(lo);add(hi);
     if(cross)for(const d of [r.a,r.v,r.w]){add(lo-d);add(lo+d);}
   }
+  for(const r of terrainRegions.filter(r=>['ditch','drainage'].includes(r.type))){const a=axis==='x'?0:1,b=r.bounds;for(const n of [b[a],(b[a]+b[a+2])/2,b[a+2]])add(n);}
   return [...set].sort((a,b)=>a-b);
 }
-const X=cuts('x'),Z=cuts('z');
-// Exact interpolation of the rendered civil triangles at any road vertex.
-export function meshHeightAt(x,z){
- const bracket=(a,v)=>{let l=0,r=a.length-1;while(r-l>1){const m=(l+r)>>1;if(a[m]<=v)l=m;else r=m;}return [a[l],a[r]];};
- x=clamp(x,0,WORLD_METRES);z=clamp(z,0,WORLD_METRES);const [x0,x1]=bracket(X,x),[z0,z1]=bracket(Z,z),u=(x-x0)/(x1-x0),v=(z-z0)/(z1-z0);
- const a=heightAt(x0,z0),b=heightAt(x1,z0),c=heightAt(x0,z1),d=heightAt(x1,z1);
+const X=cuts('x'),Z=cuts('z'),heights=new Float64Array(X.length*Z.length),valid=new Uint8Array(heights.length);
+const bracket=(a,v)=>{let l=0,r=a.length-1;while(r-l>1){const m=(l+r)>>1;if(a[m]<=v)l=m;else r=m;}return l;};
+function node(i,j){const k=j*X.length+i;if(!valid[k]){const x=X[i],z=Z[j];heights[k]=baseHeightAt(x,z)+foundryRelief(x,z,surfaceAt(x,z));valid[k]=1;}return heights[k];}
+// The exact triangulated heightfield drives terrain, physics, road bases and water.
+export function heightAt(x,z){
+ x=clamp(x,0,WORLD_METRES);z=clamp(z,0,WORLD_METRES);const i=bracket(X,x),j=bracket(Z,z),u=(x-X[i])/(X[i+1]-X[i]),v=(z-Z[j])/(Z[j+1]-Z[j]);
+ const a=node(i,j),b=node(i+1,j),c=node(i,j+1),d=node(i+1,j+1);
  return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
 }
-function normalAt(x,z){const h=.03,dx=(heightAt(x+h,z)-heightAt(x-h,z))/(2*h),dz=(heightAt(x,z+h)-heightAt(x,z-h))/(2*h),n=Math.hypot(dx,1,dz);return [-dx/n,1/n,-dz/n];}
+export const meshHeightAt=heightAt;
+export function normalAt(x,z){const h=.03,dx=(heightAt(x+h,z)-heightAt(x-h,z))/(2*h),dz=(heightAt(x,z+h)-heightAt(x,z-h))/(2*h),n=Math.hypot(dx,1,dz);return [-dx/n,1/n,-dz/n];}
+export function terrainTypeAt(x,z){return terrainTypeFor(x,z,surfaceAt(x,z));}
+export function terrainFieldAt(x,z){return foundryFieldAt(x,z,surfaceAt(x,z));}
+export function terrainSampleAt(x,z,{water=null,roads=null}={}){
+ const normal=normalAt(x,z),slope=Math.acos(clamp(normal[1],-1,1))*180/Math.PI,field=terrainFieldAt(x,z),wet=water?.sample?.(x,z),waterDepth=wet?.wet?Math.max(0,wet.depth):0,paved=roads?.heightAt(x,z);
+ return {terrainType:terrainTypeAt(x,z),height:Number.isFinite(paved)?Math.max(heightAt(x,z),paved):heightAt(x,z),normal,...fieldTraversal(field,slope,waterDepth),vegetation:field.veg};
+}
+export function terrainAllowsVegetation(x,z){const surface=surfaceAt(x,z),type=terrainTypeAt(x,z);return ['grass','woodland','verge'].includes(surface)&&!['parking','sidewalk','road','gravel','mud','ditch','drainage','dirt'].includes(type);}
+export function terrainHeightfield(i,j,resolution=32){if(!Number.isInteger(resolution)||resolution<1||resolution>256||!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=size/chunkSize||j>=size/chunkSize)throw Error('Invalid terrain heightfield');const origin=[i*CELL_METRES,j*CELL_METRES],spacing=CELL_METRES/resolution,values=new Float32Array((resolution+1)**2);for(let z=0;z<=resolution;z++)for(let x=0;x<=resolution;x++)values[z*(resolution+1)+x]=heightAt(origin[0]+x*spacing,origin[1]+z*spacing);return {origin,spacing,resolution,values};}
 export function makeCivilChunk(i,j){
   const count=size/chunkSize;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=count||j>=count)throw Error('Invalid civil chunk');
   const x0=i*CELL_METRES,z0=j*CELL_METRES,x1=x0+CELL_METRES,z1=z0+CELL_METRES;
@@ -66,6 +78,6 @@ export function makeCivilChunk(i,j){
   }
   const index=new Uint32Array(batches.reduce((n,b)=>n+b.length,0)),groups=[];let cursor=0;
   for(let mat=0;mat<batches.length;mat++){const b=batches[mat];if(!b.length)continue;index.set(b,cursor);groups.push({start:cursor,count:b.length,materialIndex:mat});cursor+=b.length;}
-  return {id:`${i}:${j}`,bounds:[x0,z0,x1,z1],position,normal,uv,index,groups};
+  return {id:`${i}:${j}`,bounds:[x0,z0,x1,z1],position,normal,uv,index,groups,columns:xs.length,rows:zs.length};
 }
 export function createCivilGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));g.setIndex(new T.BufferAttribute(d.index,1));for(const v of d.groups)g.addGroup(v.start,v.count,v.materialIndex);g.computeBoundingBox();g.computeBoundingSphere();return g;}

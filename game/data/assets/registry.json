@@ -1287,6 +1287,13 @@
           "checkpointSha256": "5b9163a142b6512954f94b36d9c3f4974a1ffcf3b7235e7fbef530f17a4204e7",
           "chosenSha256": "5b9163a142b6512954f94b36d9c3f4974a1ffcf3b7235e7fbef530f17a4204e7",
           "checkpointComparison": "same-bytes"
+        },
+        {
+          "path": "authoring/terrain-foundry/source/modular_terrain_tile_kit.html",
+          "role": "original-source",
+          "checkpointSha256": "6b25f8e87889a1023bbb134fc0db1d4a8394dc2b1ca906281aac326a7e3433ad",
+          "chosenSha256": "6b25f8e87889a1023bbb134fc0db1d4a8394dc2b1ca906281aac326a7e3433ad",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"
