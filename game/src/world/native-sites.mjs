@@ -4,7 +4,8 @@ import {SuburbanHouseFactory} from '../assets/architecture/house.mjs';
 import {M_UtilityStructuresFactory} from '../assets/architecture/utility.mjs';
 import {ApartmentBuildingFactory} from '../assets/architecture/apartment.mjs';
 import {prepareHillviewApartment,registerHillviewApartment} from './apartment-hillview.mjs';
-import {SupermarketAssetFactory,MarketModel} from '../assets/retail/market.mjs';
+import {SupermarketAssetFactory} from '../assets/retail/market.mjs';
+import {prepareHillviewMarket,registerHillviewMarket} from './market-hillview.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 import {utilityLoot} from './workshop-detail.mjs';
 import {apartmentLoot} from './apartment-loot.mjs';
@@ -12,15 +13,7 @@ const frontYaw=Object.freeze({N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2});
 export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apartment','market'].includes(s.family)).map(s=>s.id));
 // A showcase's 100x100 m display pad must not overlap independently authored town parcels.
 export const prepareApartment=prepareHillviewApartment;
-export function prepareMarket(seed){
-  const m=new MarketModel({checkoutCount:3,storeName:'HILLVIEW SUPERMARKET',seed,quality:'low',vegetation:0}).build();
-  // Retain immediate ramps, loading equipment, bins, trolley bay and narrow sidewalks.
-  const local=p=>{const c=Math.abs(Math.cos(p.ry||0)),s=Math.abs(Math.sin(p.ry||0));return Math.abs(p.x)+(p.w*c+p.d*s)/2<=21&&Math.abs(p.z)+(p.w*s+p.d*c)/2<=17.5;};
-  m.parts=m.parts.filter(p=>p.zone!=='Site'||(p.mat!=='ground'&&p.mat!=='asphalt'&&local(p)));
-  m.solids=m.solids.filter(p=>p.zone!=='Site'||local(p));
-  m.anchors=m.anchors.filter(a=>Math.abs(a.position[0])<=21&&Math.abs(a.position[2])<=17.5);
-  m.buildNav();return m;
-}
+export const prepareMarket=prepareHillviewMarket;
 export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
   const houses=new SuburbanHouseFactory(T,{textureSize});
   const utility=new M_UtilityStructuresFactory.UtilityStructuresFactory({THREE:T,quality:utilityQuality});
@@ -39,7 +32,7 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
       group=registerHillviewApartment(apartments,prepareApartment(s,seed),id);
     }else{
       market??=new SupermarketAssetFactory({quality:'low',seed});registry=market.instances;
-      group=market.register(prepareMarket(seed));group.name=id;
+      group=registerHillviewMarket(market,prepareMarket(seed));
     }
     const release=()=>{registry?.delete(group);group.dispose();};
     try{
@@ -61,6 +54,7 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
         dispose(){if(live.get(id)!==entryState)return;live.delete(id);group.removeFromParent();release();}};
       if(s.family==='utility')entryState.furnishings=utilityLoot(entryState);
       if(s.family==='apartment')entryState.furnishings=apartmentLoot(entryState);
+      if(s.family==='market')entryState.furnishings=group.model.stockContainers.map(f=>({...f,loot:{...f.loot}}));
       live.set(id,entryState);return entryState;
     }catch(e){release();throw e;}
   }

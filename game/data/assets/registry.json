@@ -1698,8 +1698,15 @@
           "path": "game/src/assets/retail/market.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "0bb222ff33fd24d6c2edcd5df2f9e6e413a865a4ca19e18a967faabe9474754a",
-          "chosenSha256": "1dec4f373845c677fc27a31cde096662cf6c31d2d8c907b4f8a8122286b5d48d",
-          "checkpointComparison": "retained-current-runtime; checkpoint remains in Library"
+          "chosenSha256": "fe5e343c00c213bc7468631e3bd83a4d546c86474f6e8e2b03b61c36333faf1a",
+          "checkpointComparison": "restored-exact-v5-equipment-render-patch-plus-host-register"
+        },
+        {
+          "path": "authoring/market-v5/source/small_town_supermarket_equipment_v5.html",
+          "role": "original-source",
+          "checkpointSha256": "5e62b0a59605e634c7a62d5b97de12e17023abdd45d5e84380ad87a74965662a",
+          "chosenSha256": "5e62b0a59605e634c7a62d5b97de12e17023abdd45d5e84380ad87a74965662a",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"

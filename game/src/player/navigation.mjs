@@ -32,16 +32,19 @@ export function movePlayer(world,p,dx,dz,{radius=.23,height=1.68,stepHeight=.32,
  }
  return pos;
 }
+// Short line-of-sight check for D01 equipment. Own carcass and the selected
+// component are excluded, not intervening walls or other fixtures.
+function marketReachable(a,p,c){const q=a.worldToLocal(p),target=[c.x,c.y+c.h/2,c.z],start=[q[0],q[1]+1.2,q[2]],shapes=a.collision().filter(s=>s.id!==c.id&&(!c.owner||s.fixture!==c.owner)).map(collisionShape).filter(Boolean);for(let t=.08;t<.94;t+=.08){const [x,y,z]=start.map((n,i)=>n+(target[i]-n)*t);for(const s of shapes){const dx=x-s.center[0],dz=z-s.center[2],co=Math.cos(s.yaw),si=Math.sin(s.yaw);if(Math.abs(y-s.center[1])<s.half[1]-.01&&Math.abs(co*dx-si*dz)<s.half[0]-.01&&Math.abs(si*dx+co*dz)<s.half[2]-.01)return false;}}return true;}
 export function nearestDoor(world,p,maxDistance=2.1,{tool=false}={}){
  let best=null;for(const a of world.stream.activeBuildings()){
   if(!inside(p[0],p[2],a.bounds,maxDistance))continue;
-  const g=a.group,h=g.userData.houseModel,apartment=!!g.floorStats;
-  const items=h?[...h.interactions.values()].filter(i=>i.type.startsWith('D')).map(i=>({id:i.id,pos:i.pos,open:i.state.target>0.5})):g.model?.components?.filter(c=>c.kind==='door'||apartment&&c.kind==='window').map(c=>({id:c.id,pos:[c.x,c.y+(c.kind==='window'?.3:0),c.z],kind:c.kind,state:c.state,open:c.state==='open'||c.state==='partial'}))??(g.userData.utility?.doors??[]).filter(d=>['door','gate'].includes(d.kind)&&!d.destroyed&&g.userData.utility.anchors[d.id]?.localPosition).map(d=>({id:d.id,pos:g.userData.utility.anchors[d.id].localPosition,open:d.target>.5}));
-  for(const i of items){const q=a.localToWorld(i.pos),distance=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(distance>maxDistance||best&&distance>=best.distance)continue;
-   const kind=i.kind??'door',barred=['boarded','barricaded'].includes(i.state),locked=i.state==='locked',ruined=['broken','destroyed'].includes(i.state),fn=kind==='window'?g.setWindowState:g.setDoorState;
-   if(apartment&&ruined)continue;
-   const prompt=apartment?(barred?(tool?'E · Clear '+kind+' barricade':'Barricaded '+kind+' · workshop tool required'):locked?'Locked '+kind:'E · '+(i.open?'Close':'Open')+' '+kind):undefined;
-   best={id:i.id,site:a.id,distance,open:i.open,kind,prompt,toggle:()=>apartment&&(locked||barred&&!tool)?false:fn.call(g,i.id,barred?'closed':i.open?'closed':'open')};
+  const g=a.group,h=g.userData.houseModel,apartment=!!g.floorStats,market=!!g.marketStats,controlled=apartment||market;
+  const items=h?[...h.interactions.values()].filter(i=>i.type.startsWith('D')).map(i=>({id:i.id,pos:i.pos,open:i.state.target>0.5})):g.model?.components?.filter(c=>c.kind==='door'||apartment&&c.kind==='window'||market&&c.kind==='equipment').map(c=>({id:c.id,pos:[c.x,c.y+(c.kind==='window'?.3:c.kind==='equipment'?c.h/2:0),c.z],kind:c.kind,state:c.state,open:c.state==='open'||c.state==='partial'||c.state==='heating',component:c}))??(g.userData.utility?.doors??[]).filter(d=>['door','gate'].includes(d.kind)&&!d.destroyed&&g.userData.utility.anchors[d.id]?.localPosition).map(d=>({id:d.id,pos:g.userData.utility.anchors[d.id].localPosition,open:d.target>.5}));
+  for(const i of items){const q=a.localToWorld(i.pos),eq=i.kind==='equipment',distance=Math.hypot(p[0]-q[0],p[1]+(eq?1:0)-q[1],p[2]-q[2]);if(distance>(eq?Math.min(maxDistance,1.55):maxDistance)||best&&distance>=best.distance||eq&&!marketReachable(a,p,i.component))continue;
+   const kind=i.kind??'door',barred=['boarded','barricaded'].includes(i.state),locked=i.state==='locked',ruined=['broken','destroyed'].includes(i.state),fn=eq?g.setEquipmentState:kind==='window'?g.setWindowState:g.setDoorState,heat=eq&&i.component.style==='heat';
+   if(controlled&&ruined||!fn)continue;
+   const prompt=controlled?(barred?(tool?'E · Clear '+kind+' barricade':'Barricaded '+kind+' · workshop tool required'):locked?'Locked '+kind:eq?'E · '+(heat?(i.open?'Stop heating':'Start heating'):(i.open?'Close':'Open'))+' '+i.id.replaceAll('_',' ').toLowerCase():'E · '+(i.open?'Close':'Open')+' '+kind):undefined;
+   best={id:i.id,site:a.id,distance,open:i.open,kind,prompt,toggle:()=>controlled&&(locked||barred&&!tool)?false:fn.call(g,i.id,heat?(i.open?'off':'heating'):barred?'closed':i.open?'closed':'open')};
   }
  }return best;
 }
