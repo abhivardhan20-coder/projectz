@@ -1,0 +1,603 @@
+{
+  "revision": "R03",
+  "definitions": [
+    {
+      "id": "PRES_CannedBeans",
+      "family": "can",
+      "dimensions": [
+        0.075,
+        0.11,
+        0.075
+      ],
+      "kind": "food",
+      "item": "beans",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_CannedSoup",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.108,
+        0.073
+      ],
+      "kind": "food",
+      "item": "soup",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_CannedTomatoes",
+      "family": "can",
+      "dimensions": [
+        0.075,
+        0.11,
+        0.075
+      ],
+      "kind": "food",
+      "item": "tomatoes",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_TunaCan",
+      "family": "can",
+      "dimensions": [
+        0.083,
+        0.03,
+        0.083
+      ],
+      "kind": "food",
+      "item": "tuna",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_CannedVegetables",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.11,
+        0.073
+      ],
+      "kind": "food",
+      "item": "vegetables",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_CannedMeat",
+      "family": "can",
+      "dimensions": [
+        0.084,
+        0.065,
+        0.084
+      ],
+      "kind": "food",
+      "item": "meat",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_CannedFruit",
+      "family": "can",
+      "dimensions": [
+        0.073,
+        0.11,
+        0.073
+      ],
+      "kind": "food",
+      "item": "fruit",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_SardinesTin",
+      "family": "tin",
+      "dimensions": [
+        0.105,
+        0.03,
+        0.065
+      ],
+      "kind": "food",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "PRES_JamJar",
+      "family": "jar",
+      "dimensions": [
+        0.08,
+        0.11,
+        0.08
+      ],
+      "kind": "food",
+      "item": "jam",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_PickleJar",
+      "family": "jar",
+      "dimensions": [
+        0.095,
+        0.16,
+        0.095
+      ],
+      "kind": "food",
+      "item": "pickles",
+      "ownership": "host-food"
+    },
+    {
+      "id": "PRES_SauceBottle",
+      "family": "bottle",
+      "dimensions": [
+        0.065,
+        0.22,
+        0.065
+      ],
+      "kind": "food",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "PRES_PreserveContainer",
+      "family": "clamp",
+      "dimensions": [
+        0.11,
+        0.14,
+        0.11
+      ],
+      "kind": "food",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_Multitool",
+      "family": "multitool",
+      "dimensions": [
+        0.1,
+        0.02,
+        0.035
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_Compass",
+      "family": "compass",
+      "dimensions": [
+        0.076,
+        0.028,
+        0.054
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_Binoculars_8x42",
+      "family": "binoculars",
+      "dimensions": [
+        0.115,
+        0.052000000000000005,
+        0.14200000000000002
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_FoldingShovel",
+      "family": "shovel",
+      "dimensions": [
+        0.23500000000000001,
+        0.06,
+        0.15
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_RopeCoil",
+      "family": "rope",
+      "dimensions": [
+        0.15,
+        0.07,
+        0.15
+      ],
+      "kind": "equipment",
+      "item": "rope",
+      "ownership": "existing-equipment-alias"
+    },
+    {
+      "id": "SURV_DuctTape",
+      "family": "tape",
+      "dimensions": [
+        0.1,
+        0.048,
+        0.1
+      ],
+      "kind": "equipment",
+      "item": "duct_tape",
+      "ownership": "existing-equipment-alias"
+    },
+    {
+      "id": "SURV_Battery_AA",
+      "family": "battery",
+      "dimensions": [
+        0.0145,
+        0.0505,
+        0.0145
+      ],
+      "kind": "equipment",
+      "item": "battery",
+      "ownership": "existing-equipment-alias"
+    },
+    {
+      "id": "SURV_Battery_D",
+      "family": "battery",
+      "dimensions": [
+        0.0342,
+        0.0615,
+        0.0342
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_WaterCanteen",
+      "family": "canteen",
+      "dimensions": [
+        0.125,
+        0.21,
+        0.08
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_PortableRadio",
+      "family": "radio",
+      "dimensions": [
+        0.158,
+        0.092,
+        0.042
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_CampingPot",
+      "family": "pot",
+      "dimensions": [
+        0.15,
+        0.095,
+        0.15
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_CampingCup",
+      "family": "cup",
+      "dimensions": [
+        0.09,
+        0.07,
+        0.09
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_Lighter",
+      "family": "lighter",
+      "dimensions": [
+        0.039,
+        0.058,
+        0.013000000000000001
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_Matchbox",
+      "family": "matchbox",
+      "dimensions": [
+        0.056,
+        0.016,
+        0.036000000000000004
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_EmergencyBlanket",
+      "family": "blanket",
+      "dimensions": [
+        0.115,
+        0.015,
+        0.075
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_SleepingBag",
+      "family": "sleeping",
+      "dimensions": [
+        0.4,
+        0.25,
+        0.25
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_CompactTent",
+      "family": "tent",
+      "dimensions": [
+        0.5,
+        0.18,
+        0.18
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_WorkGloves",
+      "family": "gloves",
+      "dimensions": [
+        0.25,
+        0.035,
+        0.232
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_FilterBottle",
+      "family": "filterBottle",
+      "dimensions": [
+        0.075,
+        0.26,
+        0.075
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_FilterCartridge",
+      "family": "filter",
+      "dimensions": [
+        0.04,
+        0.15,
+        0.04
+      ],
+      "kind": "replaceable-part",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_PurificationTablets",
+      "family": "tablets",
+      "dimensions": [
+        0.038,
+        0.07,
+        0.038
+      ],
+      "kind": "equipment",
+      "item": null,
+      "ownership": "cosmetic-or-catalog-only"
+    },
+    {
+      "id": "SURV_SingleMatch",
+      "family": "match",
+      "dimensions": [
+        0.042,
+        0.003,
+        0.003
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_PotLid",
+      "family": "lid",
+      "dimensions": [
+        0.15,
+        0.012,
+        0.15
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_NestedCookware",
+      "family": "nested",
+      "dimensions": [
+        0.15,
+        0.095,
+        0.15
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_WorkGlove_Left",
+      "family": "gloveL",
+      "dimensions": [
+        0.25,
+        0.035,
+        0.11
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_WorkGlove_Right",
+      "family": "gloveR",
+      "dimensions": [
+        0.25,
+        0.035,
+        0.11
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_TentPoleBundle",
+      "family": "poles",
+      "dimensions": [
+        0.48,
+        0.05,
+        0.055
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_TentPeg",
+      "family": "peg",
+      "dimensions": [
+        0.18,
+        0.012,
+        0.02
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_Guyline",
+      "family": "guyline",
+      "dimensions": [
+        1,
+        0.005,
+        0.12
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_TentCarryBag",
+      "family": "tentBag",
+      "dimensions": [
+        0.5,
+        0.18,
+        0.18
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_SleepingBagCompressionSack",
+      "family": "sleepSack",
+      "dimensions": [
+        0.4,
+        0.25,
+        0.25
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_CanteenCap",
+      "family": "canteenCap",
+      "dimensions": [
+        0.042,
+        0.022,
+        0.042
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_FilterBottleCap",
+      "family": "filterCap",
+      "dimensions": [
+        0.043000000000000003,
+        0.025,
+        0.043000000000000003
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_PurificationTablet",
+      "family": "tablet",
+      "dimensions": [
+        0.009000000000000001,
+        0.004,
+        0.009000000000000001
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_TapeStrip",
+      "family": "tapeStrip",
+      "dimensions": [
+        0.15,
+        0.002,
+        0.048
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    },
+    {
+      "id": "SURV_RopeSegment",
+      "family": "ropeSegment",
+      "dimensions": [
+        1,
+        0.008,
+        0.15
+      ],
+      "kind": "component",
+      "item": null,
+      "ownership": "component-only"
+    }
+  ],
+  "owners": {
+    "battery": "existing AA inventory / lighting; R03 visual only on unrepresented AA stock",
+    "rope": "resource pack owns world rope; R03 alternate catalog visual",
+    "duct_tape": "workshop/resource pack owns placed tape; R03 alternate catalog visual"
+  },
+  "aliases": {
+    "PZ-FOOD-004": "beans",
+    "PZ-ELEC-001": "battery",
+    "PZ-MAT-005": "duct_tape",
+    "PRES_CannedBeans": "beans",
+    "PRES_CannedSoup": "soup",
+    "PRES_CannedTomatoes": "tomatoes",
+    "PRES_CannedVegetables": "vegetables",
+    "PRES_CannedFruit": "fruit",
+    "PRES_TunaCan": "tuna",
+    "PRES_CannedMeat": "meat",
+    "PRES_JamJar": "jam",
+    "PRES_PickleJar": "pickles",
+    "SURV_Battery_AA": "battery",
+    "SURV_RopeCoil": "rope",
+    "SURV_DuctTape": "duct_tape"
+  }
+}

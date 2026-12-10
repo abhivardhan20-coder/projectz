@@ -1,0 +1,158 @@
+[
+  {
+    "build": "after",
+    "site": "A01",
+    "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+    "position": [
+      66.11050001263618,
+      6.4354347824969365,
+      75.24050019979477
+    ],
+    "target": [
+      66.11050001263618,
+      6.9454347908415865,
+      74.56050019979477
+    ],
+    "errors": [],
+    "bad": [],
+    "startMs": 2938,
+    "pointerLock": true,
+    "frameMedianMs": 683.3000000000002,
+    "frameP95Ms": 1333.3000000000002,
+    "lighting": {
+      "on": false,
+      "nativeModel": false,
+      "held": null,
+      "active": 0,
+      "spots": 0,
+      "points": 0,
+      "shadows": 0,
+      "pool": 0,
+      "peak": 0,
+      "clipped": 0,
+      "resources": {
+        "instances": 1,
+        "geometries": 24,
+        "materials": 12,
+        "textures": 3
+      },
+      "plans": [
+        {
+          "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+          "site": "A01",
+          "center": [
+            -1.6105000126361846,
+            0.7600000083446501,
+            0.364499990940094
+          ],
+          "approach": [
+            -1.6105000126361846,
+            0.3,
+            -0.31550000905990605
+          ],
+          "support": "A01:F0_LIVING:coffee-table"
+        }
+      ],
+      "visible": [
+        {
+          "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+          "lod": 1,
+          "position": [
+            66.11050001263618,
+            6.895434790841587,
+            74.56050019979477
+          ]
+        }
+      ],
+      "carried": [],
+      "failed": []
+    },
+    "renderer": {
+      "geometries": 160,
+      "textures": 76,
+      "programs": 29,
+      "calls": 463,
+      "triangles": 117900
+    },
+    "powered": {
+      "on": true,
+      "nativeModel": true,
+      "held": "light:legacy:A01:F0_LIVING:coffee-table:0",
+      "active": 1,
+      "spots": 1,
+      "points": 0,
+      "shadows": 0,
+      "pool": 1,
+      "peak": 1,
+      "clipped": 2,
+      "resources": {
+        "instances": 1,
+        "geometries": 48,
+        "materials": 13,
+        "textures": 3
+      },
+      "plans": [
+        {
+          "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+          "site": "A01",
+          "center": [
+            -1.6105000126361846,
+            0.7600000083446501,
+            0.364499990940094
+          ],
+          "approach": [
+            -1.6105000126361846,
+            0.3,
+            -0.31550000905990605
+          ],
+          "support": "A01:F0_LIVING:coffee-table"
+        }
+      ],
+      "visible": [],
+      "carried": [
+        {
+          "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+          "mount": "hand",
+          "mode": "high",
+          "charge": 99.97199999999992
+        }
+      ],
+      "failed": []
+    },
+    "gameplay": "Take, mount, switch, battery door, drop, recover, save/reload",
+    "ok": true
+  },
+  {
+    "build": "before",
+    "site": "A01",
+    "id": "light:legacy:A01:F0_LIVING:coffee-table:0",
+    "position": [
+      66.11050001263618,
+      6.4354347824969365,
+      75.24050019979477
+    ],
+    "target": [
+      66.11050001263618,
+      6.9454347908415865,
+      74.56050019979477
+    ],
+    "errors": [],
+    "bad": [],
+    "startMs": 2809,
+    "pointerLock": true,
+    "frameMedianMs": 283.40000000000055,
+    "frameP95Ms": 1033.3000000000002,
+    "lighting": {
+      "on": false,
+      "nativeModel": false
+    },
+    "renderer": {
+      "geometries": 160,
+      "textures": 76,
+      "programs": 29,
+      "calls": 463,
+      "triangles": 117900
+    },
+    "ok": true
+  }
+]

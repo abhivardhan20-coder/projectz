@@ -1,0 +1,24 @@
+{
+  "parent": "328ca226297efee7d0f7d3b0cb35df1d2af410af",
+  "blueprint": {"name":"Hillview Alpha World Blueprint.png","sha256":"608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea","scaleMetresPerLogicalUnit":3,"logicalSize":100},
+  "chicken": {
+    "source":"authoring/wildlife/chicken-r08/source/chicken-r08-three(1).html",
+    "sourceSHA256":"26ae070094ae8b319a1c5f64af8c291cda09116203a4296fb6b6613e7c9d7950",
+    "sourceGitBlob":"4bb28028e15330458b3dbae8893e91443bf08abd",
+    "nativeIds":["CHICKEN_R08_LOD0","CHICKEN_R08_LOD1","CHICKEN_R08_LOD2"],
+    "sourcePayloadSHA256":["0bc7a805d7afec528652c52a5ae0b37365807efe9c3e74c8b480c293a0d2f9d3","59c2beafe373542ce4dd6213cd0a36d52a9a97984db7c43a040bd01fcfc5efb2","5732173bdfc595a9e5700533331086a80123effa65609b15aceda2c70db4456b"],
+    "geometrySHA256":["e34fcff3e64f74d3018e723bb9385f9d8a79d50d466c7d299b2ed6efdd05941d","fc04dac2d00d31eecc12c99f9ee7c01346f45a2de176572df7fb274bd0c9c00a","730600631acc52f6316753a4f8aa3af5c8f3101d1dc40296ab7a8793db649dd4"],
+    "joints":15,"clips":9,"triangles":[28474,11904,5884],"actorIds":["G01:hen-0","G01:hen-1","G01:hen-2","G01:hen-3","G01:hen-4"]
+  },
+  "crocodile": {
+    "source":"authoring/wildlife/crocodile-r04/source/estuary_crocodile_R04(2).html",
+    "sourceSHA256":"ba138cab1e778ffc05c753fc3dcc687178bdc27f2f3617487fd5b75009f2b046",
+    "sourceGitBlob":"2b1b26f6e5690fce15797b2f7e403919cb0bbf28",
+    "module":"game/src/assets/animals/crocodile.mjs",
+    "coreByteRange":[6520,38853],
+    "coreSHA256":"c47709d30603065f3a14e9d2fea98d52fcf80e6fc3c7432d2058b0357b5b798f",
+    "bones":26,"clips":15,"triangles":[6936,4382,3306],
+    "originalAtlas":[2048,2048],"distantAtlas":[512,512],
+    "actorIds":["I:crocodile:0","I:crocodile:1","I:crocodile:2"]
+  }
+}

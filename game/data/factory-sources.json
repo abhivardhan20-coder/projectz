@@ -26,7 +26,8 @@
   {
     "source": "Project_Z_Wearable_Storage_Viewer_R05.html",
     "module": "game/src/assets/factories/wearable.mjs",
-    "sha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+    "sha256": "b2854b888083303681064b33a5ce75f1bd5ce64003d434e1399449d251e1c288",
+    "originalSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
     "kind": "native-factory"
   },
   {
@@ -68,7 +69,8 @@
   {
     "source": "Project_Z_HVR10_Portable_Lighting_R01.html",
     "module": "game/src/assets/factories/portable-lighting.mjs",
-    "sha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
+    "sha256": "54b75d321b9c5ecc5ae6f89b8cdc745b5c476d3f4ad74bf7b396578d837891e2",
+    "originalSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
     "kind": "native-factory"
   },
   {

@@ -1,0 +1,30 @@
+{
+  "uploadedName": "Project_Z_Wearable_Storage_Viewer_R05(1).html",
+  "requestedName": "Project_Z_Wearable_Storage_Viewer_R05.html",
+  "rawBytes": 885467,
+  "rawSha256": "2a5ed0d15b0d4225c6ff734937fb908997ce58b1e2fcc29d1bc69475a0a58f68",
+  "sourceRange": [
+    709813,
+    848954
+  ],
+  "extractedBytes": 139269,
+  "extractedSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+  "runtimeBytes": 81995,
+  "runtimeSha256": "b2854b888083303681064b33a5ce75f1bd5ce64003d434e1399449d251e1c288",
+  "excludedPreviewRange": [
+    4543,
+    61817
+  ],
+  "excludedPreviewSha256": "715e96f2ab8b62ad167cba6a310d83d36cf47a7e632aa0579bc1c930dc9909bf",
+  "retainedRanges": [
+    [
+      0,
+      4543
+    ],
+    [
+      61817,
+      139269
+    ]
+  ],
+  "note": "Original donor and extracted unmodified module preserved in supplied source archive; no unreviewed original HTML published. The runtime removes only duplicate survival-equipment preview catalog."
+}

@@ -1,3 +1,4 @@
+import {hasRepairTool} from './workshop-state.mjs';
 /* Lightweight native infected gameplay, independent of model construction.
  * The roads are authored Hillview positions, not a second navigation world. */
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
@@ -78,7 +79,7 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
 }
 export function melee(state,world,actors){
  const p=state.player;if(p.health<=0||p.stamina<9||(p.meleeCooldown??0)>0)return {hit:false,reason:'Not ready'};
- const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=(p.inventory.tool??0)>0,reach=tool?1.95:1.55;
+ const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=hasRepairTool(p.inventory),reach=tool?1.95:1.55;
  let best=null;for(const a of actors){if(a.health<=0)continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
  p.stamina=clamp(p.stamina-9,0,100);p.meleeCooldown=tool?.85:.7;
  if(!best)return {hit:false,reason:'Miss'};

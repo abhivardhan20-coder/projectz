@@ -14,7 +14,7 @@ export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apa
 // A showcase's 100x100 m display pad must not overlap independently authored town parcels.
 export const prepareApartment=prepareHillviewApartment;
 export const prepareMarket=prepareHillviewMarket;
-export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
+export function makeSiteLibrary({textureSize=128,utilityQuality='balanced',serviceWaste=false}={}){
   const houses=new SuburbanHouseFactory(T,{textureSize});
   const utility=makeUtilityFactory(utilityQuality);
   // Instantiate expensive material libraries only when a building family is needed.
@@ -26,7 +26,7 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
     const s=sites.find(x=>x.id===id);if(!s||!nativeSiteIds.includes(id))throw Error('Native site not integrated: '+id);
     const seed=48291+sites.indexOf(s)*7919;let group,registry;
     if(s.family==='house')group=houses.createHouse({id,variant:s.variant,floors:s.storeys,seed,lod});
-    else if(s.family==='utility')group=createHillviewUtility(utility,id,{seed,lod});
+    else if(s.family==='utility')group=createHillviewUtility(utility,id,{seed,lod,serviceWaste});
     else if(s.family==='apartment'){
       apartments??=new ApartmentBuildingFactory({quality:'low'});registry=apartments.instances;
       group=registerHillviewApartment(apartments,prepareApartment(s,seed),id);
@@ -58,5 +58,5 @@ export function makeSiteLibrary({textureSize=128,utilityQuality='balanced'}={}){
       live.set(id,entryState);return entryState;
     }catch(e){release();throw e;}
   }
-  return {instantiate,liveIds:()=>[...live.keys()],tick(dt,camera){utility.update(dt,camera);},dispose(){if(closed)return;closed=true;for(const a of [...live.values()])a.dispose();houses.dispose();utility.dispose();apartments?.dispose();market?.dispose();}};
+  return {instantiate,createWasteEnclosure:id=>utility.create('UTIL_U07',{instanceId:id+':enclosure',width:3.6,depth:3.4,lod:1,seed:1404,condition:'D2',vegetationDensity:0,clutterDensity:0,hostExternalWaste:true}),liveIds:()=>[...live.keys()],tick(dt,camera){utility.update(dt,camera);},dispose(){if(closed)return;closed=true;for(const a of [...live.values()])a.dispose();houses.dispose();utility.dispose();apartments?.dispose();market?.dispose();}};
 }

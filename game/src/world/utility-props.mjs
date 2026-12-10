@@ -5,16 +5,16 @@ import {Office,OfficeMaterials} from '../assets/interiors/office/office-r01/inde
 import {createUtilityInfrastructureKit} from '../assets/infrastructure/electrical.mjs';
 import {createResourceAssetKit} from '../assets/equipment/resources.mjs';
 export function createUtilityPropProvider(){
- let office,resources,electrical,closed=false;
+ let office,electrical,closed=false;const resources=new Map();
  function provide({kind,id,assetId,lod=2,options={}}){
-  if(closed)throw Error('Utility prop provider disposed');let h;
+  if(closed)throw Error('Utility prop provider disposed');let h,resourceOwner=null;
   if(kind==='office'){office??=OfficeMaterials.createOfficeMaterials(T);h=Office.createOfficeAsset(T,assetId,{logicalId:id,lod,materials:office,condition:'abandoned',...options});}
-  else if(kind==='resource'){resources??=createResourceAssetKit({THREE:T});h=resources.create(assetId,{instanceId:id,lod,...options});}
+  else if(kind==='resource'){const owner=id.split(':')[0];let row=resources.get(owner);if(!row){row={kit:createResourceAssetKit({THREE:T}),refs:0};resources.set(owner,row);}try{h=row.kit.create(assetId,{instanceId:id,lod,...options});row.refs++;resourceOwner=owner;}catch(e){if(!row.refs){row.kit.dispose();resources.delete(owner);}throw e;}}
   else if(kind==='electrical'){electrical??=createUtilityInfrastructureKit(T);h=electrical.create(assetId,{instanceId:id,lod,...options});}
   else return null;const object=h.root??h.group??h;let done=false;
-  return {object,handle:h,release(){if(done)return;done=true;object.removeFromParent();(h.release??h.dispose)?.call(h);},setPower:v=>{h.setPowerAvailable?.(!!v);if(kind==='office')h.setPower?.(v?'on':'unpowered');}};
+  return {object,handle:h,release(){if(done)return;done=true;object.removeFromParent();(h.release??h.dispose)?.call(h);if(resourceOwner){const row=resources.get(resourceOwner);if(row&&!--row.refs){row.kit.dispose();resources.delete(resourceOwner);}}},setPower:v=>{h.setPowerAvailable?.(!!v);if(kind==='office')h.setPower?.(v?'on':'unpowered');}};
  }
- return {provide,dispose(){if(closed)return;closed=true;office?.dispose();resources?.dispose();electrical?.dispose();}};
+ return {provide,dispose(){if(closed)return;closed=true;office?.dispose();for(const row of resources.values())row.kit.dispose();resources.clear();electrical?.dispose();}};
 }
 // Never scale a prop to hide a dimensional mismatch. Root bounds are measured
 // in the host socket frame after orientation. Floors and shelf tops use real Y.

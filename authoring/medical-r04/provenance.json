@@ -1,0 +1,18 @@
+{
+  "sourceFilename": "Project_Z_HVR09_Medical_Props_R04(2).html",
+  "requestedFilename": "Project_Z_HVR09_Medical_Props_R04(1).html",
+  "sourceBytes": 2571653,
+  "sourceSha256": "d2d12afec0ceccb611fcf67adb59aeb59f8a7b04532c7f696f8966cc97f087e5",
+  "embeddedModuleSha256": "108b530b4c16f76c12c81933ddd3e7b127b47656472a63b52546a2534b351355",
+  "nativeSha256": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
+  "nativePath": "game/src/assets/equipment/medical.mjs",
+  "extraction": "const EMBEDDED_TEXTURES= through before window.ProjectZMedicalR04=; header and ESM exports appended",
+  "sourceInternalVersion": 3,
+  "labRevision": "R04",
+  "catalogDefinitions": 45,
+  "primaryFamilies": 18,
+  "archive": "ProjectZ_Medical_R04_Source_Archive.zip",
+  "rawPublicRedistribution": "original archive retained separately, pending review",
+  "blueprintSha256": "608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea",
+  "parent": "dd98e91812a3327cbb8847286f3c9db32cccb664"
+}

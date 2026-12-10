@@ -1396,8 +1396,8 @@
           "path": "game/src/assets/equipment/portable-lighting.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
-          "chosenSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
-          "checkpointComparison": "same-bytes"
+          "chosenSha256": "54b75d321b9c5ecc5ae6f89b8cdc745b5c476d3f4ad74bf7b396578d837891e2",
+          "checkpointComparison": "R01 native source with host state projection and range policy"
         }
       ],
       "status": "catalogued"
@@ -1615,8 +1615,8 @@
           "path": "game/src/assets/equipment/wearable.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
-          "chosenSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
-          "checkpointComparison": "same-bytes"
+          "chosenSha256": "b2854b888083303681064b33a5ce75f1bd5ce64003d434e1399449d251e1c288",
+          "checkpointComparison": "R05 source minus duplicate equipment preview helpers"
         }
       ],
       "status": "catalogued"
@@ -1731,7 +1731,7 @@
           "path": "game/src/assets/architecture/utility.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
-          "chosenSha256": "a94e228daf47355e5674b490373b3f3bd92e28e9916e9cb3e6ca2473d774a208",
+          "chosenSha256": "0caf5b67214992d2c5b3290831fb0506e282df210ea6cd46dd1ae64aa2a80980",
           "checkpointComparison": "host-extension"
         },
         {
