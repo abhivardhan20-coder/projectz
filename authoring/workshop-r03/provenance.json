@@ -1,0 +1,15 @@
+{
+ "pack": "HVR09 Workshop Tools R03",
+ "sourceFilename": "Project_Z_Workshop_Tools_R03(1).html",
+ "canonicalArchivePath": "authoring/workshop-r03/source/Project_Z_Workshop_Tools_R03.html",
+ "sourceBytes": 999158,
+ "sourceSha256": "aee632462049c86fa5ce3b4cea19b76f679a3e7ebcbf52fc2ddd4551a4cf25db",
+ "moduleSha256": "268271b950ca04f1b02088022044557c5a0da2da07adba19c9a37040b0ed7872",
+ "nativePath": "game/src/assets/equipment/workshop.mjs",
+ "nativeSha256": "6b2e7788109934b5d5bd2ee541200dffdd3b2d39aae2c0d091ad795ce377a75e",
+ "extraction": "const GEOM= through before window.ProjectZWorkshop=; header and ESM exports appended",
+ "sourceArchive": "ProjectZ_Workshop_R03_Source_Archive.zip",
+ "rawPublicRedistribution": "pending source rights review",
+ "blueprintSha256": "608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea",
+ "parent": "4efbdd988869ac00b53462e367bd3020d8151554"
+}

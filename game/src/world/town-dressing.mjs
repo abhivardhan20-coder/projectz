@@ -93,7 +93,6 @@ export function yardPlan(site){
   add('street','URBAN_PublicBench',c-2,d-2,1.1,Math.PI,{block:.7});
   if((s.district==='E'||s.district==='F')&&!site.group.utilityControls){
    add('traffic','TRAFFIC_ConstructionBarrier',a+2,d-2,1.1,0,{block:.95});
-   add('workshop','TOOL_RepairSupplies',a+2,b+5,.5,0);
   }
  }
  return out.filter(p=>!wasteReserved(site,p));

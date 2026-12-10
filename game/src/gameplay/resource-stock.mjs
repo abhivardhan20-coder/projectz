@@ -11,7 +11,7 @@ export const materialItems=Object.freeze({
 });
 export const MATERIAL_ALIASES=Object.freeze({
  'PZ-MAT-001':'wood','PZ-MAT-002':'scrap','PZ-MAT-003':'cloth','PZ-MAT-005':'duct_tape',
- 'SURV_DuctTape':'duct_tape','SURV_RopeCoil':'rope','TOOL_Nail':'nail','TOOL_Screw':'screw','veg-log (visual alias)':'wood','veg-branch (visual alias)':'wood',
+ 'SURV_DuctTape':'duct_tape','SURV_RopeCoil':'rope','TOOL_Nail':'nail','TOOL_Screw':'screw','TOOL_RepairTapeRoll':'duct_tape','veg-log (visual alias)':'wood','veg-branch (visual alias)':'wood',
  'CLUTTER_ScrapWood':'wood','CLUTTER_FallenBranch':'wood','CLUTTER_AbandonedClothing':'cloth','CLUTTER_BrokenGlass':'glass',
  'CLUTTER_EmptyBottle':'plastic','CLUTTER_BrokenCardboardBox':'cardboard'
 });

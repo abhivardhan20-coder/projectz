@@ -148,8 +148,6 @@ export async function createFarm(nativeLibrary){
   const woodRoot=addProp('RES_FirewoodBundle',firewood,'wood-pile',[-8.6,0,3],{loot:{wood:4},blocking:false});
   group.syncFarmResources=contents=>{const inv=contents?.['G01:wood-pile'];if(!inv)return;const n=Math.min(4,inv.wood??0);if(n!==firewood.state.quantity.value){const result=firewood.command({type:'setQuantity',value:n});if(!result.ok)throw Error('Farm firewood sync failed');if(n>0){const b=firewood.getBounds();woodRoot.position.set(-8.6-b.center[0],-b.min[1],3-b.center[2]);}}woodRoot.visible=n>0;};
   group.farmResourceQuantity=()=>firewood.state.quantity.value;
-  const {createWorkshopToolKit}=await import('../assets/equipment/workshop.mjs'),tools=createWorkshopToolKit({THREE:T});resources.push(()=>tools.dispose());
-  addProp('TOOL_GardenShears',tools.create('TOOL_GardenShears',{instanceId:'G01:shears',lod:2}),'garden-shears',[-8.6,0,1.9],{loot:{tool:1},blocking:false});
   const actors=[];let time=0;
   if(nativeLibrary?.entries.has('CHICKEN_R08_LOD2')){
    for(let i=0;i<4;i++){
@@ -172,6 +170,8 @@ export async function createFarm(nativeLibrary){
   const attached=attachUtilityAssembly(group,utility,[{key:'shed',asset:shed}],{extraSurfaces:baseNav().surfaces});delete group.model;
   site.collision=()=>[...baseCollision(),...group.getCollisionShapes()];site.navigation=()=>group.getNavigation();
   for(const l of attached.metadata.lootContainers)site.furnishings.push({id:'G01:coop',asset:'UTIL_U01',localPosition:l.interactionPosition,approach:l.interactionPosition,loot:{egg:4,wood:2,rope:1}});
+  const shelf=site.collision().find(c=>/shed:shelf_/.test(c.id)),stock=site.furnishings.find(f=>f.id==='G01:coop');
+  if(shelf&&stock){const [x,cy,z]=shelf.center,[w,h,d]=shelf.size;site.furnishings.push({id:'G01:garden-shears',asset:'TOOL_GardenShears',localPosition:[x-.36,cy-h/2+.1425+(h-.22)/3,z-.03],approach:[x-.46,stock.approach[1],stock.approach[2]],loot:{tool:1}});}
   group.animate=dt=>{update(dt);utility.update(dt);};return site;
  }catch(error){a.dispose();throw error;}
 }

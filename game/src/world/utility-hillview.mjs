@@ -19,7 +19,7 @@ export const UTILITY_SITE_PLAN=Object.freeze({
 function hostBuilder(c,id){
  if(id==='UTIL_U02'&&c.o.hillviewComponent){
   const group=c.section('Interior');if(c.o.hillviewComponent==='shelf')parts.shelf(c,group,0,0,0,1.35,.42,1.8);
-  else parts.bench(c,group,0,0,0,1.65,.62);return true;
+  else {const nativeBox=c.box;c.box=function(...args){if(args[1]==='Toolbox')return null;return nativeBox.apply(this,args);};try{parts.bench(c,group,0,0,0,1.65,.62);}finally{c.box=nativeBox;}}return true;
  }
  if(id!=='UTIL_U06'||!c.o.hillviewWorkshop)return false;
  const {width:w,depth:d,wallHeight:h,floor:f,pitch,wallMaterial:style,roofMaterial}=c.o,t=.13;
@@ -41,7 +41,10 @@ function hostBuilder(c,id){
  c.box(office,'Office rear partition',5.7,oh,t,-11.0,f+oh/2,-3.60,'interior',true);
  // Bench storage preserves the existing E01:BENCH_STORAGE key. Additional
  // rack IDs derive from the native loot-anchor sequence, not arbitrary random IDs.
- parts.bench(c,office,10.25,f,10.55,2.65,.70);
+ // The R03 native toolbox owns this visual; keep the bench, vise and
+ // authored crafting/loot anchors. Suppress only the old host placeholder.
+ const nativeBox=c.box;c.box=function(...args){if(args[1]==='Toolbox')return null;return nativeBox.apply(this,args);};
+ try{parts.bench(c,office,10.25,f,10.55,2.65,.70);}finally{c.box=nativeBox;}
  parts.shelf(c,office,5.8,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,1.9,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,-2.1,f,10.62,2.1,.56,2.0);

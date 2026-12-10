@@ -13,9 +13,7 @@ export function benchPlan(site){
  const a=site.group.userData.utility,anchor=a?.craftingAnchors?.find(f=>f.id==='REPAIR_BENCH');if(!anchor||site.id!=='E01')return [];
  const [x,y,z]=anchor.localPosition;
  return [
-  {key:'tool',id:'TOOL_ClawHammer',position:[x+.02,y-.005,z-.13],width:.34,depth:.22},
-  {key:'light',id:'LIGHT_HandheldFlashlight',position:[x+.24,y-.005,z+.1],width:.16,depth:.23},
-  {key:'tool',id:'TOOL_MeasuringTape',position:[x-.07,y-.005,z+.13],width:.18,depth:.17}
+  {key:'light',id:'LIGHT_HandheldFlashlight',position:[x+.24,y-.005,z+.1],width:.16,depth:.23}
  ];
 }
 export function placeOnSurface(root,row){
