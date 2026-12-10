@@ -110,8 +110,9 @@ export async function createClinic(){
   }
   medical('MED_WasteBin','clinical-bin',[centers[0]-1.2,.14,4.1]);
   medical('MED_TraumaBag','trauma-supplies',[6.0,.14,3.5],{bandage:3});
-  medical('MED_TreatmentCart','medicine-storage',[7.75,.14,3.15],{bandage:5,cloth:2});
+  medical('MED_TreatmentCart','medicine-storage',[7.75,.14,3.15],{bandage:5,cloth:2,plastic:2});
   medical('MED_AntisepticBottle','antiseptic',[7.75,1.05,3.15],{},false);
+  a.furnishings.find(f=>f.id==='C01:medicine-storage').approach=[7.0,.14,3.15];
   const wave=createWaveLibrary();resources.push(()=>{void wave.close();});
   const office=async(id,name,p,loot={},yaw=0)=>addProp(id,await wave.create('office-r01',id,{lod:2}),name,p,{loot,yaw});
   await office('DESK-01','reception',[-6.4,.14,-2.4],{cloth:1},0);await office('CHR-01','reception-chair',[-6.4,.14,-.95],{},Math.PI);
@@ -143,7 +144,10 @@ export async function createFarm(nativeLibrary){
   }
   leaves.name='Cultivated crop leaves';leaves.instanceMatrix.needsUpdate=true;if(leaves.instanceColor)leaves.instanceColor.needsUpdate=true;leaves.computeBoundingSphere();group.add(leaves);resources.push(()=>{leaves.removeFromParent();leaves.dispose();geometry.dispose();cropMat.dispose();});
   const {createResourceAssetKit}=await import('../assets/equipment/resources.mjs'),res=createResourceAssetKit({THREE:T});resources.push(()=>res.dispose());
-  addProp('RES_FirewoodBundle',res.create('RES_FirewoodBundle',{instanceId:'G01:wood',lod:2}),'wood-pile',[-8.6,0,3],{loot:{wood:4}});
+  const firewood=res.create('RES_FirewoodBundle',{instanceId:'G01:wood',lod:1,quantity:4,arrangement:'bundle',cosmeticCondition:'weathered'});
+  const woodRoot=addProp('RES_FirewoodBundle',firewood,'wood-pile',[-8.6,0,3],{loot:{wood:4},blocking:false});
+  group.syncFarmResources=contents=>{const inv=contents?.['G01:wood-pile'];if(!inv)return;const n=Math.min(4,inv.wood??0);if(n!==firewood.state.quantity.value){const result=firewood.command({type:'setQuantity',value:n});if(!result.ok)throw Error('Farm firewood sync failed');if(n>0){const b=firewood.getBounds();woodRoot.position.set(-8.6-b.center[0],-b.min[1],3-b.center[2]);}}woodRoot.visible=n>0;};
+  group.farmResourceQuantity=()=>firewood.state.quantity.value;
   const {createWorkshopToolKit}=await import('../assets/equipment/workshop.mjs'),tools=createWorkshopToolKit({THREE:T});resources.push(()=>tools.dispose());
   addProp('TOOL_GardenShears',tools.create('TOOL_GardenShears',{instanceId:'G01:shears',lod:2}),'garden-shears',[-8.6,0,1.9],{loot:{tool:1},blocking:false});
   const actors=[];let time=0;
@@ -167,7 +171,7 @@ export async function createFarm(nativeLibrary){
   group.userData.wildlifeCount=actors.length;const site=a.finalize({entryPos:[-2,0,-6.2],update});const baseCollision=site.collision,baseNav=site.navigation;
   const attached=attachUtilityAssembly(group,utility,[{key:'shed',asset:shed}],{extraSurfaces:baseNav().surfaces});delete group.model;
   site.collision=()=>[...baseCollision(),...group.getCollisionShapes()];site.navigation=()=>group.getNavigation();
-  for(const l of attached.metadata.lootContainers)site.furnishings.push({id:'G01:coop',asset:'UTIL_U01',localPosition:l.interactionPosition,approach:l.interactionPosition,loot:{egg:4,wood:2}});
+  for(const l of attached.metadata.lootContainers)site.furnishings.push({id:'G01:coop',asset:'UTIL_U01',localPosition:l.interactionPosition,approach:l.interactionPosition,loot:{egg:4,wood:2,rope:1}});
   group.animate=dt=>{update(dt);utility.update(dt);};return site;
  }catch(error){a.dispose();throw error;}
 }

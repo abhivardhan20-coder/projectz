@@ -1,10 +1,11 @@
 /* Real utility-kit interaction anchors and native equipment detail.
  * Native collision and door state remain owned by the supplied structure. */
 import * as T from '../vendor/three.mjs';
+import {workshopStock} from '../gameplay/resource-stock.mjs';
 const loot={BENCH_STORAGE:{tool:2,scrap:2,flashlight:1,battery:2},SHELF:{wood:3,cloth:2,battery:1}};
 export function utilityLoot(site){
  const a=site.group.userData.utility;if(!a)return [];
- return a.lootContainers.map(f=>({id:site.id+':'+f.id,asset:'utility:'+f.category,localPosition:[...f.interactionPosition],approach:[...f.interactionPosition],anchorPosition:[...f.localPosition],loot:{...(f.id==='SHELF_5'?{wood:3,scrap:2,cloth:1}:loot[f.id]??(f.id.startsWith('waste:')?{scrap:2,cloth:1}:loot.SHELF))}}));
+ return a.lootContainers.map(f=>({id:site.id+':'+f.id,asset:'utility:'+f.category,localPosition:[...f.interactionPosition],approach:[...f.interactionPosition],anchorPosition:[...f.localPosition],loot:workshopStock(site.id+':'+f.id,(f.id==='SHELF_5'?{wood:3,scrap:2,cloth:1}:loot[f.id]??(f.id.startsWith('waste:')?{scrap:2,cloth:1}:loot.SHELF)))}));
 }
 // The bench already has a vise and toolbox. Reserve only the open work surface
 // between them. Exact visible bounds must fit before a native prop is placed.
