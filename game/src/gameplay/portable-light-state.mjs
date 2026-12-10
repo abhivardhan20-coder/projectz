@@ -25,6 +25,7 @@ export function lightRecords(s){return Object.entries(s?.world?.portableLights??
 export function carriedLights(s){return lightRecords(s).filter(([,r])=>r.location==='carried');}
 export function equippedLight(s){return carriedLights(s).find(([,r])=>r.mount!=='stored')??null;}
 export const hasPortableHand=s=>equippedLight(s)?.[1].mount==='hand';
+export function portableHudText(s){const lamp=equippedLight(s)?.[1]?.visual;if(!lamp)return '';const label=lamp.assetId==='LIGHT_HandheldFlashlight'?'Torch':LIGHT_DEFS[lamp.assetId].title;return '\n'+label+' '+Math.round(lamp.charge)+'% · '+lamp.mode;}
 export function portableWeight(s){return carriedLights(s).reduce((n,[,r])=>n+LIGHT_MASS[r.visual.assetId],0);}
 export function seedLight(s,id){const rows=s.world.portableLights??={};if(!own(rows,id))rows[id]=makeLightRecord(id);return rows[id];}
 const canHand=s=>!s.player.equippedTool&&!Object.values(s.world.wearables??{}).some(r=>r.location==='carried'&&r.visual.mount==='hand')&&!s.player.flashlight?.on;

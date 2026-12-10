@@ -1,10 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
 import {MODEL,STATE,ADAPTER} from '../game/src/assets/equipment/portable-lighting.mjs';
-import {LIGHT_HOMES,LIGHT_DEFS,LIGHT_MASS,BATTERY_ITEMS,makeLightRecord,seedLight,migrateLegacyLights,validatePortableState,takeLight,dropLight,storeLight,mountLight,controlLight,controlPlacedLight,replaceLightCells,chargeLight,tickPortableLights,carriedLights} from '../game/src/gameplay/portable-light-state.mjs';
+import {LIGHT_HOMES,LIGHT_DEFS,LIGHT_MASS,BATTERY_ITEMS,makeLightRecord,seedLight,migrateLegacyLights,validatePortableState,takeLight,dropLight,storeLight,mountLight,controlLight,controlPlacedLight,replaceLightCells,chargeLight,tickPortableLights,carriedLights,portableHudText} from '../game/src/gameplay/portable-light-state.mjs';
 import {newGame,carriedWeight,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {clipPortableRange,batchStoredLamp,PORTABLE_BUDGET,createPortableLightingView} from '../game/src/host/portable-lighting-view.mjs';
-import {lightPlans} from '../game/src/world/portable-light-layout.mjs';
+import {lightPlans,lightBounds} from '../game/src/world/portable-light-layout.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
 import {createHomeFurnisher} from '../game/src/world/home-furnishings.mjs';
 import {createClinic,createFarm} from '../game/src/world/district-extensions.mjs';
@@ -88,6 +88,34 @@ test('idle held lamp skips redundant pose updates, follows camera and invalidate
   const spot=scene.children.find(o=>o.isSpotLight);assert.ok(spot);const old=spot.position.clone();const range=spot.distance===4?7:4;
   const record=s.world.portableLights[id];record.visual={...record.visual,range};view.update(s,.016);assert.equal(spot.distance,range);
   camera.position.x+=1;view.update(s,.016);assert.ok(Math.abs(spot.position.x-old.x-1)<1e-6);assert.ok(root.position.equals(local));
+  // A charge-only sync must not resolve native mount sockets again.
+  // Manager emitter world transforms are allowed; only count explicit full-tree updates.
+  let poseUpdates=0;root.updateWorldMatrix=function(parents,children){if(children)poseUpdates++;return original.call(this,parents,children);};
+  view.tick(1);view.update(s,.016);assert.equal(poseUpdates,0);assert.ok(root.position.equals(local));
+  assert.ok(view.control(id,{type:'openBatteryCompartment'}));view.update(s,.016);assert.ok(poseUpdates>0);
+  assert.ok(view.control(id,{type:'closeBatteryCompartment'}));
   assert.ok(view.control(id,{type:'setMode',mode:'off'}));view.update(s,.016);assert.equal(view.stats().active,0);
  }finally{view.close();}
+});
+
+
+test('portable HUD tracks migrated, equipped, depleted and recharged lamps from the save ledger',()=>{
+ const s=newGame([30,0,30]);s.player.inventory.flashlight=1;s.player.inventory.battery=1;s.player.flashlight={on:false,charge:54};
+ migrateLegacyLights(s);const id='light:legacy:player:0';assert.equal(portableHudText(s),'');
+ assert.ok(mountLight(s,id,'hand'));assert.equal(portableHudText(s),'\nTorch 54% · off');
+ assert.ok(controlLight(s,id,{type:'setMode',mode:'high'}));assert.equal(portableHudText(s),'\nTorch 54% · high');
+ tickPortableLights(s,10000);assert.equal(portableHudText(s),'\nTorch 0% · off');
+ assert.ok(controlLight(s,id,{type:'openBatteryCompartment'}));assert.ok(replaceLightCells(s,id));assert.equal(portableHudText(s),'\nTorch 100% · off');assert.equal(s.player.inventory.battery,undefined);
+ assert.ok(controlLight(s,id,{type:'closeBatteryCompartment'}));assert.ok(mountLight(s,id,'stored'));assert.equal(portableHudText(s),'');
+});
+test('portable metric bounds reuse identical poses without sharing mutable return values',()=>{
+ const asset='LIGHT_RechargeableWorkLight',s=STATE.transition(STATE.newState(asset,'bounds-cache:qa',{lod:1}),{type:'setStandAngle',value:63}).state;
+ const expected=MODEL.bounds(MODEL.applyPose(MODEL.buildModel(asset,1),s));
+ const expectedBox=new T.Box3(new T.Vector3(...expected.min),new T.Vector3(...expected.max));
+ const original=MODEL.buildModel;let builds=0;MODEL.buildModel=function(...args){builds++;return original(...args);};
+ try{const a=lightBounds(asset,s,1);assert.ok(a.box.equals(expectedBox));a.box.min.set(99,99,99);a.size.set(99,99,99);a.center.set(99,99,99);
+  const changedCharge={...s,charge:42,cells:s.cells.map(c=>({...c,charge:42}))};const b=lightBounds(asset,changedCharge,1,Math.PI/2);
+  assert.ok(b.box.equals(expectedBox.clone().applyMatrix4(new T.Matrix4().makeRotationY(Math.PI/2))));assert.equal(builds,1);
+  const articulated=STATE.transition(s,{type:'setStandAngle',value:83}).state;const c=lightBounds(asset,articulated,1);assert.equal(builds,2);assert.ok(!c.box.equals(expectedBox));
+ }finally{MODEL.buildModel=original;}
 });

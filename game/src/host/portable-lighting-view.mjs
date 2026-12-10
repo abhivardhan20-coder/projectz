@@ -12,7 +12,8 @@ const own=(o,k)=>Object.hasOwn(o??{},k);
 const up=new T.Vector3(0,1,0),right=new T.Vector3(1,0,0);
 export const PORTABLE_BUDGET=3;
 const isVisible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return !!o.parent;};
-const poseKey=s=>JSON.stringify([s.mode,s.condition,s.door,s.tilt,s.stand,s.handle,s.hook,s.flap,s.strap,s.clip,s.cells.map(c=>c.installed)]);
+const geometryPoseKey=s=>JSON.stringify([s.door,s.tilt,s.stand,s.handle,s.hook,s.flap,s.strap,s.clip,s.cells.map(c=>c.installed)]);
+const poseKey=s=>JSON.stringify([s.mode,s.condition,geometryPoseKey(s)]);
 function toOriented(v,c){const x=v[0]-c.center[0],z=v[2]-c.center[2],co=Math.cos(c.yaw),si=Math.sin(c.yaw);return new T.Vector3(co*x-si*z,v[1]-c.center[1],si*x+co*z);}
 function rayBox(origin,dir,c,limit){
  const a=toOriented(origin,c),co=Math.cos(c.yaw),si=Math.sin(c.yaw),b=new T.Vector3(co*dir[0]-si*dir[2],dir[1],si*dir[0]+co*dir[2]);
@@ -114,14 +115,17 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
   // An unchanged record needs no pose/anchor traversal. The camera parent and
   // light manager still update the world-space emitter every rendered frame.
   const h=held.handle;if(held.visual===r.visual)return;if(!h.syncHostState(r.visual)){fail(id,Error('Rejected equipped host state'));return;}
-  const root=h.root,head=r.mount==='head',socket=h.sockets[head?'SOCKET_HEAD_MOUNT':'SOCKET_GRIP']??h.sockets.SOCKET_CARRY??h.sockets.SOCKET_PICKUP;
+  // Charge-only changes affect intensity, not the native pose or mount socket.
+  // The light manager still follows the camera and the current charge.
+  held.visual=r.visual;const key=geometryPoseKey(r.visual);if(held.poseKey===key)return;held.poseKey=key;
+  const root=h.root,head=r.mount==='head',sockets=h.sockets,socket=sockets[head?'SOCKET_HEAD_MOUNT':'SOCKET_GRIP']??sockets.SOCKET_CARRY??sockets.SOCKET_PICKUP;
   const anchor=socket?.position??new T.Vector3();root.rotation.set(0,Math.PI,0);
   const desired=new T.Vector3(...(head?[0,.115,.015]:[.24,-.24,-.47]));
   root.position.copy(desired).sub(anchor.clone().applyQuaternion(root.quaternion));
   // The first-person camera represents the existing player's head. Its
   // own head-mounted geometry is intentionally not rendered across the eyes.
   if(head)root.traverse(o=>{if(o.isMesh)o.visible=false;});
-  root.updateWorldMatrix(true,true);held.visual=r.visual;
+  root.updateWorldMatrix(true,true);
  }
  function activePlaced(id){const r=state.world.portableLights[id],p=planForRecord(id,r),pos=p?p.site.localToWorld(p.row.center):r.position;return !!pos&&dist(pos,state.player.position)<=16&&(r.location==='drop'||p&&isVisible(p.row.parent));}
  function canCharge(){return !!(world.workshop?.nearFixture('charger',world)&&state.world.power&&!state.world.workshopCharging);}

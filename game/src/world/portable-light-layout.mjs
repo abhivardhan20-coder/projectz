@@ -6,8 +6,18 @@ import {canOccupy,groundAt,collisionShape} from '../player/navigation.mjs';
 import * as T from '../vendor/three.mjs';
 const P=Math.PI;
 const dirs=[[0,-1],[1,0],[-1,0],[0,1],[.707,-.707],[-.707,-.707],[.707,.707],[-.707,.707]];
+// Bounds depend on geometry and articulation, not charge, wear or optical mode.
+// Cache only numeric extents (not meshes), with bounded LRU eviction. Return
+// independent boxes/vectors so callers cannot mutate shared cached results.
+const boundsCache=new Map(),BOUNDS_CACHE_LIMIT=128;
 export function lightBounds(asset,state,lod=2,yaw=0){
- const model=MODEL.buildModel(asset,lod);MODEL.applyPose(model,state);const b=MODEL.bounds(model),box=new T.Box3(new T.Vector3(...b.min),new T.Vector3(...b.max)).applyMatrix4(new T.Matrix4().makeRotationY(yaw));return {box,size:box.getSize(new T.Vector3()),center:box.getCenter(new T.Vector3())};
+ const key=JSON.stringify([asset,lod,state.door,state.tilt,state.stand,state.handle,state.hook,state.flap,state.strap,state.clip,state.cells?.map(c=>c.installed)]);
+ let b=boundsCache.get(key);
+ if(b){boundsCache.delete(key);boundsCache.set(key,b);}else{
+  const model=MODEL.buildModel(asset,lod);MODEL.applyPose(model,state);b=MODEL.bounds(model);boundsCache.set(key,b);
+  if(boundsCache.size>BOUNDS_CACHE_LIMIT)boundsCache.delete(boundsCache.keys().next().value);
+ }
+ const box=new T.Box3(new T.Vector3(...b.min),new T.Vector3(...b.max)).applyMatrix4(new T.Matrix4().makeRotationY(yaw));return {box,size:box.getSize(new T.Vector3()),center:box.getCenter(new T.Vector3())};
 }
 function localWorld(site){return {stream:{activeBuildings:()=>[site],canEnterCell:()=>true}};}
 function fit(site,id,asset,visual,{center,range,floor,parent=site.group,object=site.group,support,container=null,offsets=[[0,0]],preferred=null,yaws=[0,P/2,P,-P/2]}){

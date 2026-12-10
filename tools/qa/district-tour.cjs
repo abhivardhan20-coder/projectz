@@ -57,12 +57,15 @@ async function scenarios(){
     if(scene.name==='residential-street')await page.waitForFunction(()=>{const t=window.hillviewEnvironmentDiagnostics().town;return t?.placed>=5&&t.yardGrass>=180&&t.models.some(id=>id.startsWith('SW-'));},null,{timeout:90000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().shading?.patches>0,null,{timeout:60000});
     if(scene.name==='workshop-night'){
-     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.models.includes('workshop-tools'),null,{timeout:60000});
-     await page.keyboard.press('KeyF');await page.waitForFunction(()=>{const f=window.hillviewEnvironmentDiagnostics().flashlight;return f?.on&&f.nativeModel;},null,{timeout:30000});
-     await page.screenshot({timeout:90000,path:'qa-artifacts/workshop-torch.png'});
-     await page.keyboard.press('KeyF');await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().flashlight.on);
-     await page.keyboard.press('KeyI');await page.getByRole('button',{name:'Replace battery'}).click();await page.getByRole('button',{name:'Replace battery'}).waitFor();await page.locator('#close').click();await page.keyboard.press('KeyF');
-     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().flashlight.on&&document.querySelector('#stats').textContent.includes('Torch 100%'),null,{timeout:30000});
+     const id='light:legacy:player:0';
+      await page.waitForFunction(id=>{const d=window.hillviewEnvironmentDiagnostics();return d.workshop?.rows.some(r=>r.id==='E01:tool:drill'&&r.visible)&&d.workshop.rows.some(r=>r.id==='E01:tool:charger'&&r.visible)&&d.flashlight?.carried.some(r=>r.id===id&&r.charge===54&&r.mount==='stored');},id,{timeout:60000});
+      await page.keyboard.press('KeyF');await page.waitForFunction(id=>{const f=window.hillviewEnvironmentDiagnostics().flashlight;return f?.on&&f.nativeModel&&f.active===1&&f.carried.some(r=>r.id===id&&r.mount==='hand'&&r.mode==='high'&&r.charge>0);},id,{timeout:30000});
+      await page.screenshot({timeout:90000,path:'qa-artifacts/workshop-torch.png'});
+      await page.keyboard.press('KeyF');await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().flashlight.on);
+      await page.keyboard.press('KeyL');await page.getByRole('button',{name:'Open battery',exact:true}).click();await page.getByRole('button',{name:'Replace cells',exact:true}).click();
+      const charged=await page.evaluate(id=>window.hillviewEnvironmentDiagnostics().flashlight.carried.find(r=>r.id===id),id);assert.equal(charged.charge,100);assert.equal(charged.mode,'off');
+      await page.getByRole('button',{name:'Close battery',exact:true}).click();await page.locator('#close').click();await page.keyboard.press('KeyF');
+      await page.waitForFunction(id=>{const f=window.hillviewEnvironmentDiagnostics().flashlight,r=f?.carried.find(r=>r.id===id);return f?.on&&r?.mode==='high'&&r.charge>99&&document.querySelector('#stats').textContent.includes('Torch 100% · high');},id,{timeout:30000});
     }
     await page.waitForTimeout(2500);
     const benchmark=await page.evaluate(()=>new Promise(resolve=>{let start=null,last=null,frames=0,samples=[];function next(){const t=performance.now();if(start===null)start=t;if(last!==null){samples.push(t-last);frames++;}last=t;if((t-start>=2500&&frames>=20)||t-start>=12000){const sorted=samples.slice().sort((a,b)=>a-b);resolve({fps:frames*1000/(t-start),p95Ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]??null,maxMs:sorted.at(-1)??null,frames});}else requestAnimationFrame(next);}requestAnimationFrame(next);}));
