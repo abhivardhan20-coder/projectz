@@ -11,14 +11,14 @@ const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html
  const {installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
  const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64,utilityQuality:'mobile'}),f=createHomeFurnisher(null,{useConverted:false,useWave:false}),targets=[];
  function add(a){const p=lightPlans(a).find(r=>a.id==='E01'?r.id==='light:E01:work':true);assert.ok(p,a.id);targets.push({site:a.id,id:p.id,position:a.localToWorld(p.approach),target:a.localToWorld([p.center[0],p.center[1]+.05,p.center[2]])});}
- for(const id of ['A01','E01','F01','G01-HOUSE']){const a=lib.instantiate(id);if(a.group.userData.houseModel)await f.furnish(a);add(a);a.dispose();}f.dispose();lib.dispose();reset();const c=await createClinic();add(c);c.dispose();
+ for(const id of ['A01','E01','F01','G01-HOUSE']){const a=lib.instantiate(id);if(a.group.userData.houseModel)await f.furnish(a);if(!process.env.QA_SITE||process.env.QA_SITE===id)add(a);a.dispose();}f.dispose();lib.dispose();reset();if(!process.env.QA_SITE||process.env.QA_SITE==='C01'){const c=await createClinic();add(c);c.dispose();}
  const output=process.env.QA_OUTPUT??'qa-artifacts/portable-light-r01',report=[];await fs.mkdir(output,{recursive:true});
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{for(const [build,root] of [['after',path.resolve('dist')],...(process.argv[2]?[['before',path.resolve(process.argv[2])]]:[])]){
   const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   try{for(const t of targets.filter(t=>!process.env.QA_SITE||t.site===process.env.QA_SITE)){
-   const page=await browser.newPage({viewport:{width:1000,height:700},deviceScaleFactor:1}),errors=[],bad=[],result={build,...t,errors,bad};report.push(result);
+   const page=await browser.newPage({viewport:{width:800,height:560},deviceScaleFactor:1}),errors=[],bad=[],result={build,...t,errors,bad};report.push(result);
    page.on('pageerror',e=>errors.push(e.stack??String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
    try{
     await page.goto('http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&infected=off&dressing=off');
@@ -28,17 +28,17 @@ const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html
     await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:65000,polling:300});
     assert.equal(await page.locator('#status').textContent(),'Playable development scene initialized');result.startMs=Date.now()-start;
     await page.waitForFunction(({site,id,build})=>{const d=window.hillviewEnvironmentDiagnostics();return d.activeSites.some(a=>a.id===site)&&(build==='before'||d.flashlight?.visible.some(a=>a.id===id));},{...t,build},{timeout:35000,polling:300});
-    await page.mouse.click(500,350);await page.waitForTimeout(250);
+    await page.mouse.click(400,280);await page.waitForTimeout(250);
     const aim=Math.atan2((t.position[1]+1.65)-t.target[1],Math.hypot(t.position[0]-t.target[0],t.position[2]-t.target[2]));
     result.pointerLock=await page.evaluate(y=>{if(document.pointerLockElement){document.dispatchEvent(new MouseEvent('mousemove',{movementX:0,movementY:Math.round(y/.0023)}));return true;}return false;},aim);
     await page.waitForTimeout(350);
-    const frames=await page.evaluate(()=>new Promise(resolve=>{const a=[];let prev=performance.now();function next(now){a.push(now-prev);prev=now;if(a.length>=13)resolve(a.slice(1));else requestAnimationFrame(next);}requestAnimationFrame(next);}));
+    const frames=await page.evaluate(()=>new Promise(resolve=>{const a=[];let prev=performance.now();function next(now){a.push(now-prev);prev=now;if(a.length>=9)resolve(a.slice(1));else requestAnimationFrame(next);}requestAnimationFrame(next);}));
     const sorted=frames.slice().sort((a,b)=>a-b);result.frameMedianMs=sorted[Math.floor(sorted.length/2)];result.frameP95Ms=sorted[Math.ceil(sorted.length*.95)-1];
     const diag=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());result.lighting=diag.flashlight??null;result.renderer=diag.renderer;
-    await page.screenshot({path:output+'/'+t.site+'-'+build+'.jpg',type:'jpeg',quality:82,timeout:30000});
+    console.log('LIGHT_READY',build,t.site,result.startMs,result.frameMedianMs);if(process.env.QA_CAPTURE==='1')try{await page.screenshot({path:output+'/'+t.site+'-'+build+'.jpg',type:'jpeg',quality:76,timeout:10000});}catch(e){result.captureError=e.message;}
     if(build==='after'){
      await page.keyboard.press('KeyL');await page.getByRole('button',{name:'Take lamp',exact:true}).first().waitFor({timeout:10000});
-     await page.screenshot({path:output+'/'+t.site+'-take.jpg',type:'jpeg',quality:82});
+     console.log('LIGHT_TAKE_PROMPT',t.site);
      if(t.site==='A01'){
       await page.getByRole('button',{name:'Take lamp',exact:true}).first().click();
       await page.getByRole('button',{name:'Mount hand',exact:true}).click();
@@ -46,11 +46,11 @@ const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html
       await page.locator('#close').click();
       await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().flashlight?.on,null,{timeout:15000});
       result.powered=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().flashlight);
-      await page.screenshot({path:output+'/A01-powered.jpg',type:'jpeg',quality:82});
+      console.log('LIGHT_POWERED',JSON.stringify(result.powered));if(process.env.QA_CAPTURE==='1')try{await page.screenshot({path:output+'/A01-powered.jpg',type:'jpeg',quality:76,timeout:10000});}catch(e){result.captureError=e.message;}
       await page.keyboard.press('KeyF');await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().flashlight?.on);
       await page.keyboard.press('KeyL');await page.getByRole('button',{name:'Open battery',exact:true}).click();
       await page.getByRole('button',{name:'Close battery',exact:true}).click();
-      await page.getByRole('button',{name:'Drop lamp',exact:true}).click();
+      await page.getByRole('button',{name:'Drop lamp',exact:true}).click();console.log('LIGHT_DROP');
       await page.locator('#close').click();
       await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().flashlight.visible.some(x=>x.id===id),t.id,{timeout:15000});
       await page.keyboard.press('KeyL');await page.getByRole('button',{name:'Take lamp',exact:true}).first().click({timeout:10000});

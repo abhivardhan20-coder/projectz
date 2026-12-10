@@ -20,3 +20,20 @@ npm test
 node --test tests/hillview-portable-lighting-r01.test.mjs
 QA_SITE=A01 node tools/qa/portable-light-r01-browser.cjs [baseline-dist]
 Use the browser script at E01, F01, G01-HOUSE and C01 for additional support observations. It requires Playwright Chromium and system libraries. Complete the actual visual and performance gates before release. No main merge or production deployment is authorized by this incomplete checkpoint.
+
+## Fresh-checkout verification — December 10, 2026
+The earlier interrupted run was repeated on the exact runtime commit 4715bc71af4b896c42904dc959753bb324254c14. npm test completed in 137886.96 ms: 253 tests, 253 passed, 0 failed, 0 skipped. Asset validation passed: 29 packages, 53 entries, 87 native IDs. Public build passed. The first browser run initialized A01 in 2292 ms and streamed the expected native lamp, but its screenshot operation timed out while the full suite was running. The revised QA script separates optional screenshot capture (QA_CAPTURE=1) from interaction assertions.
+
+A01 actual browser interaction rerun passed: pickup, hand mounting, power high, F off, open/close battery compartment, drop, recover, save and reload. No page exceptions, failed requests or failed lamp instances. One live spotlight, zero portable shadow maps, charge 99.972% after activation, native geometry mounted, collision cutoff invoked. The three-device pool maximum was exercised in the focused unit test, not in this single-lamp browser session.
+
+Comparable eight-frame samples, Chromium SwiftShader, 800 x 560, low quality, clear weather, midnight, infected/dressing off, same A01 save position and aim. Baseline parent cffc937332e326a2547bf455775bee17d076f96a. Whole-scene sample with lamp initially off:
+| Metric | Before | After |
+| --- | --- | --- |
+| Startup ms | 2809 | 2938 |
+| Median frame ms | 283.4 | 683.3 |
+| P95 frame ms | 1033.3 | 1333.3 |
+| Draw calls | 463 | 463 |
+| Triangles | 117900 | 117900 |
+| Geometries / textures / programs | 160 / 76 / 29 | 160 / 76 / 29 |
+
+The very short software-rendered sample shows a substantial regression; identical scene counters do not establish its cause. Sustained GPU profiling is mandatory before release. The raw diagnostic report is portable-light-r01-browser-report.json. No screenshots were successfully captured in the completed interaction rerun; all eye-level and overlay visual acceptance, all-family live interaction, actual E/F charging and headlamp clipping review remain open. No claim of full completion, main merge, or production deployment. 
