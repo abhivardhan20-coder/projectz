@@ -68,6 +68,11 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    await p.waitForFunction(()=>window.__pzQaAsset?.success>0,null,{timeout});
    report.assetRetry=await p.evaluate(()=>window.__pzQaAsset);assert.equal(report.assetRetry.hits,2);
   }
+  if(process.env.PZ_TEST_WOODLAND==='1'){
+   await p.waitForFunction(()=>window.hillviewEnvironmentDiagnostics?.()?.vista?.trees>0,null,{timeout});
+   report.woodland=await p.evaluate(()=>window.hillviewEnvironmentDiagnostics().vista);
+   assert.ok(report.woodland.draws>0);
+  }
   report.startFrames=await fps();const first=await save();
   await p.locator('#close').click();await p.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'),null,{timeout});await p.keyboard.press('KeyE');
   await p.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout});

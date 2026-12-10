@@ -296,31 +296,47 @@ function individualLeafAtlas(T,family,season){
 function makeTexture(T,kind,family,season){
  if(kind==='individualLeaf')return individualLeafAtlas(T,family,season);
  if(kind==='leaf')return leafAtlas(T,family,season);
- const p=profiles[family]??profiles.oak,W=kind==='bark'?512:512,H=kind==='bark'?1024:512,bytes=new Uint8Array(W*H*4),r=seeded(60131+family.charCodeAt(0)*97),birch=family==='birch';
+ const p=profiles[family]??profiles.oak,W=512,H=kind==='bark'?1024:512,bytes=new Uint8Array(W*H*4),birch=family==='birch';
  function hash(x,y){let h=Math.imul(x,374761393)+Math.imul(y,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;}
- function noise(x,y){const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,U=u*u*(3-2*u),V=v*v*(3-2*v);return mix(mix(hash(a,b),hash(a+1,b),U),mix(hash(a,b+1),hash(a+1,b+1),U),V);}
+ // Reuse each field's tiny hash lattice and separable interpolation weights.
+ // The old sampler calculated the same four hash corners for every texel.
+ function field(sx,sy){
+  const stride=sx+1,lattice=new Float64Array(stride*(sy+1));
+  for(let y=0;y<=sy;y++)for(let x=0;x<=sx;x++)lattice[y*stride+x]=hash(x,y);
+  const xi=new Uint16Array(W),yi=new Uint32Array(H),xs=new Float64Array(W),ys=new Float64Array(H);
+  for(let x=0;x<W;x++){const u=x/W*sx,a=Math.floor(u),f=u-a;xi[x]=a;xs[x]=f*f*(3-2*f);}
+  for(let y=0;y<H;y++){const v=y/H*sy,b=Math.floor(v),f=v-b;yi[y]=b*stride;ys[y]=f*f*(3-2*f);}
+  return (x,y)=>{const k=xi[x]+yi[y],U=xs[x];return mix(mix(lattice[k],lattice[k+1],U),mix(lattice[k+stride],lattice[k+stride+1],U),ys[y]);};
+ }
+ const bark=kind==='bark';
+ const coarseField=bark&&field(19,8),fineField=bark&&field(115,65),warpField=bark&&!birch&&field(9,9);
+ const slitField=bark&&birch&&field(15,29),slitMask=bark&&birch&&field(40,45),scarField=bark&&birch&&field(8,23);
+ const creviceField=bark&&!birch&&field(28,17),crackField=bark&&!birch&&field(20,18),plateField=bark&&!birch&&(family==='maple'?field(27,39):field(16,9));
+ const flakeField=bark&&!birch&&field(31,12),flakeMask=bark&&!birch&&field(35,20),lichCoarse=bark&&!birch&&field(14,17),lichFine=bark&&!birch&&field(53,66),mossField=bark&&!birch&&field(11,12);
+ const ringField=!bark&&field(8,8),spokeField=!bark&&field(20,20),grainField=!bark&&field(170,25);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const u=x/W,v=y/H,i=(y*W+x)*4;let col;
+  const u=x/W,v=y/H,i=(y*W+x)*4;let red,green,blue;
   if(kind==='bark'){
-   const coarse=noise(u*19,v*8),fine=noise(u*115,v*65),micro=hash(x,y),warped=u*32+(noise(u*9,v*9)-.5)*1.75+Math.sin(v*24+u*18)*.23;
-   if(birch){const slit=Math.pow(.5+.5*Math.sin(v*225+noise(u*15,v*29)*2),24)*clamp((noise(u*40,v*45)-.44)*4,0,1),tear=Math.pow(.5+.5*Math.sin(v*70+Math.sin(u*32)*1.1),13)*clamp((coarse-.40)*2.1,0,1),scar=Math.pow(clamp((noise(u*8,v*23)-.68)*3,0,1),1.3);let k=.83+.17*coarse+.12*fine+.07*(micro-.5)-.60*slit-.40*tear-.55*scar;col=[222,219,203].map(c=>c*k);}
+   const coarse=coarseField(x,y),fine=fineField(x,y),micro=hash(x,y);
+   if(birch){const slit=Math.pow(.5+.5*Math.sin(v*225+slitField(x,y)*2),24)*clamp((slitMask(x,y)-.44)*4,0,1),tear=Math.pow(.5+.5*Math.sin(v*70+Math.sin(u*32)*1.1),13)*clamp((coarse-.40)*2.1,0,1),scar=Math.pow(clamp((scarField(x,y)-.68)*3,0,1),1.3);let k=.83+.17*coarse+.12*fine+.07*(micro-.5)-.60*slit-.40*tear-.55*scar;red=222*k;green=219*k;blue=203*k;}
    else{
-    const ridges=.5+.5*Math.sin(warped*6.283),crevice=Math.pow(ridges,16)*(.55+.45*noise(u*28,v*17)),fineCracks=Math.pow(.5+.5*Math.sin(u*185+noise(u*20,v*18)*7),20)*.19,plate=family==='maple'?noise(u*27,v*39):noise(u*16,v*9),gray=family==='dead'?.80:family==='stump'?.77:.88;
-    const flake=Math.pow(.5+.5*Math.sin(v*80+noise(u*31,v*12)*9),16)*clamp((noise(u*35,v*20)-.30)*1.5,0,1);const k=gray+.24*(coarse-.5)+.32*(plate-.5)+.17*(fine-.5)+.09*(micro-.5)-.40*crevice-fineCracks-.19*flake;
-    const lich=clamp((noise(u*14,v*17)*.66+noise(u*53,v*66)*.34-.67)*4,0,.6),moss=clamp((noise(u*11,v*12)-.58)*1.5,0,.35)*(family==='stump'?1:.40);
-    col=p.bark.map((c,j)=>mix(mix(c*k,[132,139,113][j],lich),[68,88,42][j],moss));
+    const warped=u*32+(warpField(x,y)-.5)*1.75+Math.sin(v*24+u*18)*.23;
+    const ridges=.5+.5*Math.sin(warped*6.283),crevice=Math.pow(ridges,16)*(.55+.45*creviceField(x,y)),fineCracks=Math.pow(.5+.5*Math.sin(u*185+crackField(x,y)*7),20)*.19,plate=plateField(x,y),gray=family==='dead'?.80:family==='stump'?.77:.88;
+    const flake=Math.pow(.5+.5*Math.sin(v*80+flakeField(x,y)*9),16)*clamp((flakeMask(x,y)-.30)*1.5,0,1);const k=gray+.24*(coarse-.5)+.32*(plate-.5)+.17*(fine-.5)+.09*(micro-.5)-.40*crevice-fineCracks-.19*flake;
+    const lich=clamp((lichCoarse(x,y)*.66+lichFine(x,y)*.34-.67)*4,0,.6),moss=clamp((mossField(x,y)-.58)*1.5,0,.35)*(family==='stump'?1:.40);
+    red=mix(mix(p.bark[0]*k,132,lich),68,moss);green=mix(mix(p.bark[1]*k,139,lich),88,moss);blue=mix(mix(p.bark[2]*k,113,lich),42,moss);
    }
   }else{
-   const dx=u-.49,dz=v-.50,rr=Math.hypot(dx,dz),a=Math.atan2(dz,dx),w=rr*(1+.045*Math.sin(a*3)+.025*Math.cos(a*7))+noise(u*8,v*8)*.008;
-   const rings=.88+.09*Math.sin(w*180)+.045*Math.sin(w*376)-.19*Math.pow(.5+.5*Math.sin(w*180+.8),8),spoke=Math.pow(.5+.5*Math.cos(a*13+rr*4+noise(u*20,v*20)),70),crack=rr>.10&&spoke>.76?.46:1;
-   const grain=.93+.12*noise(u*170,v*25)+.08*(hash(x,y)-.5),heart=rr<.32?1.0:1.12,edge=rr>.455?.60:1;
-   col=[180,142,99].map(c=>c*rings*grain*crack*heart*edge);
+   const dx=u-.49,dz=v-.50,rr=Math.hypot(dx,dz),a=Math.atan2(dz,dx),w=rr*(1+.045*Math.sin(a*3)+.025*Math.cos(a*7))+ringField(x,y)*.008;
+   const rings=.88+.09*Math.sin(w*180)+.045*Math.sin(w*376)-.19*Math.pow(.5+.5*Math.sin(w*180+.8),8),spoke=Math.pow(.5+.5*Math.cos(a*13+rr*4+spokeField(x,y)),70),crack=rr>.10&&spoke>.76?.46:1;
+   const grain=.93+.12*grainField(x,y)+.08*(hash(x,y)-.5),heart=rr<.32?1.0:1.12,edge=rr>.455?.60:1;
+   red=180*rings*grain*crack*heart*edge;green=142*rings*grain*crack*heart*edge;blue=99*rings*grain*crack*heart*edge;
   }
-  for(let k=0;k<3;k++)bytes[i+k]=Math.round(clamp(col[k],0,255));bytes[i+3]=255;
+  bytes[i]=Math.round(clamp(red,0,255));bytes[i+1]=Math.round(clamp(green,0,255));bytes[i+2]=Math.round(clamp(blue,0,255));bytes[i+3]=255;
  }
  const tex=new T.DataTexture(bytes,W,H,T.RGBAFormat);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=kind==='bark'?T.RepeatWrapping:T.ClampToEdgeWrapping;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;return tex;
 }
-function leaseTexture(T,kind,family,season){let pool=texturePools.get(T);if(!pool){pool=new Map();texturePools.set(T,pool);}const key=[kind,family,season].join(":");let e=pool.get(key);if(!e){e={refs:0,tex:makeTexture(T,kind,family,season)};pool.set(key,e);}e.refs++;let done=false;return {texture:e.tex,release(){if(done)return;done=true;if(--e.refs===0){e.tex.dispose();pool.delete(key);}}};}
+function leaseTexture(T,kind,family,season){let pool=texturePools.get(T);if(!pool){pool=new Map();texturePools.set(T,pool);}const key=kind==="cut"?kind:[kind,family,season].join(":");let e=pool.get(key);if(!e){e={refs:0,tex:makeTexture(T,kind,family,season)};pool.set(key,e);}e.refs++;let done=false;return {texture:e.tex,release(){if(done)return;done=true;if(--e.refs===0){e.tex.dispose();pool.delete(key);}}};}
 function createBlueprintWoodlandTree(T,{id="T1-01",seed,dimensions,lod=0,season="summer",structure}={}){
  const graph=structure??createWoodlandStructure(id,{seed,dimensions}),group=new T.Group();group.name="PZ_WOODLAND_BLUEPRINT_"+graph.id;
  const buffers=buildWoodlandBuffers(graph,lod,season),resources=[],leases=[];
