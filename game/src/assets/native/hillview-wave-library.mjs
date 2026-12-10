@@ -18,8 +18,8 @@ const load={
 };
 export const packKeys=Object.freeze(Object.keys(load));
 export function loadPack(key){if(!Object.hasOwn(load,key))throw Error('Unknown Hillview pack '+key);return load[key]();}
-export function createWaveLibrary({grassTrail=null}={}){
- const pools=new Map(),pending=new Map(),instances=new Set();let closed=false;
+export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
+ const pools=new Map(),pending=new Map(),instances=new Set();let closed=false,closeJob=null;
  function getPool(key,create){if(!pools.has(key))pools.set(key,create());return pools.get(key);}
  function grassPool(m){return getPool('grassland',()=>{
   const field=grassTrail&&{size:grassTrail.size,data:grassTrail.data,extent:grassTrail.extent,origin:[0,0],clear(){},tick(){}};
@@ -27,7 +27,7 @@ export function createWaveLibrary({grassTrail=null}={}){
   if(field)lib.uniforms.vegField.value=grassTrail.texture;
   return lib;
  });}
- function moduleFor(key){if(!pending.has(key))pending.set(key,loadPack(key));return pending.get(key);}
+ function moduleFor(key){if(!pending.has(key)){const job=Promise.resolve().then(()=>loadModule(key));pending.set(key,job);job.catch(()=>{if(pending.get(key)===job)pending.delete(key);});}return pending.get(key);}
  async function create(key,id,opts={}){
   if(closed)throw Error('Wave library closed');
   const m=await moduleFor(key);
@@ -91,5 +91,5 @@ export function createWaveLibrary({grassTrail=null}={}){
   lib.uniforms.vegTime.value=time;
   lib.setWind(wind,angle,gust);
  }
- return {create,grassBatch,advanceGrass,async close(){if(closed)return;closed=true;await Promise.allSettled([...pending.values()]);for(const h of [...instances])h.dispose();for(const p of pools.values())p.dispose?.();pools.clear();pending.clear();}};
+ return {create,grassBatch,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
 }
