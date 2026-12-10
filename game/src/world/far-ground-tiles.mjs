@@ -11,7 +11,7 @@ export function createTiledFarGround(materials,{span=2,foundry=null}={}){
  if(!Number.isInteger(span)||span<1||span>count||materials.length!==MATERIALS.length)throw Error('Invalid far terrain configuration');
  const group=new T.Group();group.name='Spatial distant terrain';const tiles=[];let disposed=false,coarseCells=0,savedTriangles=0,maxSampleError=0;
  for(let z=0;z<count;z+=span)for(let x=0;x<count;x+=span){
-  const p=[],n=[],uv=[],cells=[],fields={mat0:[],mat1:[],mat2:[],terrainAux:[]};
+  const p=[],n=[],uv=[],cells=[],fields={terrainMat0:[],terrainMat1:[],terrainMat2:[],terrainAux:[]};
   for(let j=z;j<Math.min(z+span,count);j++)for(let i=x;i<Math.min(x+span,count);i++){
    const full=makeCivilChunk(i,j),d=foundry?foundryFarChunk(full):full,offset=p.length/3,parts=MATERIALS.map(()=>null);if(d!==full){coarseCells++;savedTriangles+=(full.index.length-d.index.length)/3;maxSampleError=Math.max(maxSampleError,d.maxSampleError);}
    for(let k=0;k<d.position.length;k+=3)p.push(d.position[k],d.position[k+1]-(foundry?0:.07),d.position[k+2]);

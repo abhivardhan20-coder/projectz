@@ -28,7 +28,7 @@ import {createFoundryGround,createFoundryGeometry,foundryFarChunk} from '../game
 import {createTiledFarGround} from '../game/src/world/far-ground-tiles.mjs';
 test('source PBR channels, one draw per terrain sector and active-cell exclusion',()=>{
  const g=createFoundryGround({size:64}),mats=Array.from({length:7},()=>new T.MeshBasicMaterial());let far,nearGeo;
- try{assert.equal(g.stats().materials,1);assert.equal(g.stats().textureChannels,3);assert.equal(g.stats().atlasBytes,64*64*12*4*3);nearGeo=createFoundryGeometry(T,4,3);for(const k of ['mat0','mat1','mat2','terrainAux'])assert.equal(nearGeo.attributes[k].count,nearGeo.attributes.position.count);
+ try{assert.equal(g.stats().materials,1);assert.equal(g.stats().textureChannels,3);assert.equal(g.stats().atlasBytes,64*64*12*4*3);nearGeo=createFoundryGeometry(T,4,3);for(const k of ['terrainMat0','terrainMat1','terrainMat2','terrainAux'])assert.equal(nearGeo.attributes[k].count,nearGeo.attributes.position.count);
  far=createTiledFarGround(mats,{foundry:g});const before=far.stats().triangles;far.setActiveCells(['4:3']);assert.equal(before-far.stats().triangles,foundryFarChunk(makeCivilChunk(4,3)).index.length/3);assert.ok(far.group.children.every(m=>m.material===g.material&&m.geometry.groups.length<=1));far.setActiveCells([]);assert.equal(far.stats().triangles,before);console.log('Foundry far terrain',far.stats());
  }finally{nearGeo?.dispose();far?.dispose();g.dispose();for(const m of mats)m.dispose();}
 });
@@ -38,3 +38,5 @@ test('coarse natural terrain retains every fine boundary sample and positive tri
  let area=0;for(let k=0;k<f.index.length;k+=3){const a=f.index[k]*3,b=f.index[k+1]*3,c=f.index[k+2]*3,p=f.position,s=((p[b+2]-p[a+2])*(p[c]-p[a])-(p[b]-p[a])*(p[c+2]-p[a+2]))/2;assert.ok(s>0);area+=s;}assert.ok(near(area,900,.02));assert.ok(f.maxSampleError<=.05);}
  assert.ok(reduced>0,'natural LOD must actually reduce triangles');console.log('Bounded natural far LOD cells',reduced);
 });
+
+test('donor shader adapter avoids GLSL reserved identifiers without changing archived source',()=>{const g=createFoundryGround({size:32});try{const s={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <map_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>'};g.material.onBeforeCompile(s);assert.match(s.vertexShader,/attribute vec4 terrainMat2/);assert.doesNotMatch(s.vertexShader,/attribute vec4 mat2\b/);assert.match(s.fragmentShader,/float terrainPatch=/);assert.doesNotMatch(s.fragmentShader,/\bfloat patch\b/);assert.match(s.fragmentShader,/textureGrad/);}finally{g.dispose();}});
