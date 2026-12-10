@@ -13,7 +13,7 @@ async function scenarios(){
   for(const r of radii)for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=target[0]+r*Math.sin(angle),z=target[2]+r*Math.cos(angle),y=groundAt(world,x,z,heightAt(x,z)+.23),p=[x,y,z];if(canOccupy(world,p))return p;}
   throw Error('No safe test position for '+site.id);
  };
- let market,clinic,farm,workshop;try{
+ const {createHomeFurnisher}=await import('../../game/src/world/home-furnishings.mjs');const homes=createHomeFurnisher(null,{useConverted:false,useWave:true});let market,clinic,farm,workshop,house;try{
   seed('residential-street',[53,heightAt(53,100.5),100.5],[135,0,103.8],'A01');
   market=lib.instantiate('D01');const stock=planMarketStock(market.group,preservedFood.definitions),containers=marketContainers(stock,market.group),target=market.localToWorld(containers[0].localPosition);seed('supermarket',near(market,target,[1.0,1.25,1.5,1.7]),target,'D01');
   // Clinic's embedded texture loader needs the document-free Node path for geometry-only position selection.
@@ -27,7 +27,8 @@ async function scenarios(){
   seed('estuary-wildlife',[272,heightAt(272,150),150],[283,0,150]);
   seed('infected-road',[154,heightAt(154,123.5),123.5],[154,0,125]);
   all.at(-1).state.player.inventory.tool=1;
- }finally{workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
+  house=lib.instantiate('A01');await homes.furnish(house);const dining=house.furnishings.find(f=>f.asset==='FUR23'),range=house.furnishings.find(f=>f.asset==='FUR01');assert.ok(dining&&range,'A01 requires native kitchen and dining modules');const approachDining=house.localToWorld(dining.approach),table=house.localToWorld(dining.localPosition);seed('residential-kitchen',near(house,approachDining,[.01,.14,.3,.45]),table,'A01');
+ }finally{house?.dispose();homes.dispose();workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
@@ -41,6 +42,7 @@ async function scenarios(){
     await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:90000});assert.equal(await page.locator('#status').textContent(),'Playable development scene initialized');const startMs=Date.now()-start;
     if(scene.site)await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id===id),scene.site,{timeout:60000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().vista?.trees>15,null,{timeout:60000});
+    if(scene.name==='residential-kitchen'){await page.waitForFunction(()=>{const d=window.hillviewEnvironmentDiagnostics(),h=d.activeSites.find(a=>a.id==='A01');return h?.extraFurnishings.some(f=>f.asset==='FUR01')&&h.extraFurnishings.some(f=>f.asset==='FUR23')&&d.interiors?.tableStock>=2;},null,{timeout:90000});console.log('NATIVE_KITCHEN',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().activeSites.find(a=>a.id==='A01').extraFurnishings)));}
     if(scene.name==='supermarket')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout:90000});
     if(scene.name==='estuary-wildlife'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().wildlife?.active>=1,null,{timeout:60000});const info=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.equal(info.wildlife.atlas,512);assert.equal(info.health,100);}
     if(scene.name==='infected-road'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.active>=1,null,{timeout:60000});const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(d.infected.triangles>1000);assert.ok(d.infected.actors.some(a=>a.id==='infected:0'));await page.keyboard.press('KeyQ');await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected.actors.some(a=>a.id==='infected:0'&&a.health<100),null,{timeout:15000});console.log('INFECTED_MELEE',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().infected)));}
