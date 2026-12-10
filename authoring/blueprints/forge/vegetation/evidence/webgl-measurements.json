@@ -1,0 +1,168 @@
+{
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "initialMs": 3273,
+  "records": [
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "meadow",
+      "lod": 0,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 20,
+        "triangles": 8280,
+        "drawCalls": 2
+      },
+      "submitted": {
+        "frame": 155,
+        "calls": 4,
+        "triangles": 8282,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 133.4,
+      "sampleCount": 12
+    },
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "meadow",
+      "lod": 1,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 11,
+        "triangles": 1112,
+        "drawCalls": 2
+      },
+      "submitted": {
+        "frame": 158,
+        "calls": 4,
+        "triangles": 1114,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 216.7,
+      "sampleCount": 12
+    },
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "meadow",
+      "lod": 2,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 7,
+        "triangles": 42,
+        "drawCalls": 2
+      },
+      "submitted": {
+        "frame": 160,
+        "calls": 4,
+        "triangles": 44,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 216.7,
+      "sampleCount": 12
+    },
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "tall",
+      "lod": 0,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 7,
+        "triangles": 4851,
+        "drawCalls": 1
+      },
+      "submitted": {
+        "frame": 170,
+        "calls": 3,
+        "triangles": 4853,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 216.7,
+      "sampleCount": 12
+    },
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "seed-heads",
+      "lod": 0,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 5,
+        "triangles": 6350,
+        "drawCalls": 1
+      },
+      "submitted": {
+        "frame": 179,
+        "calls": 3,
+        "triangles": 6352,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 50,
+      "sampleCount": 12
+    },
+    {
+      "cutCells": 0,
+      "compression": 0,
+      "asset": "clover",
+      "lod": 0,
+      "field": 0,
+      "fieldAtlasBytes": 360448,
+      "patch": {
+        "instances": 12,
+        "triangles": 8640,
+        "drawCalls": 1
+      },
+      "submitted": {
+        "frame": 185,
+        "calls": 3,
+        "triangles": 8642,
+        "points": 0,
+        "lines": 22
+      },
+      "buffer": [
+        649,
+        670
+      ],
+      "worstFrameMsLast12": 200,
+      "sampleCount": 12
+    }
+  ],
+  "tested": [
+    "same native viewer",
+    "five angles",
+    "six specimen/LOD snapshots",
+    "field trampling, cutting and reset controls"
+  ]
+}

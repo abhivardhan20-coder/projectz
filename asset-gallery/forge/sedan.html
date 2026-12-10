@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project Z · F28 Sedan Lab</title>
+<style>
+:root{color-scheme:dark;font:14px system-ui;background:#14191c;color:#e2e9e8}*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:minmax(280px,320px) 1fr;min-height:100dvh}
+aside{padding:18px;background:#1e272a}h1{font-size:21px;margin:0 0 4px}p{line-height:1.4}fieldset{border:1px solid #526866;padding:9px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}legend{color:#a9cbc3}button,select{padding:6px 8px;background:#283739;color:inherit;border:1px solid #5c7b73;border-radius:4px}button[aria-pressed=true]{background:#a8d8c8;color:#102321}label{display:flex;align-items:center;gap:4px}main{position:relative;min-width:0;min-height:460px}canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;position:absolute;inset:0}output{display:block;font:12px ui-monospace,monospace;white-space:pre-wrap}#error{color:#ffb7a7;font-weight:600}
+@media(max-width:720px){body{display:flex;flex-direction:column-reverse}main{min-height:52dvh}aside{padding:12px}}
+</style></head>
+<body><aside><h1>F28 · Civilian sedan</h1><p>R01 native asset inspection. Drag to orbit, Shift-drag to pan, scroll to zoom. No gameplay physics.</p><div id="error" role="alert"></div>
+<fieldset id="cameras"><legend>Camera</legend><button data-camera="perspective">Three-quarter</button><button data-camera="front">Front</button><button data-camera="rear">Rear</button><button data-camera="side">Side</button><button data-camera="top">Top</button><button id="reset">Reset</button></fieldset>
+<fieldset id="actuation"><legend>Openings</legend></fieldset>
+<fieldset><legend>Motion and condition</legend><label>Steer <input id="steer" type="range" min="-1" max="1" value="0" step=".01"></label><label>Wheel speed <input id="speed" type="range" min="0" max="14" value="0" step=".1"></label>
+<label><input type="checkbox" id="headlights">Headlights</label><label><input type="checkbox" id="brake">Brake lamps</label><label><input type="checkbox" id="wipers">Wipers</label>
+<label>Signals <select id="signals"><option>off</option><option>left</option><option>right</option><option>hazard</option></select></label>
+<label>Condition <select id="condition"><option>clean</option><option>worn</option><option>abandoned</option></select></label>
+</fieldset><fieldset><legend>Inspect</legend><label>LOD <select id="lod"><option>0</option><option>1</option><option>2</option></select></label>
+<label><input id="grid" type="checkbox" checked>Grid</label><label><input id="wire" type="checkbox">Wireframe</label><label><input id="collision" type="checkbox">Collision</label>
+<label>Component <select id="component"><option value="">All components</option></select></label><button id="capture">Screenshot</button></fieldset>
+<output id="stats">Preparing native asset…</output></aside>
+<main><canvas id="view" tabindex="0" aria-label="Native Three.js sedan preview"></canvas></main>
+<script type="module" src="./sedan-viewer.mjs"></script></body></html>

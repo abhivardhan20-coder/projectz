@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 820" width="1260" height="820" role="img" aria-labelledby="sheet-title sheet-description">
+<title id="sheet-title">Hillview baseline scale check</title>
+<desc id="sheet-description">Native measured dimensions shown on matched ground lines. Missing assets explicitly identified.</desc>
+<style>
+  text{font-family:Inter,'DejaVu Sans',Arial,sans-serif;fill:#153341}.text{font-size:13px}.small{font-size:11px;fill:#3b5865}.tiny{font-size:8.5px}.title{font-size:34px;font-weight:720;letter-spacing:-.4px}.section{font-size:16px;font-weight:680}.over{font-size:11px;font-weight:700;letter-spacing:2.5px;fill:#126b74}.site{font-size:12px;fill:#163747;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;font-weight:730}.grid{stroke:#97a8a3;stroke-opacity:.38;stroke-width:.7}.card{fill:#fff;stroke:#bdc9c5;stroke-width:1}.muted{fill:#48616c}
+</style>
+<rect x="0" y="0" width="1260" height="820" fill="#f5f7f2"/>
+<text x="40" y="37" class="over" text-anchor="start">PROJECT Z  /  ASSET FORGE  /  M70</text>
+<text x="40" y="82" class="title" text-anchor="start">Universal scale · baseline check</text>
+<text x="41" y="108" class="text" text-anchor="start">Common ground line in each panel. Bars represent measured XYZ envelopes, not approved silhouette artwork.</text>
+<rect x="40" y="132" width="1180" height="323" class="card"/>
+<rect x="40" y="473" width="1180" height="263" class="card"/>
+<text x="58" y="160" class="section" text-anchor="start">PROP, CHARACTER AND CIRCULATION HEIGHTS</text>
+<text x="58" y="502" class="section" text-anchor="start">MOUNTED SITE ENVELOPES</text>
+<line x1="98" y1="414" x2="1183" y2="414" class="grid"/>
+<text x="93" y="417" class="small" text-anchor="end">0 m</text>
+<line x1="98" y1="378.167" x2="1183" y2="378.167" class="grid"/>
+<text x="93" y="381.167" class="small" text-anchor="end">3 m</text>
+<line x1="98" y1="342.333" x2="1183" y2="342.333" class="grid"/>
+<text x="93" y="345.333" class="small" text-anchor="end">6 m</text>
+<line x1="98" y1="306.5" x2="1183" y2="306.5" class="grid"/>
+<text x="93" y="309.5" class="small" text-anchor="end">9 m</text>
+<line x1="98" y1="270.667" x2="1183" y2="270.667" class="grid"/>
+<text x="93" y="273.667" class="small" text-anchor="end">12 m</text>
+<line x1="98" y1="234.833" x2="1183" y2="234.833" class="grid"/>
+<text x="93" y="237.833" class="small" text-anchor="end">15 m</text>
+<line x1="98" y1="199" x2="1183" y2="199" class="grid"/>
+<text x="93" y="202" class="small" text-anchor="end">18 m</text>
+<rect x="135.431" y="393.933" width="2.637" height="20.067" fill="#397981" opacity=".84"/>
+<text x="136.75" y="387.933" class="small" text-anchor="middle">1.68 m</text>
+<text x="136.75" y="431" class="tiny" text-anchor="middle">Player stand…</text>
+<rect x="212.487" y="393.121" width="3.526" height="20.879" fill="#397981" opacity=".84"/>
+<text x="214.25" y="387.121" class="small" text-anchor="middle">1.75 m</text>
+<text x="214.25" y="431" class="tiny" text-anchor="middle">Infected bas…</text>
+<rect x="290.595" y="409.461" width="2.311" height="4.539" fill="#397981" opacity=".84"/>
+<text x="291.75" y="403.461" class="small" text-anchor="middle">0.38 m</text>
+<text x="291.75" y="431" class="tiny" text-anchor="middle">Chicken</text>
+<rect x="362.943" y="403.847" width="12.613" height="10.153" fill="#397981" opacity=".84"/>
+<text x="369.25" y="397.847" class="small" text-anchor="middle">0.85 m</text>
+<text x="369.25" y="431" class="tiny" text-anchor="middle">Sofa</text>
+<rect x="425.05" y="204.733" width="43.4" height="209.267" fill="#57876a" opacity=".84"/>
+<text x="446.75" y="198.733" class="small" text-anchor="middle">17.52 m</text>
+<text x="446.75" y="431" class="tiny" text-anchor="middle">Deciduous tr…</text>
+<rect x="521.36" y="409.258" width="5.779" height="4.742" fill="#57876a" opacity=".84"/>
+<text x="524.25" y="403.258" class="small" text-anchor="middle">0.40 m</text>
+<text x="524.25" y="431" class="tiny" text-anchor="middle">Shrub</text>
+<rect x="600.75" y="412.065" width="2" height="1.935" fill="#57876a" opacity=".84"/>
+<text x="601.75" y="406.065" class="small" text-anchor="middle">0.16 m</text>
+<text x="601.75" y="431" class="tiny" text-anchor="middle">Grass clump</text>
+<rect x="674.265" y="403.25" width="9.97" height="10.75" fill="#397981" opacity=".84"/>
+<text x="679.25" y="397.25" class="small" text-anchor="middle">0.90 m</text>
+<text x="679.25" y="431" class="tiny" text-anchor="middle">Bed</text>
+<rect x="752.737" y="405.042" width="8.027" height="8.958" fill="#397981" opacity=".84"/>
+<text x="756.75" y="399.042" class="small" text-anchor="middle">0.75 m</text>
+<text x="756.75" y="431" class="tiny" text-anchor="middle">Office desk</text>
+<rect x="833.046" y="360.25" width="2.408" height="53.75" fill="#397981" opacity=".84"/>
+<text x="834.25" y="354.25" class="small" text-anchor="middle">4.50 m</text>
+<text x="834.25" y="431" class="tiny" text-anchor="middle">Streetlight</text>
+<rect x="904.87" y="306.5" width="13.76" height="107.5" fill="#397981" opacity=".84"/>
+<text x="911.75" y="300.5" class="small" text-anchor="middle">9.00 m</text>
+<text x="911.75" y="431" class="tiny" text-anchor="middle">UtilityPole</text>
+<rect x="983.431" y="399.046" width="11.639" height="14.954" fill="#397981" opacity=".84"/>
+<text x="989.25" y="393.046" class="small" text-anchor="middle">1.25 m</text>
+<text x="989.25" y="431" class="tiny" text-anchor="middle">HVR14 dumpst…</text>
+<rect x="1063.941" y="388.917" width="5.619" height="25.083" fill="#397981" opacity=".84"/>
+<text x="1066.75" y="382.917" class="small" text-anchor="middle">2.10 m</text>
+<text x="1066.75" y="431" class="tiny" text-anchor="middle">B01 unit ent…</text>
+<rect x="1140.38" y="378.167" width="7.74" height="35.833" fill="#397981" opacity=".84"/>
+<text x="1144.25" y="372.167" class="small" text-anchor="middle">3.00 m</text>
+<text x="1144.25" y="431" class="tiny" text-anchor="middle">B01 first st…</text>
+<line x1="98" y1="696" x2="1183" y2="696" class="grid"/>
+<text x="93" y="699" class="small" text-anchor="end">0 m</text>
+<line x1="98" y1="658.5" x2="1183" y2="658.5" class="grid"/>
+<text x="93" y="661.5" class="small" text-anchor="end">3 m</text>
+<line x1="98" y1="621" x2="1183" y2="621" class="grid"/>
+<text x="93" y="624" class="small" text-anchor="end">6 m</text>
+<line x1="98" y1="583.5" x2="1183" y2="583.5" class="grid"/>
+<text x="93" y="586.5" class="small" text-anchor="end">9 m</text>
+<line x1="98" y1="546" x2="1183" y2="546" class="grid"/>
+<text x="93" y="549" class="small" text-anchor="end">12 m</text>
+<rect x="137.783" y="629.525" width="101.267" height="66.475" fill="#96704e" opacity=".84"/>
+<text x="188.417" y="623.525" class="small" text-anchor="middle">5.32 m</text>
+<text x="188.417" y="713" class="tiny" text-anchor="middle">A01</text>
+<rect x="318.617" y="563.163" width="101.267" height="132.838" fill="#96704e" opacity=".84"/>
+<text x="369.25" y="557.163" class="small" text-anchor="middle">10.63 m</text>
+<text x="369.25" y="713" class="tiny" text-anchor="middle">B01</text>
+<rect x="499.45" y="649.375" width="101.267" height="46.625" fill="#96704e" opacity=".84"/>
+<text x="550.083" y="643.375" class="small" text-anchor="middle">3.73 m</text>
+<text x="550.083" y="713" class="tiny" text-anchor="middle">C01</text>
+<rect x="680.283" y="595.975" width="101.267" height="100.025" fill="#96704e" opacity=".84"/>
+<text x="730.917" y="589.975" class="small" text-anchor="middle">8.00 m</text>
+<text x="730.917" y="713" class="tiny" text-anchor="middle">D01</text>
+<rect x="861.117" y="626.388" width="101.267" height="69.612" fill="#96704e" opacity=".84"/>
+<text x="911.75" y="620.388" class="small" text-anchor="middle">5.57 m</text>
+<text x="911.75" y="713" class="tiny" text-anchor="middle">E01</text>
+<rect x="1041.95" y="570.25" width="101.267" height="125.75" fill="#96704e" opacity=".84"/>
+<text x="1092.583" y="564.25" class="small" text-anchor="middle">10.06 m</text>
+<text x="1092.583" y="713" class="tiny" text-anchor="middle">F01</text>
+<text x="40" y="772" class="small" text-anchor="start">Not yet measured here: Independent approved human sculpt · Husky · Cow · Bull · Horse · Sedan · SUV · Delivery van</text>
+<text x="40" y="795" class="text" text-anchor="start">87 public registry bounds checked · exact dimensions in data · Three.js r170</text>
+</svg>

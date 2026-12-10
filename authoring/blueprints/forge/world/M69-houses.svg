@@ -1,0 +1,615 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 1122" width="1250" height="1122" role="img" aria-labelledby="sheet-title sheet-description">
+<title id="sheet-title">Hillview houses · floor plan survey</title>
+<desc id="sheet-description">Annotated cut-height floor plans based on the native Hillview site factories.</desc>
+<style>
+  text{font-family:Inter,'DejaVu Sans',Arial,sans-serif;fill:#153341}.text{font-size:13px}.small{font-size:11px;fill:#3b5865}.tiny{font-size:8.5px}.title{font-size:34px;font-weight:720;letter-spacing:-.4px}.section{font-size:16px;font-weight:680}.over{font-size:11px;font-weight:700;letter-spacing:2.5px;fill:#126b74}.site{font-size:12px;fill:#163747;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;font-weight:730}.grid{stroke:#97a8a3;stroke-opacity:.38;stroke-width:.7}.card{fill:#fff;stroke:#bdc9c5;stroke-width:1}.muted{fill:#48616c}
+</style>
+<rect x="0" y="0" width="1250" height="1122" fill="#f5f7f2"/>
+<text x="33" y="34" class="over" text-anchor="start">PROJECT Z  /  ASSET FORGE  /  M69</text>
+<text x="33" y="77" class="title" text-anchor="start">Hillview houses · floor plan survey</text>
+<text x="34" y="103" class="text" text-anchor="start">Local X/Z plan slices · dark walls · ochre doors · blue windows · violet stock anchors · dashed circulation ramps</text>
+<text x="34" y="123" class="small" text-anchor="start">Plans use current runtime descriptors. Unmodeled rooms, precise roof slopes, glazing swing and overlays are not inferred.</text>
+<rect x="33" y="142" width="387" height="310" class="card"/>
+<text x="47" y="165" class="section" text-anchor="start">A01 · floor 1 · y=0.3 m</text>
+<text x="47" y="183" class="small" text-anchor="start">house · site entry S · local orientation shown</text>
+<rect x="93.622" y="226.475" width="199.486" height="164.58" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="293.108" y="333.216" width="66.271" height="57.839" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="293.108" y="226.475" width="66.271" height="106.741" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="218.237" y="223.776" width="16.525" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="301.118" y="223.776" width="52.275" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="318.992" y="388.357" width="16.525" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="153.653" y="388.357" width="30.353" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="205.253" y="236.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="205.253" y="365.676" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="236.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="336.167" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="369.049" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="291.422" y="249.155" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="318.571" y="331.529" width="15.345" height="3.373" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="206.686" y="205.059" width="39.627" height="19.392" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="215.118" y="200" width="22.765" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="150.702" y="393.078" width="36.255" height="16.863" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="155.339" y="409.941" width="26.98" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="297.745" y="214.333" width="59.02" height="10.118" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="314.608" y="393.078" width="25.294" height="11.804" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="314.608" y="404.882" width="25.294" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="206.939,226.475 246.061,226.475 246.061,391.055 206.939,391.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="226.5" y="311.765" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="93.622,226.475 206.939,226.475 206.939,321.412 93.622,321.412" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="150.28" y="276.943" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="93.622,321.412 206.939,321.412 206.939,391.055 93.622,391.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="150.28" y="359.233" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="246.061,226.475 293.108,226.475 293.108,321.412 246.061,321.412" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="269.584" y="276.943" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="246.061,321.412 293.108,321.412 293.108,361.545 246.061,361.545" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="269.584" y="344.478" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="246.061,361.545 293.108,361.545 293.108,391.055 246.061,391.055" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="269.584" y="379.3" class="tiny" text-anchor="middle">Bathroom</text>
+<polygon points="293.108,226.475 359.378,226.475 359.378,333.216 293.108,333.216" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="326.243" y="282.845" class="tiny" text-anchor="middle">Single car garage</text>
+<polygon points="293.108,333.216 359.378,333.216 359.378,391.055 293.108,391.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="326.243" y="365.135" class="tiny" text-anchor="middle">Utility / storage</text>
+<rect x="-20.404" y="-2.024" width="40.808" height="4.047" fill="#415d63" transform="translate(112.002 226.475) rotate(0)"/>
+<rect x="-16.863" y="-2.024" width="33.725" height="4.047" fill="#415d63" transform="translate(149.269 226.475) rotate(0)"/>
+<rect x="-26.053" y="-2.024" width="52.106" height="4.047" fill="#415d63" transform="translate(192.184 226.475) rotate(0)"/>
+<rect x="-13.195" y="-2.024" width="26.39" height="4.047" fill="#415d63" transform="translate(247.966 226.475) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(269.584 226.475) rotate(0)"/>
+<rect x="-7.546" y="-2.024" width="15.092" height="4.047" fill="#415d63" transform="translate(285.553 226.475) rotate(0)"/>
+<rect x="-12.942" y="-2.024" width="25.884" height="4.047" fill="#415d63" transform="translate(348.468 391.055) rotate(0)"/>
+<rect x="-20.488" y="-2.024" width="40.976" height="4.047" fill="#415d63" transform="translate(298.504 391.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(269.584 391.055) rotate(0)"/>
+<rect x="-13.111" y="-2.024" width="26.222" height="4.047" fill="#415d63" transform="translate(248.034 391.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(226.5 391.055) rotate(0)"/>
+<rect x="-17.031" y="-2.024" width="34.063" height="4.047" fill="#415d63" transform="translate(201.037 391.055) rotate(0)"/>
+<rect x="-31.027" y="-2.024" width="62.055" height="4.047" fill="#415d63" transform="translate(122.625 391.055) rotate(0)"/>
+<rect x="-2.024" y="-12.689" width="4.047" height="25.378" fill="#415d63" transform="translate(93.622 376.351) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(93.622 355.222) rotate(0)"/>
+<rect x="-2.024" y="-31.196" width="4.047" height="62.392" fill="#415d63" transform="translate(93.622 315.594) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(93.622 270.908) rotate(0)"/>
+<rect x="-2.024" y="-14.46" width="4.047" height="28.92" fill="#415d63" transform="translate(93.622 242.966) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(359.378 241.988) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(359.378 263.91) rotate(0)"/>
+<rect x="-2.024" y="-31.786" width="4.047" height="63.573" fill="#415d63" transform="translate(359.378 304.127) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(359.378 344.345) rotate(0)"/>
+<rect x="-2.024" y="-18.127" width="4.047" height="36.255" fill="#415d63" transform="translate(359.378 370.904) rotate(0)"/>
+<rect x="-56.153" y="-1.012" width="112.306" height="2.024" fill="#415d63" transform="translate(149.775 321.412) rotate(0)"/>
+<rect x="-22.512" y="-1.012" width="45.024" height="2.024" fill="#415d63" transform="translate(269.584 321.412) rotate(0)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(246.061 244.18) rotate(90.012)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(246.061 343.839) rotate(90.012)"/>
+<circle cx="149.269" cy="226.475" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="226.475" r="2" fill="#a95525"/>
+<circle cx="269.584" cy="226.475" r="1.45" fill="#397c9c"/>
+<circle cx="327.255" cy="226.475" r="2" fill="#a95525"/>
+<circle cx="327.255" cy="391.055" r="2" fill="#a95525"/>
+<circle cx="269.584" cy="391.055" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="391.055" r="1.45" fill="#397c9c"/>
+<circle cx="168.829" cy="391.055" r="2" fill="#a95525"/>
+<circle cx="93.622" cy="355.222" r="1.45" fill="#397c9c"/>
+<circle cx="93.622" cy="270.908" r="1.45" fill="#397c9c"/>
+<circle cx="359.378" cy="263.91" r="1.45" fill="#397c9c"/>
+<circle cx="359.378" cy="344.345" r="1.45" fill="#397c9c"/>
+<circle cx="206.939" cy="244.18" r="2" fill="#a95525"/>
+<circle cx="206.939" cy="373.349" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="244.18" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="343.839" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="376.722" r="2" fill="#a95525"/>
+<circle cx="293.108" cy="256.827" r="2" fill="#a95525"/>
+<circle cx="326.243" cy="333.216" r="2" fill="#a95525"/>
+<line x1="226.5" y1="226.475" x2="226.5" y2="216.475" stroke="#a24325" stroke-width="1.8"/><polygon points="226.5,216.475 229.3,221.475 223.7,221.475" fill="#a24325"/>
+<line x1="53" y1="440" x2="103.588" y2="440" stroke="#133342"/><line x1="53" y1="436" x2="53" y2="444" stroke="#133342"/><line x1="103.588" y1="436" x2="103.588" y2="444" stroke="#133342"/><text x="78.294" y="433" class="small" text-anchor="middle">3 m</text>
+<text x="404" y="442" class="small" text-anchor="end">15.76 × 12.75 m · drawn extent</text>
+<rect x="432" y="142" width="387" height="310" class="card"/>
+<text x="446" y="165" class="section" text-anchor="start">A02 · floor 1 · y=0.3 m</text>
+<text x="446" y="183" class="small" text-anchor="start">house · site entry S · local orientation shown</text>
+<rect x="519.843" y="243.307" width="211.314" height="149.886" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="617.975" y="240.85" width="15.05" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="566.836" y="390.736" width="27.643" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="606.15" y="252.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="606.15" y="370.08" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="252.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="343.205" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="373.152" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="585.571" y="204.607" width="79.857" height="36.857" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="615.134" y="200" width="20.732" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="564.148" y="395.036" width="33.018" height="15.357" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="568.371" y="410.393" width="24.571" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="607.686,243.307 643.314,243.307 643.314,393.193 607.686,393.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="625.5" y="321.25" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="519.843,243.307 607.686,243.307 607.686,329.768 519.843,329.768" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="563.764" y="289.538" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="519.843,329.768 607.686,329.768 607.686,393.193 519.843,393.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="563.764" y="364.48" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="643.314,243.307 731.157,243.307 731.157,329.768 643.314,329.768" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="289.538" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="643.314,329.768 731.157,329.768 731.157,366.318 643.314,366.318" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="351.043" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="643.314,366.318 731.157,366.318 731.157,393.193 643.314,393.193" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="382.755" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-14.743" y="-1.843" width="29.486" height="3.686" fill="#415d63" transform="translate(532.743 243.307) rotate(0)"/>
+<rect x="-15.357" y="-1.843" width="30.714" height="3.686" fill="#415d63" transform="translate(562.843 243.307) rotate(0)"/>
+<rect x="-19.887" y="-1.843" width="39.775" height="3.686" fill="#415d63" transform="translate(598.087 243.307) rotate(0)"/>
+<rect x="-19.887" y="-1.843" width="39.775" height="3.686" fill="#415d63" transform="translate(652.913 243.307) rotate(0)"/>
+<rect x="-15.357" y="-1.843" width="30.714" height="3.686" fill="#415d63" transform="translate(688.157 243.307) rotate(0)"/>
+<rect x="-14.743" y="-1.843" width="29.486" height="3.686" fill="#415d63" transform="translate(718.257 243.307) rotate(0)"/>
+<rect x="-18.582" y="-1.843" width="37.164" height="3.686" fill="#415d63" transform="translate(714.418 393.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(688.157 393.193) rotate(0)"/>
+<rect x="-23.65" y="-1.843" width="47.3" height="3.686" fill="#415d63" transform="translate(656.829 393.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(625.5 393.193) rotate(0)"/>
+<rect x="-11.671" y="-1.843" width="23.343" height="3.686" fill="#415d63" transform="translate(606.15 393.193) rotate(0)"/>
+<rect x="-24.418" y="-1.843" width="48.836" height="3.686" fill="#415d63" transform="translate(542.418 393.193) rotate(0)"/>
+<rect x="-1.843" y="-11.556" width="3.686" height="23.113" fill="#415d63" transform="translate(519.843 379.801) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(519.843 360.559) rotate(0)"/>
+<rect x="-1.843" y="-28.411" width="3.686" height="56.821" fill="#415d63" transform="translate(519.843 324.47) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(519.843 283.773) rotate(0)"/>
+<rect x="-1.843" y="-13.169" width="3.686" height="26.338" fill="#415d63" transform="translate(519.843 258.326) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(731.157 257.436) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(731.157 277.4) rotate(0)"/>
+<rect x="-1.843" y="-28.948" width="3.686" height="57.896" fill="#415d63" transform="translate(731.157 314.027) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(731.157 350.654) rotate(0)"/>
+<rect x="-1.843" y="-16.509" width="3.686" height="33.018" fill="#415d63" transform="translate(731.157 374.841) rotate(0)"/>
+<rect x="-43.461" y="-0.921" width="86.921" height="1.843" fill="#415d63" transform="translate(563.304 329.768) rotate(0)"/>
+<rect x="-43.461" y="-0.921" width="86.921" height="1.843" fill="#415d63" transform="translate(687.696 329.768) rotate(0)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(643.314 259.432) rotate(90.012)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(643.314 350.193) rotate(90.012)"/>
+<circle cx="562.843" cy="243.307" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="243.307" r="2" fill="#a95525"/>
+<circle cx="688.157" cy="243.307" r="1.45" fill="#397c9c"/>
+<circle cx="688.157" cy="393.193" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="393.193" r="1.45" fill="#397c9c"/>
+<circle cx="580.657" cy="393.193" r="2" fill="#a95525"/>
+<circle cx="519.843" cy="360.559" r="1.45" fill="#397c9c"/>
+<circle cx="519.843" cy="283.773" r="1.45" fill="#397c9c"/>
+<circle cx="731.157" cy="277.4" r="1.45" fill="#397c9c"/>
+<circle cx="731.157" cy="350.654" r="1.45" fill="#397c9c"/>
+<circle cx="607.686" cy="259.432" r="2" fill="#a95525"/>
+<circle cx="607.686" cy="377.068" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="259.432" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="350.193" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="380.139" r="2" fill="#a95525"/>
+<line x1="625.5" y1="243.307" x2="625.5" y2="233.307" stroke="#a24325" stroke-width="1.8"/><polygon points="625.5,233.307 628.3,238.307 622.7,238.307" fill="#a24325"/>
+<line x1="452" y1="440" x2="498.071" y2="440" stroke="#133342"/><line x1="452" y1="436" x2="452" y2="444" stroke="#133342"/><line x1="498.071" y1="436" x2="498.071" y2="444" stroke="#133342"/><text x="475.036" y="433" class="small" text-anchor="middle">3 m</text>
+<text x="803" y="442" class="small" text-anchor="end">13.76 × 14 m · drawn extent</text>
+<rect x="831" y="142" width="387" height="310" class="card"/>
+<text x="845" y="165" class="section" text-anchor="start">A03 · floor 1 · y=0.3 m</text>
+<text x="845" y="183" class="small" text-anchor="start">house · site entry S · local orientation shown</text>
+<rect x="924.215" y="222.885" width="200.569" height="142.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1017.358" y="220.553" width="14.285" height="4.664" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="968.819" y="362.817" width="26.237" height="4.664" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1006.134" y="231.558" width="2.915" height="13.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1006.134" y="343.212" width="2.915" height="13.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1039.951" y="231.558" width="2.915" height="13.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1039.951" y="317.703" width="2.915" height="13.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1039.951" y="346.127" width="2.915" height="13.264" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1007.373" y="204.373" width="34.254" height="16.763" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1014.661" y="200" width="19.678" height="4.373" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="945.497" y="366.898" width="72.881" height="43.729" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="970.276" y="410.627" width="23.322" height="4.373" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="1007.592,222.885 1041.408,222.885 1041.408,365.149 1007.592,365.149" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1024.5" y="297.017" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="924.215,222.885 1007.592,222.885 1007.592,304.949 924.215,304.949" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="965.903" y="266.917" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="924.215,304.949 1007.592,304.949 1007.592,365.149 924.215,365.149" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="965.903" y="338.049" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="1041.408,222.885 1124.785,222.885 1124.785,304.949 1041.408,304.949" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1083.097" y="266.917" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="1041.408,304.949 1124.785,304.949 1124.785,339.641 1041.408,339.641" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1083.097" y="325.295" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="1041.408,339.641 1124.785,339.641 1124.785,365.149 1041.408,365.149" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1083.097" y="355.395" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-13.993" y="-1.749" width="27.986" height="3.498" fill="#415d63" transform="translate(936.459 222.885) rotate(0)"/>
+<rect x="-14.576" y="-1.749" width="29.153" height="3.498" fill="#415d63" transform="translate(965.029 222.885) rotate(0)"/>
+<rect x="-18.876" y="-1.749" width="37.753" height="3.498" fill="#415d63" transform="translate(998.481 222.885) rotate(0)"/>
+<rect x="-18.876" y="-1.749" width="37.753" height="3.498" fill="#415d63" transform="translate(1050.519 222.885) rotate(0)"/>
+<rect x="-14.576" y="-1.749" width="29.153" height="3.498" fill="#415d63" transform="translate(1083.971 222.885) rotate(0)"/>
+<rect x="-13.993" y="-1.749" width="27.986" height="3.498" fill="#415d63" transform="translate(1112.541 222.885) rotate(0)"/>
+<rect x="-17.637" y="-1.749" width="35.275" height="3.498" fill="#415d63" transform="translate(1108.897 365.149) rotate(0)"/>
+<rect x="-7.288" y="-1.749" width="14.576" height="3.498" fill="#415d63" transform="translate(1083.971 365.149) rotate(0)"/>
+<rect x="-22.447" y="-1.749" width="44.895" height="3.498" fill="#415d63" transform="translate(1054.236 365.149) rotate(0)"/>
+<rect x="-7.288" y="-1.749" width="14.576" height="3.498" fill="#415d63" transform="translate(1024.5 365.149) rotate(0)"/>
+<rect x="-11.078" y="-1.749" width="22.156" height="3.498" fill="#415d63" transform="translate(1006.134 365.149) rotate(0)"/>
+<rect x="-23.176" y="-1.749" width="46.353" height="3.498" fill="#415d63" transform="translate(945.642 365.149) rotate(0)"/>
+<rect x="-1.749" y="-10.969" width="3.498" height="21.937" fill="#415d63" transform="translate(924.215 352.439) rotate(0)"/>
+<rect x="-1.749" y="-7.288" width="3.498" height="14.576" fill="#415d63" transform="translate(924.215 334.175) rotate(0)"/>
+<rect x="-1.749" y="-26.966" width="3.498" height="53.932" fill="#415d63" transform="translate(924.215 299.92) rotate(0)"/>
+<rect x="-1.749" y="-11.661" width="3.498" height="23.322" fill="#415d63" transform="translate(924.215 261.293) rotate(0)"/>
+<rect x="-1.749" y="-12.499" width="3.498" height="24.998" fill="#415d63" transform="translate(924.215 237.14) rotate(0)"/>
+<rect x="-1.749" y="-11.661" width="3.498" height="23.322" fill="#415d63" transform="translate(1124.785 236.295) rotate(0)"/>
+<rect x="-1.749" y="-7.288" width="3.498" height="14.576" fill="#415d63" transform="translate(1124.785 255.244) rotate(0)"/>
+<rect x="-1.749" y="-27.476" width="3.498" height="54.953" fill="#415d63" transform="translate(1124.785 290.008) rotate(0)"/>
+<rect x="-1.749" y="-7.288" width="3.498" height="14.576" fill="#415d63" transform="translate(1124.785 324.773) rotate(0)"/>
+<rect x="-1.749" y="-15.669" width="3.498" height="31.339" fill="#415d63" transform="translate(1124.785 347.731) rotate(0)"/>
+<rect x="-41.251" y="-0.875" width="82.502" height="1.749" fill="#415d63" transform="translate(965.466 304.949) rotate(0)"/>
+<rect x="-41.251" y="-0.875" width="82.502" height="1.749" fill="#415d63" transform="translate(1083.534 304.949) rotate(0)"/>
+<rect x="-5.831" y="-0.474" width="11.661" height="0.947" fill="#415d63" transform="translate(1041.408 238.19) rotate(90.012)"/>
+<rect x="-5.831" y="-0.474" width="11.661" height="0.947" fill="#415d63" transform="translate(1041.408 324.336) rotate(90.012)"/>
+<circle cx="965.029" cy="222.885" r="1.45" fill="#397c9c"/>
+<circle cx="1024.5" cy="222.885" r="2" fill="#a95525"/>
+<circle cx="1083.971" cy="222.885" r="1.45" fill="#397c9c"/>
+<circle cx="1083.971" cy="365.149" r="1.45" fill="#397c9c"/>
+<circle cx="1024.5" cy="365.149" r="1.45" fill="#397c9c"/>
+<circle cx="981.937" cy="365.149" r="2" fill="#a95525"/>
+<circle cx="924.215" cy="334.175" r="1.45" fill="#397c9c"/>
+<circle cx="924.215" cy="261.293" r="1.45" fill="#397c9c"/>
+<circle cx="1124.785" cy="255.244" r="1.45" fill="#397c9c"/>
+<circle cx="1124.785" cy="324.773" r="1.45" fill="#397c9c"/>
+<circle cx="1007.592" cy="238.19" r="2" fill="#a95525"/>
+<circle cx="1007.592" cy="349.844" r="2" fill="#a95525"/>
+<circle cx="1041.408" cy="238.19" r="2" fill="#a95525"/>
+<circle cx="1041.408" cy="324.336" r="2" fill="#a95525"/>
+<circle cx="1041.408" cy="352.759" r="2" fill="#a95525"/>
+<line x1="1024.5" y1="222.885" x2="1024.5" y2="212.885" stroke="#a24325" stroke-width="1.8"/><polygon points="1024.5,212.885 1027.3,217.885 1021.7,217.885" fill="#a24325"/>
+<line x1="851" y1="440" x2="894.729" y2="440" stroke="#133342"/><line x1="851" y1="436" x2="851" y2="444" stroke="#133342"/><line x1="894.729" y1="436" x2="894.729" y2="444" stroke="#133342"/><text x="872.864" y="433" class="small" text-anchor="middle">3 m</text>
+<text x="1202" y="442" class="small" text-anchor="end">13.76 × 14.75 m · drawn extent</text>
+<rect x="33" y="466" width="387" height="310" class="card"/>
+<text x="47" y="489" class="section" text-anchor="start">A04 · floor 1 · y=0.3 m</text>
+<text x="47" y="507" class="small" text-anchor="start">house · site entry N · local orientation shown</text>
+<rect x="110.484" y="550.475" width="232.031" height="164.58" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="218.237" y="547.776" width="16.525" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="162.084" y="712.357" width="30.353" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="205.253" y="560.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="205.253" y="689.676" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="560.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="660.167" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="244.375" y="693.049" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="206.686" y="529.059" width="39.627" height="19.392" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="215.118" y="524" width="22.765" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="159.133" y="717.078" width="36.255" height="16.863" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="163.771" y="733.941" width="26.98" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="206.939,550.475 246.061,550.475 246.061,715.055 206.939,715.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="226.5" y="635.765" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="110.484,550.475 206.939,550.475 206.939,645.412 110.484,645.412" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="158.712" y="600.943" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="110.484,645.412 206.939,645.412 206.939,715.055 110.484,715.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="158.712" y="683.233" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="246.061,550.475 342.516,550.475 342.516,645.412 246.061,645.412" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="294.288" y="600.943" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="246.061,645.412 342.516,645.412 342.516,685.545 246.061,685.545" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="294.288" y="668.478" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="246.061,685.545 342.516,685.545 342.516,715.055 246.061,715.055" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="294.288" y="703.3" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-16.188" y="-2.024" width="32.376" height="4.047" fill="#415d63" transform="translate(124.649 550.475) rotate(0)"/>
+<rect x="-16.863" y="-2.024" width="33.725" height="4.047" fill="#415d63" transform="translate(157.7 550.475) rotate(0)"/>
+<rect x="-21.837" y="-2.024" width="43.675" height="4.047" fill="#415d63" transform="translate(196.4 550.475) rotate(0)"/>
+<rect x="-21.837" y="-2.024" width="43.675" height="4.047" fill="#415d63" transform="translate(256.6 550.475) rotate(0)"/>
+<rect x="-16.863" y="-2.024" width="33.725" height="4.047" fill="#415d63" transform="translate(295.3 550.475) rotate(0)"/>
+<rect x="-16.188" y="-2.024" width="32.376" height="4.047" fill="#415d63" transform="translate(328.351 550.475) rotate(0)"/>
+<rect x="-20.404" y="-2.024" width="40.808" height="4.047" fill="#415d63" transform="translate(324.135 715.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(295.3 715.055) rotate(0)"/>
+<rect x="-25.969" y="-2.024" width="51.937" height="4.047" fill="#415d63" transform="translate(260.9 715.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(226.5 715.055) rotate(0)"/>
+<rect x="-12.816" y="-2.024" width="25.631" height="4.047" fill="#415d63" transform="translate(205.253 715.055) rotate(0)"/>
+<rect x="-26.812" y="-2.024" width="53.624" height="4.047" fill="#415d63" transform="translate(135.273 715.055) rotate(0)"/>
+<rect x="-2.024" y="-12.689" width="4.047" height="25.378" fill="#415d63" transform="translate(110.484 700.351) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(110.484 679.222) rotate(0)"/>
+<rect x="-2.024" y="-31.196" width="4.047" height="62.392" fill="#415d63" transform="translate(110.484 639.594) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(110.484 594.908) rotate(0)"/>
+<rect x="-2.024" y="-14.46" width="4.047" height="28.92" fill="#415d63" transform="translate(110.484 566.966) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(342.516 565.988) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(342.516 587.91) rotate(0)"/>
+<rect x="-2.024" y="-31.786" width="4.047" height="63.573" fill="#415d63" transform="translate(342.516 628.127) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(342.516 668.345) rotate(0)"/>
+<rect x="-2.024" y="-18.127" width="4.047" height="36.255" fill="#415d63" transform="translate(342.516 694.904) rotate(0)"/>
+<rect x="-47.722" y="-1.012" width="95.443" height="2.024" fill="#415d63" transform="translate(158.206 645.412) rotate(0)"/>
+<rect x="-47.722" y="-1.012" width="95.443" height="2.024" fill="#415d63" transform="translate(294.794 645.412) rotate(0)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(246.061 568.18) rotate(90.012)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(246.061 667.839) rotate(90.012)"/>
+<circle cx="157.7" cy="550.475" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="550.475" r="2" fill="#a95525"/>
+<circle cx="295.3" cy="550.475" r="1.45" fill="#397c9c"/>
+<circle cx="295.3" cy="715.055" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="715.055" r="1.45" fill="#397c9c"/>
+<circle cx="177.261" cy="715.055" r="2" fill="#a95525"/>
+<circle cx="110.484" cy="679.222" r="1.45" fill="#397c9c"/>
+<circle cx="110.484" cy="594.908" r="1.45" fill="#397c9c"/>
+<circle cx="342.516" cy="587.91" r="1.45" fill="#397c9c"/>
+<circle cx="342.516" cy="668.345" r="1.45" fill="#397c9c"/>
+<circle cx="206.939" cy="568.18" r="2" fill="#a95525"/>
+<circle cx="206.939" cy="697.349" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="568.18" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="667.839" r="2" fill="#a95525"/>
+<circle cx="246.061" cy="700.722" r="2" fill="#a95525"/>
+<line x1="226.5" y1="550.475" x2="226.5" y2="540.475" stroke="#a24325" stroke-width="1.8"/><polygon points="226.5,540.475 229.3,545.475 223.7,545.475" fill="#a24325"/>
+<line x1="53" y1="764" x2="103.588" y2="764" stroke="#133342"/><line x1="53" y1="760" x2="53" y2="768" stroke="#133342"/><line x1="103.588" y1="760" x2="103.588" y2="768" stroke="#133342"/><text x="78.294" y="757" class="small" text-anchor="middle">3 m</text>
+<text x="404" y="766" class="small" text-anchor="end">13.76 × 12.75 m · drawn extent</text>
+<rect x="432" y="466" width="387" height="310" class="card"/>
+<text x="446" y="489" class="section" text-anchor="start">A05 · floor 1 · y=0.3 m</text>
+<text x="446" y="507" class="small" text-anchor="start">house · site entry N · local orientation shown</text>
+<rect x="509.484" y="550.475" width="232.031" height="164.58" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="617.237" y="547.776" width="16.525" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="561.084" y="712.357" width="30.353" height="5.396" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="604.253" y="560.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="604.253" y="689.676" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="643.375" y="560.508" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="643.375" y="660.167" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="643.375" y="693.049" width="3.373" height="15.345" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="625.163" y="590.608" width="17.537" height="68.294" fill="#c1dace" stroke="#35766f" stroke-dasharray="2 2"/>
+<rect x="605.686" y="529.059" width="39.627" height="19.392" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="614.118" y="524" width="22.765" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="558.133" y="717.078" width="36.255" height="16.863" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="562.771" y="733.941" width="26.98" height="5.059" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="605.939,550.475 645.061,550.475 645.061,715.055 605.939,715.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="625.5" y="635.765" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="509.484,550.475 605.939,550.475 605.939,645.412 509.484,645.412" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="557.712" y="600.943" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="509.484,645.412 605.939,645.412 605.939,715.055 509.484,715.055" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="557.712" y="683.233" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="645.061,550.475 741.516,550.475 741.516,645.412 645.061,645.412" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="693.288" y="600.943" class="tiny" text-anchor="middle">Dining / study</text>
+<polygon points="645.061,645.412 741.516,645.412 741.516,685.545 645.061,685.545" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="693.288" y="668.478" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="645.061,685.545 741.516,685.545 741.516,715.055 645.061,715.055" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="693.288" y="703.3" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-16.188" y="-2.024" width="32.376" height="4.047" fill="#415d63" transform="translate(523.649 550.475) rotate(0)"/>
+<rect x="-16.863" y="-2.024" width="33.725" height="4.047" fill="#415d63" transform="translate(556.7 550.475) rotate(0)"/>
+<rect x="-21.837" y="-2.024" width="43.675" height="4.047" fill="#415d63" transform="translate(595.4 550.475) rotate(0)"/>
+<rect x="-21.837" y="-2.024" width="43.675" height="4.047" fill="#415d63" transform="translate(655.6 550.475) rotate(0)"/>
+<rect x="-16.863" y="-2.024" width="33.725" height="4.047" fill="#415d63" transform="translate(694.3 550.475) rotate(0)"/>
+<rect x="-16.188" y="-2.024" width="32.376" height="4.047" fill="#415d63" transform="translate(727.351 550.475) rotate(0)"/>
+<rect x="-20.404" y="-2.024" width="40.808" height="4.047" fill="#415d63" transform="translate(723.135 715.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(694.3 715.055) rotate(0)"/>
+<rect x="-25.969" y="-2.024" width="51.937" height="4.047" fill="#415d63" transform="translate(659.9 715.055) rotate(0)"/>
+<rect x="-8.431" y="-2.024" width="16.863" height="4.047" fill="#415d63" transform="translate(625.5 715.055) rotate(0)"/>
+<rect x="-12.816" y="-2.024" width="25.631" height="4.047" fill="#415d63" transform="translate(604.253 715.055) rotate(0)"/>
+<rect x="-26.812" y="-2.024" width="53.624" height="4.047" fill="#415d63" transform="translate(534.273 715.055) rotate(0)"/>
+<rect x="-2.024" y="-12.689" width="4.047" height="25.378" fill="#415d63" transform="translate(509.484 700.351) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(509.484 679.222) rotate(0)"/>
+<rect x="-2.024" y="-31.196" width="4.047" height="62.392" fill="#415d63" transform="translate(509.484 639.594) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(509.484 594.908) rotate(0)"/>
+<rect x="-2.024" y="-14.46" width="4.047" height="28.92" fill="#415d63" transform="translate(509.484 566.966) rotate(0)"/>
+<rect x="-2.024" y="-13.49" width="4.047" height="26.98" fill="#415d63" transform="translate(741.516 565.988) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(741.516 587.91) rotate(0)"/>
+<rect x="-2.024" y="-31.786" width="4.047" height="63.573" fill="#415d63" transform="translate(741.516 628.127) rotate(0)"/>
+<rect x="-2.024" y="-8.431" width="4.047" height="16.863" fill="#415d63" transform="translate(741.516 668.345) rotate(0)"/>
+<rect x="-2.024" y="-18.127" width="4.047" height="36.255" fill="#415d63" transform="translate(741.516 694.904) rotate(0)"/>
+<rect x="-47.722" y="-1.012" width="95.443" height="2.024" fill="#415d63" transform="translate(557.206 645.412) rotate(0)"/>
+<rect x="-47.722" y="-1.012" width="95.443" height="2.024" fill="#415d63" transform="translate(693.794 645.412) rotate(0)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(645.061 568.18) rotate(90.012)"/>
+<rect x="-6.745" y="-0.548" width="13.49" height="1.096" fill="#415d63" transform="translate(645.061 667.839) rotate(90.012)"/>
+<circle cx="556.7" cy="550.475" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="550.475" r="2" fill="#a95525"/>
+<circle cx="694.3" cy="550.475" r="1.45" fill="#397c9c"/>
+<circle cx="694.3" cy="715.055" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="715.055" r="1.45" fill="#397c9c"/>
+<circle cx="576.261" cy="715.055" r="2" fill="#a95525"/>
+<circle cx="509.484" cy="679.222" r="1.45" fill="#397c9c"/>
+<circle cx="509.484" cy="594.908" r="1.45" fill="#397c9c"/>
+<circle cx="741.516" cy="587.91" r="1.45" fill="#397c9c"/>
+<circle cx="741.516" cy="668.345" r="1.45" fill="#397c9c"/>
+<circle cx="605.939" cy="568.18" r="2" fill="#a95525"/>
+<circle cx="605.939" cy="697.349" r="2" fill="#a95525"/>
+<circle cx="645.061" cy="568.18" r="2" fill="#a95525"/>
+<circle cx="645.061" cy="667.839" r="2" fill="#a95525"/>
+<circle cx="645.061" cy="700.722" r="2" fill="#a95525"/>
+<line x1="625.5" y1="550.475" x2="625.5" y2="540.475" stroke="#a24325" stroke-width="1.8"/><polygon points="625.5,540.475 628.3,545.475 622.7,545.475" fill="#a24325"/>
+<line x1="452" y1="764" x2="502.588" y2="764" stroke="#133342"/><line x1="452" y1="760" x2="452" y2="768" stroke="#133342"/><line x1="502.588" y1="760" x2="502.588" y2="768" stroke="#133342"/><text x="477.294" y="757" class="small" text-anchor="middle">3 m</text>
+<text x="803" y="766" class="small" text-anchor="end">13.76 × 12.75 m · drawn extent</text>
+<rect x="831" y="466" width="387" height="310" class="card"/>
+<text x="845" y="489" class="section" text-anchor="start">A05 · floor 2 · y=3.1 m</text>
+<text x="845" y="507" class="small" text-anchor="start">house · site entry N · local orientation shown</text>
+<rect x="872.943" y="524" width="151.117" height="215" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1046.969" y="524" width="129.088" height="215" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1024.059" y="524" width="22.91" height="52.428" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1024.059" y="665.644" width="22.91" height="73.356" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="996.744" y="537.107" width="4.406" height="20.046" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="996.744" y="705.847" width="4.406" height="20.046" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1047.85" y="537.107" width="4.406" height="20.046" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1047.85" y="667.297" width="4.406" height="20.046" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="1047.85" y="710.253" width="4.406" height="20.046" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="998.947,524 1050.053,524 1050.053,739 998.947,739" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1024.5" y="634.5" class="tiny" text-anchor="middle">Landing / hall</text>
+<polygon points="872.943,524 998.947,524 998.947,648.022 872.943,648.022" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="935.945" y="589.011" class="tiny" text-anchor="middle">Primary bedroom</text>
+<polygon points="872.943,648.022 998.947,648.022 998.947,739 872.943,739" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="935.945" y="696.511" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="1050.053,524 1176.057,524 1176.057,648.022 1050.053,648.022" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1113.055" y="589.011" class="tiny" text-anchor="middle">Bedroom 3</text>
+<polygon points="1050.053,648.022 1176.057,648.022 1176.057,700.45 1050.053,700.45" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1113.055" y="677.236" class="tiny" text-anchor="middle">Bedroom 4 / study</text>
+<polygon points="1050.053,700.45 1176.057,700.45 1176.057,739 1050.053,739" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="1113.055" y="722.725" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-21.148" y="-2.643" width="42.295" height="5.287" fill="#415d63" transform="translate(891.447 524) rotate(0)"/>
+<rect x="-22.029" y="-2.643" width="44.057" height="5.287" fill="#415d63" transform="translate(934.623 524) rotate(0)"/>
+<rect x="-28.417" y="-2.643" width="56.834" height="5.287" fill="#415d63" transform="translate(985.069 524) rotate(0)"/>
+<rect x="-11.014" y="-2.643" width="22.029" height="5.287" fill="#415d63" transform="translate(1024.5 524) rotate(0)"/>
+<rect x="-28.417" y="-2.643" width="56.834" height="5.287" fill="#415d63" transform="translate(1063.931 524) rotate(0)"/>
+<rect x="-22.029" y="-2.643" width="44.057" height="5.287" fill="#415d63" transform="translate(1114.377 524) rotate(0)"/>
+<rect x="-21.148" y="-2.643" width="42.295" height="5.287" fill="#415d63" transform="translate(1157.553 524) rotate(0)"/>
+<rect x="-26.655" y="-2.643" width="53.309" height="5.287" fill="#415d63" transform="translate(1152.046 739) rotate(0)"/>
+<rect x="-11.014" y="-2.643" width="22.029" height="5.287" fill="#415d63" transform="translate(1114.377 739) rotate(0)"/>
+<rect x="-33.924" y="-2.643" width="67.848" height="5.287" fill="#415d63" transform="translate(1069.439 739) rotate(0)"/>
+<rect x="-11.014" y="-2.643" width="22.029" height="5.287" fill="#415d63" transform="translate(1024.5 739) rotate(0)"/>
+<rect x="-21.148" y="-2.643" width="42.295" height="5.287" fill="#415d63" transform="translate(992.338 739) rotate(0)"/>
+<rect x="-11.014" y="-2.643" width="22.029" height="5.287" fill="#415d63" transform="translate(960.176 739) rotate(0)"/>
+<rect x="-39.431" y="-2.643" width="78.863" height="5.287" fill="#415d63" transform="translate(909.731 739) rotate(0)"/>
+<rect x="-2.643" y="-16.577" width="5.287" height="33.153" fill="#415d63" transform="translate(872.943 719.791) rotate(0)"/>
+<rect x="-2.643" y="-11.014" width="5.287" height="22.029" fill="#415d63" transform="translate(872.943 692.189) rotate(0)"/>
+<rect x="-2.643" y="-44.057" width="5.287" height="88.115" fill="#415d63" transform="translate(872.943 637.117) rotate(0)"/>
+<rect x="-2.643" y="-11.014" width="5.287" height="22.029" fill="#415d63" transform="translate(872.943 582.046) rotate(0)"/>
+<rect x="-2.643" y="-22.194" width="5.287" height="44.388" fill="#415d63" transform="translate(872.943 548.848) rotate(0)"/>
+<rect x="-2.643" y="-17.623" width="5.287" height="35.246" fill="#415d63" transform="translate(1176.057 544.266) rotate(0)"/>
+<rect x="-2.643" y="-11.014" width="5.287" height="22.029" fill="#415d63" transform="translate(1176.057 572.904) rotate(0)"/>
+<rect x="-2.643" y="-41.524" width="5.287" height="83.048" fill="#415d63" transform="translate(1176.057 625.442) rotate(0)"/>
+<rect x="-2.643" y="-11.014" width="5.287" height="22.029" fill="#415d63" transform="translate(1176.057 677.981) rotate(0)"/>
+<rect x="-2.643" y="-23.681" width="5.287" height="47.362" fill="#415d63" transform="translate(1176.057 712.676) rotate(0)"/>
+<rect x="-62.341" y="-1.322" width="124.682" height="2.643" fill="#415d63" transform="translate(935.284 648.022) rotate(0)"/>
+<rect x="-62.341" y="-1.322" width="124.682" height="2.643" fill="#415d63" transform="translate(1113.716 648.022) rotate(0)"/>
+<rect x="-8.811" y="-0.716" width="17.623" height="1.432" fill="#415d63" transform="translate(1050.053 547.13) rotate(90.012)"/>
+<rect x="-8.811" y="-0.716" width="17.623" height="1.432" fill="#415d63" transform="translate(1050.053 677.32) rotate(90.012)"/>
+<circle cx="934.623" cy="524" r="1.45" fill="#397c9c"/>
+<circle cx="1024.5" cy="524" r="1.45" fill="#397c9c"/>
+<circle cx="1114.377" cy="524" r="1.45" fill="#397c9c"/>
+<circle cx="1114.377" cy="739" r="1.45" fill="#397c9c"/>
+<circle cx="1024.5" cy="739" r="1.45" fill="#397c9c"/>
+<circle cx="960.176" cy="739" r="1.45" fill="#397c9c"/>
+<circle cx="872.943" cy="692.189" r="1.45" fill="#397c9c"/>
+<circle cx="872.943" cy="582.046" r="1.45" fill="#397c9c"/>
+<circle cx="1176.057" cy="572.904" r="1.45" fill="#397c9c"/>
+<circle cx="1176.057" cy="677.981" r="1.45" fill="#397c9c"/>
+<circle cx="998.947" cy="547.13" r="2" fill="#a95525"/>
+<circle cx="998.947" cy="715.87" r="2" fill="#a95525"/>
+<circle cx="1050.053" cy="547.13" r="2" fill="#a95525"/>
+<circle cx="1050.053" cy="677.32" r="2" fill="#a95525"/>
+<circle cx="1050.053" cy="720.276" r="2" fill="#a95525"/>
+<line x1="851" y1="764" x2="917.086" y2="764" stroke="#133342"/><line x1="851" y1="760" x2="851" y2="768" stroke="#133342"/><line x1="917.086" y1="760" x2="917.086" y2="768" stroke="#133342"/><text x="884.043" y="757" class="small" text-anchor="middle">3 m</text>
+<text x="1202" y="766" class="small" text-anchor="end">13.76 × 9.76 m · drawn extent</text>
+<rect x="33" y="790" width="387" height="310" class="card"/>
+<text x="47" y="813" class="section" text-anchor="start">A06 · floor 1 · y=0.3 m</text>
+<text x="47" y="831" class="small" text-anchor="start">house · site entry N · local orientation shown</text>
+<rect x="105.486" y="891.307" width="181.675" height="149.886" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="287.161" y="988.518" width="60.354" height="52.675" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="287.161" y="891.307" width="60.354" height="97.211" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="218.975" y="888.85" width="15.05" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="294.455" y="888.85" width="47.607" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="310.734" y="1038.736" width="15.05" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="160.157" y="1038.736" width="27.643" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="207.15" y="900.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="207.15" y="1018.08" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="242.779" y="900.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="242.779" y="991.205" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="242.779" y="1021.152" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="285.625" y="911.962" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="310.35" y="986.982" width="13.975" height="3.071" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="186.571" y="852.607" width="79.857" height="36.857" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="216.134" y="848" width="20.732" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="157.47" y="1043.036" width="33.018" height="15.357" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="161.693" y="1058.393" width="24.571" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="291.384" y="880.25" width="53.75" height="9.214" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="306.741" y="1043.036" width="23.036" height="10.75" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="306.741" y="1053.786" width="23.036" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="208.686,891.307 244.314,891.307 244.314,1041.193 208.686,1041.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="226.5" y="969.25" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="105.486,891.307 208.686,891.307 208.686,977.768 105.486,977.768" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="157.086" y="937.537" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="105.486,977.768 208.686,977.768 208.686,1041.193 105.486,1041.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="157.086" y="1012.48" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="244.314,891.307 287.161,891.307 287.161,977.768 244.314,977.768" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="265.737" y="937.537" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="244.314,977.768 287.161,977.768 287.161,1014.318 244.314,1014.318" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="265.737" y="999.043" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="244.314,1014.318 287.161,1014.318 287.161,1041.193 244.314,1041.193" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="265.737" y="1030.755" class="tiny" text-anchor="middle">Bathroom</text>
+<polygon points="287.161,891.307 347.514,891.307 347.514,988.518 287.161,988.518" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="317.337" y="942.912" class="tiny" text-anchor="middle">Single car garage</text>
+<polygon points="287.161,988.518 347.514,988.518 347.514,1041.193 287.161,1041.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="317.337" y="1017.855" class="tiny" text-anchor="middle">Utility / storage</text>
+<rect x="-18.582" y="-1.843" width="37.164" height="3.686" fill="#415d63" transform="translate(122.225 891.307) rotate(0)"/>
+<rect x="-15.357" y="-1.843" width="30.714" height="3.686" fill="#415d63" transform="translate(156.164 891.307) rotate(0)"/>
+<rect x="-23.727" y="-1.843" width="47.454" height="3.686" fill="#415d63" transform="translate(195.248 891.307) rotate(0)"/>
+<rect x="-12.017" y="-1.843" width="24.034" height="3.686" fill="#415d63" transform="translate(246.05 891.307) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(265.738 891.307) rotate(0)"/>
+<rect x="-6.872" y="-1.843" width="13.745" height="3.686" fill="#415d63" transform="translate(280.281 891.307) rotate(0)"/>
+<rect x="-11.787" y="-1.843" width="23.573" height="3.686" fill="#415d63" transform="translate(337.578 1041.193) rotate(0)"/>
+<rect x="-18.659" y="-1.843" width="37.318" height="3.686" fill="#415d63" transform="translate(292.075 1041.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(265.738 1041.193) rotate(0)"/>
+<rect x="-11.94" y="-1.843" width="23.88" height="3.686" fill="#415d63" transform="translate(246.111 1041.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(226.5 1041.193) rotate(0)"/>
+<rect x="-15.511" y="-1.843" width="31.021" height="3.686" fill="#415d63" transform="translate(203.311 1041.193) rotate(0)"/>
+<rect x="-28.257" y="-1.843" width="56.514" height="3.686" fill="#415d63" transform="translate(131.9 1041.193) rotate(0)"/>
+<rect x="-1.843" y="-11.556" width="3.686" height="23.113" fill="#415d63" transform="translate(105.486 1027.801) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(105.486 1008.559) rotate(0)"/>
+<rect x="-1.843" y="-28.411" width="3.686" height="56.821" fill="#415d63" transform="translate(105.486 972.47) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(105.486 931.773) rotate(0)"/>
+<rect x="-1.843" y="-13.169" width="3.686" height="26.338" fill="#415d63" transform="translate(105.486 906.326) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(347.514 905.436) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(347.514 925.4) rotate(0)"/>
+<rect x="-1.843" y="-28.948" width="3.686" height="57.896" fill="#415d63" transform="translate(347.514 962.027) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(347.514 998.654) rotate(0)"/>
+<rect x="-1.843" y="-16.509" width="3.686" height="33.018" fill="#415d63" transform="translate(347.514 1022.841) rotate(0)"/>
+<rect x="-51.139" y="-0.921" width="102.279" height="1.843" fill="#415d63" transform="translate(156.625 977.768) rotate(0)"/>
+<rect x="-20.502" y="-0.921" width="41.004" height="1.843" fill="#415d63" transform="translate(265.738 977.768) rotate(0)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(244.314 907.432) rotate(90.012)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(244.314 998.193) rotate(90.012)"/>
+<circle cx="156.164" cy="891.307" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="891.307" r="2" fill="#a95525"/>
+<circle cx="265.738" cy="891.307" r="1.45" fill="#397c9c"/>
+<circle cx="318.259" cy="891.307" r="2" fill="#a95525"/>
+<circle cx="318.259" cy="1041.193" r="2" fill="#a95525"/>
+<circle cx="265.738" cy="1041.193" r="1.45" fill="#397c9c"/>
+<circle cx="226.5" cy="1041.193" r="1.45" fill="#397c9c"/>
+<circle cx="173.979" cy="1041.193" r="2" fill="#a95525"/>
+<circle cx="105.486" cy="1008.559" r="1.45" fill="#397c9c"/>
+<circle cx="105.486" cy="931.773" r="1.45" fill="#397c9c"/>
+<circle cx="347.514" cy="925.4" r="1.45" fill="#397c9c"/>
+<circle cx="347.514" cy="998.654" r="1.45" fill="#397c9c"/>
+<circle cx="208.686" cy="907.432" r="2" fill="#a95525"/>
+<circle cx="208.686" cy="1025.068" r="2" fill="#a95525"/>
+<circle cx="244.314" cy="907.432" r="2" fill="#a95525"/>
+<circle cx="244.314" cy="998.193" r="2" fill="#a95525"/>
+<circle cx="244.314" cy="1028.139" r="2" fill="#a95525"/>
+<circle cx="287.161" cy="918.95" r="2" fill="#a95525"/>
+<circle cx="317.337" cy="988.518" r="2" fill="#a95525"/>
+<line x1="226.5" y1="891.307" x2="226.5" y2="881.307" stroke="#a24325" stroke-width="1.8"/><polygon points="226.5,881.307 229.3,886.307 223.7,886.307" fill="#a24325"/>
+<line x1="53" y1="1088" x2="99.071" y2="1088" stroke="#133342"/><line x1="53" y1="1084" x2="53" y2="1092" stroke="#133342"/><line x1="99.071" y1="1084" x2="99.071" y2="1092" stroke="#133342"/><text x="76.036" y="1081" class="small" text-anchor="middle">3 m</text>
+<text x="404" y="1090" class="small" text-anchor="end">15.76 × 14 m · drawn extent</text>
+<rect x="432" y="790" width="387" height="310" class="card"/>
+<text x="446" y="813" class="section" text-anchor="start">G01-HOUSE · floor 1 · y=0.3 m</text>
+<text x="446" y="831" class="small" text-anchor="start">house · site entry S · local orientation shown</text>
+<rect x="519.843" y="891.307" width="211.314" height="149.886" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="617.975" y="888.85" width="15.05" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="566.836" y="1038.736" width="27.643" height="4.914" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="606.15" y="900.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="606.15" y="1018.08" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="900.445" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="991.205" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="641.779" y="1021.152" width="3.071" height="13.975" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="585.571" y="852.607" width="79.857" height="36.857" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="615.134" y="848" width="20.732" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="564.148" y="1043.036" width="33.018" height="15.357" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<rect x="568.371" y="1058.393" width="24.571" height="4.607" fill="#edeee1" stroke="#b1beb4" stroke-width=".5"/>
+<polygon points="607.686,891.307 643.314,891.307 643.314,1041.193 607.686,1041.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="625.5" y="969.25" class="tiny" text-anchor="middle">Entry / hall</text>
+<polygon points="519.843,891.307 607.686,891.307 607.686,977.768 519.843,977.768" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="563.764" y="937.537" class="tiny" text-anchor="middle">Living room</text>
+<polygon points="519.843,977.768 607.686,977.768 607.686,1041.193 519.843,1041.193" fill="#c8e0c4" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="563.764" y="1012.48" class="tiny" text-anchor="middle">Kitchen / dining</text>
+<polygon points="643.314,891.307 731.157,891.307 731.157,977.768 643.314,977.768" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="937.537" class="tiny" text-anchor="middle">Bedroom 1</text>
+<polygon points="643.314,977.768 731.157,977.768 731.157,1014.318 643.314,1014.318" fill="#d1d5e7" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="999.043" class="tiny" text-anchor="middle">Bedroom 2</text>
+<polygon points="643.314,1014.318 731.157,1014.318 731.157,1041.193 643.314,1041.193" fill="#a8cdd2" fill-opacity=".63" stroke="#94b3a2" stroke-width=".48"/>
+<text x="687.236" y="1030.755" class="tiny" text-anchor="middle">Bathroom</text>
+<rect x="-14.743" y="-1.843" width="29.486" height="3.686" fill="#415d63" transform="translate(532.743 891.307) rotate(0)"/>
+<rect x="-15.357" y="-1.843" width="30.714" height="3.686" fill="#415d63" transform="translate(562.843 891.307) rotate(0)"/>
+<rect x="-19.887" y="-1.843" width="39.775" height="3.686" fill="#415d63" transform="translate(598.087 891.307) rotate(0)"/>
+<rect x="-19.887" y="-1.843" width="39.775" height="3.686" fill="#415d63" transform="translate(652.913 891.307) rotate(0)"/>
+<rect x="-15.357" y="-1.843" width="30.714" height="3.686" fill="#415d63" transform="translate(688.157 891.307) rotate(0)"/>
+<rect x="-14.743" y="-1.843" width="29.486" height="3.686" fill="#415d63" transform="translate(718.257 891.307) rotate(0)"/>
+<rect x="-18.582" y="-1.843" width="37.164" height="3.686" fill="#415d63" transform="translate(714.418 1041.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(688.157 1041.193) rotate(0)"/>
+<rect x="-23.65" y="-1.843" width="47.3" height="3.686" fill="#415d63" transform="translate(656.829 1041.193) rotate(0)"/>
+<rect x="-7.679" y="-1.843" width="15.357" height="3.686" fill="#415d63" transform="translate(625.5 1041.193) rotate(0)"/>
+<rect x="-11.671" y="-1.843" width="23.343" height="3.686" fill="#415d63" transform="translate(606.15 1041.193) rotate(0)"/>
+<rect x="-24.418" y="-1.843" width="48.836" height="3.686" fill="#415d63" transform="translate(542.418 1041.193) rotate(0)"/>
+<rect x="-1.843" y="-11.556" width="3.686" height="23.113" fill="#415d63" transform="translate(519.843 1027.801) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(519.843 1008.559) rotate(0)"/>
+<rect x="-1.843" y="-28.411" width="3.686" height="56.821" fill="#415d63" transform="translate(519.843 972.47) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(519.843 931.773) rotate(0)"/>
+<rect x="-1.843" y="-13.169" width="3.686" height="26.338" fill="#415d63" transform="translate(519.843 906.326) rotate(0)"/>
+<rect x="-1.843" y="-12.286" width="3.686" height="24.571" fill="#415d63" transform="translate(731.157 905.436) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(731.157 925.4) rotate(0)"/>
+<rect x="-1.843" y="-28.948" width="3.686" height="57.896" fill="#415d63" transform="translate(731.157 962.027) rotate(0)"/>
+<rect x="-1.843" y="-7.679" width="3.686" height="15.357" fill="#415d63" transform="translate(731.157 998.654) rotate(0)"/>
+<rect x="-1.843" y="-16.509" width="3.686" height="33.018" fill="#415d63" transform="translate(731.157 1022.841) rotate(0)"/>
+<rect x="-43.461" y="-0.921" width="86.921" height="1.843" fill="#415d63" transform="translate(563.304 977.768) rotate(0)"/>
+<rect x="-43.461" y="-0.921" width="86.921" height="1.843" fill="#415d63" transform="translate(687.696 977.768) rotate(0)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(643.314 907.432) rotate(90.012)"/>
+<rect x="-6.143" y="-0.499" width="12.286" height="0.998" fill="#415d63" transform="translate(643.314 998.193) rotate(90.012)"/>
+<circle cx="562.843" cy="891.307" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="891.307" r="2" fill="#a95525"/>
+<circle cx="688.157" cy="891.307" r="1.45" fill="#397c9c"/>
+<circle cx="688.157" cy="1041.193" r="1.45" fill="#397c9c"/>
+<circle cx="625.5" cy="1041.193" r="1.45" fill="#397c9c"/>
+<circle cx="580.657" cy="1041.193" r="2" fill="#a95525"/>
+<circle cx="519.843" cy="1008.559" r="1.45" fill="#397c9c"/>
+<circle cx="519.843" cy="931.773" r="1.45" fill="#397c9c"/>
+<circle cx="731.157" cy="925.4" r="1.45" fill="#397c9c"/>
+<circle cx="731.157" cy="998.654" r="1.45" fill="#397c9c"/>
+<circle cx="607.686" cy="907.432" r="2" fill="#a95525"/>
+<circle cx="607.686" cy="1025.068" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="907.432" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="998.193" r="2" fill="#a95525"/>
+<circle cx="643.314" cy="1028.139" r="2" fill="#a95525"/>
+<line x1="625.5" y1="891.307" x2="625.5" y2="881.307" stroke="#a24325" stroke-width="1.8"/><polygon points="625.5,881.307 628.3,886.307 622.7,886.307" fill="#a24325"/>
+<line x1="452" y1="1088" x2="498.071" y2="1088" stroke="#133342"/><line x1="452" y1="1084" x2="452" y2="1092" stroke="#133342"/><line x1="498.071" y1="1084" x2="498.071" y2="1092" stroke="#133342"/><text x="475.036" y="1081" class="small" text-anchor="middle">3 m</text>
+<text x="803" y="1090" class="small" text-anchor="end">13.76 × 14 m · drawn extent</text>
+</svg>

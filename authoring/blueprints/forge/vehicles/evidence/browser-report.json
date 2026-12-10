@@ -1,0 +1,121 @@
+{
+  "startMs": 2272,
+  "presets": {
+    "perspective": {
+      "renderer": {
+        "frame": 39,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "uniqueVertices": 41774,
+      "geometryBytes": 1649236,
+      "materialCount": 15
+    },
+    "front": {
+      "renderer": {
+        "frame": 62,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "uniqueVertices": 41774,
+      "geometryBytes": 1649236,
+      "materialCount": 15
+    },
+    "side": {
+      "renderer": {
+        "frame": 86,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "uniqueVertices": 41774,
+      "geometryBytes": 1649236,
+      "materialCount": 15
+    },
+    "top": {
+      "renderer": {
+        "frame": 112,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "uniqueVertices": 41774,
+      "geometryBytes": 1649236,
+      "materialCount": 15
+    },
+    "rear": {
+      "renderer": {
+        "frame": 133,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "uniqueVertices": 41774,
+      "geometryBytes": 1649236,
+      "materialCount": 15
+    }
+  },
+  "lods": {
+    "0": {
+      "renderer": {
+        "frame": 176,
+        "calls": 102,
+        "triangles": 66472,
+        "points": 0,
+        "lines": 50
+      },
+      "geometryBytes": 1649236,
+      "uniqueVertices": 41774,
+      "materialCount": 15,
+      "buffer": [
+        960,
+        792
+      ]
+    },
+    "1": {
+      "renderer": {
+        "frame": 178,
+        "calls": 87,
+        "triangles": 49602,
+        "points": 0,
+        "lines": 50
+      },
+      "geometryBytes": 1315696,
+      "uniqueVertices": 33272,
+      "materialCount": 15,
+      "buffer": [
+        960,
+        792
+      ]
+    },
+    "2": {
+      "renderer": {
+        "frame": 180,
+        "calls": 52,
+        "triangles": 17130,
+        "points": 0,
+        "lines": 50
+      },
+      "geometryBytes": 450208,
+      "uniqueVertices": 11339,
+      "materialCount": 13,
+      "buffer": [
+        960,
+        792
+      ]
+    }
+  },
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frameTiming": {
+    "samples": 180,
+    "median": 283.20000000000437,
+    "p95": 966.7000000000007
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Z | G33 Native grass lab</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#171e19;color:#eaf1e5}
+*{box-sizing:border-box}body{margin:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(19rem,25rem) 1fr}
+aside{background:#202a22;padding:1.4rem;height:100%;overflow:auto}h1{font-size:1.35rem;margin:0}
+p,output{line-height:1.45}
+main{min-height:0;position:relative}
+canvas{display:block;width:100%;height:100%;position:absolute;touch-action:none}
+fieldset{margin:.7rem 0;border:1px solid #627366;border-radius:.4rem;padding:.65rem}
+legend{color:#cae3bb}button,select{background:#27392c;color:inherit;border:1px solid #839887;border-radius:.3rem;padding:.42rem .55rem}
+label{display:block;margin:.2rem 0}
+output{display:block;white-space:pre-wrap;font:12px ui-monospace,monospace}
+#message{min-height:1.5rem;color:#ffcd99}
+@media(max-width:710px){body{display:block;height:auto;overflow:auto}main{min-height:50svh}aside{padding:1rem;height:auto;overflow:visible}}
+</style>
+</head>
+<body><aside>
+<h1>G33 / Interactive Grassland</h1>
+<p>Native Hillview leaves and shared materials in a metric 0.80 × 0.80 m inspection patch. Drag to orbit, scroll to zoom.</p>
+<fieldset><legend>Variation and detail</legend>
+<label>Native specimen <select id="specimen"></select></label>
+<label>LOD <select id="lod"><option value="0">0 Geometry</option><option value="1">1 Simplified geometry</option><option value="2">2 Native alpha cards</option></select></label>
+<label>Wind <input id="wind" type="range" min="0" max="2" value=".26" step=".01"></label>
+<label><input id="wire" type="checkbox"> Wireframe</label>
+<label><input id="grid" type="checkbox" checked> Meter grid</label>
+</fieldset>
+<fieldset><legend>Views</legend>
+<button data-view="front">Front</button><button data-view="side">Side</button>
+<button data-view="rear">Rear</button><button data-view="top">Top</button>
+<button data-view="perspective">Three-quarter</button>
+</fieldset>
+<fieldset><legend>Local field demonstration</legend>
+<button id="trample">Trample center</button><button id="cut">Cut center</button><button id="reset">Reset field</button>
+<p>This studio field can bend, cut and recover. The game uses its own existing Hillview trail field; this lab does not change gameplay or saves.</p>
+</fieldset>
+<button id="capture">Screenshot</button>
+<output id="stats" aria-live="polite">Preparing native asset…</output><div id="message" role="alert"></div>
+</aside><main><canvas id="view" aria-label="Native Three.js grassland preview"></canvas></main>
+<script type="module" src="./grass-viewer.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+{
+  "schema": 1,
+  "baseline": "18567b34d254e0def5fc3b28a0c578198ca5c893",
+  "authority": {
+    "logicalGrid": [
+      100,
+      100
+    ],
+    "metresPerLogicalUnit": 3,
+    "physicalFootprintMetres": [
+      300,
+      300
+    ],
+    "note": "Canonical Hillview gameplay dimensions are preserved; a literal 100 m map is a separate scale decision."
+  },
+  "families": [
+    {
+      "id": "F28",
+      "title": "Civilian Sedan",
+      "status": "FUNCTIONAL_QA",
+      "dependencies": [
+        "M70",
+        "L66"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Sculpted exterior body.",
+        "Chassis and underbody.",
+        "Four functional doors.",
+        "Hood.",
+        "Trunk.",
+        "Front and rear bumpers.",
+        "Windshield.",
+        "Side windows.",
+        "Rear windshield.",
+        "Headlights.",
+        "Taillights.",
+        "Indicators.",
+        "Mirrors.",
+        "Wheels.",
+        "Tires with realistic tread.",
+        "Rims.",
+        "Brake assemblies.",
+        "Wheel arches.",
+        "Suspension reference components.",
+        "Engine compartment.",
+        "Dashboard.",
+        "Steering wheel.",
+        "Instrument cluster.",
+        "Gear selector.",
+        "Pedals.",
+        "Front and rear seats.",
+        "Seat belts.",
+        "Interior door panels.",
+        "Cargo compartment.",
+        "Windshield wipers."
+      ],
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/vehicles/F28-sedan-r01.png",
+        "imagePrompt": "authoring/blueprints/forge/vehicles/F28-sedan-r01-image-prompt.md",
+        "modelingPrompt": "authoring/blueprints/forge/vehicles/F28-sedan-r01-modeling.md",
+        "source": [
+          "game/src/assets/vehicles/sedan.mjs",
+          "game/src/assets/vehicles/sedan-geometry.mjs"
+        ],
+        "viewer": "asset-gallery/forge/sedan.html",
+        "validation": [
+          "tests/forge-sedan.test.mjs",
+          "tools/qa/forge-sedan.cjs",
+          "docs/assets/forge-sedan.md"
+        ],
+        "evidence": "authoring/blueprints/forge/vehicles/evidence/browser-report.json"
+      },
+      "knownLimitations": "Viewer-only functional model. Final surface fidelity, hardware frame pacing, and vehicle gameplay acceptance remain open.",
+      "nextAction": "Use tested dimensions and independent wheels/interactions for F29 prototypes; do not place pre-acceptance cars in Hillview.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "F29",
+      "title": "SUV and Pickup Truck",
+      "status": "QUEUED",
+      "dependencies": [
+        "F28"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Mid-size civilian SUV.",
+        "Four-door pickup truck."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "F30",
+      "title": "Delivery Van and Commercial Utility Vehicle",
+      "status": "QUEUED",
+      "dependencies": [
+        "F28"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Civilian delivery van.",
+        "Compact utility vehicle.",
+        "Cargo shelving modules.",
+        "Delivery boxes.",
+        "Cargo restraints."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "F31",
+      "title": "Abandoned and Damaged Vehicles",
+      "status": "QUEUED",
+      "dependencies": [
+        "F28",
+        "F29",
+        "F30"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Intact abandoned vehicles.",
+        "Collision-damaged panels.",
+        "Broken windows.",
+        "Flat tires.",
+        "Missing wheels.",
+        "Open doors.",
+        "Rusted materials.",
+        "Faded paint.",
+        "Detached bumpers.",
+        "Accumulated dirt.",
+        "Overgrown condition references."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "F32",
+      "title": "Vehicle Parts and Garage Equipment",
+      "status": "QUEUED",
+      "dependencies": [
+        "F28"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Wheels.",
+        "Tires.",
+        "Rims.",
+        "Vehicle batteries.",
+        "Fuel containers.",
+        "Oil containers.",
+        "Radiators.",
+        "Air filters.",
+        "Brake components.",
+        "Wipers.",
+        "Mirrors.",
+        "Floor jacks.",
+        "Jack stands.",
+        "Tool cabinets.",
+        "Garage workbenches.",
+        "Workshop racks."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "G33",
+      "title": "Interactive Grassland",
+      "status": "FUNCTIONAL_QA",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/systems/vegetation/interactive-vegetation.mjs",
+        "game/src/assets/environment/vegetation/grassland/index.mjs"
+      ],
+      "requirements": [
+        "Short lawn grass.",
+        "Meadow grass.",
+        "Tall wild grass.",
+        "Dry grass.",
+        "Weeds.",
+        "Clover.",
+        "Seed heads.",
+        "Roadside grass.",
+        "Flattened grass.",
+        "Cut grass."
+      ],
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/vegetation/G33-grass-r01.png",
+        "imagePrompt": "authoring/blueprints/forge/vegetation/G33-grass-r01-image-prompt.md",
+        "modelingPrompt": "authoring/blueprints/forge/vegetation/G33-grass-r01-modeling.md",
+        "source": "game/src/assets/environment/vegetation/grassland/forge-clumps.mjs",
+        "viewer": "asset-gallery/forge/grass.html",
+        "validation": [
+          "tests/forge-grass.test.mjs",
+          "authoring/blueprints/forge/vegetation/G33-grass-r01-validation.md"
+        ],
+        "evidence": "authoring/blueprints/forge/vegetation/evidence/webgl-measurements.json"
+      },
+      "knownLimitations": "Eight presets and disturbance controls in authoring viewer; not a change to live placement, harvesting or save persistence.",
+      "nextAction": "Compare a matched-height meadow area and integrate only if the existing field and save boundaries can be preserved.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "G34",
+      "title": "Woodland Trees",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/vegetation/woodland-r03/index.mjs"
+      ],
+      "requirements": [
+        "Oak.",
+        "Maple.",
+        "Birch.",
+        "Young deciduous trees.",
+        "Mature deciduous trees.",
+        "Dead trees.",
+        "Tree stumps."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "G35",
+      "title": "Pine and Conifer Trees",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/vegetation/conifer-r02/index.mjs"
+      ],
+      "requirements": [
+        "Young pine.",
+        "Mature pine.",
+        "Woodland pine.",
+        "Spruce.",
+        "Dead conifers.",
+        "Fallen conifer trunks."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "G36",
+      "title": "Interactive Bamboo",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/vegetation/bamboo-r01/index.mjs"
+      ],
+      "requirements": [
+        "Bamboo shoots.",
+        "Young bamboo.",
+        "Mature bamboo stalks.",
+        "Segmented nodes.",
+        "Branches.",
+        "Leaves.",
+        "Dense groves.",
+        "Cut bamboo.",
+        "Fallen bamboo."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "G37",
+      "title": "Climbing Vegetation",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/vegetation/climbing-r02/index.mjs"
+      ],
+      "requirements": [
+        "Wild vines.",
+        "Ivy.",
+        "Hanging vines.",
+        "Groundcover.",
+        "Wall-climbing modules.",
+        "Corner-wrapping modules.",
+        "Tree-climbing vines.",
+        "Dead vine variants."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "G38",
+      "title": "Shrubs and Wild Plants",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/vegetation/shrubs-r02/index.mjs"
+      ],
+      "requirements": [
+        "Trimmed hedges.",
+        "Overgrown hedges.",
+        "Dense shrubs.",
+        "Flowering bushes.",
+        "Ferns.",
+        "Wildflowers.",
+        "Roadside weeds.",
+        "Berry bushes.",
+        "Ornamental plants.",
+        "Dead and harvested variants."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "G39",
+      "title": "Natural Ground Clutter",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs"
+      ],
+      "requirements": [
+        "Stones.",
+        "Boulders.",
+        "Gravel clusters.",
+        "Exposed roots.",
+        "Fallen logs.",
+        "Branches.",
+        "Bark fragments.",
+        "Dry leaves.",
+        "Moss.",
+        "Mushrooms.",
+        "Forest-floor debris."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "H40",
+      "title": "Universal Human Anatomy and Rig",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Anatomically plausible proportions.",
+        "Human facial geometry.",
+        "Eyes.",
+        "Ears.",
+        "Nose.",
+        "Mouth.",
+        "Hands.",
+        "Fingers.",
+        "Feet.",
+        "Shared humanoid skeleton.",
+        "Proper skinning weights.",
+        "Joint deformation support.",
+        "Modular attachment sockets."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "H41",
+      "title": "Adventurer Survivor",
+      "status": "QUEUED",
+      "dependencies": [
+        "H40",
+        "H43"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Outdoor jacket.",
+        "Layered shirt.",
+        "Durable trousers.",
+        "Hiking boots.",
+        "Utility belt.",
+        "Optional backpack.",
+        "Modular accessories.",
+        "Clean, dirty, wet and worn states."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "H42",
+      "title": "Hoodie Survivor",
+      "status": "QUEUED",
+      "dependencies": [
+        "H40",
+        "H43"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Detailed hoodie.",
+        "T-shirt.",
+        "Jeans.",
+        "Sneakers.",
+        "Hood-up state.",
+        "Hood-down state.",
+        "Detachable accessories.",
+        "Interchangeable clothing."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "H43",
+      "title": "Modular Clothing Collection",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "H40"
+      ],
+      "referencePaths": [
+        "game/src/assets/characters/clothing/clothing-r01/index.mjs"
+      ],
+      "requirements": [
+        "T-shirts.",
+        "Long-sleeve shirts.",
+        "Hoodies.",
+        "Denim jackets.",
+        "Rain jackets.",
+        "Outdoor coats.",
+        "Cargo trousers.",
+        "Jeans.",
+        "Shorts.",
+        "Gloves.",
+        "Boots.",
+        "Sneakers.",
+        "Caps.",
+        "Beanies.",
+        "Scarves.",
+        "Belts."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "H44",
+      "title": "Civilian NPC Collection",
+      "status": "QUEUED",
+      "dependencies": [
+        "H40",
+        "H43"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Office worker.",
+        "Retail employee.",
+        "Mechanic.",
+        "Healthcare worker.",
+        "Outdoors enthusiast.",
+        "Elderly resident.",
+        "Casual pedestrian.",
+        "Utility worker."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "H45",
+      "title": "Human Animation Library",
+      "status": "QUEUED",
+      "dependencies": [
+        "H40"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Idle.",
+        "Walking.",
+        "Jogging.",
+        "Sprinting.",
+        "Crouching.",
+        "Sitting.",
+        "Lying down.",
+        "Climbing.",
+        "Picking up items.",
+        "Carrying objects.",
+        "Opening doors.",
+        "Eating.",
+        "Drinking.",
+        "Using tools.",
+        "Wearing and removing equipment.",
+        "Entering and exiting vehicles.",
+        "Turning and changing movement direction."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "I46",
+      "title": "Standard Infected",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "H40",
+        "H45"
+      ],
+      "referencePaths": [
+        "game/src/world/infected-view.mjs"
+      ],
+      "requirements": [],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "I47",
+      "title": "Office Infected",
+      "status": "QUEUED",
+      "dependencies": [
+        "I46"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Shirts.",
+        "Ties.",
+        "Jackets.",
+        "Formal trousers.",
+        "Dress shoes.",
+        "Clothing variation.",
+        "Distinct faces and posture configurations."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "I48",
+      "title": "Infected Variants and Animations",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "I46",
+        "H45"
+      ],
+      "referencePaths": [
+        "game/src/world/infected-view.mjs"
+      ],
+      "requirements": [
+        "Idle swaying.",
+        "Wandering.",
+        "Limping.",
+        "Stumbling.",
+        "Alert reactions.",
+        "Turning.",
+        "Reaching.",
+        "Falling.",
+        "Recovering.",
+        "Movement transitions."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "J49",
+      "title": "Lightweight Realistic Husky",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J50",
+      "title": "High-Fidelity Textured Husky",
+      "status": "QUEUED",
+      "dependencies": [
+        "J49"
+      ],
+      "referencePaths": [],
+      "requirements": [],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J51",
+      "title": "Domestic Horse",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Anatomically accurate body.",
+        "Mane.",
+        "Tail.",
+        "Hooves.",
+        "Facial details.",
+        "Coat variants.",
+        "Equine rig.",
+        "Walking.",
+        "Trotting.",
+        "Cantering.",
+        "Galloping.",
+        "Grazing.",
+        "Resting."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J52",
+      "title": "Domestic Cow",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J53",
+      "title": "Black Bull",
+      "status": "QUEUED",
+      "dependencies": [
+        "J52"
+      ],
+      "referencePaths": [],
+      "requirements": [],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J54",
+      "title": "Chicken",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Hen.",
+        "Rooster."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "J55",
+      "title": "Small Wildlife",
+      "status": "QUEUED",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Squirrel.",
+        "Rabbit.",
+        "Rat.",
+        "Crow.",
+        "Pigeon.",
+        "Sparrow."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "K56",
+      "title": "Bedroom Furniture",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [
+        "game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs"
+      ],
+      "requirements": [
+        "Single bed.",
+        "Double bed.",
+        "Mattresses.",
+        "Pillows.",
+        "Blankets.",
+        "Bedside tables.",
+        "Wardrobes.",
+        "Dressers.",
+        "Mirrors.",
+        "Lamps.",
+        "Desks.",
+        "Chairs."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K57",
+      "title": "Office and Workplace",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [
+        "game/src/assets/interiors/office/office-r01/index.mjs"
+      ],
+      "requirements": [
+        "Office desks.",
+        "Computer monitors.",
+        "Keyboards.",
+        "Mice.",
+        "Desktop computers.",
+        "Office chairs.",
+        "Filing cabinets.",
+        "Cubicle partitions.",
+        "Printers.",
+        "Meeting tables.",
+        "Whiteboards.",
+        "Telephones.",
+        "Stationery.",
+        "Documents.",
+        "Cable-management components."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K58",
+      "title": "Architectural Openings and Circulation",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/assets/architecture/house.mjs",
+        "game/src/assets/architecture/apartment.mjs"
+      ],
+      "requirements": [
+        "Interior wooden doors.",
+        "Exterior steel doors.",
+        "Glass storefront doors.",
+        "Double doors.",
+        "Sliding doors.",
+        "Garage doors.",
+        "Rectangular windows.",
+        "Sash windows.",
+        "Commercial glazing.",
+        "Straight staircases.",
+        "L-shaped staircases.",
+        "Landings.",
+        "Handrails.",
+        "Doorframes.",
+        "Window frames."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K59",
+      "title": "Warehouse and Industrial Storage",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [
+        "game/src/assets/retail/shelving.mjs",
+        "game/src/assets/architecture/utility.mjs"
+      ],
+      "requirements": [
+        "Warehouse shelving.",
+        "Pallet racks.",
+        "Wooden pallets.",
+        "Plastic pallets.",
+        "Cartons.",
+        "Shipping crates.",
+        "Storage containers.",
+        "Hand trucks.",
+        "Pallet jacks.",
+        "Industrial workbenches.",
+        "Metal lockers."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K60",
+      "title": "Refrigeration and Commercial Appliances",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [
+        "game/src/assets/retail/market.mjs"
+      ],
+      "requirements": [
+        "Glass-door refrigerators.",
+        "Chest freezers.",
+        "Refrigerated display counters.",
+        "Beverage coolers.",
+        "Produce displays.",
+        "Commercial sinks.",
+        "Microwave ovens.",
+        "Coffee machines.",
+        "Vending machines."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K61",
+      "title": "Construction and Base Building",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "K58"
+      ],
+      "referencePaths": [
+        "game/src/assets/architecture/boundary.mjs",
+        "game/src/player/navigation.mjs"
+      ],
+      "requirements": [
+        "Timber walls.",
+        "Floor sections.",
+        "Support posts.",
+        "Roof panels.",
+        "Shelters.",
+        "Workbenches.",
+        "Storage crates.",
+        "Boarded windows.",
+        "Reinforced doors.",
+        "Fence repair modules.",
+        "Tarpaulins.",
+        "Portable construction barriers."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "K62",
+      "title": "Playground and Public Park",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "M68"
+      ],
+      "referencePaths": [
+        "game/src/assets/infrastructure/street.mjs"
+      ],
+      "requirements": [
+        "Swings.",
+        "Slides.",
+        "Climbing frames.",
+        "Picnic tables.",
+        "Park benches.",
+        "Drinking fountains.",
+        "Planters.",
+        "Bicycle racks.",
+        "Park signs.",
+        "Pedestrian path modules.",
+        "Pavilion structures."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "L63",
+      "title": "Water Physics Laboratory",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/systems/water/water-system.mjs"
+      ],
+      "requirements": [
+        "Puddles.",
+        "Standing water.",
+        "Shallow drainage water.",
+        "Pond surfaces.",
+        "Rain impact ripples.",
+        "Flow direction.",
+        "Shoreline blending.",
+        "Submerged surfaces.",
+        "Reflections.",
+        "Refraction approximations.",
+        "Wet ground transitions.",
+        "Obstacle interaction.",
+        "Depth-dependent appearance."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "L64",
+      "title": "Weather System",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/systems/environment/weather.mjs"
+      ],
+      "requirements": [
+        "Clear weather.",
+        "Overcast weather.",
+        "Light rain.",
+        "Heavy rain.",
+        "Fog.",
+        "Post-rain conditions."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "L65",
+      "title": "Day–Night Cycle",
+      "status": "SPECIFIED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/host/game.mjs"
+      ],
+      "requirements": [
+        "Dawn.",
+        "Morning.",
+        "Noon.",
+        "Afternoon.",
+        "Sunset.",
+        "Twilight.",
+        "Midnight.",
+        "Pre-dawn."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    },
+    {
+      "id": "L66",
+      "title": "Shared PBR Material Library",
+      "status": "FUNCTIONAL_QA",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Asphalt.",
+        "Concrete.",
+        "Brick.",
+        "Plaster.",
+        "Drywall.",
+        "Ceramic tiles.",
+        "Hardwood.",
+        "Plywood.",
+        "Galvanized steel.",
+        "Painted steel.",
+        "Rusted metal.",
+        "Rubber.",
+        "Clear glass.",
+        "Frosted glass.",
+        "Soil.",
+        "Mud.",
+        "Gravel.",
+        "Bark.",
+        "Grass.",
+        "Leather.",
+        "Denim.",
+        "Canvas.",
+        "Plastic."
+      ],
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/materials/PZ-L66-blueprint.png",
+        "imagePrompt": "authoring/blueprints/forge/materials/image-prompt.md",
+        "modelingPrompt": "authoring/blueprints/forge/materials/modeling-prompt.md",
+        "source": "game/src/assets/materials/forge-pbr.mjs",
+        "viewer": "authoring/blueprints/forge/materials/index.html",
+        "validation": [
+          "tests/forge-materials.test.mjs",
+          "docs/assets/forge-materials.md"
+        ],
+        "evidence": "authoring/blueprints/forge/materials/evidence/browser-results.json"
+      },
+      "knownLimitations": "24 implemented surface presets, pool and authoring board. No live-world material replacement or hardware acceptance.",
+      "nextAction": "Adopt via bounded, matched scene trials. Preserve per-asset UVs and disposal ownership.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "L67",
+      "title": "Decals and Environmental Wear",
+      "status": "QUEUED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Asphalt cracks.",
+        "Concrete cracks.",
+        "Paint chips.",
+        "Tire marks.",
+        "Oil stains.",
+        "Water stains.",
+        "Moss patches.",
+        "Wall grime.",
+        "Rust streaks.",
+        "Damp marks.",
+        "Mud footprints.",
+        "Faded road markings.",
+        "Scratches.",
+        "Brick damage.",
+        "Subtle graffiti."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "M68",
+      "title": "Complete 100 × 100 Hillview World",
+      "status": "MODEL_IMPLEMENTED",
+      "dependencies": [],
+      "referencePaths": [
+        "game/src/world/layout.mjs",
+        "game/src/world/civil-mesh.mjs"
+      ],
+      "requirements": [
+        "Dimensioned top-down master map.",
+        "Meter grid.",
+        "Coordinate system.",
+        "Road network.",
+        "Sidewalks.",
+        "Parking.",
+        "Intersections.",
+        "Building footprints.",
+        "Service areas.",
+        "Green spaces.",
+        "Vegetation zones.",
+        "Drainage.",
+        "Terrain elevations.",
+        "Asset placement zones.",
+        "Gameplay circulation.",
+        "World boundaries."
+      ],
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/world/M68-hillview-world.svg",
+        "source": "authoring/blueprints/forge/world/M68-hillview-world.json",
+        "validation": [
+          "tests/forge-world.test.mjs",
+          "docs/assets/forge-world-raster-check.md"
+        ]
+      },
+      "knownLimitations": "Deterministic technical sheet from current runtime and verified archival source; does not accept blueprint discrepancy or relocate sites.",
+      "nextAction": "Register raster via shared road points; compare like-for-like footprint, entry and grading overlay.",
+      "validationStatus": "MODEL_IMPLEMENTED",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "M69",
+      "title": "Complete Building Floor Plans",
+      "status": "MODEL_IMPLEMENTED",
+      "dependencies": [
+        "M68",
+        "K58"
+      ],
+      "referencePaths": [
+        "game/src/world/native-sites.mjs"
+      ],
+      "requirements": [
+        "Ground-floor plans.",
+        "Upper-floor plans.",
+        "Roof plans.",
+        "External elevations.",
+        "Cross-sections.",
+        "Cutaway perspectives.",
+        "Walls.",
+        "Doors.",
+        "Windows.",
+        "Stairs.",
+        "Structural columns.",
+        "Furniture layouts.",
+        "Utility areas.",
+        "Circulation.",
+        "Entrances and exits."
+      ],
+      "artifacts": {
+        "blueprint": [
+          "authoring/blueprints/forge/world/M69-houses.svg",
+          "authoring/blueprints/forge/world/M69-apartments.svg",
+          "authoring/blueprints/forge/world/M69-civic.svg"
+        ],
+        "source": [
+          "authoring/blueprints/forge/world/M69-houses.json",
+          "authoring/blueprints/forge/world/M69-apartments.json",
+          "authoring/blueprints/forge/world/M69-civic.json"
+        ],
+        "validation": [
+          "tests/forge-world.test.mjs",
+          "docs/assets/forge-world-foundations.md"
+        ]
+      },
+      "knownLimitations": "Existing native navigation/collision sections, not full engineered building drawings or real-play route acceptance.",
+      "nextAction": "Verify continuous door/stair routes and locked roof/entry overlays before building expansions.",
+      "validationStatus": "MODEL_IMPLEMENTED",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "M70",
+      "title": "Universal Asset Scale Reference",
+      "status": "FUNCTIONAL_QA",
+      "dependencies": [],
+      "referencePaths": [],
+      "requirements": [
+        "Human.",
+        "Infected character.",
+        "Husky.",
+        "Chicken.",
+        "Cow.",
+        "Bull.",
+        "Horse.",
+        "Sedan.",
+        "SUV.",
+        "Van.",
+        "Dumpster.",
+        "Streetlight.",
+        "Utility pole.",
+        "Doorway.",
+        "Staircase.",
+        "Residential building.",
+        "Supermarket shelf.",
+        "Bed.",
+        "Sofa.",
+        "Table.",
+        "Refrigerator.",
+        "Tree.",
+        "Shrub.",
+        "Grass clump."
+      ],
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/world/M70-scale-reference.svg",
+        "source": "authoring/blueprints/forge/world/M70-scale-reference.json",
+        "validation": [
+          "tests/forge-world.test.mjs",
+          "tools/validation/forge-world.mjs"
+        ]
+      },
+      "knownLimitations": "Scale checks for current representative native specimens and published registry. Missing models remain flagged, not scaled by guess.",
+      "nextAction": "Add F28 and future character/vehicle variants to the authoritative scale measurements after independent fit acceptance.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged"
+    },
+    {
+      "id": "N71",
+      "title": "Inventory Item Icon Atlas",
+      "status": "QUEUED",
+      "dependencies": [
+        "L66"
+      ],
+      "referencePaths": [],
+      "requirements": [
+        "Food.",
+        "Water.",
+        "Medical supplies.",
+        "Tools.",
+        "Backpacks.",
+        "Flashlights.",
+        "Batteries.",
+        "Clothing.",
+        "Crafting materials.",
+        "Electronics.",
+        "Vehicle components.",
+        "Miscellaneous loot."
+      ],
+      "artifacts": {},
+      "knownLimitations": "No asset accepted in this checkpoint.",
+      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+    },
+    {
+      "id": "N72",
+      "title": "Complete Survival Game Interface",
+      "status": "SPECIFIED",
+      "dependencies": [
+        "N71"
+      ],
+      "referencePaths": [
+        "index.html",
+        "game/src/host/game.mjs"
+      ],
+      "requirements": [
+        "Health.",
+        "Stamina.",
+        "Hunger.",
+        "Thirst.",
+        "Fatigue.",
+        "Temperature.",
+        "Inventory.",
+        "Equipment slots.",
+        "Crafting.",
+        "Item inspection.",
+        "Medical status.",
+        "Vehicle dashboard.",
+        "Interaction prompts.",
+        "Clock.",
+        "Compass.",
+        "Minimap.",
+        "Settings.",
+        "Pause menu."
+      ],
+      "artifacts": {},
+      "knownLimitations": "Existing sources identified; not accepted against new brief.",
+      "nextAction": "Audit current native coverage, fit, and proof before re-authoring."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "board": {
+    "materials": 24,
+    "textures": 69,
+    "leases": 24,
+    "estimatedTextureBytes": 6029358,
+    "disposed": false,
+    "meshes": 26,
+    "calls": 26,
+    "triangles": 912,
+    "textureResources": 69,
+    "drawingBuffer": [
+      1280,
+      550
+    ],
+    "webgl": true
+  },
+  "startupMs": 1015,
+  "renderer": "Chromium WebGL2 / ANGLE SwiftShader",
+  "errors": [],
+  "loadErrors": []
+}

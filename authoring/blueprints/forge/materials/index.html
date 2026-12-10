@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Z · L66 Material Board</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151a1b;color:#eef0e9;font:14px system-ui,sans-serif}header{padding:18px 24px 12px;border-bottom:1px solid #525756}h1{font-size:23px;margin:0 0 .3em}p{margin:.2em 0;color:#bbc5bf}section{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 24px}label{display:inline-flex;align-items:center;gap:4px}select,button{background:#253331;color:#e5efed;border:1px solid #657a70;border-radius:4px;padding:6px}canvas{display:block;width:100%;height:min(64vh,550px);min-height:300px;touch-action:none}ol{display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:8px 24px 16px 46px;row-gap:3px;color:#ccd3ca;list-style-position:inside}#metrics{font:12px ui-monospace,monospace}a{color:#acdeda}@media(max-width:650px){ol{grid-template-columns:repeat(3,1fr);padding-left:20px}header,section{padding-left:12px}.minor{display:none}}
+</style></head><body>
+<header><h1>Project Z · L66 Surface Materials</h1><p>Native Three.js r170 · original procedural color, roughness and normal tiles · no CDN</p></header>
+<section>
+<label>Surface<select id="surface"><option value="">All materials</option></select></label>
+<label>Wetness<input id="wet" type="range" min="0" max="1" step=".25" value="0"><output id="wetValue">0</output></label>
+<label>Wear<input id="wear" type="range" min="0" max="1" step=".25" value="0"><output id="wearValue">0</output></label>
+<label>Detail<select id="detail"><option>full</option><option>reduced</option><option>flat</option></select></label>
+<label>Camera<select id="lens"><option>orthographic</option><option>perspective</option></select></label>
+<label><input id="wire" type="checkbox">Wireframe</label>
+<button id="reset">Reset view</button><button id="save">Capture PNG</button>
+</section>
+<canvas id="view" aria-label="Rendered native material swatches"></canvas><section id="metrics" aria-live="polite"></section>
+<ol id="legend" class="minor" aria-label="Material order, left to right"></ol>
+<script type="module" src="./view.mjs"></script>
+</body></html>
