@@ -21,6 +21,15 @@ const {chromium}=require('playwright');
    const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:12000});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics()),prompt:await page.locator('#prompt').textContent()}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
    const after=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])>.4,'player moves in '+mode);
    await page.locator('#pause').click();await page.getByRole('button',{name:/save game/i}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();
+   // Exercise same-document teardown and reconstruction, not only a fresh tab.
+   if(mode==='denied'){
+    await page.getByRole('button',{name:'Return to main menu',exact:true}).click();
+    await page.getByRole('button',{name:'Continue saved game',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});
+    assert.equal(await page.locator('#menu').evaluate(e=>e.hidden),true);
+    assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
+    console.log('RESTART PASS',mode,'same-document release and save restoration');
+   }
    await page.reload();await page.getByRole('button',{name:'Continue saved game'}).click();await page.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:75000});
    assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
    assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.screenshot({path:'qa-artifacts/'+mode+'-walk.png'});await page.close();console.log('PASS',mode,'movement, door and save/reload');
