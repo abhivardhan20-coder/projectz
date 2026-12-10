@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as T from '../game/src/vendor/three.mjs';
+import {createNativeTemplate,loadNativeTemplate} from '../game/src/assets/native/native-asset.mjs';
+const bytes=new Float32Array([0,0,0,1,0,0,0,1,0,0,0,0,2,0,0]).buffer;
+function descriptor(textured=false){
+ return {format:'PZ-native-v1',geometryBuffer:'geometry.bin',arrays:[{type:'Float32Array',offset:0,count:3,size:3},{type:'Float32Array',offset:36,count:2,size:3}],geometries:[{attributes:{POSITION:0},material:0}],materials:[{pbrMetallicRoughness:textured?{baseColorTexture:{index:0}}:{},extensions:{KHR_materials_unlit:{}}}],models:[{name:'Instanced native test',parts:[0]}],nodes:[{name:'root',children:[],position:[0,0,0],quaternion:[0,0,0,1],scale:[1,1,1],model:0,instances:{TRANSLATION:1}}],roots:[0],skins:[],clips:[],textures:textured?[{source:0,sampler:0}]:[],samplers:[{}],images:textured?[{file:'a.png'}]:[]};
+}
+const meshOf=lease=>lease.nodes[0].children[0];
+test('native instance disposal retires only owned instance buffers, not other leases or shared geometry',()=>{
+ const template=createNativeTemplate(descriptor(),bytes),a=template.instantiate(),b=template.instantiate(),x=meshOf(a),y=meshOf(b),external=new T.InstancedMesh(x.geometry,x.material,1);
+ a.root.add(external);
+ let disposedX=0,disposedY=0,disposedExternal=0,geometry=0,material=0;
+ x.addEventListener('dispose',()=>disposedX++);y.addEventListener('dispose',()=>disposedY++);external.addEventListener('dispose',()=>disposedExternal++);x.geometry.addEventListener('dispose',()=>geometry++);x.material.addEventListener('dispose',()=>material++);
+ assert.ok(x.isInstancedMesh&&y.isInstancedMesh);assert.equal(x.geometry,y.geometry);assert.notEqual(x.instanceMatrix,y.instanceMatrix);assert.equal(x.count,2);
+ a.dispose();a.dispose();assert.equal(disposedX,1);assert.equal(disposedY,0);assert.equal(disposedExternal,0);assert.equal(template.dispose(),false);assert.equal(geometry+material,0);
+ const m=new T.Matrix4();y.getMatrixAt(1,m);assert.equal(m.elements[12],2);
+ external.removeFromParent();external.dispose();b.dispose();assert.equal(disposedY,1);assert.equal(template.dispose(),true);assert.equal(template.dispose(),true);assert.equal(geometry,1);assert.equal(material,1);
+});
+test('actual native loader retains decoded image until final template disposal; direct factory does not own external images',async()=>{
+ const meta=descriptor(true),bitmap={width:1,height:1,closed:0,close(){this.closed++;}},fetcher=async url=>({ok:true,json:async()=>meta,arrayBuffer:async()=>bytes,blob:async()=>url.pathname});
+ const t=await loadNativeTemplate('https://example.invalid/native/test.json',{fetcher,decodeImage:async file=>{assert.equal(file,'/native/a.png');return bitmap;}}),lease=t.instantiate(),map=meshOf(lease).material.map;
+ let disposed=0;map.addEventListener('dispose',()=>disposed++);assert.equal(map.image,bitmap);assert.equal(t.dispose(),false);assert.equal(bitmap.closed,0);
+ lease.dispose();assert.equal(t.dispose(),true);assert.equal(t.dispose(),true);assert.equal(disposed,1);assert.equal(bitmap.closed,1);
+ const external={width:1,height:1,closed:0,close(){this.closed++;}},direct=createNativeTemplate(meta,bytes,{images:[external]});assert.equal(direct.dispose(),true);assert.equal(external.closed,0);
+});
