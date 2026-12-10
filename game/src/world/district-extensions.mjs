@@ -74,10 +74,12 @@ export async function createClinic(){
   wallX(-d/2,-w/2,w/2,[[-6.4,2.15,.88,2.18],[0,1.7,0,2.15],[5.9,2.25,.88,2.18]],.22,mat.wall);
   wallX(d/2,-w/2,w/2,[[-6.6,1.65,1.05,2.22],[-2.2,1.65,1.05,2.22],[2.2,1.65,1.05,2.22],[6.6,1.65,1.05,2.22]],.22,mat.wall);
   wallZ(-w/2,-d/2,d/2,mat.wall);wallZ(w/2,-d/2,d/2,mat.wall);
-  const centers=[-6.75,-2.25,2.25,6.75];
-  wallX(.15,-w/2,w/2,centers.map(x=>[x,1.12,0,2.10]));
-  for(const x of [-4.5,0,4.5])wallZ(x,.15,d/2);
-  door('MAIN_ENTRY',0,-d/2,'x',1.7);for(const [i,x] of centers.entries())door('ROOM_'+(i+1),x,.15,'x',1.12);
+  const centers=[-6.75,-2.25,2.25,6.75],staffX=-4.725;
+  // Original saved door anchors remain unchanged. The additional staff
+  // partition is traced from the supplied C01 plan, not the donor gallery.
+  wallX(.15,-w/2,w/2,[...centers.map(x=>[x,1.12,0,2.10]),[staffX,.88,0,2.10]]);
+  for(const x of [-5.55,-3.9,-.15,3.8])wallZ(x,.15,d/2);
+  door('MAIN_ENTRY',0,-d/2,'x',1.7);for(const [i,x] of centers.entries())door('ROOM_'+(i+1),x,.15,'x',1.12);door('STAFF_ENTRY',staffX,.15,'x',.88);
   box('roof slab',[0,3.12,0],[w+.35,.18,d+.35],mat.roof);
   box('Suspended clinic ceiling',[0,2.99,0],[w-.25,.08,d-.25],ceiling);
   for(const x of [-w/2,w/2])box('roof parapet',[x,3.42,0],[.14,.42,d+.35],mat.metal);
@@ -94,30 +96,22 @@ export async function createClinic(){
   for(const z of [-4.67,4.67]){if(z<0){box('Hygienic wall base',[-4.98,.2,z],[7.98,.12,.045],skirting);box('Hygienic wall base',[4.98,.2,z],[7.98,.12,.045],skirting);}else box('Hygienic wall base',[0,.2,z],[17.7,.12,.045],skirting);}
   // Room signage uses only a small texture atlas when a real browser canvas exists.
   if(typeof document!=='undefined'){
-   const cv=document.createElement('canvas');cv.width=512;cv.height=256;const ctx=cv.getContext('2d');
-   if(ctx){const labels=['EXAM 01','EXAM 02','TREATMENT','SUPPLIES'];ctx.fillStyle='#dfe7de';ctx.fillRect(0,0,512,256);ctx.font='bold 34px sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#36554f';labels.forEach((label,i)=>ctx.fillText(label,13,32+i*64));const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;resources.push(()=>tex.dispose());
-    for(let i=0;i<4;i++){const geometry=new T.PlaneGeometry(.96,.12),uv=geometry.attributes.uv;for(let k=0;k<uv.count;k++)uv.setY(k,uv.getY(k)*.25+(3-i)*.25);const m=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});const mesh=new T.Mesh(geometry,m);mesh.name='Clinic room identification';mesh.position.set(centers[i],2.40,.045);mesh.rotation.y=Math.PI;group.add(mesh);resources.push(()=>{geometry.dispose();m.dispose();});}
+   const cv=document.createElement('canvas');cv.width=512;cv.height=320;const ctx=cv.getContext('2d');
+   if(ctx){const labels=['SUPPLIES','STAFF','EXAM 02','EXAM 01','TREATMENT'],signX=[centers[0],staffX,...centers.slice(1)];ctx.fillStyle='#dfe7de';ctx.fillRect(0,0,512,320);ctx.font='bold 34px sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#36554f';labels.forEach((label,i)=>ctx.fillText(label,13,32+i*64));const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;resources.push(()=>tex.dispose());
+    for(let i=0;i<5;i++){const geometry=new T.PlaneGeometry(.78,.12),uv=geometry.attributes.uv;for(let k=0;k<uv.count;k++)uv.setY(k,uv.getY(k)*.2+(4-i)*.2);const m=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});const mesh=new T.Mesh(geometry,m);mesh.name='Clinic room identification';mesh.position.set(signX[i],2.40,.045);mesh.rotation.y=Math.PI;group.add(mesh);resources.push(()=>{geometry.dispose();m.dispose();});}
    }
   }
-  const {createMedicalAssetKit}=await import('../assets/equipment/medical.mjs');
-  const kit=createMedicalAssetKit({THREE:T,mode:'host'});resources.push(()=>kit.dispose());
-  const medical=(id,name,p,loot={},blocking=true,yaw=0)=>addProp(id,kit.create(id,{instanceId:'C01:'+name,lod:2,seed:118,cosmeticCondition:'clean'}),name,p,{loot,blocking,yaw});
-  for(let i=0;i<3;i++){
-   const x=centers[i];medical('MED_ExaminationBed','exam-bed-'+i,[x-.95,.14,2.7],{},true,Math.PI/2);
-   medical('MED_IVStand','iv-stand-'+i,[x+1.20,.14,3.6]);
-   medical('MED_TreatmentCart','treatment-cart-'+i,[x+1.25,.14,1.4],{bandage:2});
-   medical('MED_FirstAidCase','first-aid-'+i,[x+1.25,1.04,1.4],{bandage:2},false);
-  }
-  medical('MED_WasteBin','clinical-bin',[centers[0]-1.2,.14,4.1]);
-  medical('MED_TraumaBag','trauma-supplies',[6.0,.14,3.5],{bandage:3});
-  medical('MED_TreatmentCart','medicine-storage',[7.75,.14,3.15],{bandage:5,cloth:2,plastic:2});
-  medical('MED_AntisepticBottle','antiseptic',[7.75,1.05,3.15],{},false);
-  a.furnishings.find(f=>f.id==='C01:medicine-storage').approach=[7.0,.14,3.15];
   const wave=createWaveLibrary();resources.push(()=>{void wave.close();});
   const office=async(id,name,p,loot={},yaw=0)=>addProp(id,await wave.create('office-r01',id,{lod:2}),name,p,{loot,yaw});
-  await office('DESK-01','reception',[-6.4,.14,-2.4],{cloth:1},0);await office('CHR-01','reception-chair',[-6.4,.14,-.95],{},Math.PI);
-  await office('FIL-01','records',[-8.2,.14,-1.25],{bandage:1});
-  for(let i=0;i<4;i++)await office('CHR-01','waiting-chair-'+i,[3.2+i*1.23,.14,-3.8],{},Math.PI);
+  await office('DESK-01','reception',[6.4,.14,-2.4],{cloth:1},0);await office('CHR-01','reception-chair',[6.4,.14,-.95],{},Math.PI);
+  await office('FIL-01','records',[8.2,.14,-1.25],{bandage:1});
+  for(const [i,x] of [3.15,1.9,-1.9,-3.12,-4.34,-5.56,-6.78,-8.0].entries())await office('CHR-01','waiting-chair-'+i,[x,.14,-3.8],{},0);
+  const {ApartmentBuildingFactory}=await import('../assets/architecture/apartment.mjs');
+  const staff=new ApartmentBuildingFactory({quality:'low'});resources.push(()=>staff.dispose());
+  const staffProp=(id,name,p,yaw)=>{const h=staff.create(id,{quality:'low'});return addProp(id,{root:h,dispose(){staff.instances.delete(h);h.dispose();}},name,p,{yaw});};
+  staffProp('FUR09','staff-washbasin',[staffX,.14,4.12],Math.PI);
+  staffProp('FUR11','staff-toilet',[-5.03,.14,2.56],Math.PI/2);
+  const {mountClinicMedical}=await import('./clinic-medical.mjs');mountClinicMedical(a);
   return a.finalize({entryPos:[0,.14,-d/2-.1]});
  }catch(error){a.dispose();throw error;}
 }

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "reference": "Hillview Alpha World Blueprint.png",
+  "imageSha256": "608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea",
+  "referenceImageSize": [
+    1536,
+    1024
+  ],
+  "note": "Manual approximate trace of the right-hand C01 floor plan only. The left map, shell footprint, existing 3 m/logical unit transform and road anchors remain untouched. Plan aspect and printed metric room labels disagree with the frozen shell; normalized partition comparison is not a dimension survey.",
+  "pixelFrame": [
+    938,
+    560,
+    1335,
+    654
+  ],
+  "pixelRearPartitions": [
+    1058,
+    1142,
+    1230,
+    1262
+  ],
+  "pixelRearFrontBoundary": 611,
+  "localShell": [
+    18,
+    9.6
+  ],
+  "yaw": 3.141592653589793,
+  "siteId": "C01",
+  "localRearPartitions": [
+    3.8,
+    -0.15,
+    -3.9,
+    -5.55
+  ],
+  "localRearFrontBoundary": 0.15,
+  "roomOrderWestToEast": [
+    "treatment",
+    "exam-1",
+    "exam-2",
+    "staff",
+    "storage"
+  ],
+  "frontAreas": [
+    "reception",
+    "waiting"
+  ],
+  "savedDoorIds": [
+    "MAIN_ENTRY",
+    "ROOM_1",
+    "ROOM_2",
+    "ROOM_3",
+    "ROOM_4"
+  ],
+  "newDoorId": "STAFF_ENTRY",
+  "worldScale": 3
+}

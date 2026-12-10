@@ -71,7 +71,7 @@ export function siteResourcePlan(site,clutter=[]){
  }
  if(id==='C01'){
   const f=site.furnishings.find(f=>f.id==='C01:medicine-storage'),c=f?.collider;
-  if(c){const [x,y,z]=f.localPosition,support={id:c.id,center:[x,y+.1625,z],size:[.724,.43],height:.12},approach=[x-.75,y,z];
+  if(c){const [x,y,z]=f.localPosition,support={id:c.id,center:[x,y+.1625,z],size:[.724,.43],height:.12},approach=f.approach??[x-.75,y,z];
    add('clean-cloth','RES_FoldedCloth',2,[x-.17,y+.1625,z],approach,{ledger:f.id,legacy:true,support,arrangement:'stack',cosmeticCondition:'clean',indoor:true});
    add('clean-plastic','RES_PlasticFragment',2,[x+.16,y+.1625,z],approach,{ledger:f.id,legacy:true,support,arrangement:'stack',variantId:'beige edge',cosmeticCondition:'clean',indoor:true});
   }
