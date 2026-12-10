@@ -4,7 +4,7 @@ import * as T from '../vendor/three.mjs';
 const loot={BENCH_STORAGE:{tool:2,scrap:2,flashlight:1,battery:2},SHELF:{wood:3,cloth:2,battery:1}};
 export function utilityLoot(site){
  const a=site.group.userData.utility;if(!a)return [];
- return a.lootContainers.map(f=>({id:site.id+':'+f.id,asset:'utility:'+f.category,localPosition:[...f.interactionPosition],approach:[...f.interactionPosition],anchorPosition:[...f.localPosition],loot:{...(loot[f.id]??(f.id.startsWith('waste:')?{scrap:2,cloth:1}:loot.SHELF))}}));
+ return a.lootContainers.map(f=>({id:site.id+':'+f.id,asset:'utility:'+f.category,localPosition:[...f.interactionPosition],approach:[...f.interactionPosition],anchorPosition:[...f.localPosition],loot:{...(f.id==='SHELF_5'?{wood:3,scrap:2,cloth:1}:loot[f.id]??(f.id.startsWith('waste:')?{scrap:2,cloth:1}:loot.SHELF))}}));
 }
 // The bench already has a vise and toolbox. Reserve only the open work surface
 // between them. Exact visible bounds must fit before a native prop is placed.
@@ -28,10 +28,11 @@ export async function decorateWorkshop(site){
  const plan=benchPlan(site);if(!plan.length)return {count:0,dispose(){}};
  const {createWorkshopToolKit}=await import('../assets/equipment/workshop.mjs'),{ADAPTER}=await import('../assets/equipment/portable-lighting.mjs');
  const tools=createWorkshopToolKit({THREE:T}),lights=ADAPTER.createPortableLightingKit({THREE:T,mode:'host'}),leases=[];
+ const propProvider=({kind,id,assetId,lod})=>{const h=(kind==='tool'?tools:lights).create(assetId,{instanceId:id,lod,condition:'used'});return {object:h.root??h.group,release:()=>{(h.release??h.dispose).call(h);}};};
  let dead=false;
  const dispose=()=>{if(dead)return;dead=true;for(const h of leases.reverse())(h.release??h.dispose).call(h);tools.dispose();lights.dispose();};
  try{
-  for(const row of plan){const h=(row.key==='tool'?tools:lights).create(row.id,{instanceId:site.id+':bench:'+row.id,lod:2,condition:'used'});const root=h.root??h.group;
+  for(const row of plan){const h=propProvider({kind:row.key,id:site.id+':bench:'+row.id,assetId:row.id,lod:2});const root=h.object;
    if(!placeOnSurface(root,row)){(h.release??h.dispose).call(h);continue;}
    root.name='Workshop detail:'+row.id;site.group.add(root);leases.push(h);
   }

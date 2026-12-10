@@ -58,6 +58,10 @@ if(params.get('envDiagnostics')==='1')window.hillviewMarketCapture=(roof=true)=>
  const center=a.localToWorld([0,0,0]),h=roof?64:30,w=h*canvas.width/canvas.height,ortho=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,400),x=center[0]+(roof?12:0);ortho.up.set(0,0,-1);ortho.position.set(x,100,center[2]);ortho.lookAt(x,0,center[2]);
  try{g.interior=!roof;g.explore=!roof;g.lod=roof?1:0;g.setRoofVisible(roof);g.refreshVisibility();renderer.render(scene,ortho);return canvas.toDataURL('image/png');}finally{g.interior=old.interior;g.explore=old.explore;g.lod=old.lod;g.setRoofVisible(old.roof);g.refreshVisibility();renderer.render(scene,camera);}
 };
+if(params.get('envDiagnostics')==='1')window.hillviewUtilityCapture=(id,roof=true)=>{
+ if(renderMode!=='webgl2'||!world)return null;const a=world.stream.activeBuildings().find(s=>s.id===id),g=a?.group;if(!g?.utilityRecords)return null;const parts=g.utilityRecords.filter(r=>r.asset._display),old=parts.map(r=>({a:r.asset,roof:r.asset._display.roof,interior:r.asset._display.interior})),props=(g.utilityProps??[]).map(p=>({p:p.object,visible:p.object.visible})),b=a.bounds.getSize(new T.Vector3()),c=a.bounds.getCenter(new T.Vector3()),aspect=canvas.width/canvas.height,h=Math.max(b.z,b.x/aspect)+6,cam=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,350);cam.up.set(0,0,-1);cam.position.set(c.x,120,c.z);cam.lookAt(c.x,0,c.z);
+ try{for(const r of old){r.a.setRoofVisible(roof);r.a.setInteriorVisible(true);}for(const p of props)p.p.visible=true;renderer.render(scene,cam);return canvas.toDataURL('image/png');}finally{for(const r of old){r.a.setRoofVisible(r.roof);r.a.setInteriorVisible(r.interior);}for(const p of props)p.p.visible=p.visible;renderer.render(scene,camera);}
+};
 const startingSite=sites.find(s=>s.id==='A01'),start=[startingSite.center[0]*scale,0,startingSite.center[1]*scale];
 function fail(error){console.error(error);status.textContent=error.message||String(error);status.classList.add('danger');}
 function installRenderer(selection){

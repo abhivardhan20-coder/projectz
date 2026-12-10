@@ -2,6 +2,7 @@
  * no gallery renderer or separate structures in A01. Positions are site-local metres. */
 import * as T from '../vendor/three.mjs';
 import {M_UtilityStructuresFactory as Native,M_AssetRegistry as Registry} from '../assets/architecture/utility.mjs';
+import {createUtilityPropProvider,fitUtilityProp} from './utility-props.mjs';
 const P=Math.PI,parts=Native.hostParts;
 export const UTILITY_ROLES=Object.freeze({
  UTIL_U01:'G01 rural outbuilding',UTIL_U02:'A01/A06 attached garage shelf and bench; E01 native sectional door module',
@@ -48,16 +49,17 @@ function hostBuilder(c,id){
  c.box(office,'Repair pegboard',2.4,.80,.06,10.25,f+1.43,11.21,'wood');
  for(const x of [8.4,2.35]){if(c.collect)c.vehicles.push({id:'REPAIR_'+(x===8.4?'01':'02'),localPosition:[x,f,-4.8],maxWidth:3.5,maxLength:8.5});}
  // Exact furniture sockets for the original native office and tools kits.
- c.anchor('OFFICE_DESK',office,[-11.5,f,-9.80],'prop-socket',{width:2.15,depth:.95});
- c.anchor('OFFICE_CHAIR',office,[-11.5,f,-8.22],'prop-socket',{width:.85,depth:.85});
- c.anchor('OFFICE_FILE',office,[-13.15,f,-5.1],'prop-socket',{width:.8,depth:.6});
- c.anchor('MATERIAL_STORAGE',office,[-11.8,f,6.2],'prop-socket',{width:2.6,depth:1.4});
+ c.anchor('OFFICE_DESK',office,[-11.5,f,-4.43],'prop-socket',{width:2.15,depth:.95});
+ c.anchor('OFFICE_CHAIR',office,[-11.5,f,-5.70],'prop-socket',{width:.95,depth:.95});
+ c.anchor('OFFICE_FILE',office,[-13.15,f,-6.75],'prop-socket',{width:.85,depth:.85});
+ c.anchor('MATERIAL_STORAGE',office,[-11.30,f+.1425,10.60],'prop-socket',{width:1.13,depth:.57,height:.45});
+ c.anchor('SHEET_STORAGE',office,[-10.15,f+.1425,10.60],'prop-socket',{width:1.13,depth:.59,height:.45});
  const attach=c.section('UtilityAttachments');c.box(attach,'Exterior junction',.29,.35,.13,w/2+.065,1.36,d*.2,'green');
  c.beam(attach,'Conduit',[w/2+.09,.2,d*.2],[w/2+.09,1.18,d*.2],.033,.033,'steel',true);
  if(c.collect)c.utility.push({id:'WORKSHOP_POWER',localPosition:[w/2+.15,1.36,d*.2],type:'fictional-power'});
  return true;
 }
-export function makeUtilityFactory(quality='balanced',opts={}){return new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,...opts});}
+export function makeUtilityFactory(quality='balanced',opts={}){const provider=createUtilityPropProvider(),f=new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,propProvider:provider.provide,...opts}),dispose=f.dispose.bind(f);f.dispose=()=>{dispose();provider.dispose();};return f;}
 const position=(root,p)=>{root.position.fromArray(p);root.updateMatrix();};
 const transform=(root,p)=>new T.Vector3(...p).applyMatrix4(root.matrix).toArray();
 const aabb=(box)=>({center:box.getCenter(new T.Vector3()).toArray(),size:box.getSize(new T.Vector3()).toArray()});
@@ -103,10 +105,11 @@ export function attachUtilityAssembly(group,factory,records,{extraCollision=[],e
  group.getCollisionShapes=()=>[...staticBoxes,...extraCollision,...records.flatMap(r=>(r.asset.getMetadata().collisionShapes??[]).filter(b=>b.dynamic).map(b=>collider(r.asset,b,r.key)))];
  group.getNavigation=()=>({surfaces,nodes:metadata.navigationNodes,edges:metadata.navigationEdges});
  group.setDoorState=(id,command,actor)=>controls.find(c=>c.id===id)?.write(command,actor)??false;
- group.setPowerState=v=>{v=!!v;if(metadata.powered===v)return;metadata.powered=v;for(const r of records)r.asset.setPowerState?.(v);for(const p of extraProps)p.setPower?.(v?'on':'unpowered');};
+ group.setPowerState=v=>{v=!!v;if(metadata.powered===v)return;metadata.powered=v;for(const r of records)r.asset.setPowerState?.(v);for(const p of extraProps)p.setPower?.(v);};
  group.setRoofVisible=v=>{for(const r of records)r.asset.setRoofVisible?.(v);};
- group.setInteriorVisible=v=>{for(const r of records)r.asset.setInteriorVisible?.(v);};
- group.utilityStats=()=>({revision:6,components:records.map(r=>({id:r.key,asset:r.asset.userData.assetId,condition:r.asset.getMetadata().condition,lod:r.asset.getMetadata().currentLOD})),controls:controls.length,powered:metadata.powered,vehicleBays:vehicles.length,loot:loot.length});
+ let interiorVisible=true;group.setInteriorVisible=v=>{v=!!v;if(interiorVisible===v)return;interiorVisible=v;for(const r of records)r.asset.setInteriorVisible?.(v);for(const p of extraProps)if(p.interior)p.object.visible=v&&(p.stockVisible??true);};
+ group.syncUtilityStock=contents=>{if(!contents)return;for(const p of extraProps){if(!p.stock)continue;const inv=contents[p.stock.cid];if(inv===undefined)continue;const qty=Math.min(p.stock.max,inv[p.stock.item]??0);if(qty!==p.stockQty){p.stockQty=qty;const result=p.handle.command({type:'setQuantity',value:qty});if(result.ok===false)throw Error('Native resource stock sync '+p.stock.cid);p.stockVisible=qty>0;}p.object.visible=interiorVisible&&p.stockVisible;}};
+ group.utilityStats=()=>({revision:6,components:records.map(r=>({id:r.key,asset:r.asset.userData.assetId,condition:r.asset.getMetadata().condition,lod:r.asset.getMetadata().currentLOD,position:r.asset.position.toArray(),dimensions:r.asset.getMetadata().dimensions})),props:extraProps.map(p=>({asset:p.assetId,id:p.object.name,position:p.object.position.toArray()})),controls:controls.length,powered:metadata.powered,vehicleBays:vehicles.length,loot:loot.length});
  group.utilityPowerAccess=p=>group.name==='F01'&&controls.some(c=>c.id==='cabinet-01:SERVICE_PANEL'&&c.read().progress>.92&&Math.hypot(p[0]-c.pos[0],p[2]-c.pos[2])<1.65);
  group.serialize=()=>({schemaVersion:3,siteId:group.name,parts:records.filter(r=>r.asset.serialize).map(r=>({key:r.key,state:r.asset.serialize()})),powered:metadata.powered});
  group.restoreState=save=>{
@@ -120,11 +123,15 @@ export function attachUtilityAssembly(group,factory,records,{extraCollision=[],e
 }
 export function createHillviewUtility(factory,id,{seed,lod=1}={}){
  const root=new T.Group();root.name=id;const records=[],extraCollision=[],extraSurfaces=[],owned=[],props=[];
+ const mount=(kind,assetId,key,socket,{yaw=0,blocking=true,interior=true,options={},stock=null}={})=>{const h=factory.propProvider({kind,id:id+':'+key,assetId,lod:2,options,dimensions:[socket.width,socket.height??3,socket.depth],THREE:T});if(!h)throw Error('Missing utility prop '+assetId);const box=fitUtilityProp(h,socket,yaw);if(!box){h.release();throw Error('Utility prop exceeds authored socket '+key);}h.assetId=assetId;h.interior=interior;h.stock=stock;if(stock){h.stockQty=stock.max;h.stockVisible=true;}h.object.name=id+':'+key;root.add(h.object);props.push(h);owned.push(()=>h.release());if(blocking)extraCollision.push({id:h.object.name,...box});return h;};
  const add=(key,family,p,opts={},yaw=0)=>{const asset=factory.create(family,{seed:seed+records.length*101,instanceId:id+':'+key,lod,vegetationDensity:0,clutterDensity:0,...opts});position(asset,p);asset.rotation.y=yaw;asset.updateMatrix();root.add(asset);records.push({key,asset});return asset;};
  const fence=(key,x,z,width,yaw=0,start=true,end=true)=>{const asset=factory.createFencePanel({width,height:1.8,style:'chain',includeStart:start,includeEnd:end,lod:1,seed});asset.name=id+':'+key;position(asset,[x,.06,z]);asset.rotation.y=yaw;asset.updateMatrix();root.add(asset);records.push({key,asset});};
  try{
   if(id==='E01'){
-   const p=UTILITY_SITE_PLAN.E01;add('shell','UTIL_U06',[0,0,0],{width:p.width,depth:p.depth,wallHeight:p.wallHeight,roofPitch:p.pitch,condition:'D2',roofMaterial:'corrugated',hillviewWorkshop:true});
+   const p=UTILITY_SITE_PLAN.E01,shell=add('shell','UTIL_U06',[0,0,0],{width:p.width,depth:p.depth,wallHeight:p.wallHeight,roofPitch:p.pitch,condition:'D2',roofMaterial:'corrugated',hillviewWorkshop:true}),sockets=shell.getMetadata().anchors;
+   const desk=mount('office','DESK-03','office-desk',sockets.OFFICE_DESK,{yaw:P});mount('office','CHR-01','office-chair',sockets.OFFICE_CHAIR,{yaw:0});mount('office','FIL-02','office-file',sockets.OFFICE_FILE,{yaw:-P/2});
+   const deskTop=new T.Box3().setFromObject(desk.object,true).max.y;mount('office','MON-01','office-monitor',{localPosition:[-11.78,deskTop,-4.55],width:.66,depth:.34,height:.6},{yaw:P,blocking:false});mount('office','DOC-02','office-paper',{localPosition:[-11.10,deskTop,-4.40],width:.35,depth:.36,height:.10},{blocking:false});
+   mount('resource','RES_TimberPlank','material-planks',sockets.MATERIAL_STORAGE,{blocking:false,options:{arrangement:'stack',quantity:3},stock:{cid:'E01:SHELF_5',item:'wood',max:3}});mount('resource','RES_SheetMetal','material-sheets',sockets.SHEET_STORAGE,{blocking:false,options:{arrangement:'stack',quantity:2,variantId:'flat'},stock:{cid:'E01:SHELF_5',item:'scrap',max:2}});
    add('waste','UTIL_U07',p.waste,{width:3.6,depth:3.4,condition:'D3',fillLevel:'partial',clutterDensity:.15});
   }else if(id==='F01'){
    const p=UTILITY_SITE_PLAN.F01,w=p.width,d=p.depth,gw=p.gateWidth,geometry=factory.geometry.box(w,.06,d),material=factory.materials.get('concrete',.58),pad=new T.Mesh(geometry,material);
@@ -136,6 +143,7 @@ export function createHillviewUtility(factory,id,{seed,lod=1}={}){
    add('enclosure','UTIL_U04',p.enclosure,{width:2.2,depth:1.5,height:1.8,condition:'D3',bollards:false});
    add('cabinet-01','UTIL_U05',p.cabinets[0],{condition:'D2',pipes:true});
    add('cabinet-02','UTIL_U05',p.cabinets[1],{condition:'D3',pipes:true});
+   const transformer=mount('electrical','UTILITY_WoodenPole','transformer-pole',{localPosition:[6.5,.06,10.0],width:3,depth:2,height:11},{interior:false,blocking:false,options:{configuration:'transformer',condition:'weathered',height:10,foundation:false}});for(const c of transformer.handle.colliders)extraCollision.push({id:'F01:transformer-pole',center:c.center.map((v,i)=>v+transformer.object.position.getComponent(i)),size:c.size});
   }else throw Error('Unknown utility site '+id);
   attachUtilityAssembly(root,factory,records,{extraCollision,extraSurfaces,extraProps:props,entryId:id==='E01'?'PERSONNEL_DOOR':'gate:GATE_PASSAGE'});
   let disposed=false;root.dispose=()=>{if(disposed)return;disposed=true;for(const r of records.reverse())r.asset.dispose();for(const h of owned.reverse())h();root.removeFromParent();root.clear();};return root;
