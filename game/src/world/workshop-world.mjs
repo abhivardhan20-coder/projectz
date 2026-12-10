@@ -178,7 +178,7 @@ export function createWorkshopWorld({parent,onError=()=>{}}={}){
   if(!drops.size&&dropKit){dropKit.dispose();dropKit=null;}
  }
  function beginCharge(world){
-  if(!state||!state.world.power||!state.player.inventory.tool_drill||!nearFixture('charger',world))return false;
+  if(!state||!state.world.power||!state.player.inventory.tool_drill||!nearFixture('charger',world)||Object.values(state.world.portableLights??{}).some(r=>r.visual.charging))return false;
   const d=controlsFor(state,'tool_drill');if(d.charge>=100)return false;d.trigger=0;d.battery=0;state.world.workshopCharging=true;sync();syncHeld();return true;
  }
  function stopCharge(){if(state){stopWorkshopCharge(state);sync();syncHeld();}}

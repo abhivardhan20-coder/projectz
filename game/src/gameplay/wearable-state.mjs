@@ -1,3 +1,4 @@
+import {hasPortableHand} from './portable-light-state.mjs';
 /* R05 wearable ownership. A shell is a unique item, not a stack or a
  * container. No capacity is granted: the existing player kg limit applies.
  * Empty-shell masses below are explicit host balance rules, NOT donor data.
@@ -50,7 +51,7 @@ export function validateWearableState(state){
   const parts=[...Object.entries(s.pouches),...Object.entries(r.detached)],expected=makeWearableRecord(id).visual.pouches;
   if(parts.length!==Object.keys(expected).length||new Set(parts.map(([k])=>k)).size!==parts.length||parts.some(([k,p])=>!own(expected,k)||p?.id!==expected[k].id||p.type!==expected[k].type||p.fullness!==0))throw Error('Invalid belt part ownership');
  }
- if(equipped>1||hasWearableHand(state)&&(state.player.equippedTool||state.player.flashlight?.on))throw Error('Conflicting wearable mount');
+ if(equipped>1||hasWearableHand(state)&&(state.player.equippedTool||state.player.flashlight?.on||hasPortableHand(state)))throw Error('Conflicting wearable mount');
 }
 function commit(state,id,change){
  const rows=state.world.wearables;if(!own(rows,id))return false;

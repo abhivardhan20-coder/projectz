@@ -69,7 +69,8 @@
   {
     "source": "Project_Z_HVR10_Portable_Lighting_R01.html",
     "module": "game/src/assets/factories/portable-lighting.mjs",
-    "sha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
+    "sha256": "54b75d321b9c5ecc5ae6f89b8cdc745b5c476d3f4ad74bf7b396578d837891e2",
+    "originalSha256": "b77c17151c98e123fbd9997f1920a92fa7e7b480c0eb67beffe0e470e0895093",
     "kind": "native-factory"
   },
   {

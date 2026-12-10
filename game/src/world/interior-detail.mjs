@@ -90,7 +90,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   if(house)tasks.push({type:'pack15-house'});
   if(['E01','G01','C01'].includes(site.id))tasks.push({type:'pack15-service'});
   if(site.id==='D01')tasks.push({type:'market'});
-  if(site.id==='E01')tasks.push({type:'workshop'});
+  // R01 portable lights own the reserved bench light; no decorative duplicate.
   if(tasks.length||site.group.floorStats)live.set(site.id,{site,tasks,index:0,leases:[],models:new Set(),stock:[],props:[],floorState:new Map(),pack15:[],cancelled:false,skipped:0});
  }
  function remove(id){

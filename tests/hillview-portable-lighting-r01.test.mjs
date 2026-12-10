@@ -1,0 +1,69 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as T from '../game/src/vendor/three.mjs';
+import {MODEL,STATE,ADAPTER} from '../game/src/assets/equipment/portable-lighting.mjs';
+import {LIGHT_HOMES,LIGHT_DEFS,LIGHT_MASS,BATTERY_ITEMS,makeLightRecord,seedLight,migrateLegacyLights,validatePortableState,takeLight,dropLight,storeLight,mountLight,controlLight,controlPlacedLight,replaceLightCells,chargeLight,tickPortableLights,carriedLights} from '../game/src/gameplay/portable-light-state.mjs';
+import {newGame,carriedWeight,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
+import {clipPortableRange,batchStoredLamp,PORTABLE_BUDGET,createPortableLightingView} from '../game/src/host/portable-lighting-view.mjs';
+import {lightPlans} from '../game/src/world/portable-light-layout.mjs';
+import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
+import {createHomeFurnisher} from '../game/src/world/home-furnishings.mjs';
+import {createClinic,createFarm} from '../game/src/world/district-extensions.mjs';
+import {installCanvasDouble} from './fixtures/canvas-double.mjs';
+const countMeshes=root=>{let draws=0,tri=0;root.traverseVisible(o=>{if(o.isMesh){draws++;tri+=o.geometry.index.count/3;}});return {draws,tri};};
+test('all eight exact native lamps have finite measured geometry, optics, sockets and supported mechanical state across LODs',()=>{
+ const kit=ADAPTER.createPortableLightingKit({THREE:T,mode:'host'});
+ try{assert.equal(Object.keys(LIGHT_DEFS).length,8);assert.ok(MODEL.COMPONENTS.length>0);
+ for(const d of Object.values(LIGHT_DEFS))for(const lod of [0,1,2]){
+  const id='qa:'+d.id+':'+lod,h=kit.create(d.id,{instanceId:id,lod}),original=countMeshes(h.root);
+  assert.ok(original.tri>0&&h.measuredBounds.getSize(new T.Vector3()).toArray().every(n=>Number.isFinite(n)&&n>0));assert.ok(h.emitter);
+  const b=batchStoredLamp(h),batched=countMeshes(h.root);assert.equal(batched.tri,original.tri);assert.ok(batched.draws<=original.draws);b.dispose();
+  let s=h.state,cmds=[{type:'openBatteryCompartment'},{type:'closeBatteryCompartment'}];
+  if(d.mechanical==='tilt')cmds.push({type:'setHeadlampTilt',value:30},{type:'setStrap',value:640});
+  if(d.mechanical==='stand')cmds.push({type:'setStandAngle',value:40},{type:'setPortFlap',value:1});
+  if(d.mechanical==='handle')cmds.push({type:'setHandleAngle',value:0});
+  if(d.mechanical==='hook')cmds.push({type:'setHookRotation',value:90});
+  if(d.id.endsWith('PocketTorch'))cmds.push({type:'setClip',value:false});
+  for(const c of cmds){const result=STATE.transition(s,c);assert.ok(result.ok,result.reason);s=result.state;assert.ok(h.syncHostState(s));}
+  for(const mode of ['low','high','off']){s=STATE.transition(s,{type:'setMode',mode}).state;assert.ok(h.syncHostState(s));assert.equal(h.isPowered,mode!=='off');}
+  h.dispose();
+ }
+ }finally{kit.dispose();}
+});
+test('legacy flashlight migration preserves quantities and first charge, existing batteries, weight and uniqueness through save/drop/stock/reload',()=>{
+ const s=newGame([30,0,30]);s.player.inventory.flashlight=2;s.player.flashlight={on:true,charge:27};s.player.inventory.battery=2;
+ registerContainer(s,'A01:qa',{flashlight:1,battery:1});const w=carriedWeight(s);migrateLegacyLights(s);migrateLegacyLights(s);assert.equal(carriedWeight(s),w);assert.equal(Object.keys(s.world.portableLights).length,3);assert.equal(s.player.inventory.flashlight,undefined);
+ const id='light:legacy:player:0';assert.equal(s.world.portableLights[id].visual.charge,27);assert.equal(s.world.portableLights[id].visual.mode,'high');
+ tickPortableLights(s,10);const q=s.world.portableLights[id].visual.charge;assert.ok(q<27);assert.ok(dropLight(s,id,[31,0,30]));assert.ok(takeLight(s,id,carriedWeight(s)));assert.equal(s.world.portableLights[id].visual.charge,q);
+ assert.ok(storeLight(s,id,'A01:qa'));assert.ok(takeLight(s,id,carriedWeight(s)));assert.equal(s.world.portableLights[id].visual.charge,q);assert.equal(takeLight(s,id,carriedWeight(s)),false);
+ assert.ok(controlLight(s,id,{type:'openBatteryCompartment'}));assert.ok(replaceLightCells(s,id));assert.equal(s.player.inventory.battery,1);assert.equal(s.world.portableLights[id].visual.charge,100);assert.equal(replaceLightCells(s,id),false);
+ assert.ok(controlLight(s,id,{type:'closeBatteryCompartment'}));assert.ok(mountLight(s,id,'hand'));assert.ok(controlLight(s,id,{type:'setMode',mode:'low'}));tickPortableLights(s,10000);assert.equal(s.world.portableLights[id].visual.mode,'off');assert.equal(s.world.portableLights[id].visual.charge,0);
+ assert.deepEqual(validateSave(JSON.parse(JSON.stringify(s))),s);
+});
+test('typed cell counts, dormant lights, charge at power-controlled bench, one equipped light',()=>{
+ const s=newGame([30,0,30]);for(const id of Object.keys(LIGHT_HOMES))seedLight(s,id);
+ for(const [id,home] of Object.entries(LIGHT_HOMES)){
+  assert.ok(takeLight(s,id,carriedWeight(s)),id);
+  const d=LIGHT_DEFS[home.asset],item=BATTERY_ITEMS[d.battery];if(item){s.player.inventory[item]=d.count-1;assert.ok(controlLight(s,id,{type:'openBatteryCompartment'}));assert.equal(replaceLightCells(s,id),false);s.player.inventory[item]=d.count;assert.ok(replaceLightCells(s,id));assert.equal(s.player.inventory[item],undefined);assert.ok(controlLight(s,id,{type:'closeBatteryCompartment'}));}
+ }
+ const id='light:E01:work';s.world.power=false;assert.equal(chargeLight(s,id,true),false);s.world.power=true;assert.equal(chargeLight(s,id,false),false);assert.ok(chargeLight(s,id,true));tickPortableLights(s,5,true);assert.equal(s.world.portableLights[id].visual.charge,58);s.world.power=false;tickPortableLights(s,1,true);assert.equal(s.world.portableLights[id].visual.charging,false);
+ const head='light:G01-HOUSE:head';assert.ok(mountLight(s,head,'head'));assert.ok(controlLight(s,head,{type:'setMode',mode:'high'}));assert.equal(mountLight(s,id,'hand'),false);assert.ok(mountLight(s,head,'stored'));
+ assert.ok(dropLight(s,id,[30.3,0,30]));assert.ok(controlPlacedLight(s,id,'high',true));tickPortableLights(s,1,false,()=>true);assert.ok(s.world.portableLights[id].visual.charge<58);tickPortableLights(s,1,false,()=>false);assert.equal(s.world.portableLights[id].visual.mode,'off');validatePortableState(s);
+});
+test('one bounded native portable pool with preferred emitter, orientation and conservative wall occlusion',()=>{
+ const scene=new T.Scene(),m=new ADAPTER.PortableLightManager(T,scene,{budget:PORTABLE_BUDGET,shadowBudget:0}),k=ADAPTER.createPortableLightingKit({THREE:T,mode:'host',lightManager:m});
+ const fake={stream:{activeBuildings:()=>[{bounds:new T.Box3(new T.Vector3(-5,-5,-5),new T.Vector3(5,5,5)),worldToLocal:p=>p,collision:()=>[{center:[0,0,2],size:[10,8,.2]}]}]}};
+ const p=new T.Vector3(0,0,0);assert.ok(clipPortableRange(fake,p,new T.Vector3(0,0,1),20,20)<2);assert.ok(clipPortableRange(fake,p,null,8,360)<2);assert.equal(clipPortableRange(fake,p,new T.Vector3(0,0,-1),20,20),20);
+ try{
+  const handles=Object.values(LIGHT_DEFS).map((d,i)=>{const h=k.create(d.id,{instanceId:'pool:'+i,lod:2,position:[i*.1,0,0]});scene.add(h.root);h.syncHostState(STATE.transition(h.state,{type:'setMode',mode:'high'}).state);return h;});
+  m.update(p,handles[7],{host:true,maxDistance:18,clipRange:(h,p,f,r,a)=>clipPortableRange(fake,p,f,r,a)});assert.equal(m.stats.active,3);assert.equal(m.stats.shadows,0);assert.ok(m.active.has(handles[7]));assert.ok(m.stats.pool<=6);
+  for(const h of handles){h.syncHostState(STATE.transition(h.state,{type:'setMode',mode:'off'}).state);}m.update(p);assert.equal(m.stats.active,0);assert.ok(m.pool.every(x=>!x.light.visible&&!x.light.parent));
+ }finally{k.dispose();m.dispose();}
+ assert.equal(scene.children.length,0);
+});
+test('all eleven supported Hillview placements on actual native furniture, no new structures',async()=>{
+ let all=[];const c=await createClinic();try{all.push(...lightPlans(c));}finally{c.dispose();}
+ const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:32,utilityQuality:'mobile'}),f=createHomeFurnisher(null,{useConverted:false,useWave:false});
+ try{for(const id of ['A01','A02','B01','D01','E01','F01','G01-HOUSE','G01']){const a=id==='G01'?await createFarm(null):lib.instantiate(id);try{if(a.group.userData.houseModel)await f.furnish(a);a.group.setFloorView?.(0,true);all.push(...lightPlans(a));}finally{a.dispose();}}}
+ finally{f.dispose();lib.dispose();reset();}
+ assert.equal(all.length,11);assert.equal(new Set(all.map(r=>r.asset)).size,8);assert.equal(new Set(all.map(r=>r.id)).size,11);for(const r of all)assert.ok(r.support&&r.center.every(Number.isFinite)&&r.approach.every(Number.isFinite));
+});
