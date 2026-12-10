@@ -1,3 +1,4 @@
+import {createHenFlock} from './hen-r08-world.mjs';
 /* Blueprint districts formerly omitted by the initial playable host.
  * The shell is authored to the C01 floor plan. Props use the original native Alpha kit.
  * Farm buildings, enclosure panels and animals are the supplied reusable assets.
@@ -142,31 +143,13 @@ export async function createFarm(nativeLibrary){
   const woodRoot=addProp('RES_FirewoodBundle',firewood,'wood-pile',[-8.6,0,3],{loot:{wood:4},blocking:false});
   group.syncFarmResources=contents=>{const inv=contents?.['G01:wood-pile'];if(!inv)return;const n=Math.min(4,inv.wood??0);if(n!==firewood.state.quantity.value){const result=firewood.command({type:'setQuantity',value:n});if(!result.ok)throw Error('Farm firewood sync failed');if(n>0){const b=firewood.getBounds();woodRoot.position.set(-8.6-b.center[0],-b.min[1],3-b.center[2]);}}woodRoot.visible=n>0;};
   group.farmResourceQuantity=()=>firewood.state.quantity.value;
-  const actors=[];let time=0;
-  if(nativeLibrary?.entries.has('CHICKEN_R08_LOD2')){
-   for(let i=0;i<4;i++){
-    const lease=await nativeLibrary.acquire('CHICKEN_R08_LOD2'),wrapper=new T.Group();wrapper.name='G01:hen-'+i;wrapper.add(lease.root);group.add(wrapper);
-    const b=new T.Box3().setFromObject(lease.root,true);lease.root.position.y-=b.min.y;
-    const mixer=new T.AnimationMixer(lease.root),idle=mixer.clipAction(lease.clips.find(c=>c.name==='Chicken_IdlePecking')??lease.clips[0]),walk=mixer.clipAction(lease.clips.find(c=>c.name==='Chicken_Walk')??lease.clips[0]);idle.play();
-    const origin=[-4+i*2.2,-2+(i%2)*2.5];wrapper.position.set(origin[0],.035,origin[1]);actors.push({wrapper,origin,mixer,idle,walk,moving:false,phase:i*1.7});
-    leases.push(()=>{mixer.stopAllAction();mixer.uncacheRoot(lease.root);wrapper.removeFromParent();lease.dispose();});
-   }
-  }
-  function update(dt){
-   time+=Math.min(.1,dt);
-   for(const v of actors){const phase=time*.25+v.phase,moving=Math.sin(time*.65+v.phase)>.15;
-    if(moving!==v.moving){v.moving=moving;(moving?v.walk:v.idle).reset().play();(moving?v.idle:v.walk).fadeOut(.15);(moving?v.walk:v.idle).fadeIn(.15);}
-    if(moving){v.wrapper.position.x=v.origin[0]+Math.cos(phase)*1.0;v.wrapper.position.z=v.origin[1]+Math.sin(phase)*.8;v.wrapper.rotation.y=-phase;}
-    v.mixer.update(Math.min(.1,dt));
-   }
-  }
-  group.userData.wildlifeCount=actors.length;const site=a.finalize({entryPos:[-2,0,-6.2],update});const baseCollision=site.collision,baseNav=site.navigation;
+  group.userData.wildlifeCount=0;const site=a.finalize({entryPos:[-2,0,-6.2]});const baseCollision=site.collision,baseNav=site.navigation;
   const attached=attachUtilityAssembly(group,utility,[{key:'shed',asset:shed}],{extraSurfaces:baseNav().surfaces});delete group.model;
   site.collision=()=>[...baseCollision(),...group.getCollisionShapes()];site.navigation=()=>group.getNavigation();
   for(const l of attached.metadata.lootContainers)site.furnishings.push({id:'G01:coop',asset:'UTIL_U01',localPosition:l.interactionPosition,approach:l.interactionPosition,loot:{egg:4,wood:2,rope:1}});
   const shelf=site.collision().find(c=>/shed:shelf_/.test(c.id)),stock=site.furnishings.find(f=>f.id==='G01:coop');
   if(shelf&&stock){const [x,cy,z]=shelf.center,[w,h,d]=shelf.size;site.furnishings.push({id:'G01:garden-shears',asset:'TOOL_GardenShears',localPosition:[x-.36,cy-h/2+.1425+(h-.22)/3,z-.03],approach:[x-.46,stock.approach[1],stock.approach[2]],loot:{tool:1}});}
-  group.animate=dt=>{update(dt);utility.update(dt);};return site;
+  if(nativeLibrary?.entries.has('CHICKEN_R08_LOD2')){const flock=await createHenFlock(site,nativeLibrary);group.hens=flock;leases.push(()=>flock.close());}group.animate=dt=>utility.update(dt);return site;
  }catch(error){a.dispose();throw error;}
 }
 export function createExtensionSite(id,nativeLibrary){if(id==='C01')return createClinic();if(id==='G01')return createFarm(nativeLibrary);throw Error('Unknown extended site '+id);}

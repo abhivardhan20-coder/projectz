@@ -1,0 +1,426 @@
+{
+  "initialI01": [
+    {
+      "scene": "I01",
+      "build": "before",
+      "startMs": 1957,
+      "benchmark": {
+        "frames": 10,
+        "p50Ms": 16.799999999999272,
+        "p95Ms": 5033.1
+      },
+      "render": {
+        "geometries": 25,
+        "textures": 26,
+        "programs": 13,
+        "calls": 24,
+        "triangles": 64272
+      },
+      "health": 100,
+      "position": [
+        273.01836196397574,
+        0.0917850908440888,
+        150
+      ],
+      "renderMode": "webgl2",
+      "wildlife": {
+        "active": 1,
+        "triangles": 3306,
+        "bones": 26,
+        "atlas": 512,
+        "actors": [
+          {
+            "id": "I:crocodile:1",
+            "x": 280.31836196397575,
+            "z": 150,
+            "heading": 1.5707963267948966,
+            "mode": "rest"
+          }
+        ]
+      },
+      "hen": null,
+      "roads": {
+        "modules": 153,
+        "assets": [
+          "R03",
+          "R02",
+          "R01",
+          "R09"
+        ],
+        "junctions": 11,
+        "corners": 4,
+        "sectors": 22,
+        "triangles": 147355,
+        "draws": 304,
+        "plants": 3961,
+        "features": {
+          "manhole": 18,
+          "pothole": 142,
+          "storm-drain": 76,
+          "stop-bar": 6
+        },
+        "connected": 153,
+        "materialMaps": true,
+        "culledDetailDraws": 63,
+        "wet": false
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "scene": "I01",
+      "build": "after",
+      "startMs": 1395,
+      "benchmark": {
+        "frames": 10,
+        "p50Ms": 83.30000000000018,
+        "p95Ms": 5116.499999999999
+      },
+      "render": {
+        "geometries": 25,
+        "textures": 26,
+        "programs": 13,
+        "calls": 24,
+        "triangles": 65348
+      },
+      "health": 100,
+      "position": [
+        273.01836196397574,
+        0.0917850908440888,
+        150
+      ],
+      "renderMode": "webgl2",
+      "wildlife": {
+        "active": 1,
+        "triangles": 4382,
+        "bones": 26,
+        "atlas": 512,
+        "atlasStatus": "idle",
+        "lods": [
+          0,
+          1,
+          0
+        ],
+        "steps": 23,
+        "actors": [
+          {
+            "id": "I:crocodile:1",
+            "x": 280.31836196397575,
+            "z": 150,
+            "heading": 1.5707963267948966,
+            "mode": "rest",
+            "lod": 1
+          }
+        ]
+      },
+      "hen": null,
+      "roads": {
+        "modules": 153,
+        "assets": [
+          "R03",
+          "R02",
+          "R01",
+          "R09"
+        ],
+        "junctions": 11,
+        "corners": 4,
+        "sectors": 22,
+        "triangles": 147355,
+        "draws": 304,
+        "plants": 3961,
+        "features": {
+          "manhole": 18,
+          "pothole": 142,
+          "storm-drain": 76,
+          "stop-bar": 6
+        },
+        "connected": 153,
+        "materialMaps": true,
+        "culledDetailDraws": 63,
+        "wet": false
+      },
+      "errors": [],
+      "bad": []
+    }
+  ],
+  "G01": [
+    {
+      "scene": "G01",
+      "build": "before",
+      "startMs": 2611,
+      "benchmark": {
+        "frames": 16,
+        "p50Ms": 50.100000000000364,
+        "p95Ms": 2350.000000000001
+      },
+      "render": {
+        "geometries": 135,
+        "textures": 84,
+        "programs": 22,
+        "calls": 179,
+        "triangles": 128260
+      },
+      "health": 100,
+      "position": [
+        110,
+        4.735652173913043,
+        279
+      ],
+      "renderMode": "webgl2",
+      "wildlife": null,
+      "hen": null,
+      "roads": {
+        "modules": 153,
+        "assets": [
+          "R03",
+          "R02",
+          "R01",
+          "R09"
+        ],
+        "junctions": 11,
+        "corners": 4,
+        "sectors": 22,
+        "triangles": 147355,
+        "draws": 304,
+        "plants": 3961,
+        "features": {
+          "manhole": 18,
+          "pothole": 142,
+          "storm-drain": 76,
+          "stop-bar": 6
+        },
+        "connected": 153,
+        "materialMaps": true,
+        "culledDetailDraws": 63,
+        "wet": false
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "scene": "G01",
+      "build": "after",
+      "startMs": 2499,
+      "benchmark": {
+        "frames": 16,
+        "p50Ms": 50.099999999998545,
+        "p95Ms": 2266.5
+      },
+      "render": {
+        "geometries": 131,
+        "textures": 77,
+        "programs": 22,
+        "calls": 175,
+        "triangles": 126972
+      },
+      "health": 100,
+      "position": [
+        110,
+        4.735652173913043,
+        279
+      ],
+      "renderMode": "webgl2",
+      "wildlife": null,
+      "hen": {
+        "actors": 5,
+        "active": 5,
+        "lods": [
+          0,
+          0,
+          5
+        ],
+        "triangles": 29420,
+        "updates": 15,
+        "props": 0,
+        "records": [
+          {
+            "id": "G01:hen-0",
+            "version": 1,
+            "x": -5.5,
+            "z": -2.8,
+            "heading": 0,
+            "seed": 420392482,
+            "mode": "idle",
+            "phase": 1.5000000000000002,
+            "remaining": 1.8425808825995773,
+            "health": 100,
+            "sequence": 0,
+            "nextEggAt": 44064,
+            "nextDropAt": 45264,
+            "nextJumpAt": 43200
+          },
+          {
+            "id": "G01:hen-1",
+            "version": 1,
+            "x": -1.9,
+            "z": 1.2,
+            "heading": 2.399963,
+            "seed": 11151,
+            "mode": "idle",
+            "phase": 2.0300000000000007,
+            "remaining": 0.5699999999999991,
+            "health": 100,
+            "sequence": 0,
+            "nextEggAt": 45456,
+            "nextDropAt": 46752,
+            "nextJumpAt": 43200
+          },
+          {
+            "id": "G01:hen-2",
+            "version": 1,
+            "x": 2.8,
+            "z": -3.1,
+            "heading": -1.4832593071795863,
+            "seed": 21422,
+            "mode": "idle",
+            "phase": 2.5600000000000014,
+            "remaining": 1.1399999999999983,
+            "health": 100,
+            "sequence": 0,
+            "nextEggAt": 46848,
+            "nextDropAt": 48240,
+            "nextJumpAt": 43200
+          },
+          {
+            "id": "G01:hen-3",
+            "version": 1,
+            "x": 5.7,
+            "z": 2.4,
+            "heading": 0.9167036928204142,
+            "seed": 31693,
+            "mode": "idle",
+            "phase": 3.090000000000001,
+            "remaining": 1.7099999999999986,
+            "health": 100,
+            "sequence": 0,
+            "nextEggAt": 48240,
+            "nextDropAt": 49728,
+            "nextJumpAt": 43200
+          },
+          {
+            "id": "G01:hen-4",
+            "version": 1,
+            "x": -4.1,
+            "z": 3.8,
+            "heading": -2.9665186143591726,
+            "seed": 41964,
+            "mode": "idle",
+            "phase": 0.02000000000000135,
+            "remaining": 2.2799999999999985,
+            "health": 100,
+            "sequence": 0,
+            "nextEggAt": 49632,
+            "nextDropAt": 51216,
+            "nextJumpAt": 43200
+          }
+        ]
+      },
+      "roads": {
+        "modules": 153,
+        "assets": [
+          "R03",
+          "R02",
+          "R01",
+          "R09"
+        ],
+        "junctions": 11,
+        "corners": 4,
+        "sectors": 22,
+        "triangles": 147355,
+        "draws": 304,
+        "plants": 3961,
+        "features": {
+          "manhole": 18,
+          "pothole": 142,
+          "storm-drain": 76,
+          "stop-bar": 6
+        },
+        "connected": 153,
+        "materialMaps": true,
+        "culledDetailDraws": 63,
+        "wet": false
+      },
+      "errors": [],
+      "bad": [],
+      "reload": true
+    }
+  ],
+  "I01High": [
+    {
+      "scene": "I01",
+      "build": "after",
+      "startMs": 1645,
+      "benchmark": {
+        "frames": 16,
+        "p50Ms": 466.59999999999854,
+        "p95Ms": 933.3000000000029
+      },
+      "render": {
+        "geometries": 35,
+        "textures": 31,
+        "programs": 25,
+        "calls": 26,
+        "triangles": 70238
+      },
+      "health": 100,
+      "position": [
+        273.01836196397574,
+        0.0917850908440888,
+        150
+      ],
+      "renderMode": "webgl2",
+      "wildlife": {
+        "active": 1,
+        "triangles": 6936,
+        "bones": 26,
+        "atlas": 2048,
+        "atlasStatus": "ready",
+        "lods": [
+          1,
+          0,
+          0
+        ],
+        "steps": 69,
+        "actors": [
+          {
+            "id": "I:crocodile:1",
+            "x": 280.31836196397575,
+            "z": 150,
+            "heading": 1.5707963267948966,
+            "mode": "rest",
+            "lod": 0
+          }
+        ]
+      },
+      "hen": null,
+      "roads": {
+        "modules": 153,
+        "assets": [
+          "R03",
+          "R02",
+          "R01",
+          "R09"
+        ],
+        "junctions": 11,
+        "corners": 4,
+        "sectors": 22,
+        "triangles": 147355,
+        "draws": 304,
+        "plants": 3961,
+        "features": {
+          "manhole": 18,
+          "pothole": 142,
+          "storm-drain": 76,
+          "stop-bar": 6
+        },
+        "connected": 153,
+        "materialMaps": true,
+        "culledDetailDraws": 33,
+        "wet": false
+      },
+      "errors": [],
+      "bad": []
+    }
+  ],
+  "offlineSourceAudit": "R04 factory: 32333 c47709d30603065f3a14e9d2fea98d52fcf80e6fc3c7432d2058b0357b5b798f\nR08 LOD 0 verified 140 accessors; {'triangles': 28474, 'nodes': 16, 'joints': 15, 'clips': 9, 'images': 3}\nR08 LOD 1 verified 140 accessors; {'triangles': 11904, 'nodes': 16, 'joints': 15, 'clips': 9, 'images': 3}\nR08 LOD 2 verified 140 accessors; {'triangles': 5884, 'nodes': 16, 'joints': 15, 'clips': 9, 'images': 1}\n"
+}
