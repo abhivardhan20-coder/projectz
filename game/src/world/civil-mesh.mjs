@@ -45,6 +45,13 @@ function cuts(axis){
   return [...set].sort((a,b)=>a-b);
 }
 const X=cuts('x'),Z=cuts('z');
+// Exact interpolation of the rendered civil triangles at any road vertex.
+export function meshHeightAt(x,z){
+ const bracket=(a,v)=>{let l=0,r=a.length-1;while(r-l>1){const m=(l+r)>>1;if(a[m]<=v)l=m;else r=m;}return [a[l],a[r]];};
+ x=clamp(x,0,WORLD_METRES);z=clamp(z,0,WORLD_METRES);const [x0,x1]=bracket(X,x),[z0,z1]=bracket(Z,z),u=(x-x0)/(x1-x0),v=(z-z0)/(z1-z0);
+ const a=heightAt(x0,z0),b=heightAt(x1,z0),c=heightAt(x0,z1),d=heightAt(x1,z1);
+ return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
+}
 function normalAt(x,z){const h=.03,dx=(heightAt(x+h,z)-heightAt(x-h,z))/(2*h),dz=(heightAt(x,z+h)-heightAt(x,z-h))/(2*h),n=Math.hypot(dx,1,dz);return [-dx/n,1/n,-dz/n];}
 export function makeCivilChunk(i,j){
   const count=size/chunkSize;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=count||j>=count)throw Error('Invalid civil chunk');

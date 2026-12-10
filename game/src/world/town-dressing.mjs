@@ -123,12 +123,12 @@ function compact(group){
  }
  return {root,dispose(){for(const g of owned)g.dispose();root.clear();}};
 }
-export function createTownDressing({onError=()=>{},enabled=true}={}){
+export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false}={}){
  const wave=createWaveLibrary(),kits=new Map(),owners=new Map(),materials={yellow:new T.MeshBasicMaterial({color:0xc1a052,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),white:new T.MeshBasicMaterial({color:0xc4c2b1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})};
  let current=null,closed=false,seq=0;
  const walkwayMaterial=new T.MeshStandardMaterial({color:0x999489,roughness:.98,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
  function register(id,parent,plan,isSite=false){if(!enabled)return;const root=new T.Group();root.name='Town detail:'+id;parent.add(root);parent.updateWorldMatrix(true,false);root.matrix.copy(parent.matrixWorld).invert();root.matrixAutoUpdate=false;owners.set(id,{root,parent,plan,index:0,leases:[],blocks:[],ids:[],grass:0,shadows:[],cancelled:false,isSite});}
- function registerTile(tile){if(!enabled)return;register('cell:'+tile.id,tile.group,townPlan(tile.id));const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
+ function registerTile(tile){if(!enabled)return;register('cell:'+tile.id,tile.group,townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage'));if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
  function registerSite(site){
   const id='site:'+site.id;register(id,site.group,[...yardGrassPlan(site),...yardPlan(site)],true);
   const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||s?.family!=='house'||!site.entry)return;
