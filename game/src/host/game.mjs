@@ -9,6 +9,7 @@ import {terrainTypeDefinitions} from '../world/terrain-regions.mjs';
 import {createNativeLibrary} from '../assets/native/native-library.mjs';
 import {createHomeFurnisher} from '../world/home-furnishings.mjs';
 import {nearestDoor,canOccupy} from '../player/navigation.mjs';
+import {nearestFurnishingLoot,chooseInteraction,dispatchInteraction} from '../player/loot-interaction.mjs';
 import {newGame,registerContainer,transfer,consume,craft,items,recipes,tickSurvival,carriedWeight,toggleFlashlight,reloadFlashlight,tickFlashlight} from '../gameplay/survival-state.mjs';
 import {createSaveStore} from '../persistence/save-store.mjs';
 import {createWaterLocomotion} from '../player/water-locomotion.mjs';
@@ -24,7 +25,7 @@ import {createPortableLightingView} from './portable-lighting-view.mjs';
 import {portableHudText} from '../gameplay/portable-light-state.mjs';
 import {tickMelee} from '../gameplay/infected-state.mjs';
 const $=id=>document.getElementById(id), menu=$('menu'),hud=$('hud'),overlay=$('overlay'),status=$('status'),keys=new Set(),saveStore=createSaveStore();
-let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,previous=0,acc=0,streamAt=0,streaming=null,action=null,hudAt=0,runId=0,quality='auto';
+let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,previous=0,acc=0,streamAt=0,streaming=null,hudAt=0,runId=0,quality='auto';
 let saveJob=null,readingSave=false;
 const params=new URLSearchParams(location.search);
 if(['high','low','auto'].includes(params.get('quality')))quality=params.get('quality');
@@ -37,7 +38,7 @@ async function releaseSession(){
  // cleanup, even when a particular subsystem fails.
  const old={infected,wildlife,atmosphere,lighting,flashlightView,water,world,furnisher,library};
  infected=wildlife=atmosphere=lighting=flashlightView=water=null;infectedLoading=wildlifeLoading=waterLoading=null;
- world=furnisher=library=state=null;action=null;lastEnvironment=null;keys.clear();locomotion=createWaterLocomotion();
+ world=furnisher=library=state=null;lastEnvironment=null;keys.clear();locomotion=createWaterLocomotion();
  const errors=[];for(const dispose of [()=>old.infected?.close(),()=>old.wildlife?.close(),()=>old.flashlightView?.close(),()=>old.atmosphere?.dispose(),()=>old.lighting?.dispose(),()=>old.water?.dispose(),()=>old.world?.close(),()=>old.furnisher?.dispose(),()=>old.library?.close()]){try{await dispose();}catch(error){errors.push(error);}}
  if(errors.length)throw new AggregateError(errors,'Game session cleanup failed');
 }
@@ -126,10 +127,11 @@ $('new').onclick=()=>{if(!readingSave)return startGame(null);};$('continue').onc
  try{if(saveJob)await saveJob;const s=await saveStore.load();if(!s)status.textContent='No saved game exists';else await startGame(s);}
  catch(e){fail(e);}finally{readingSave=false;if(!loading)$('new').disabled=$('continue').disabled=false;}
 };
-function nearbyLoot(p){let best;for(const a of world.stream.activeBuildings())for(const f of a.furnishings??[]){if(!Object.keys(f.loot).length&&!Object.hasOwn(state.world.containers,f.id))continue;if(world.medical?.owns(f.id)&&!world.medical.canSearch(f.id,p,world))continue;if(a.group.retail&&!a.group.retail.canLoot(f.id,a.worldToLocal(p)))continue;if(a.group.utilityControls){const c=f.id.includes('DUMPSTER_LOOT')?a.group.utilityControls.find(c=>c.id==='waste:DUMPSTER_01'):null;if(c&&c.read().progress<.55)continue;}for(const approach of f.approaches??[f.approach??f.localPosition]){const q=a.localToWorld(approach),d=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(d<(f.approach?1.25:1.8)&&(!best||d<best.distance))best={id:f.id,distance:d,label:f.id.split(':').at(-1),type:'container'};}}for(const a of world.stream.activeBuildings())best=a.group.hens?.nearbyEgg(p,best)??best;best=world.waste?.nearbyLoot(p,best)??best;best=world.town?.clutter.nearbyLoot(p,best)??best;best=world.town?.resources.nearbyLoot(p,best)??best;return world.workshop?.nearestDrop(p,best,world)??best;}
+function nearbyLoot(p){const buildings=world.stream.activeBuildings();let best=nearestFurnishingLoot(world,state,p,buildings);for(const a of buildings)best=a.group.hens?.nearbyEgg(p,best)??best;best=world.waste?.nearbyLoot(p,best)??best;best=world.town?.clutter.nearbyLoot(p,best)??best;best=world.town?.resources.nearbyLoot(p,best)??best;return world.workshop?.nearestDrop(p,best,world)??best;}
 function utilityPowerAccess(){return world?.stream.activeBuildings().some(a=>a.group.utilityPowerAccess?.(a.worldToLocal(state.player.position)));}
-function updateAction(){captureContainers();const p=state.player.position,buildingDoor=nearestDoor(world,p,2.1,{tool:hasRepairTool(state.player.inventory)}),wasteDoor=world.waste?.nearest(p),door=wasteDoor&&(!buildingDoor||wasteDoor.distance<buildingDoor.distance)?wasteDoor:buildingDoor,loot=nearbyLoot(p);action=door?.kind==='equipment'?{...door,type:'door'}:loot&&(!door||loot.distance<door.distance)?loot:door?{...door,type:'door'}:null;$('prompt').textContent=action?.type==='door'?(action.prompt??('E · '+(action.open?'Close':'Open')+' door'))+(loot&&(door.waste||door.site==='D01'||world.stream.activeBuildings().some(a=>a.id===door.site&&a.group.utilityControls))?' · R: search '+loot.label:'')+(utilityPowerAccess()?' · P: town power '+(state.world.power?'off':'on'):''):action?.type==='container'?'E · Search '+action.label:'';if(state.player.equippedTool||world.workshop?.nearFixture('E01:toolbox',world))$('prompt').textContent+=($('prompt').textContent?' · ':'')+'T: tool mechanics';if(world.medical?.nearby(p,world).length)$('prompt').textContent+=($('prompt').textContent?' · ':'')+'H: medical equipment';if(flashlightView&&(flashlightView.nearby().length||flashlightView.rows().length))$('prompt').textContent+=' · L: portable lighting';if(world.wearables&&(world.wearables.nearby(p,world).length||world.wearables.rows().length))$('prompt').textContent+=' · B: wearable storage';}
-function interact(){if(!action||paused)return;if(action.type==='door')action.toggle();else showPanel('container',action.id);}
+function currentInteraction(){const p=state.player.position,buildingDoor=nearestDoor(world,p,2.1,{tool:hasRepairTool(state.player.inventory)}),wasteDoor=world.waste?.nearest(p),door=wasteDoor&&(!buildingDoor||wasteDoor.distance<buildingDoor.distance)?wasteDoor:buildingDoor,loot=nearbyLoot(p);return {door,loot,action:chooseInteraction(door,loot)};}
+function updateAction(){captureContainers();const p=state.player.position,{door,loot,action}=currentInteraction();$('prompt').textContent=action?.type==='door'?(action.prompt??('E · '+(action.open?'Close':'Open')+' door'))+(loot&&(door.waste||door.site==='D01'||world.stream.activeBuildings().some(a=>a.id===door.site&&a.group.utilityControls))?' · R: search '+loot.label:'')+(utilityPowerAccess()?' · P: town power '+(state.world.power?'off':'on'):''):action?.type==='container'?'E · Search '+action.label:'';if(state.player.equippedTool||world.workshop?.nearFixture('E01:toolbox',world))$('prompt').textContent+=($('prompt').textContent?' · ':'')+'T: tool mechanics';if(world.medical?.nearby(p,world).length)$('prompt').textContent+=($('prompt').textContent?' · ':'')+'H: medical equipment';if(flashlightView&&(flashlightView.nearby().length||flashlightView.rows().length))$('prompt').textContent+=' · L: portable lighting';if(world.wearables&&(world.wearables.nearby(p,world).length||world.wearables.rows().length))$('prompt').textContent+=' · B: wearable storage';}
+function interact(){if(paused||!state||!world)return;captureContainers();dispatchInteraction(()=>currentInteraction().action,id=>showPanel('container',id));}
 function simulate(dt){
  const p=state.player;if(p.health<=0){showPanel('death');return;}presentation.beforeStep(p.position);
  if(keys.has('ArrowLeft'))p.yaw+=dt*1.8;if(keys.has('ArrowRight'))p.yaw-=dt*1.8;
