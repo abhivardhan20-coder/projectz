@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem} from '../game/src/world/infected-view.mjs';
 import {createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -18,3 +18,5 @@ test('actual apartment fixtures provide deterministic floor-aware persistent loo
 test('a wall introduced before the attack window prevents damage, and the player cannot strike through it',()=>{const site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z+1.1),site.z+1.1]),a=ensureInfected(s,site);stepInfected(s,empty,site,.1);assert.equal(a.mode,'strike');const y=a.position[1],z=site.z+.55,x=site.x,fixture={bounds:{min:{x:x-3,y,z:z-.03},max:{x:x+3,y:y+2,z:z+.03}},worldToLocal:p=>p,collision:()=>[{center:[x,y+1,z],size:[6,2,.06]}]};const wall={stream:{activeBuildings:()=>[fixture],canEnterCell:()=>true}};assert.equal(clearSight(wall,a.position,s.player.position),false);assert.equal(clearSight(wall,s.player.position,a.position),false);for(let i=0;i<12;i++)stepInfected(s,wall,site,.1);assert.equal(s.player.health,100);assert.equal(clearSight(wall,s.player.position,a.position),false);assert.equal(melee(s,wall,[a]).hit,false);assert.equal(a.health,100);});
 
 test('malformed sight positions fail closed rather than treating NaN as an unobstructed path',()=>{assert.equal(clearSight(empty,{position:[154,4,125]},[154,4,126]),false);assert.equal(clearSight(empty,[154,NaN,125],[154,4,126]),false);});
+
+test('expanded population preserves original IDs, stays on authored roads and has a bounded local model budget',()=>{assert.equal(infectedSites.length,24);assert.equal(new Set(infectedSites.map(s=>s.id)).size,24);assert.deepEqual([infectedSites[0].x,infectedSites[0].z],[154,125]);for(const site of infectedSites)for(let i=0;i<30;i++){const p=patrolTarget(site,i);assert.equal(surfaceAt(p[0],p[2]),'asphalt',site.id);assert.ok(Math.hypot(p[0]-site.x,p[2]-site.z)<9);}const s=newGame([100,heightAt(100,100.5),100.5]),system=createInfectedSystem({parent:new T.Group()});try{for(let i=0;i<5;i++)system.tick(s,empty,.1,0);assert.ok(system.stats().active>=2&&system.stats().active<=4);assert.equal(Object.keys(s.world.actors).filter(k=>k.startsWith('infected:')).length,24);assert.deepEqual(validateSave(s),s);}finally{system.close();}});

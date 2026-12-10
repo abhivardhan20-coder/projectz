@@ -8,10 +8,16 @@ export function daylightAt(hour,rain=0){
 export function createWorldLighting(scene,renderer,sun,hemi){
  const target=sun.target;scene.add(target);sun.shadow.mapSize.set(1024,1024);const c=sun.shadow.camera;c.left=-30;c.right=30;c.top=30;c.bottom=-30;c.near=.5;c.far=145;c.updateProjectionMatrix();sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;sun.shadow.radius=2;
  const warm=new T.Color(0xffcb96),neutral=new T.Color(0xfff4db),night=new T.Color(0x809fc8),daySky=new T.Color(0xe1edff),nightSky=new T.Color(0x879dc9);
- let enabled=false,lastUpdate=-Infinity,lastKey='';
- function update(camera,hour,weather={},quality='auto',now=0){
+ let enabled=false,lastUpdate=-Infinity,lastKey='',stableSince=null,autoShadows=false;
+ function update(camera,hour,weather={},quality='auto',now=0,budget=null){
   const v=daylightAt(hour,weather.rain??0);sun.intensity=v.direct;sun.color.copy(neutral).lerp(warm,v.warm*.65).lerp(night,1-Math.min(1,v.day*6));hemi.intensity=v.ambient;hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
-  const high=quality==='high'&&v.day>.04;
+  // Real sunlight on devices with demonstrated headroom, not every software
+  // renderer. Require sustained good frame times, back off rapidly when slow.
+  const fast=budget?.averageFrameMs>0&&budget.averageFrameMs<21&&budget.ratio>=.85;
+  if(quality!=='auto'||!budget||budget.averageFrameMs>37||budget.ratio<.78){autoShadows=false;stableSince=null;}
+  else if(fast){stableSince??=now;if(now-stableSince>=4000)autoShadows=true;}
+  else if(!autoShadows)stableSince=null;
+  const high=(quality==='high'||(quality==='auto'&&autoShadows))&&v.day>.04;
   if(high!==enabled){enabled=high;sun.castShadow=enabled;renderer.shadowMap.enabled=enabled;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.needsUpdate=enabled;lastUpdate=-Infinity;}
   // The light direction follows the same solar angle as the sky. The shadow box
   // follows the player in 4 m increments instead of rendering the whole map.

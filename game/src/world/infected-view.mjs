@@ -4,7 +4,7 @@ import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
 import {infectedSites,ensureInfected,stepInfected,melee} from '../gameplay/infected-state.mjs';
-const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05']];
+const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05'],['DJ-03','JN-03','BT-01'],['RJ-02','TR-05','BT-04'],['TF-03','SH-02','SN-02']];
 export function makeInfectedModel(variant,pool){
  const outfit=buildOutfit(outfits[variant%outfits.length],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
  // Muted, mottled skin on the supplied anatomical form. No claims of a final face sculpt.
@@ -32,15 +32,16 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
   if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
   if(acc<.1)return;const elapsed=Math.min(.2,acc);acc=0;
   const p=state.player.position;
-  for(const s of infectedSites){
-   const a=ensureInfected(state,s),d=Math.hypot(p[0]-a.position[0],p[2]-a.position[2]);
-   if(d>31){remove(s.id);continue;}if(!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
-    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s});model.pose(a);}catch(e){failed.add(s.id);onError('infected',s.id,e);}
+  const candidates=infectedSites.map(s=>{const a=ensureInfected(state,s);return {s,a,d:Math.hypot(p[0]-a.position[0],p[2]-a.position[2])};}).filter(v=>v.d<31).sort((a,b)=>a.d-b.d||a.s.id.localeCompare(b.s.id));
+  const wanted=new Set(candidates.slice(0,4).map(v=>v.s.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
+  let created=false;for(const {s,a,d} of candidates.slice(0,4)){
+   if(!created&&!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
+    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s});model.pose(a);created=true;}catch(e){failed.add(s.id);onError('infected',s.id,e);}
    }
    const o=live.get(s.id);if(o)stepInfected(state,world,s,elapsed,{noise});
   }
  }
- function render(){if(!stateRef)return;for(const [id,o] of live)o.model.pose(stateRef.world.actors[id]);}
+ function render(){if(!stateRef)return;for(const [id,o] of live){const a=stateRef.world.actors[id],stamp=a.mode+':'+Math.floor(a.phase*20)+':'+a.health;if(o.stamp===stamp)continue;o.stamp=stamp;o.model.pose(a);}}
  function attack(state,world){const result=melee(state,world,[...live.keys()].map(id=>state.world.actors[id]));notice=result.reason;noticeTime=1.35;return result;}
  function markers(){return [...live.keys()].map(id=>{const a=stateRef.world.actors[id];return {id,x:a.position[0],z:a.position[2],yaw:a.yaw,health:a.health,mode:a.mode};});}
  return {tick,render,attack,markers,warning:()=>noticeTime>0?notice:[...live.keys()].some(id=>['chase','strike'].includes(stateRef.world.actors[id].mode))?'Infected nearby':'',stats:()=>({active:live.size,triangles:[...live.values()].reduce((n,o)=>n+o.model.triangles,0),actors:markers()}),close(){if(closed)return;closed=true;for(const id of [...live.keys()])remove(id);pool.dispose();group.removeFromParent();group.clear();}};

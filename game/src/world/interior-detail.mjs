@@ -52,7 +52,8 @@ export function marketContainers(plan,group){
  return [...map.values()];
 }
 export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}={}){
- const live=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null,bagPromise=null;
+ const live=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null,bagPromise=null,clutterPromise=null;
+ const clutter=()=>clutterPromise??=import('../assets/environment/clutter.mjs').then(m=>m.createEnvironmentalClutterKit(T));
  const bags=()=>bagPromise??=import('../assets/equipment/wearable.mjs').then(m=>m.createWearableStorageKit(T,{preview:false,maxTemplates:6}));
  const food=()=>foodPromise??=import('../assets/equipment/food-equipment.mjs').then(m=>({module:m,kit:m.createPreservedFoodKit(T,{glassQuality:'standard'})}));
  function register(site){
@@ -64,6 +65,10 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
    if(f.id.endsWith(':coffee-table'))tasks.push({type:'food',f,id:'PRES_CannedBeans',offset:[-.12,-.10]});
+   // A few deliberately placed personal belongings. Only clear, flat authored
+   // furniture supports are eligible; avoid sinks, TV screens and doorways.
+   if(f.id.endsWith(':dresser')&&f.asset==='FUR07')tasks.push({type:'clutter',f,id:'CLUTTER_AbandonedClothing',offset:[0,0]});
+   if(f.id.endsWith(':coffee-table')&&site.id!=='A01')tasks.push({type:'clutter',f,id:'CLUTTER_DiscardedNewspaper',offset:[.19,.02]});
    if(f.id.endsWith(':dining-table'))for(const [id,item,offset] of [['PRES_CannedBeans','beans',[-.25,0]],['PRES_CannedSoup','soup',[.25,0]]])tasks.push({type:'food',f,id,item,support:{width:1.16,depth:.63,height:.75},offset});
    if(site.id==='A01'&&f.id.endsWith(':coffee-table'))tasks.push({type:'bag',f,id:'BAG_SmallCivilianBackpack',offset:[.12,.08]});
    if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
@@ -112,6 +117,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    if(task.pack)lease=await wave.create(task.pack,task.id,{lod:2});
    else if(task.type==='bag')lease=(await bags()).create(task.id,{instanceId:site.id+':'+task.f.id+':bag',lod:2,fullness:.7,wear:.28});
    else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:task.f.id+':'+task.id,lod:2,seed:119});
+   else if(task.type==='clutter')lease=(await clutter()).create(task.id,{instanceId:task.f.id+':'+task.id,lod:2,seed:163,condition:{dirt:.6,fading:.3}});
    else lease=await nativeLibrary.acquire(task.id);
    if(closed||o.cancelled){leaseRelease(lease);return;}
    const f=task.f,original=site.group.getObjectByName(f.id),root=lease.root??lease.group;
@@ -149,5 +155,5 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   if(!list.length)return;const o=list[0].o,task=o.tasks[o.index++];
   current=new Promise(resolve=>setTimeout(resolve,0)).then(()=>{if(!closed&&!o.cancelled)return mount(o,task);}).catch(error=>{o.skipped++;onError('interior detail',o.site.id+':'+(task.id??task.type),error);}).finally(()=>{current=null;});
  }
- return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],tableStock:[...live.values()].reduce((n,o)=>n+o.props.length,0),replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}}};
+ return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],tableStock:[...live.values()].reduce((n,o)=>n+o.props.length,0),replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}if(clutterPromise){try{(await clutterPromise).dispose();}catch{}}}};
 }

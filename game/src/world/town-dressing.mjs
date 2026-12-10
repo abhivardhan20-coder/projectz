@@ -50,6 +50,9 @@ for(const [rIndex,r] of roads.entries()){
   add('clutter','CLUTTER_DiscardedNewspaper',length*.55+3,6.65,.22);
  }
  if(rIndex%3===0&&length>30){add('drainage','DRAIN_ManholeCover',length*.48,0,.45,{road:true,offset:.028});add('electrical','UTILITY_RoadsideCabinet',length*.72,-7.6,1,{block:.65});}
+ // Abandoned belongings gather at quiet verge edges, not driving or walking lanes.
+ const debris=['CLUTTER_EmptyBottle','CLUTTER_CrushedCan','CLUTTER_DiscardedNewspaper','CLUTTER_ScatteredLeaves','CLUTTER_BrokenCardboardBox','CLUTTER_AbandonedClothing'];
+ for(let t=15;t<length-9;t+=14){const side=(Math.floor(t/14)+rIndex)%2?1:-1;add('clutter',debris[(rIndex+Math.floor(t/14))%debris.length],t,side*6.9,.48);if(rIndex%2===0)add('clutter','CLUTTER_GarbageBag_Torn',t+1.5,side*7.6,.52);}
 }
 export function townPlan(id){return all.filter(p=>cell(p.x,p.z)===id).map(p=>({...p}));}
 const overlap=(b,p)=>p.x+p.pad>b.min.x&&p.x-p.pad<b.max.x&&p.z+p.pad>b.min.z&&p.z-p.pad<b.max.z;
@@ -70,6 +73,8 @@ export function yardPlan(site){
   add('boundary','BOUNDARY_PicketFence',c-1.8,fenceZ,1.55,Math.PI/2,{length:2.5,height:.95,block:1.4});
   add('resources','RES_FirewoodBundle',c-1,backZ,.45,.2,{block:.3});
   add('clutter','CLUTTER_GarbageBag_Tied',a+1,backZ,.4,.6);
+  const abandoned=['CLUTTER_AbandonedClothing','CLUTTER_BrokenCardboardBox','CLUTTER_ScrapWood','CLUTTER_EmptyBottle'];
+  for(let j=0;j<4;j++){const x=a+3+j*2.2,z=backZ+(front==='S'?1.2:-1.2);if(yardPointAllowed(site,x,z,.55))add('clutter',abandoned[(index+j)%abandoned.length],x,z,.55,index+j*.83);}
   add('wave:ground-clutter','GC-09-01',a+2,frontZ+((front==='S')?-2:2),.55,index);
   const garden=['SW-03-01','SW-03-03','SW-10-03','SW-09-01','SW-05-03','SW-04-01'];
   const plant=(x,z,i)=>{if(yardPointAllowed(site,x,z,1.35))add('wave:shrubs-r02',garden[(index+i)%garden.length],x,z,1.35,(index+i)*1.3);};
@@ -82,6 +87,9 @@ export function yardPlan(site){
   for(const [x,z] of [[a+1.8,b+1.8],[c-1.8,d-1.8],[a+1.8,d-1.8]])add('wave:shrubs-r02','SW-05-01',x,z,1.15,index);
   add('dumpster','HVR14_Dumpster_R05',c-2,b+2,1.3,0,{block:1.05});
   add('clutter','CLUTTER_BrokenCardboardBox',c-4,b+1.5,.4,1);
+  add('clutter','CLUTTER_GarbageBag_Torn',c-2,b+4,.55,.7);
+  add('clutter','CLUTTER_DiscardedNewspaper',c-4,b+3,.28,2.1);
+  add('clutter','CLUTTER_CrushedCan',c-4.8,b+2.4,.15,.9);
   add('electrical','UTILITY_RoadsideCabinet',a+1.4,b+1.4,1,0,{block:.7});
   add('street','URBAN_PublicBench',c-2,d-2,1.1,Math.PI,{block:.7});
   if(s.district==='E'||s.district==='F'){
