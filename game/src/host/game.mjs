@@ -106,8 +106,23 @@ function installRenderer(selection){
   event.preventDefault();if(renderMode!=='webgl2'||event.target!==canvas)return;
   try{
    const old=renderer,selection=selectGameRenderer(canvas,{forceCompatibility:true,makeCompatibility:createCompatibilityRenderer});
-   old.dispose();installRenderer(selection);resize();if(state&&!loading){showPanel('pause');$('overlay-content').append(row('Graphics context lost. Continue in 2D compatibility mode; your current game is preserved.'));}
-  }catch(error){paused=true;if(state)showPanel('pause');fail(error);if(state)$('overlay-content').append(row(error.message));}
+   old.dispose();installRenderer(selection);resize();
+   // These systems drive only 3D lighting and effects, not game state.
+   atmosphere?.dispose();atmosphere=null;lighting?.dispose();lighting=null;
+   if(loading||!state)return;
+   if(!menu.hidden){
+    // A retained session can still lose its renderer after returning to the
+    // main menu. Keep New/Continue reachable; no play loop is running here.
+    if(!status.classList.contains('danger'))status.textContent='Graphics context lost. New and continued games will use 2D compatibility mode.';
+    return;
+   }
+   if(overlay.hidden)showPanel('pause');
+   const notice=row('Graphics context lost. Continue in 2D compatibility mode; your current game is preserved.');
+   notice.setAttribute('role','status');$('overlay-content').append(notice);
+  }catch(error){
+   paused=true;fail(error);
+   if(state&&menu.hidden){if(overlay.hidden)showPanel('pause');$('overlay-content').append(row(error.message));}
+  }
  });
  if(selection.attempts.length)console.warn('Hillview graphics context retries',selection.attempts);
 }
