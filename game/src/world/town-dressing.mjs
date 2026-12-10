@@ -55,8 +55,11 @@ for(const [rIndex,r] of roads.entries()){
  const debris=['CLUTTER_EmptyBottle','CLUTTER_CrushedCan','CLUTTER_DiscardedNewspaper','CLUTTER_ScatteredLeaves','CLUTTER_BrokenCardboardBox','CLUTTER_AbandonedClothing'];
  for(let t=15;t<length-9;t+=14){const side=(Math.floor(t/14)+rIndex)%2?1:-1;add('clutter',debris[(rIndex+Math.floor(t/14))%debris.length],t,side*6.9,.48);if(rIndex%2===0)add('clutter','CLUTTER_GarbageBag_Torn',t+1.5,side*7.6,.52);}
 }
-// Place one courtyard population in terrain-cell ownership; preserve all entry paths.
-const [bcx,bcz]=B_EXTERIOR.center;for(const [i,[x,z]] of [[bcx+3,bcz-10],[bcx-3,bcz+10],[bcx-7,bcz-4],[bcx+7,bcz+4]].entries()){if(districtBSurfaceAt(x,z))continue;place('street','URBAN_PublicBench',x,z,i*Math.PI/2,1.1,{block:.7});place('street','URBAN_PublicTrashBin',x+1.8,z,.3,.36,{block:.32});}for(const [i,[x,z]] of [[bcx-6,bcz-12],[bcx+6,bcz+12],[bcx-6,bcz+4],[bcx+6,bcz-4]].entries())if(!districtBSurfaceAt(x,z))place('wave:shrubs-r02',['SW-04-01','SW-05-01'][i%2],x,z,i,1.15);
+// Place one courtyard population in terrain-cell ownership, with full asset
+// footprint clearance from the shared paths, not just a centre-point check.
+const [bcx,bcz]=B_EXTERIOR.center,clearCourt=(x,z,p)=>!districtBSurfaceAt(x,z)&&Array.from({length:12},(_,i)=>i*Math.PI/6).every(t=>!districtBSurfaceAt(x+Math.cos(t)*p,z+Math.sin(t)*p));
+for(const [i,[x,z]] of [[bcx+3,bcz-10],[bcx-3,bcz+10],[bcx-7,bcz-4],[bcx+7,bcz+4]].entries()){if(!clearCourt(x,z,1.1))continue;place('street','URBAN_PublicBench',x,z,i*Math.PI/2,1.1,{block:.7});if(clearCourt(x+1.8,z,.4))place('street','URBAN_PublicTrashBin',x+1.8,z,.3,.36,{block:.32});}
+for(const [i,[x,z]] of [[bcx-6,bcz-12],[bcx+6,bcz+12],[bcx-6,bcz+4],[bcx+6,bcz-4]].entries())if(clearCourt(x,z,1.15))place('wave:shrubs-r02',['SW-04-01','SW-05-01'][i%2],x,z,i,1.15);
 export function townPlan(id){return all.filter(p=>cell(p.x,p.z)===id).map(p=>({...p}));}
 const overlap=(b,p)=>p.x+p.pad>b.min.x&&p.x-p.pad<b.max.x&&p.z+p.pad>b.min.z&&p.z-p.pad<b.max.z;
 export function yardPlan(site){

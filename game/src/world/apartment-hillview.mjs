@@ -5,6 +5,8 @@ const pad=n=>String(n).padStart(2,'0');
 const core=Object.freeze({dx:-13.61,dz:3.65,x0:-2.01,x1:2.01,z0:2.15,z1:5.15});
 export const apartmentCore=core;
 const conditions=['occupied','abandoned','looted','barricaded'];
+// Host-radius room-flood audit (18cm grid) corrected these donor walk points.
+const auditedWalkPoints={B01:{F00_AP03_BED1:[-10.35,6.03],F02_AP03_BED1:[-10.35,6.03]},B02:{F02_AP02_BED1:[10.35,-6.03]}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export class HillviewApartmentModel extends Model{
  constructor(options={}){super({...options,unitsPerFloor:4,roofAccess:false});}
@@ -16,7 +18,9 @@ export class HillviewApartmentModel extends Model{
  apartment(spec,y,level){this._rearBalcony=spec.side==='rear';try{const u=super.apartment({...spec,balcony:true},y,level);if(this._rearBalcony){const node=this.nodes.find(n=>n.id===u.id+'_BALCONY_NODE');if(node)node.z=-node.z;}return u;}finally{this._rearBalcony=false;}}
  balcony(...args){const a=this.parts.length,b=this.solids.length,c=this.surfaces.length;super.balcony(...args);if(!this._rearBalcony)return;for(const p of [...this.parts.slice(a),...this.solids.slice(b)]){p.z=-p.z;if(p.ry!=null)p.ry=-p.ry;}for(const s of this.surfaces.slice(c)){[s.z0,s.z1]=[-s.z1,-s.z0];}}
  wall(axis,c,a,b,y,h,t,mat,openings=[],opt={}){if(this._corePortal&&axis==='x'&&Math.abs(c-.975)<1e-6&&mat==='plaster')openings=openings.map(o=>({...o,at:-2.72}));return super.wall(axis,c,a,b,y,h,t,mat,openings,opt);}
- door(id,x,y,z,...args){if(this._corePortal&&id.includes('_service_rear_')&&id.endsWith('_ENTRY'))x=-2.72;return super.door(id,x,y,z,...args);}
+ door(id,x,y,z,...args){if(this._corePortal&&id.includes('_service_rear_')&&id.endsWith('_ENTRY'))x=-2.72;
+  // Open the hall leaf into the living room, not across the bathroom/bedroom approach.
+  if(id.endsWith('_HALL_DOOR'))args[2]+=Math.PI;return super.door(id,x,y,z,...args);}
  common(a,b,side,y,level,kind){const central=side==='rear'&&kind==='service'&&a<0&&b>0;this._corePortal=central;try{super.common(a,b,side,y,level,kind);}finally{this._corePortal=false;}if(!central)return;
   const room=this.rooms.at(-1),id='F'+pad(level)+'_STAIR_C',oldZone=this.zone;
   // Full approach, switchback and landing are excluded from furniture placement.
@@ -47,6 +51,7 @@ export function prepareHillviewApartment(spec,seed){
  // bathroom, native furniture family and its clearance-tested collision.
  m.parts=m.parts.filter(p=>{const it=itemById.get(p.furnitureId);if(!it||it.condition!=='looted'||p.lod<1)return true;return !['book','paper','cardboard','throwFabric'].includes(p.mat);});
  for(const u of m.units){if(u.condition==='barricaded'){m.setState(u.entry,'barricaded');const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'boarded');}else if(u.condition==='looted'){const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'broken');}}
+ for(const [key,[x,z]] of Object.entries(auditedWalkPoints[spec.id]??{})){const room=m.rooms.find(r=>r.id===key),node=m.nodes.find(n=>n.id===key);if(!room||!node)throw Error('Missing audited walk point '+key);room.walkPoint=[x,node.y,z];node.x=x;node.z=z;}
  return m;
 }
 function snapshotItem(it){return {motions:Object.fromEntries(Object.entries(it.motions??{}).map(([k,v])=>[k,[v.value,v.target]])),functions:Object.fromEntries(Object.entries(it.functions??{}).map(([k,v])=>[k,!!v.value])),sim:Object.fromEntries(Object.entries(it.sim??{}).filter(([,v])=>typeof v==='boolean'||Number.isFinite(v)))};}

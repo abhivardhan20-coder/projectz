@@ -3,7 +3,7 @@ import {makeSiteLibrary,prepareApartment} from '../game/src/world/native-sites.m
 import {Model} from '../game/src/assets/architecture/apartment.mjs';
 import {sites,scale} from '../game/src/world/layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from '../game/src/world/district-b-exterior.mjs';
-import {movePlayer,canOccupy,nearestDoor} from '../game/src/player/navigation.mjs';
+import {movePlayer,canOccupy,nearestDoor,groundAt} from '../game/src/player/navigation.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 const apartmentSpecs=sites.filter(s=>s.family==='apartment');
 test('two blueprint blocks, 28 furnished units, four balconies each floor, one common central core',()=>{
@@ -32,4 +32,34 @@ test('floor furniture is lazy, independent component state and fixture motion su
  g.setFloorView(2,true);assert.deepEqual(g.floorStats().resident,[2]);assert.ok(g.getCollision().length>100);assert.ok(g.collisionNear(.3).length<g.getCollision().length);g.setRoofVisible(false);assert.ok([...g.layersByKey.values()].filter(l=>l.userData.floor===3).every(l=>!l.visible));
  a.dispose();b.dispose();
  }finally{l.dispose();reset();}
+});
+
+test('host collision flood reaches every room and balcony of all 28 apartments',()=>{
+ const reset=installCanvasDouble(),library=makeSiteLibrary({textureSize:64});let targets=0,walks=0;try{
+ for(const spec of apartmentSpecs){
+  const a=library.instantiate(spec.id),m=a.group.model,g=a.group;for(const c of m.components.filter(c=>c.kind==='door')){g.setDoorState(c.id,'closed');g.setDoorState(c.id,'open');}g.animate(2);
+  const full=a.collision();let current=full;const site={...a,group:{model:m,floorStats:g.floorStats},collision:()=>current};const world={stream:{activeBuildings:()=>[site],canEnterCell:()=>true}};
+  const step=.18,minX=-16.02,minZ=-9.72,nx=Math.ceil(32.04/step),nz=Math.ceil(19.44/step),point=k=>[minX+(k%nx+.5)*step,minZ+(Math.floor(k/nx)+.5)*step];
+  for(let f=0;f<spec.storeys;f++){
+   const y=.3+3*f;current=full.filter(c=>c.y+c.h/2>y+.025&&c.y-c.h/2<y+1.68);
+   const mask=new Uint8Array(nx*nz),parent=new Int32Array(nx*nz).fill(-2);let start=-1,sd=Infinity;
+   for(let k=0;k<mask.length;k++){const [x,z]=point(k),p=a.localToWorld([x,y,z]),h=groundAt(world,p[0],p[2],p[1]);if(Math.abs(h-p[1])>.04||!canOccupy(world,p))continue;mask[k]=1;const d=x*x+z*z;if(d<sd){start=k;sd=d;}}
+   assert.ok(start>=0);const q=[start];parent[start]=-1;for(let j=0;j<q.length;j++){const k=q[j],x=k%nx,z=Math.floor(k/nx);for(const n of [x>0?k-1:-1,x<nx-1?k+1:-1,z>0?k-nx:-1,z<nz-1?k+nx:-1])if(n>=0&&mask[n]&&parent[n]===-2){parent[n]=k;q.push(n);}}
+   for(const n of m.nodes.filter(n=>Math.abs(n.y-y)<1e-7&&n.id.includes('_AP'))){
+    let best=-1,d=.45**2;for(const k of q){const [x,z]=point(k),dd=(x-n.x)**2+(z-n.z)**2;if(dd<d){best=k;d=dd;}}
+    assert.ok(best>=0,spec.id+' inaccessible '+n.id);targets++;
+    if(n.id.endsWith('_LIVING')||n.kind==='balcony'){
+     const path=[];for(let k=best;k>=0;k=parent[k])path.push(k);path.reverse();let [x,z]=point(path[0]),p=a.localToWorld([x,y,z]);for(const k of path.slice(1)){const [X,Z]=point(k),dest=a.localToWorld([X,y,Z]);p=movePlayer(world,p,dest[0]-p[0],dest[2]-p[2]);assert.ok(Math.hypot(p[0]-dest[0],p[2]-dest[2])<.04,spec.id+' blocked route '+n.id);}
+     walks++;
+     if(n.kind==='balcony'){const sign=Math.sign(n.z);for(let j=0;j<30;j++){const [X,Y,Z]=a.worldToLocal(p),dest=a.localToWorld([X,Y,Z+sign*.10]);p=movePlayer(world,p,dest[0]-p[0],dest[2]-p[2]);}assert.ok(Math.abs(a.worldToLocal(p)[2])<9.65,spec.id+' balcony boundary '+n.id);}
+    }
+   }
+  }
+  a.dispose();
+ }
+ assert.equal(targets,196);assert.equal(walks,56);console.log('Physical apartment room/portal nodes',targets,'continuous dwelling and balcony routes',walks);
+ }finally{library.dispose();reset();}
+});
+test('legacy rear window and retired roof component migration do not discard the remaining building states',()=>{
+ const reset=installCanvasDouble(),l=makeSiteLibrary({textureSize:64});try{const a=l.instantiate('B01'),g=a.group;g.restoreApartmentComponents([{id:'ROOF_ACCESS',kind:'door',state:'closed'},{id:'F00_AP03_WIN01',kind:'window',state:'boarded'},{id:'MAIN_ENTRY',kind:'door',state:'open'}]);assert.equal(g.getComponent('F00_AP03_BALCONY').state,'barricaded');assert.equal(g.getComponent('MAIN_ENTRY').state,'open');a.dispose();}finally{l.dispose();reset();}
 });

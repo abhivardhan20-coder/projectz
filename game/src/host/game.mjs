@@ -42,6 +42,17 @@ if(params.get('envDiagnostics')==='1')window.hillviewEnvironmentDiagnostics=()=>
  dressing:world?.dressing?.vegetationStats?.()??null,town:world?.town?.stats?.()??null,interiors:world?.interiors?.stats?.()??null,vista:world?.vista?.stats?.()??null,activeSites:world?.stream.activeBuildings().map(a=>({id:a.id,furnishings:a.furnishings?.length??0,extraFurnishings:a.furnishings?.filter(f=>f.extra).map(f=>({id:f.id,asset:f.asset,approach:a.localToWorld(f.approach)}))??[],wildlife:a.group.userData.wildlifeCount??0,apartment:a.group.floorStats?.()??null}))??[],
  renderMode,bExterior:world?.bExterior?.stats()??null,terrain:world?.terrain?.stats()??null,terrainSample:state&&world?world.terrainTraversalAt(state.player.position[0],state.player.position[2],water):null,sampling:sampling?.stats()??null,cameraPosition:camera?.position.toArray()??null,farTerrain:world?.farTerrain?.stats()??null,modularRoads:world?.modularRoads?.stats()??null,lighting:lighting?.stats()??null,shading:world?.shading?.stats()??null,flashlight:flashlightView?.stats()??null,renderBudget:renderBudget.stats(),renderer:renderer?{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??0,calls:renderer.info.render?.calls??0,triangles:renderer.info.render?.triangles??0}:null
 });
+// QA-only camera capture: actual playable scene and the native roof/floor/plan
+// visibility controls, never a separate showcase or gameplay teleport.
+if(params.get('envDiagnostics')==='1')window.hillviewApartmentCapture=(id=null,floor=0)=>{
+ if(renderMode!=='webgl2'||!world)return null;const a=id?world.stream.activeBuildings().find(s=>s.id===id):null;if(id&&!a?.group.floorStats)return null;
+ const g=a?.group,old=g?{floor:g.activeFloor,roof:g.roofVisible,interior:g.interior,furniture:g.furniture,isolate:g.isolate,plan:g.planWalls,lod:g.lod,explore:g.explore,exploreFloor:g.exploreFloor,stream:g.floorStats()}:null;
+ const aspect=canvas.width/canvas.height,h=id?20:68,w=h*aspect,ortho=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,400);
+ try{
+  let center=[211.5,0,76];if(g){center=a.localToWorld([0,0,0]);g.interior=true;g.furniture=true;g.isolate=true;g.planWalls=true;g.lod=0;g.explore=true;g.exploreFloor=floor;g.setActiveFloor(floor);g.setRoofVisible(false);g.refreshVisibility();const up=a.localToWorld([0,0,-1]);ortho.up.set(up[0]-center[0],0,up[2]-center[2]);}else ortho.up.set(0,0,-1);
+  ortho.position.set(center[0],100,center[2]);ortho.lookAt(center[0],0,center[2]);renderer.render(scene,ortho);return canvas.toDataURL('image/png');
+ }finally{if(g){g.interior=old.interior;g.furniture=old.furniture;g.isolate=old.isolate;g.planWalls=old.plan;g.lod=old.lod;g.explore=old.explore;g.exploreFloor=old.exploreFloor;g.setActiveFloor(old.floor);g.setRoofVisible(old.roof);g.setFloorView(Math.max(0,old.stream.floor),old.stream.floor>=0,old.stream.resident.find(f=>f!==old.stream.floor));g.refreshVisibility();}renderer.render(scene,camera);}
+};
 const startingSite=sites.find(s=>s.id==='A01'),start=[startingSite.center[0]*scale,0,startingSite.center[1]*scale];
 function fail(error){console.error(error);status.textContent=error.message||String(error);status.classList.add('danger');}
 function installRenderer(selection){
