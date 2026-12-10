@@ -1731,7 +1731,14 @@
           "path": "game/src/assets/architecture/utility.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
-          "chosenSha256": "0cc1732fee9e3a3b0097faa5a1e74a1bea4b9f60c50aba1672e0bc79c1a5fd7a",
+          "chosenSha256": "a94e228daf47355e5674b490373b3f3bd92e28e9916e9cb3e6ca2473d774a208",
+          "checkpointComparison": "host-extension"
+        },
+        {
+          "path": "authoring/utility-r02/source/small_utility_structures_r02.html",
+          "role": "original-source",
+          "checkpointSha256": "9aa7c6bad672a64d023bf534389d1516613d393222fa710f58021819a6d105ff",
+          "chosenSha256": "9aa7c6bad672a64d023bf534389d1516613d393222fa710f58021819a6d105ff",
           "checkpointComparison": "same-bytes"
         }
       ],

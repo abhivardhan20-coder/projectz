@@ -28,6 +28,7 @@ jobs:
       - run: node tools/extraction/check-market-v5-source.mjs
       - run: node tools/extraction/check-retail-r02-source.mjs
       - run: node tools/extraction/check-shelving-source.mjs
+      - run: node tools/extraction/check-utility-r02-source.mjs
       - run: npm run validate:assets
       - run: npm test
       - run: npm run build:public

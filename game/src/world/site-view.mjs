@@ -32,7 +32,8 @@ export function updateSiteView(site,camera,quality='auto'){
   const adjacent=stairs?(feet-floor*3>.35?floor+1:floor-1):null,key='apartment:'+near+':'+quality+':'+floor+':'+adjacent;
   if(modeCache.get(site)!==key){group.interior=near;group.explore=near;group.exploreFloor=floor;group.furniture=near;group.lod=near?(high?0:1):2;group.setFloorView(floor,near,adjacent);group.refreshVisibility();modeCache.set(site,key);}
  }else{
-  group.updateLOD?.(camera);
+  if(group.utilityControls){group.updateUtilityLOD?.(camera,quality);group.setInteriorVisible?.(near);}
+  else group.updateLOD?.(camera);
   if(group.userData.houseModel){
    // Do not re-enable a fixture superseded by its native visual replacement.
    for(const f of site.furnishings??[]){const original=group.getObjectByName(f.id);if(original)original.visible=near&&!f.visualAsset;}

@@ -91,14 +91,14 @@ export function yardPlan(site){
 
  }else{
   for(const [x,z] of [[a+1.8,b+1.8],[c-1.8,d-1.8],[a+1.8,d-1.8]])add('wave:shrubs-r02','SW-05-01',x,z,1.15,index);
-  add('dumpster','HVR14_Dumpster_R05',c-2,b+2,1.3,0,{block:1.05});
+  if(site.id!=='E01'&&site.id!=='F01')add('dumpster','HVR14_Dumpster_R05',c-2,b+2,1.3,0,{block:1.05});
   add('clutter','CLUTTER_BrokenCardboardBox',c-4,b+1.5,.4,1);
   add('clutter','CLUTTER_GarbageBag_Torn',c-2,b+4,.55,.7);
   add('clutter','CLUTTER_DiscardedNewspaper',c-4,b+3,.28,2.1);
   add('clutter','CLUTTER_CrushedCan',c-4.8,b+2.4,.15,.9);
-  add('electrical','UTILITY_RoadsideCabinet',a+1.4,b+1.4,1,0,{block:.7});
+  if(site.id!=='F01')add('electrical','UTILITY_RoadsideCabinet',a+1.4,b+1.4,1,0,{block:.7});
   add('street','URBAN_PublicBench',c-2,d-2,1.1,Math.PI,{block:.7});
-  if(s.district==='E'||s.district==='F'){
+  if((s.district==='E'||s.district==='F')&&!site.group.utilityControls){
    add('traffic','TRAFFIC_ConstructionBarrier',a+2,d-2,1.1,0,{block:.95});
    add('resources','RES_TimberPlank',a+2,b+3,.6,.3);
    add('workshop','TOOL_RepairSupplies',a+2,b+5,.5,0);

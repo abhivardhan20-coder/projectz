@@ -6,6 +6,7 @@ import * as T from '../vendor/three.mjs';
 import {sites,scale,grade,fitSite} from './layout.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {makeSurfaceTexture} from './surface-detail.mjs';
+import {makeUtilityFactory,attachUtilityAssembly,UTILITY_SITE_PLAN} from './utility-hillview.mjs';
 export const extensionSiteIds=Object.freeze(['C01','G01']);
 const yawByEntry={N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2};
 function assembly(id){
@@ -122,8 +123,9 @@ export async function createClinic(){
 export async function createFarm(nativeLibrary){
  const a=assembly('G01'),{mat,box,group,addProp,resources,surfaces,leases,textured}=a;
  try{
-  const {M_UtilityStructuresFactory}=await import('../assets/architecture/utility.mjs'),utility=new M_UtilityStructuresFactory.UtilityStructuresFactory({THREE:T,quality:'mobile'});resources.push(()=>utility.dispose());
-  addProp('UTIL_U01',utility.create('UTIL_U01',{instanceId:'G01:coop',seed:880,lod:2}),'coop',[-6,0,4.5],{loot:{egg:4}});
+  const utility=makeUtilityFactory('mobile');resources.push(()=>utility.dispose());
+  const plan=UTILITY_SITE_PLAN.G01,shed=utility.create('UTIL_U01',{instanceId:'G01:coop',seed:880,lod:1,width:plan.width,depth:plan.depth,condition:'D3',vegetationDensity:0,clutterDensity:0});shed.position.fromArray(plan.shed);shed.updateMatrix();group.add(shed);
+  leases.push(()=>shed.dispose());
   const {createBoundaryConstructionKit}=await import('../assets/architecture/boundary.mjs'),boundary=createBoundaryConstructionKit({THREE:T});resources.push(()=>boundary.dispose());
   const fence=(x,z,yaw,len)=>{const h=boundary.create('BOUNDARY_ChainLinkFence',{instanceId:'G01:fence:'+x+':'+z,lod:2,length:len,height:1.35});addProp('BOUNDARY_ChainLinkFence',h,'fence:'+x+':'+z,[x,0,z],{yaw});};
   // Open 2m passage at the west-facing entrance; continuous remaining perimeter.
@@ -162,7 +164,11 @@ export async function createFarm(nativeLibrary){
     v.mixer.update(Math.min(.1,dt));
    }
   }
-  group.userData.wildlifeCount=actors.length;return a.finalize({entryPos:[-2,0,-6.2],update});
+  group.userData.wildlifeCount=actors.length;const site=a.finalize({entryPos:[-2,0,-6.2],update});const baseCollision=site.collision,baseNav=site.navigation;
+  const attached=attachUtilityAssembly(group,utility,[{key:'shed',asset:shed}],{extraSurfaces:baseNav().surfaces});delete group.model;
+  site.collision=()=>[...baseCollision(),...group.getCollisionShapes()];site.navigation=()=>group.getNavigation();
+  for(const l of attached.metadata.lootContainers)site.furnishings.push({id:'G01:coop',asset:'UTIL_U01',localPosition:l.interactionPosition,approach:l.interactionPosition,loot:{egg:4,wood:2}});
+  group.animate=dt=>{update(dt);utility.update(dt);};return site;
  }catch(error){a.dispose();throw error;}
 }
 export function createExtensionSite(id,nativeLibrary){if(id==='C01')return createClinic();if(id==='G01')return createFarm(nativeLibrary);throw Error('Unknown extended site '+id);}

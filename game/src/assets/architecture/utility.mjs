@@ -718,7 +718,7 @@ function wasteContainer(c,p,x,y,z,w=1.55,d=.84,h=1.17){const g=c.group('DUMPSTER
  c.lootAnchor('DUMPSTER_LOOT',g,[0,h*.70,0],[0,0,-d/2-.60],'salvage');return g;}
 function wheelie(c,p,x,y,z,w=.49,d=.56,h=.98){const g=c.group('RECYCLING_BIN',p,x,y,z);c.box(g,'Bin body',w-.035,h-.16,d-.04,0,(h-.16)/2+.07,0,'blue');c.box(g,'Molded top lip',w+.026,.07,d+.025,0,h-.07,0,'blue');c.box(g,'Hinged blue lid',w+.02,.045,d+.04,0,h-.025,0,'blue');for(const s of [-1,1])c.cyl(g,'Wheel',.082,.055,s*(w/2-.012),.09,d*.30,'rubber',[0,0,PI/2]);c.beam(g,'Handle',[-w*.37,h-.13,d*.52],[w*.37,h-.13,d*.52],.035,.035,'blue',true);c.box(g,'Recycling label',.19,.15,.009,0,h*.64,-d/2-.003,c.f.materials.sign('RECYCLE','white'));c.collider(g,'recycling bin',[w,h,d],[0,h/2,0]);c.lootAnchor('RECYCLING_LOOT',g,[0,h*.8,0],[0,0,-d/2-.55],'recyclables');}
 function trash(c){const {width:w,depth:d,height:h}=c.o,floor=c.o.floor;const slab=foundation(c,w,d,floor,'concrete',Math.min(w-.25,2.6));floorStains(c,slab,w,d,floor,'trash');const fence=c.section('PrivacyFence',[0,.4,0]);let back=c.group('Back fence',fence,0,floor,d/2-.055);privacyPanel(c,back,w-.08,h-floor);for(const s of [-1,1]){let p=c.group('Side fence',fence,s*(w/2-.055),floor,d*.13,s*PI/2);privacyPanel(c,p,d*.70,h-floor);for(const z of [-d*.22,d/2-.06])fencePost(c,fence,s*(w/2-.06),floor,z,h-floor,true);}c.box(back,'Waste area sign',.48,.28,.016,-w*.22,h*.70,-.047,c.f.materials.sign('WASTE|COLLECTION ONLY','white'));const waste=c.section('WasteContainers',[0,.4,0]);let dw=Math.min(1.55,w*.55),dd=.84;wasteContainer(c,waste,-w/2+.20+dw/2,floor,d/2-.23-dd/2,dw,dd,1.17);wheelie(c,waste,w/2-.43,floor,d/2-.60);const cl=c.section('ExteriorClutter');bollard(c,cl,-w/2+.13,floor,-d/2+.22,.76);bollard(c,cl,w/2-.13,floor,-d/2+.22,.76);if(c.o.clutterDensity>.2){garbageBag(c,cl,-w/2+.35,floor,.12,.17);cardboard(c,cl,-w/2+.29,floor,-.25,.31,.24,.27,.16);if(w>=3.5)pallet(c,cl,w/2-.27,floor,.05,PI/2,true);}weeds(c,cl,w,d,20);c.anchor('WASTE_APPROACH',waste,[0,0,-d/2-.7],'service');}
-function build(c,id){switch(id){case 'UTIL_U01':case 'UTIL_U02':case 'UTIL_U06':building(c,id);break;case 'UTIL_U03':gate(c);break;case 'UTIL_U04':utilityEnclosure(c);break;case 'UTIL_U05':cabinet(c);break;case 'UTIL_U07':trash(c);break;default:throw Error(id);}return c.finish();}
+function build(c,id){if(c.f.hostBuilder?.(c,id))return c.finish();switch(id){case 'UTIL_U01':case 'UTIL_U02':case 'UTIL_U06':building(c,id);break;case 'UTIL_U03':gate(c);break;case 'UTIL_U04':utilityEnclosure(c);break;case 'UTIL_U05':cabinet(c);break;case 'UTIL_U07':trash(c);break;default:throw Error(id);}return c.finish();}
 function assertRigidTransform(T, object) {
   object.updateWorldMatrix(true, false);
   const m=object.matrixWorld,e=m.elements;
@@ -765,12 +765,12 @@ function pointInBox(T,center,b,radius=.18,height=1.65) {
   return false;
 }
 class UtilityStructuresFactory {
-  constructor({THREE,seed=48291,quality='high',propProvider=null,batch=true}={}) {
+  constructor({THREE,seed=48291,quality='high',propProvider=null,batch=true,hostBuilder=null}={}) {
     if(!THREE?.Group)throw new TypeError('Pass the existing Three.js namespace as THREE');
     if(!Number.isSafeInteger(seed))throw new TypeError('seed must be a safe integer');
     if(!['high','balanced','mobile'].includes(quality))throw new RangeError('Unknown texture quality');
     if(propProvider!==null&&typeof propProvider!=='function')throw new TypeError('propProvider must be a function');
-    this.T=THREE;this.seed=seed;this.quality=quality;this.propProvider=propProvider;this.batch=batch;
+    this.T=THREE;this.seed=seed;this.quality=quality;this.propProvider=propProvider;this.batch=batch;this.hostBuilder=hostBuilder;
     this.materials=new MaterialLibrary(THREE,{quality,seed});this.geometry=new GeometryCache(THREE);
     this.assets=new Set();this.active=new Set();this.nextId=1;this.closed=false;
   }
@@ -1029,7 +1029,7 @@ function blockedAt(THREE,assets,x,y,z,radius=.18,height=1.65){
 }
 function makePZDumpsterProvider(hvr){return ({kind,id,dimensions,THREE,lod=0})=>{if(kind!=='dumpster')return null;const [w,h,d]=dimensions,object=hvr?.best?.(14,'dumpster',id,[w,h,d],[0,h/2,0],{minScale:.5,lod,scalePolicy:'bounded-axis',axisTolerance:.25});return object?.isObject3D?{object}:null;};}
 
-return {UtilityStructuresFactory, blockedAt, makePZDumpsterProvider, UTILITY_ASSETS, ASSET_REGISTRY, triangleCount};
+return {UtilityStructuresFactory, blockedAt, makePZDumpsterProvider, UTILITY_ASSETS, ASSET_REGISTRY, triangleCount, hostParts:Object.freeze({foundation,wall,roof,light,bench,shelf,floorStains,trimOpening,hingedDoor,pointInBox})};
 })();
 
 
