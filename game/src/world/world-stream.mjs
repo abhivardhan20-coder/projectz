@@ -19,12 +19,21 @@ export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite
  function canEnterCell(id){return activeTerrain.has(id)&&queryCell(id).every(s=>supported.has(s.id)&&activeSites.has(s.id));}
  function snapshot(){const missing=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>!supported.has(id));return {requested:[...requested],terrain:[...activeTerrain],sites:[...activeSites],ready:requested.filter(canEnterCell),unsupported:missing};}
  function update(x,z){if(closing)return Promise.reject(Error('World stream closed'));const task=queue.then(async()=>{
-  requested=nearbyCells(x,z,radius);const t=await terrainStream.update(requested);activeTerrain=new Set(t.active);
-  const wanted=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>supported.has(id));
-  const s=await buildingStream.update(wanted);activeSites=new Set(s.active);syncVisibility();return snapshot();
+  requested=nearbyCells(x,z,radius);
+  try{await terrainStream.update(requested);
+   const wanted=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>supported.has(id));
+   await buildingStream.update(wanted);
+  }finally{
+   // A failed eviction must not leave stale traversal permission or visibility.
+   activeTerrain=new Set(terrainStream.snapshot().active);activeSites=new Set(buildingStream.snapshot().active);syncVisibility();
+  }
+  return snapshot();
  });queue=task.catch(()=>{});return task;}
  async function saveSnapshot(){await queue;const out=new Map(saved);for(const [id,v] of buildings){const state=await captureState(id,v);if(state!==undefined)out.set(id,structuredClone(state));}return Object.fromEntries(out);}
  function loadSnapshot(states){if(terrain.size||buildings.size)throw Error('Restore before world streaming');for(const [id,state] of Object.entries(states??{})){if(supported.has(id))saved.set(id,structuredClone(state));}}
- function close(){if(closeJob)return closeJob;closing=true;closeJob=queue.then(async()=>{await buildingStream.close();await terrainStream.close();activeTerrain.clear();activeSites.clear();requested=[];});return closeJob;}
+ function close(){if(closeJob)return closeJob;closing=true;closeJob=queue.then(async()=>{
+  const errors=[];try{await buildingStream.close();}catch(e){errors.push(e);}try{await terrainStream.close();}catch(e){errors.push(e);}
+  activeTerrain.clear();activeSites.clear();requested=[];if(errors.length)throw new AggregateError(errors,'World stream close failed');
+ });return closeJob;}
  return {update,snapshot,canEnterCell,activeBuildings:()=>[...activeSites].map(id=>buildings.get(id)).filter(Boolean),activeTerrain:()=>[...activeTerrain].map(id=>terrain.get(id)).filter(Boolean),saveSnapshot,loadSnapshot,close};
 }
