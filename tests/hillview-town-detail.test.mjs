@@ -6,7 +6,7 @@ import {sites,scale,physicalRoadBounds,roads} from '../game/src/world/layout.mjs
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 test('all 100 cells have stable unique roadside plan ownership and no building or road encroachment',()=>{
- const all=[];for(let x=0;x<10;x++)for(let z=0;z<10;z++){const id=x+':'+z,p=townPlan(id);assert.deepEqual(p,townPlan(id));for(const a of p){assert.equal(Math.floor(a.x/30)+':'+Math.floor(a.z/30),id);assert.ok(Number.isFinite(a.yaw));if(!a.road)for(const b of sites.map(s=>s.bounds.map(v=>v*scale)).concat(roads.map(physicalRoadBounds)))assert.ok(a.x+a.pad<=b[0]||a.x-a.pad>=b[2]||a.z+a.pad<=b[1]||a.z-a.pad>=b[3]);}all.push(...p);}
+ const all=[];for(let x=0;x<10;x++)for(let z=0;z<10;z++){const id=x+':'+z,p=townPlan(id);assert.deepEqual(p,townPlan(id));for(const a of p){assert.equal(Math.floor(a.x/30)+':'+Math.floor(a.z/30),id);assert.ok(Number.isFinite(a.yaw));if(!a.road)for(const b of sites.map(s=>s.bounds.map(v=>v*scale)).concat(a.trafficFixture?[]:roads.map(physicalRoadBounds)))assert.ok(a.x+a.pad<=b[0]||a.x-a.pad>=b[2]||a.z+a.pad<=b[1]||a.z-a.pad>=b[3]);}all.push(...p);}
  assert.equal(new Set(all.map(a=>a.identity)).size,all.length);assert.ok(all.length>50);for(const key of ['street','electrical','traffic','drainage','clutter'])assert.ok(all.some(x=>x.key===key),key);
  console.log('planned streetscape placements',all.length);
 });

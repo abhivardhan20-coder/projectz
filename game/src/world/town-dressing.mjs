@@ -7,6 +7,7 @@ import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
+import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
 const loaders={
  street:async()=>{const m=await import('../assets/infrastructure/street.mjs');return m.createStreetFurnitureKit(T,{lightBudget:0});},
  electrical:async()=>{const m=await import('../assets/infrastructure/electrical.mjs');return m.createUtilityInfrastructureKit(T);},
@@ -60,7 +61,9 @@ for(const [rIndex,r] of roads.entries()){
 const [bcx,bcz]=B_EXTERIOR.center,clearCourt=(x,z,p)=>!districtBSurfaceAt(x,z)&&Array.from({length:12},(_,i)=>i*Math.PI/6).every(t=>!districtBSurfaceAt(x+Math.cos(t)*p,z+Math.sin(t)*p));
 for(const [i,[x,z]] of [[bcx+3,bcz-10],[bcx-3,bcz+10],[bcx-7,bcz-4],[bcx+7,bcz+4]].entries()){if(!clearCourt(x,z,1.1))continue;place('street','URBAN_PublicBench',x,z,i*Math.PI/2,1.1,{block:.7});if(clearCourt(x+1.8,z,.4))place('street','URBAN_PublicTrashBin',x+1.8,z,.3,.36,{block:.32});}
 for(const [i,[x,z]] of [[bcx-6,bcz-12],[bcx+6,bcz+12],[bcx-6,bcz+4],[bcx+6,bcz-4]].entries())if(clearCourt(x,z,1.15))place('wave:shrubs-r02',['SW-04-01','SW-05-01'][i%2],x,z,i,1.15);
-export function townPlan(id){return all.filter(p=>cell(p.x,p.z)===id).map(p=>({...p}));}
+// Keep original non-traffic IDs; replace generic sign sprinkling atomically.
+const planned=all.filter(p=>p.key!=='traffic');planned.push(...trafficFixturePlan(planned));
+export function townPlan(id){return planned.filter(p=>cell(p.x,p.z)===id).map(p=>({...p,options:p.options?{...p.options}:undefined}));}
 const overlap=(b,p)=>p.x+p.pad>b.min.x&&p.x-p.pad<b.max.x&&p.z+p.pad>b.min.z&&p.z-p.pad<b.max.z;
 export function yardPlan(site){
  const s=sites.find(v=>v.id===site.id);if(!s||!site.bounds||s.family==='apartment')return [];
@@ -131,10 +134,11 @@ function compact(group){
 }
 export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false,roadSurface=null}={}){
  const wave=createWaveLibrary(),kits=new Map(),owners=new Map(),materials={yellow:new T.MeshBasicMaterial({color:0xc1a052,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),white:new T.MeshBasicMaterial({color:0xc4c2b1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})};
- let current=null,closed=false,seq=0;
+ let current=null,closed=false,seq=0,signalState=null;
+ const trafficClock=createTrafficVisualClock(),signals=new Map();
  const walkwayMaterial=new T.MeshStandardMaterial({color:0xffffff,map:makeSurfaceTexture('sidewalk',256),roughness:.98,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
  function register(id,parent,plan,isSite=false){if(!enabled)return;const root=new T.Group();root.name='Town detail:'+id;parent.add(root);parent.updateWorldMatrix(true,false);root.matrix.copy(parent.matrixWorld).invert();root.matrixAutoUpdate=false;owners.set(id,{root,parent,plan,index:0,leases:[],blocks:[],ids:[],grass:0,shadows:[],cancelled:false,isSite});}
- function registerTile(tile){if(!enabled)return;register('cell:'+tile.id,tile.group,townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage'));if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
+ function registerTile(tile){if(!enabled)return;register('cell:'+tile.id,tile.group,townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage').sort((a,b)=>Number(!!b.signal)-Number(!!a.signal)));if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
  function registerSite(site){
   const id='site:'+site.id;register(id,site.group,[...yardGrassPlan(site),...yardPlan(site)],true);
   const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||s?.family!=='house'||!site.entry)return;
@@ -156,25 +160,32 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
     h=await wave.grassBatch(p.id,p.points);if(closed||o.cancelled){h.dispose();return;}
     o.root.add(h.group);o.grass+=p.points.length;o.ids.push(p.id);o.leases.push(()=>h.dispose());return;
    }
-   const options={instanceId:p.identity+':'+(++seq),lod:2,seed:413,quality:'low',length:p.length,height:p.height};
+   const options={instanceId:p.identity+':'+(++seq),lod:2,seed:413,quality:'low',length:p.length,height:p.height,...p.options,...(p.signal&&signalState?trafficVisualPatch(p.signal,signalState):{})};
    if(p.key.startsWith('wave:'))h=await wave.create(p.key.slice(5),p.id,{lod:p.tree?3:2,seed:413});
    else h=(await kitFor(p.key)).create(p.id,options);
    const release=()=>{packed?.dispose();(h.release??h.dispose)?.call(h);};
    if(closed||o.cancelled){release();return;}
    let root=h.root??h.group;if(!root?.isObject3D){release();throw Error('Native model has no root');}
-   if(!p.key.startsWith('wave:')){packed=compact(root);if(packed)root=packed.root;}
-   root.position.set(p.x,heightAt(p.x,p.z)+(p.offset??0),p.z);root.rotation.y=p.yaw;root.updateWorldMatrix(true,true);
+   if(!p.key.startsWith('wave:')&&!p.signal){packed=compact(root);if(packed)root=packed.root;}
+   const ground=p.trafficFixture?(roadSurface?.(p.x,p.z)??heightAt(p.x,p.z)):heightAt(p.x,p.z);
+   root.position.set(p.x,ground+(p.offset??0),p.z);root.rotation.y=p.yaw;root.updateWorldMatrix(true,true);
    const b=new T.Box3().setFromObject(root,true);
    if(b.isEmpty()||![...b.min.toArray(),...b.max.toArray()].every(Number.isFinite)){release();return;}
-   if(!o.isSite&&!p.road&&(parcels.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])||roadBounds.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1]))){release();return;}
-   o.root.add(root);o.ids.push(p.id);o.leases.push(()=>{root.removeFromParent();release();});
+   if(!o.isSite&&!p.road&&(parcels.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])||(!p.trafficFixture&&roadBounds.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])))){release();return;}
+   o.root.add(root);o.ids.push(p.id);
+   if(p.signal)signals.set(p.identity,{h,signal:p.signal,last:JSON.stringify(trafficVisualPatch(p.signal,signalState??trafficClock(0,false)))});
+   o.leases.push(()=>{signals.delete(p.identity);root.removeFromParent();release();});
+   if(p.trafficFixture)for(const c of h.getCollisionDescriptors?.()??[]){if(!c.navigation)continue;const [cx,cy,cz]=c.center,cos=Math.cos(p.yaw),sin=Math.sin(p.yaw);const radius=c.shape==='cylinder'?c.radius:Math.hypot(c.size[0],c.size[2])/2;const height=c.height??c.size[1];o.blocks.push({x:p.x+cos*cx+sin*cz,z:p.z-sin*cx+cos*cz,y:ground+cy-height/2,r:radius,h:height});}
    if(p.block)o.blocks.push({x:p.x,z:p.z,y:heightAt(p.x,p.z),r:p.block,h:Math.min(2.5,b.max.y-b.min.y)});
    if(p.tree||p.key==='wave:shrubs-r02')o.shadows.push({x:p.x,z:p.z,pad:Math.max(.45,Math.min(4,p.pad)),radius:Math.max(.1,Math.min(.4,p.pad*.15))});
    if(p.tree)for(const v of h.blocks??[]){if(v.radius>0&&v.height>0)o.blocks.push({x:p.x,z:p.z,y:heightAt(p.x,p.z),r:v.radius,h:v.height});}
   }catch(e){if(h){try{packed?.dispose();(h.release??h.dispose)?.call(h);}catch{}}onError('town detail',p.id,e);}
  }
  function tick(tiles,activeSites,environment){
-  if(closed||current||!enabled)return;
+  if(closed||!enabled)return;
+  signalState=trafficClock(environment?.worldTime,environment?.power);
+  for(const v of signals.values()){const patch=trafficVisualPatch(v.signal,signalState),key=JSON.stringify(patch);if(v.last!==key){const result=v.h.command({type:'patch',patch});if(result.ok)v.last=key;else onError('traffic signal',v.h.id,new Error(result.reason));}}
+  if(current)return;
   const active=[...tiles.map(t=>'cell:'+t.id),...activeSites.map(s=>'site:'+s.id)],actor=environment?.actorPosition;
   const list=active.map(id=>owners.get(id)).filter(o=>o&&!o.cancelled&&o.index<o.plan.length);
   if(actor)list.sort((a,b)=>{const p=a.plan[a.index],q=b.plan[b.index];const cost=p=>Math.hypot(p.x-actor[0],p.z-actor[2])-(p.key==='grass-batch'?18:0);return cost(p)-cost(q);});
@@ -188,5 +199,5 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    if(from&&d>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;return true;
   }return false;
  }
- return {registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
+ return {registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({traffic:{mounted:signals.size,phase:signalState?.phase??'unpowered',power:signalState?.powered??false,ns:signalState?.ns??'off',ew:signalState?.ew??'off',pedestrian:signalState?.pedestrian??'off'},yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
 }

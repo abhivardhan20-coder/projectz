@@ -5,6 +5,7 @@ import {RK,MaterialLibrary,RoadAssetFactory} from '../assets/infrastructure/road
 import {RK as JunctionKit} from '../assets/infrastructure/road-junction-core.mjs';
 import {roads,roadNodes,roadSection,scale} from './layout.mjs';
 import {meshHeightAt} from './civil-mesh.mjs';
+import {stopBarPlan} from './traffic-dressing.mjs';
 const HALF=roadSection.total/2,ASPHALT=roadSection.asphalt/2,VERGE=ASPHALT+roadSection.verge;
 const BOUNDARY=new Set(['NR','SR']),EPS=1e-6,OFFSET=.055;
 const pos=id=>roadNodes[id].map(v=>v*scale);
@@ -98,6 +99,23 @@ export function createModularRoadSystem({parent,renderer,materials=null,sectorSi
     for(let i=0;i<p.length;i+=3){dst.p.push(p[i],p[i+1],p[i+2]);dst.uv.push(p[i],p[i+2]);}for(const v of b.c)dst.c.push(v);for(const i of b.i)dst.i.push(i+off);
    }
    for(const v of data.vegetation){sector.veg.push({...v,p:transformRoadPoint(q,v.p,'concrete'),angle:v.angle+q.rotation});plantCount++;}
+  }
+  // Existing crosswalks and road top geometry remain canonical. Add only the
+  // approach stop bars missing from the junction donor, sampled on real road triangles.
+  for(const bar of stopBarPlan()){
+   const [cx,cz]=bar.center,[fx,fz]=bar.f,x=cx+fx*bar.distance,z=cz+fz*bar.distance;
+   const sector=sectors.get(Math.floor(x/sectorSize)+':'+Math.floor(z/sectorSize));
+   if(!sector)throw Error('Stop bar has no road sector: '+bar.id);
+   const b={p:[],c:[],uv:[],i:[]};
+   for(let j=0;j<=2;j++)for(let i=0;i<=8;i++){
+    const t=bar.near+(bar.far-bar.near)*i/8,a=bar.distance+bar.depth*j/2,X=cx+fx*a+fz*t,Z=cz+fz*a-fx*t,y=heightAt(X,Z);
+    if(y===null)throw Error('Stop bar leaves road surface: '+bar.id);
+    b.p.push(X,y+.007,Z);b.c.push(1,1,1);b.uv.push(X,Z);
+   }
+   for(let j=0;j<2;j++)for(let i=0;i<8;i++){const a=j*9+i;b.i.push(a,a+9,a+1,a+1,a+9,a+10);}
+   const k='white2';if(!sector.buffers.has(k))sector.buffers.set(k,{p:[],c:[],uv:[],i:[]});
+   const dst=sector.buffers.get(k),off=dst.p.length/3;dst.p.push(...b.p);dst.c.push(...b.c);dst.uv.push(...b.uv);dst.i.push(...b.i.map(i=>i+off));
+   features['stop-bar']=(features['stop-bar']??0)+1;
   }
   for(const s of sectors.values()){for(const [k,b] of s.buffers){
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
