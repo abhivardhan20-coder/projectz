@@ -1,0 +1,45 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {vistaPlan,createVista} from '../game/src/world/native-vista.mjs';
+import {sites,roads,scale,physicalRoadBounds} from '../game/src/world/layout.mjs';
+import {heightAt,surfaceAt} from '../game/src/world/civil-mesh.mjs';
+import {dressingPlan} from '../game/src/world/hillview-terrain-dressing.mjs';
+import {townPlan} from '../game/src/world/town-dressing.mjs';
+import * as T from '../game/src/vendor/three.mjs';
+import {installCanvasDouble} from './fixtures/canvas-double.mjs';
+// Frozen exhaustive reference from the preceding main revision. Compare complete
+// ordered records, not only counts: RNG consumption, orientation and scale matter.
+const envelopes=sites.map(s=>s.bounds.map(v=>v*scale)).concat(roads.map(physicalRoadBounds));
+const ids=['T3-04','T4-01','T4-09'];
+const overlaps=(x,z,p,b)=>x+p>b[0]&&x-p<b[2]&&z+p>b[1]&&z-p<b[3];
+function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function legacyVistaPlan(specs){
+ const existing=[];for(let x=0;x<10;x++)for(let z=0;z<10;z++){const id=x+':'+z;existing.push(...dressingPlan(id).filter(p=>p.key!=='grassland'),...townPlan(id).filter(p=>!p.road));}
+ const rand=rng(953921),out=[],ordered=specs.filter(s=>s.pad>0&&s.pad<10);
+ if(!ordered.length)return out;
+ // Woodland belt is deliberately denser; town trees fill green strips, never paved lanes.
+ for(let ix=0;ix<10;ix++)for(let iz=0;iz<10;iz++){
+  const target=ix===0?5:ix===9?0:ix===1||ix===8?2:2;
+  let count=0;for(let i=0;i<90&&count<target;i++){
+   const spec=ordered[(ix*7+iz*3+i)%ordered.length],factor=.79+rand()*.17,pad=spec.pad*factor+.25;
+   const x=ix*30+1+rand()*28,z=iz*30+1+rand()*28,y=heightAt(x,z);
+   if(x-pad<0||z-pad<0||x+pad>=300||z+pad>=300||y<.25||!['grass','woodland'].includes(surfaceAt(x,z))||envelopes.some(b=>overlaps(x,z,pad,b))||existing.some(p=>Math.hypot(x-p.x,z-p.z)<pad+p.pad+.4)||out.some(p=>Math.hypot(x-p.x,z-p.z)<pad+p.pad+1.0))continue;
+   out.push({id:spec.id,x,y,z,pad,scale:factor,yaw:rand()*Math.PI*2,radius:spec.radius*factor,height:spec.height*factor});count++;
+  }
+ }return out;
+}
+test('spatially indexed vista produces identical ordered placement records on the real Hillview layout',()=>{
+ const samples=[[{id:'T4-01',pad:3,radius:.2,height:5}],[{id:'T3-04',pad:5.3,radius:.42,height:10},{id:'T4-01',pad:2.6,radius:.22,height:5.5},{id:'T4-09',pad:4.8,radius:.34,height:8}],[{id:'large',pad:9.8,radius:.9,height:15},{id:'small',pad:1.7,radius:.12,height:3}]];
+ for(const specs of samples){const expected=legacyVistaPlan(specs);assert.ok(expected.length>0);assert.deepEqual(vistaPlan(specs),expected);}
+ assert.deepEqual(vistaPlan([]),[]);
+});
+test('actual native woodland index owns collision only for its live placement lifetime',async()=>{
+ const reset=installCanvasDouble(),root=new T.Group(),errors=[],v=createVista({parent:root,onError:(...e)=>errors.push(e)});
+ let first;
+ try{
+  const config={radius:.23,height:1.68};assert.equal(v.obstructs([60,5,60],config),false);
+  v.tick();await v.whenIdle();assert.deepEqual(errors,[]);assert.ok(v.placements().length>15);
+  for(const b of v.placements())assert.equal(v.obstructs([b.x,b.y,b.z],config),true,b.id);
+  const tree=v.placements()[0];first=[tree.x,tree.y,tree.z];
+ }finally{await v.close();reset();}
+ assert.equal(v.placements().length,0);assert.equal(v.obstructs(first,{radius:.23,height:1.68}),false);assert.equal(root.children.length,0);
+});
