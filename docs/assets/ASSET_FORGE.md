@@ -56,3 +56,9 @@ The [SUV and pickup](forge-f29.md) share F28's vehicle axis/lifecycle convention
 but have independent shells, interiors, cargo access and saves. They live in the
 authoring studio only. An offline export presents real renders by default, so the
 models are still visible when local WebGL cannot initialize.
+
+## F30 commercial vehicles
+
+The [delivery van and utility truck](forge-f30.md) add genuine cargo apertures,
+an independent freight/shelving kit, and a self-contained offline viewer.
+They do not alter the running game.

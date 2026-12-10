@@ -1,0 +1,133 @@
+{
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "startMs": 603,
+  "offline": true,
+  "models": {
+    "van": {
+      "lods": {
+        "0": {
+          "render": {
+            "frame": 85,
+            "calls": 99,
+            "triangles": 46142,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 41031,
+          "modelMeshes": 94,
+          "materials": 21,
+          "geometryBytes": 1583352
+        },
+        "1": {
+          "render": {
+            "frame": 87,
+            "calls": 95,
+            "triangles": 33702,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 25911,
+          "modelMeshes": 90,
+          "materials": 19,
+          "geometryBytes": 1024872
+        },
+        "2": {
+          "render": {
+            "frame": 89,
+            "calls": 54,
+            "triangles": 11320,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 9647,
+          "modelMeshes": 49,
+          "materials": 14,
+          "geometryBytes": 373372
+        }
+      },
+      "openActuators": {
+        "doorFL": 0,
+        "doorFR": 0,
+        "slide": 1,
+        "rearLeft": 1,
+        "rearRight": 1
+      }
+    },
+    "utility": {
+      "lods": {
+        "0": {
+          "render": {
+            "frame": 160,
+            "calls": 92,
+            "triangles": 31976,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 29875,
+          "modelMeshes": 86,
+          "materials": 19,
+          "geometryBytes": 1142516
+        },
+        "1": {
+          "render": {
+            "frame": 162,
+            "calls": 89,
+            "triangles": 26208,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 20899,
+          "modelMeshes": 83,
+          "materials": 18,
+          "geometryBytes": 820676
+        },
+        "2": {
+          "render": {
+            "frame": 164,
+            "calls": 50,
+            "triangles": 8496,
+            "points": 0,
+            "lines": 58
+          },
+          "buffer": [
+            1000,
+            650
+          ],
+          "vertices": 7607,
+          "modelMeshes": 44,
+          "materials": 13,
+          "geometryBytes": 292300
+        }
+      },
+      "openActuators": {
+        "doorFL": 0,
+        "doorFR": 0,
+        "dropside": 1,
+        "tailgate": 1,
+        "toolbox": 1
+      }
+    }
+  },
+  "noWebGLFallback": true,
+  "noJSFallback": true
+}

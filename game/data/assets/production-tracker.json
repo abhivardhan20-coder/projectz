@@ -113,7 +113,7 @@
         ]
       },
       "knownLimitations": "Two articulated native models tested in the studio; original art is a visual reference, and no Hillview placement, driving, damage simulation or reference-GPU acceptance is claimed.",
-      "nextAction": "After review, apply this vehicle convention to F30, then measure parking fit and opening sweeps against authored usable spaces.",
+      "nextAction": "F30 now uses the same host conventions. Parking fit and opening sweeps against authored Hillview spaces remain open.",
       "validationStatus": "FUNCTIONAL_QA",
       "productionPlacement": "unchanged",
       "models": [
@@ -146,7 +146,7 @@
     {
       "id": "F30",
       "title": "Delivery Van and Commercial Utility Vehicle",
-      "status": "QUEUED",
+      "status": "FUNCTIONAL_QA",
       "dependencies": [
         "F28"
       ],
@@ -158,9 +158,53 @@
         "Delivery boxes.",
         "Cargo restraints."
       ],
-      "artifacts": {},
-      "knownLimitations": "No asset accepted in this checkpoint.",
-      "nextAction": "Specify independently reusable deliverables and determine existing coverage."
+      "artifacts": {
+        "blueprint": "authoring/blueprints/forge/vehicles/F30-commercial-r01.png",
+        "imagePrompt": "authoring/blueprints/forge/vehicles/F30-image-prompt.md",
+        "modelingPrompt": "authoring/blueprints/forge/vehicles/F30-modeling.md",
+        "source": [
+          "game/src/assets/vehicles/commercial.mjs"
+        ],
+        "viewer": "asset-gallery/forge/f30.html",
+        "validation": [
+          "tests/forge-f30.test.mjs",
+          "tools/qa/forge-f30.cjs",
+          "tools/build/build-f30-offline.mjs",
+          "docs/assets/forge-f30.md"
+        ],
+        "evidence": [
+          "authoring/blueprints/forge/vehicles/f30-evidence/browser-report.json",
+          "authoring/blueprints/forge/vehicles/f30-evidence/offline-report.json"
+        ]
+      },
+      "knownLimitations": "Stylized R01 studio models. No driving, live placement, rigid-body restraints, or real-GPU performance acceptance.",
+      "nextAction": "Use the verified cargo and articulated sockets for F31 condition variants; do not insert into authored Hillview placements.",
+      "validationStatus": "FUNCTIONAL_QA",
+      "productionPlacement": "unchanged",
+      "models": [
+        {
+          "id": "PZ-VEH-DELIVERY-001",
+          "revision": "R01",
+          "dimensionsMetres": [
+            5.3,
+            1.98,
+            2.65
+          ],
+          "wheelbaseMetres": 3.28,
+          "cargo": "slide + split rear doors"
+        },
+        {
+          "id": "PZ-VEH-UTILITY-001",
+          "revision": "R01",
+          "dimensionsMetres": [
+            3.65,
+            1.6,
+            1.96
+          ],
+          "wheelbaseMetres": 2.24,
+          "cargo": "drop side + loading gate + tool chest"
+        }
+      ]
     },
     {
       "id": "F31",
