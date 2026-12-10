@@ -1,6 +1,7 @@
 /* HVR09 R03 host ownership. One canonical item per collectible source tool.
  * Inventory counts live only in survival-state containers / player inventory.
  * Mechanical controls are a separate, versioned projection of the native kit. */
+import {hasWearableHand} from './wearable-state.mjs';
 import {W} from '../assets/equipment/workshop.mjs';
 export const TOOL_ITEMS=Object.freeze({
  tool_hammer:{name:'Claw hammer',weight:.65,asset:'TOOL_ClawHammer',home:'E01:BENCH_STORAGE'},
@@ -65,7 +66,7 @@ export function setWorkshopControl(state,key,control,value){
 }
 export function equipWorkshop(state,item){
  if(item===null){const old=state.player.equippedTool;if(old==='tool_drill')controlsFor(state,old).trigger=0;if(old==='tool_ratchet')controlsFor(state,old).spin=0;delete state.player.equippedTool;return true;}
- if(!isWorkshopItem(item)||(state.player.inventory[item]??0)!==1)return false;
+ if(!isWorkshopItem(item)||(state.player.inventory[item]??0)!==1||hasWearableHand(state))return false;
  equipWorkshop(state,null);state.player.equippedTool=item;return true;
 }
 export function stopWorkshopCharge(state){

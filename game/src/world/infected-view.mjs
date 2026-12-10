@@ -28,7 +28,7 @@ export function makeInfectedModel(variant,pool){
 }
 export function createInfectedSystem({parent,onError=()=>{}}={}){
  const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set();let closed=false,acc=0,lastStep=.1,stateRef=null,notice='',noticeTime=0;
- function remove(id){const o=live.get(id);if(o){o.model.dispose();live.delete(id);}}
+ function remove(id){const o=live.get(id);if(o){o.releaseWearable?.();o.model.dispose();live.delete(id);}}
  function tick(state,world,dt,noise){
   if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
   if(acc<.1-1e-9)return;const elapsed=Math.min(.2,acc);lastStep=elapsed;acc=0;
@@ -37,7 +37,7 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
   const wanted=new Set(candidates.slice(0,4).map(v=>v.s.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
   let created=false;for(const {s,a,d} of candidates.slice(0,4)){
    if(!created&&!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
-    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s});model.pose(a);created=true;}catch(e){failed.add(s.id);onError('infected',s.id,e);}
+    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s,releaseWearable:world.wearables?.mountActor(s.id,model.rig)});model.pose(a);created=true;}catch(e){failed.add(s.id);onError('infected',s.id,e);}
    }
    const o=live.get(s.id);if(o){o.previous={position:a.position.slice(),yaw:a.yaw,phase:a.phase,elapsed:a.elapsed,mode:a.mode};stepInfected(state,world,s,elapsed,{noise});}
   }

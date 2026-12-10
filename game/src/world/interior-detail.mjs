@@ -69,9 +69,8 @@ export function marketContainers(plan,group){
  return [...map.values()];
 }
 export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}={}){
- const live=new Map(),smallTemplates=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null,bagPromise=null,clutterPromise=null;
+ const live=new Map(),smallTemplates=new Map(),wave=createWaveLibrary();let closed=false,current=null,foodPromise=null,clutterPromise=null;
  const clutter=()=>clutterPromise??=import('../assets/environment/clutter.mjs').then(m=>m.createEnvironmentalClutterKit(T));
- const bags=()=>bagPromise??=import('../assets/equipment/wearable.mjs').then(m=>m.createWearableStorageKit(T,{preview:false,maxTemplates:6}));
  const food=()=>foodPromise??=import('../assets/equipment/food-equipment.mjs').then(m=>{const combined=m.createProjectZAssetKit(T,{food:{glassQuality:'standard',inventoryAdapter:{commit:()=>false}},equipment:{preview:false,maxTemplates:10}});return {module:m,combined,kit:combined.food,equipment:combined.equipment};});
  function register(site){
   if(!enabled)return;
@@ -86,7 +85,6 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    if(f.id.endsWith(':dresser')&&f.asset==='FUR07')tasks.push({type:'clutter',f,id:'CLUTTER_AbandonedClothing',offset:[0,0]});
    if(f.id.endsWith(':coffee-table')&&site.id!=='A01')tasks.push({type:'clutter',f,id:'CLUTTER_DiscardedNewspaper',offset:[.19,.02]});
    if(f.id.endsWith(':dining-table'))for(const [id,item,offset] of [['PRES_CannedBeans','beans',[-.25,0]],['PRES_CannedSoup','soup',[.25,0]]])tasks.push({type:'food',f,id,item,support:{width:1.16,depth:.63,height:.78},offset});
-   if(site.id==='A01'&&f.id.endsWith(':coffee-table'))tasks.push({type:'bag',f,id:'BAG_SmallCivilianBackpack',offset:[.12,.08]});
    if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
   }
   if(house)tasks.push({type:'pack15-house'});
@@ -197,7 +195,6 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   }
   let lease;try{
    if(task.pack)lease=await wave.create(task.pack,task.id,{lod:2});
-   else if(task.type==='bag')lease=(await bags()).create(task.id,{instanceId:site.id+':'+task.f.id+':bag',lod:2,fullness:.7,wear:.28});
    else if(task.type==='food')lease=(await food()).kit.create(task.id,{instanceId:task.f.id+':'+task.id,lod:2,seed:119});
    else if(task.type==='clutter')lease=(await clutter()).create(task.id,{instanceId:task.f.id+':'+task.id,lod:2,seed:163,condition:{dirt:.6,fading:.3}});
    else lease=await nativeLibrary.acquire(task.id);
@@ -266,5 +263,5 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   if(!list.length)return;const o=list[0].o,task=o.tasks[o.index++];
   current=new Promise(resolve=>setTimeout(resolve,0)).then(()=>{if(!closed&&!o.cancelled)return mount(o,task);}).catch(error=>{o.skipped++;onError('interior detail',o.site.id+':'+(task.id??task.type),error);}).finally(()=>{current=null;});
  }
- return {register,remove,tick,syncStock,showConsumed,tickConsumed,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,foodTextureBudget:{...textureStats(),smallTemplates:smallTemplates.size},consumedFeedback:held?{asset:held.handle.definition.id,pose:held.handle.state.closurePose,quantity:held.handle.state.quantity.value}:null,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],tableStock:[...live.values()].reduce((n,o)=>n+o.props.length,0),replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),foodEquipmentPlacements:[...live.values()].flatMap(o=>o.pack15.flatMap(r=>r.rows.map(p=>({id:p.id,site:o.site.id,asset:p.asset,item:p.item,position:p.position,support:p.support,room:p.room,visible:p.visual.root.visible})))),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+(b.lod===2?b.rows.length:0),0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;++heldSerial;if(held)held.anchor.removeFromParent();releaseHeld();for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).combined.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}if(clutterPromise){try{(await clutterPromise).dispose();}catch{}}}};
+ return {register,remove,tick,syncStock,equipmentKit:async()=>(await food()).equipment,showConsumed,tickConsumed,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,foodTextureBudget:{...textureStats(),smallTemplates:smallTemplates.size},consumedFeedback:held?{asset:held.handle.definition.id,pose:held.handle.state.closurePose,quantity:held.handle.state.quantity.value}:null,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],tableStock:[...live.values()].reduce((n,o)=>n+o.props.length,0),replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),foodEquipmentPlacements:[...live.values()].flatMap(o=>o.pack15.flatMap(r=>r.rows.map(p=>({id:p.id,site:o.site.id,asset:p.asset,item:p.item,position:p.position,support:p.support,room:p.room,visible:p.visual.root.visible})))),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+(b.lod===2?b.rows.length:0),0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;++heldSerial;if(held)held.anchor.removeFromParent();releaseHeld();for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).combined.dispose();}catch{}}if(clutterPromise){try{(await clutterPromise).dispose();}catch{}}}};
 }

@@ -26,7 +26,8 @@
   {
     "source": "Project_Z_Wearable_Storage_Viewer_R05.html",
     "module": "game/src/assets/factories/wearable.mjs",
-    "sha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
+    "sha256": "b2854b888083303681064b33a5ce75f1bd5ce64003d434e1399449d251e1c288",
+    "originalSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
     "kind": "native-factory"
   },
   {

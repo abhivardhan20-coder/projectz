@@ -1615,8 +1615,8 @@
           "path": "game/src/assets/equipment/wearable.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
-          "chosenSha256": "4d3dfb60aec245f44212e25af73d2751b74502b6cf79dfc71bf5a68064ea7fb1",
-          "checkpointComparison": "same-bytes"
+          "chosenSha256": "b2854b888083303681064b33a5ce75f1bd5ce64003d434e1399449d251e1c288",
+          "checkpointComparison": "R05 source minus duplicate equipment preview helpers"
         }
       ],
       "status": "catalogued"
