@@ -28,7 +28,7 @@ export function dressingPlan(cell){
  return out;
 }
 export function grassPatchPlan(cell,maxPoints=64){
- maxPoints=Math.max(0,Math.min(144,Math.floor(maxPoints)));
+ maxPoints=Math.max(0,Math.min(384,Math.floor(maxPoints)));
  const [ix,iz]=cell.split(':').map(Number);
  if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid grass cell '+cell);
  const rand=rng(0x4193+14197*ix+18371*iz),points=[];
@@ -38,9 +38,9 @@ export function grassPatchPlan(cell,maxPoints=64){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
   if((type!=='grass'&&type!=='woodland')||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
-  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.52+rand()*.42,tint:.69+rand()*.32});
+  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.78+rand()*.48,tint:.82+rand()*.27});
  }
- return {points,id:['G2-02','G7-01','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
+ return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
 export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;

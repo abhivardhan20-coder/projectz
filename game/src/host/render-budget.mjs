@@ -4,7 +4,7 @@
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function createRenderBudget(deviceRatio=1,quality='auto'){
  const dpr=clamp(Number(deviceRatio)||1,.75,3);
- const top=Math.min(dpr,1.5),min=Math.min(top,.4);
+ const top=Math.min(dpr,1.5),min=Math.min(top,.65);
  let mode=quality,ratio=top,lastChange=-Infinity,lastSample=null,average=0,slow=0,fast=0;
  const fixed=q=>q==='high'?Math.min(dpr,2):q==='low'?Math.min(dpr,.65):top;
  function setQuality(q){if(!['auto','low','high'].includes(q))throw Error('Unknown graphics quality');mode=q;ratio=fixed(q);reset();return ratio;}

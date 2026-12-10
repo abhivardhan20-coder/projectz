@@ -1,8 +1,8 @@
 /* One WebGL2 context at a time. New canvases isolate failed context attempts. */
 export const contextProfiles=Object.freeze([
- Object.freeze({powerPreference:'default',antialias:false}),
+ Object.freeze({powerPreference:'high-performance',antialias:false}),
  Object.freeze({powerPreference:'low-power',antialias:false}),
- Object.freeze({powerPreference:'high-performance',antialias:false})
+ Object.freeze({powerPreference:'default',antialias:false})
 ]);
 const release=gl=>{try{gl?.getExtension?.('WEBGL_lose_context')?.loseContext();}catch{}};
 export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCompatibility=false,createCanvas=()=>original.cloneNode(false)}={}){
