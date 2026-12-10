@@ -13,3 +13,33 @@ test('failed site shutdown still drains terrain and revokes traversal permission
  await f.world.update(64,74);assert.ok(f.buildings.has('A01'));assert.ok(f.terrain.size>0);
  const closing=f.world.close();assert.equal(f.world.close(),closing);await assert.rejects(closing,AggregateError);assert.equal(f.buildings.size,0);assert.equal(f.terrain.size,0);assert.equal(f.world.canEnterCell('2:2'),false);assert.deepEqual(f.world.snapshot(),{requested:[],terrain:[],sites:[],ready:[],unsupported:[]});
 });
+
+test('per-frame active views are reused, read-only, and replaced on cell changes',async()=>{
+ const {world}=fixture({supportedSites:['A01']});
+ try{
+  await world.update(64,74);
+  const buildings=world.activeBuildings(),terrain=world.activeTerrain();
+  assert.deepEqual(buildings.map(a=>a.id),['A01']);assert.equal(terrain.length,1);
+  assert.ok(Object.isFrozen(buildings)&&Object.isFrozen(terrain));
+  assert.throws(()=>buildings.pop(),TypeError);
+  for(let i=0;i<100;i++){assert.equal(world.activeBuildings(),buildings);assert.equal(world.activeTerrain(),terrain);}
+  await world.update(64,74);
+  assert.equal(world.activeBuildings(),buildings);assert.equal(world.activeTerrain(),terrain);
+  await world.update(1,1);assert.deepEqual(world.activeBuildings(),[]);
+  assert.notEqual(world.activeTerrain(),terrain);assert.deepEqual(world.activeTerrain().map(a=>a.id),['0:0']);
+  await world.update(64,74);assert.notEqual(world.activeBuildings()[0],buildings[0]);
+ }finally{await world.close();}
+ assert.deepEqual(world.activeBuildings(),[]);assert.deepEqual(world.activeTerrain(),[]);
+});
+
+test('active views stop exposing evicted objects before asynchronous disposal completes',async()=>{
+ let mark,release;const entered=new Promise(r=>{mark=r;}),done=new Promise(r=>{release=r;});
+ let f;f=fixture({supportedSites:['A01'],unloadSite:async id=>{f.buildings.delete(id);mark();await done;}});
+ try{
+  await f.world.update(64,74);assert.equal(f.world.activeBuildings()[0].id,'A01');
+  const change=f.world.update(1,1);await entered;
+  assert.equal(f.world.canEnterCell('2:2'),false);
+  assert.deepEqual(f.world.activeBuildings(),[]);
+  release();await change;
+ }finally{release();await f.world.close();}
+});

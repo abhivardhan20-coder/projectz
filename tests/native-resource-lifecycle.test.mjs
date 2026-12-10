@@ -23,3 +23,25 @@ test('actual native loader retains decoded image until final template disposal; 
  lease.dispose();assert.equal(t.dispose(),true);assert.equal(t.dispose(),true);assert.equal(disposed,1);assert.equal(bitmap.closed,1);
  const external={width:1,height:1,closed:0,close(){this.closed++;}},direct=createNativeTemplate(meta,bytes,{images:[external]});assert.equal(direct.dispose(),true);assert.equal(external.closed,0);
 });
+
+test('native assets retry one transient network failure and one temporary status without duplicate image ownership',async()=>{
+ const meta=descriptor(true),calls=new Map(),bitmap={width:1,height:1,closed:0,close(){this.closed++;}};
+ const fetcher=async url=>{
+  const n=(calls.get(url.pathname)??0)+1;calls.set(url.pathname,n);
+  if(n===1&&url.pathname.endsWith('/geometry.bin'))throw new TypeError('transport');
+  if(n===1&&url.pathname.endsWith('/a.png'))return {ok:false,status:503};
+  return {ok:true,json:async()=>meta,arrayBuffer:async()=>bytes,blob:async()=>url.pathname};
+ };
+ const t=await loadNativeTemplate('https://example.invalid/native/test.json',{fetcher,decodeImage:async()=>bitmap});
+ assert.equal(calls.get('/native/test.json'),1);assert.equal(calls.get('/native/geometry.bin'),2);assert.equal(calls.get('/native/a.png'),2);
+ assert.equal(bitmap.closed,0);t.dispose();assert.equal(bitmap.closed,1);
+});
+
+test('native assets never retry permanent missing files or aborts and surface a second transport failure',async()=>{
+ const url='https://example.invalid/native/missing.json';
+ let calls=0;await assert.rejects(loadNativeTemplate(url,{fetcher:async()=>{calls++;return {ok:false,status:404};}}),/404 .*missing\.json/);assert.equal(calls,1);
+ calls=0;const abort=new DOMException('aborted','AbortError');
+ await assert.rejects(loadNativeTemplate(url,{fetcher:async()=>{calls++;throw abort;}}),e=>e===abort);assert.equal(calls,1);
+ calls=0;const transport=new TypeError('network unreachable');
+ await assert.rejects(loadNativeTemplate(url,{fetcher:async()=>{calls++;throw transport;}}),e=>e===transport);assert.equal(calls,2);
+});

@@ -37,4 +37,25 @@ export function createNativeTemplate(meta,bytes,{images=[]}={}){
   }
   return {meta,instantiate,get active(){return active},dispose(){if(disposed)return true;if(active)return false;disposed=true;geometry.forEach(({g})=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());return true;}};
 }
-export async function loadNativeTemplate(url,{fetcher=fetch,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){const base=new URL(url,globalThis.location?.href??'http://localhost/');const get=async file=>{const r=await fetcher(new URL(file,base));if(!r.ok)throw Error(`Asset request failed ${r.status} ${file}`);return r};const meta=await (await get(base.href)).json();return loadOwnedNativePayload(meta,{get,decodeImage,build:createNativeTemplate});}
+const temporaryStatus=new Set([502,503,504]);
+async function getAssetResponse(url,fetcher){
+ for(let attempt=0;;attempt++){
+  let response;
+  try{response=await fetcher(url);}
+  catch(error){
+   // Fetch rejects with TypeError for a transient transport failure. Intentional
+   // aborts and application errors are not retried, and a second failure surfaces.
+   if(attempt||!(error instanceof TypeError))throw error;
+   await new Promise(resolve=>setTimeout(resolve,120));continue;
+  }
+  if(response?.ok)return response;
+  if(!response||attempt||!temporaryStatus.has(response.status))throw Error(`Asset request failed ${response?.status??'without a response'} ${url.pathname}`);
+  await new Promise(resolve=>setTimeout(resolve,120));
+ }
+}
+export async function loadNativeTemplate(url,{fetcher=fetch,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
+ const base=new URL(url,globalThis.location?.href??'http://localhost/');
+ const get=file=>getAssetResponse(new URL(file,base),fetcher);
+ const meta=await (await get(base.href)).json();
+ return loadOwnedNativePayload(meta,{get,decodeImage,build:createNativeTemplate});
+}
