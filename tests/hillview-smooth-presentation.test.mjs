@@ -5,7 +5,7 @@ test('render camera interpolates at arbitrary refresh rates with no input-state 
  const c=createCameraPresentation(),p=[0,2,0];c.reset(p);
  c.beforeStep(p);const next=[.1,2,0],a=c.sample(next,1.62,0,1/144),b=c.sample(next,1.62,.5,1/144),d=c.sample(next,1.62,1,1/144);
  assert.ok(Math.abs(a[0])<1e-8&&Math.abs(b[0]-.05)<1e-8&&Math.abs(d[0]-.1)<1e-8);assert.deepEqual(next,[.1,2,0]);
- c.beforeStep(next);const rise=c.sample([.2,2.15,0],1.62,1,1/60);assert.ok(rise[1]>3.62&&rise[1]<3.77);c.reset([40,8,40]);assert.deepEqual(c.sample([40,8,40],1.62,1,0),[40,9.62,40]);assert.ok(Math.abs(Math.abs(mixAngle(Math.PI-.1,-Math.PI+.1,.5))-Math.PI)<1e-8);
+ c.beforeStep(next);const rise=c.sample([.2,2.15,0],1.62,1,1/60);assert.ok(rise[1]>3.62&&rise[1]<3.77);c.reset([40,8,40]);const reset=c.sample([40,8,40],1.62,1,0);assert.ok(reset.every((n,i)=>Math.abs(n-[40,9.62,40][i])<1e-9));assert.ok(Math.abs(Math.abs(mixAngle(Math.PI-.1,-Math.PI+.1,.5))-Math.PI)<1e-8);
 });
 test('multisample alpha coverage and anisotropy apply once without changing interaction textures',()=>{
  const tex=new T.Texture();tex.generateMipmaps=true;tex.minFilter=T.NearestMipmapLinearFilter;tex.magFilter=T.NearestFilter;
