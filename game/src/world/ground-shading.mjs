@@ -50,13 +50,16 @@ export function localContactPlan(plan,position,quality='auto'){
 }
 export function createGroundShading(parent){
  const root=new T.Group();root.name='Ground contact shading';parent.add(root);
- const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x253025,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh};});
- let signature='',patches=0;
+ const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x253025,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh,rows:[]};});
+ let patches=0;
+ // Compare the actual visible descriptors, not object counts or array identities.
+ // Unchanged building patches survive tree streaming and vice versa.
+ const sameRows=(a,b)=>a.length===b.length&&a.every((r,i)=>['x','z','w','d','alpha'].every(k=>Object.is(r[k],b[i][k])));
  function update(buildings,trees,day=1,position=null,quality='auto'){
   const anchor=position?[Math.floor(position[0]/12)*12+6,position[1],Math.floor(position[2]/12)*12+6]:null;
-  const sig=buildings.map(a=>a.id).sort().join('|')+'#'+trees.length+'#'+(anchor?anchor[0]+':'+anchor[2]+':'+quality:'all');
-  if(signature!==sig){signature=sig;const plan=localContactPlan(contactPlan(buildings,trees),anchor,quality);patches=plan.length;
-   for(const l of layers){const geometry=buildContactGeometry(plan.filter(p=>p.kind===l.kind));l.mesh.geometry.dispose();l.mesh.geometry=geometry;l.mesh.visible=geometry.index.count>0;}
+  const plan=localContactPlan(contactPlan(buildings,trees),anchor,quality);patches=plan.length;
+  for(const l of layers){const rows=plan.filter(p=>p.kind===l.kind);if(sameRows(rows,l.rows))continue;
+   const geometry=buildContactGeometry(rows),previous=l.mesh.geometry;l.mesh.geometry=geometry;l.mesh.visible=geometry.index.count>0;l.rows=rows;previous.dispose();
   }
   for(const l of layers)l.material.opacity=.32+.68*clamp(day,0,1);
  }

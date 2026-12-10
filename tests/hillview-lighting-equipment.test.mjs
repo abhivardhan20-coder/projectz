@@ -16,3 +16,18 @@ test('actual Alpha flashlight geometry is mounted only when powered and released
 test('workshop uses native controller and authored loot anchors, with native props on supported bench',async()=>{const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64,utilityQuality:'mobile'});let a,h;try{a=lib.instantiate('E01');assert.ok(a.entry);assert.ok(a.furnishings.some(f=>f.loot.flashlight));assert.ok(a.furnishings.some(f=>f.loot.wood));const door=a.group.userData.utility.doors.find(d=>d.id==='PERSONNEL_DOOR');const q=a.group.userData.utility.anchors[door.id].localPosition,w={stream:{activeBuildings:()=>[a]}},unsafe=nearestDoor(w,a.localToWorld([q[0],0,q[2]]));assert.equal(unsafe.id,door.id);assert.equal(unsafe.toggle(),false,'door sweep must not hit the actor');const pos=a.localToWorld([q[0]+.95,0,q[2]]),d=nearestDoor(w,pos);assert.equal(d.id,door.id);assert.equal(d.toggle(),true);assert.equal(a.group.userData.utility.doors.find(d=>d.id===door.id).target,1);h=await decorateWorkshop(a);assert.ok(h.count>=1);assert.ok(a.group.children.some(o=>o.name.startsWith('Workshop detail:')));}finally{h?.dispose();a?.dispose();lib.dispose();reset();}});
 
 test('auto sunlight enables only after measured headroom and backs off on slow frames',()=>{const scene=new T.Scene(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),camera=new T.PerspectiveCamera(),renderer={shadowMap:{}};const lighting=createWorldLighting(scene,renderer,sun,hemi);try{lighting.update(camera,12,{},'auto',0,{averageFrameMs:16,ratio:1});assert.equal(sun.castShadow,false);lighting.update(camera,12,{},'auto',4500,{averageFrameMs:16,ratio:1});assert.equal(sun.castShadow,true);lighting.update(camera,12,{},'auto',4600,{averageFrameMs:42,ratio:.8});assert.equal(sun.castShadow,false);}finally{lighting.dispose();}});
+
+
+test('ground contact cache follows same-count caster movement and avoids unrelated geometry rebuilds',()=>{
+ const parent=new T.Group(),shade=createGroundShading(parent),root=parent.children[0],rect=root.children[0],ellipse=root.children[1];
+ const building={id:'A01',bounds:new T.Box3(new T.Vector3(40,4,40),new T.Vector3(48,8,48))},a={x:45,z:50,pad:3,radius:.2},b={x:48,z:52,pad:3,radius:.2};
+ try{
+  shade.update([building],[a],1,[45,5,45],'low');assert.equal(shade.stats().patches,3);const oldRect=rect.geometry,oldEllipse=ellipse.geometry;let retired=0;oldEllipse.addEventListener('dispose',()=>retired++);
+  shade.update([building],[a],.2,[45,5,45],'low');assert.equal(rect.geometry,oldRect);assert.equal(ellipse.geometry,oldEllipse);assert.ok(Math.abs(ellipse.material.opacity-(.32+.68*.2))<1e-9);
+  shade.update([building],[b],.2,[45,5,45],'low');assert.equal(rect.geometry,oldRect);assert.notEqual(ellipse.geometry,oldEllipse);assert.equal(retired,1);assert.equal(shade.stats().patches,3);
+  const moved=ellipse.geometry;shade.update([building],[b,{x:280,z:280,pad:4,radius:.4}],.2,[45,5,45],'low');assert.equal(rect.geometry,oldRect);assert.equal(ellipse.geometry,moved);
+  shade.update([building],[b],.2,[57,5,45],'low');assert.equal(rect.geometry,oldRect);assert.equal(ellipse.geometry,moved);
+  shade.update([],[],1,[45,5,45],'low');assert.equal(shade.stats().draws,0);assert.equal(shade.stats().patches,0);
+ }finally{shade.dispose();}
+ assert.equal(parent.children.length,0);
+});
