@@ -106,13 +106,13 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
      });
      const transforms=rows.map(r=>new T.Matrix4().compose(new T.Vector3(r.p.x,r.p.y-r.p.h/2,r.p.z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),r.p.ry??0),new T.Vector3().setScalar(r.ratio)));
      // Capture original matrices so an interrupted or unloaded detail layer can be safely removed.
-     const previous=rows.map(r=>{const m=new T.Matrix4();r.batch.mesh.getMatrixAt(r.index,m);return m;});
+     const previous=rows.map(r=>{if(r.native)return null;const m=new T.Matrix4();r.batch.mesh.getMatrixAt(r.index,m);return m;});
      const record={rows,batches,transforms,group,previous,last:null};mounted.push({record,release(){for(const {batch} of batches)batch.dispose();group.removeFromParent();leaseRelease(template);}});
-     for(const {batch,relative} of batches){for(let i=0;i<rows.length;i++)batch.setMatrixAt(i,new T.Matrix4().multiplyMatrices(transforms[i],relative));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();}
+     for(const {batch,relative} of batches){for(let i=0;i<rows.length;i++)batch.setMatrixAt(i,rows[i].native&&(!rows[i].native.slot.occupied||rows[i].native.record.asset.currentLOD===2)?zero:new T.Matrix4().multiplyMatrices(transforms[i],relative));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();}
      accepted.push(...rows);
     }
     if(closed||o.cancelled){for(const h of mounted)h.release();return;}
-    for(const {record} of mounted){for(const r of record.rows){if(r.native)r.native.nativeReplacement=true;else r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}site.group.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);}
+    for(const {record} of mounted){for(const r of record.rows){if(r.native){r.native.nativeReplacement=true;if(r.native.record.asset.currentLOD!==2&&r.native.mesh){r.native.mesh.setMatrixAt(r.native.index,zero);r.native.mesh.instanceMatrix.needsUpdate=true;}}else{r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}}site.group.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);}
     const containers=site.group.model.stockOwner==='host'?[]:marketContainers(accepted,site.group);site.furnishings=[...(site.furnishings??[]),...containers];
     // The host registers these IDs with the existing persistent inventory API.
     o.leases.push(()=>{for(const h of mounted){for(const [i,r] of h.record.rows.entries()){if(r.native){delete r.native.nativeReplacement;}else{delete r.p.nativeReplacement;r.batch.mesh.setMatrixAt(r.index,h.record.previous[i]);r.batch.mesh.instanceMatrix.needsUpdate=true;}}h.release();}site.group.syncMarketStock?.(undefined,true);site.furnishings=site.furnishings.filter(f=>!containers.includes(f));});
@@ -151,7 +151,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   for(const o of live.values())for(const record of o.stock){
    // Preserve stock identities and reflect the exact persistent quantity. Remaining
    // stock is allocated deterministically within each fixture, never respawned.
-   const used=new Map(),mask=record.rows.map(r=>{const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const contents=containers[r.id];return r.native?r.native.slot.occupied:o.site.group.getFixture?.(r.p.fixture)?.state!=='overturned'&&(contents===undefined||(r.p.stockOrdinal??n)<(contents[r.item]??0));});
+   const used=new Map(),mask=record.rows.map(r=>{const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const contents=containers[r.id];return r.native?r.native.slot.occupied&&r.native.record.asset.currentLOD!==2:o.site.group.getFixture?.(r.p.fixture)?.state!=='overturned'&&(contents===undefined||(r.p.stockOrdinal??n)<(contents[r.item]??0));});
    const signature=mask.map(v=>v?'1':'0').join('');if(signature===record.last)continue;record.last=signature;
    for(const {batch,relative} of record.batches){for(let i=0;i<mask.length;i++)batch.setMatrixAt(i,mask[i]?new T.Matrix4().multiplyMatrices(record.transforms[i],relative):zero);batch.instanceMatrix.needsUpdate=true;}
   }
