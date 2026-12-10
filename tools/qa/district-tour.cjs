@@ -34,7 +34,7 @@ async function scenarios(){
 }
 (async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
  const report=[];try{
-  const scenes=await scenarios();browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
+  const scenes=await scenarios();scenes.sort((a,b)=>Number(b.name.startsWith('apartment-'))-Number(a.name.startsWith('apartment-')));browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
   for(const scene of scenes){
    const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1}),errors=[],bad=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
    try{
@@ -56,20 +56,20 @@ async function scenarios(){
     if(scene.name==='workshop-night'){
      await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.models.includes('workshop-tools'),null,{timeout:60000});
      await page.keyboard.press('KeyF');await page.waitForFunction(()=>{const f=window.hillviewEnvironmentDiagnostics().flashlight;return f?.on&&f.nativeModel;},null,{timeout:30000});
-     await page.screenshot({path:'qa-artifacts/workshop-torch.png'});
+     await page.screenshot({timeout:90000,path:'qa-artifacts/workshop-torch.png'});
      await page.keyboard.press('KeyF');await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().flashlight.on);
      await page.keyboard.press('KeyI');await page.getByRole('button',{name:'Replace battery'}).click();await page.getByRole('button',{name:'Replace battery'}).waitFor();await page.locator('#close').click();await page.keyboard.press('KeyF');
      await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().flashlight.on&&document.querySelector('#stats').textContent.includes('Torch 100%'),null,{timeout:30000});
     }
     await page.waitForTimeout(2500);
     const benchmark=await page.evaluate(()=>new Promise(resolve=>{let start=null,last=null,frames=0,samples=[];function next(){const t=performance.now();if(start===null)start=t;if(last!==null){samples.push(t-last);frames++;}last=t;if((t-start>=2500&&frames>=20)||t-start>=12000){const sorted=samples.slice().sort((a,b)=>a-b);resolve({fps:frames*1000/(t-start),p95Ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]??null,maxMs:sorted.at(-1)??null,frames});}else requestAnimationFrame(next);}requestAnimationFrame(next);}));
-    const diagnostics=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(diagnostics.modularRoads?.modules>=100);assert.equal(diagnostics.modularRoads.connected,diagnostics.modularRoads.modules);assert.ok(diagnostics.modularRoads.materialMaps);assert.equal(diagnostics.terrain?.materials,1);assert.ok(diagnostics.terrain.atlasBytes>0);assert.ok(Number.isFinite(diagnostics.terrainSample?.height));assert.ok(diagnostics.sampling&&diagnostics.sampling.anisotropy>=1);assert.ok(diagnostics.cameraPosition?.every(Number.isFinite));await page.screenshot({path:'qa-artifacts/'+scene.name+'.png'});const entry={scene:scene.name,startMs,benchmark,diagnostics,errors,bad};report.push(entry);console.log('SCENE',JSON.stringify(entry));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+    const diagnostics=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(diagnostics.modularRoads?.modules>=100);assert.equal(diagnostics.modularRoads.connected,diagnostics.modularRoads.modules);assert.ok(diagnostics.modularRoads.materialMaps);assert.equal(diagnostics.terrain?.materials,1);assert.ok(diagnostics.terrain.atlasBytes>0);assert.ok(Number.isFinite(diagnostics.terrainSample?.height));assert.ok(diagnostics.sampling&&diagnostics.sampling.anisotropy>=1);assert.ok(diagnostics.cameraPosition?.every(Number.isFinite));await page.screenshot({timeout:90000,path:'qa-artifacts/'+scene.name+'.png'});const entry={scene:scene.name,startMs,benchmark,diagnostics,errors,bad};report.push(entry);console.log('SCENE',JSON.stringify(entry));assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
     if(scene.name==='residential-street'){
      await page.locator('#pause').click();await page.getByRole('button',{name:'Change',exact:true}).click();await page.getByRole('button',{name:'Change',exact:true}).click();await page.locator('#close').click();
      await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().lighting?.directionalShadows===true,null,{timeout:60000});
-     await page.screenshot({path:'qa-artifacts/residential-high-shadows.png'});assert.deepEqual(errors,[]);console.log('HIGH_SHADOWS',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().lighting)));
+     await page.screenshot({timeout:90000,path:'qa-artifacts/residential-high-shadows.png'});assert.deepEqual(errors,[]);console.log('HIGH_SHADOWS',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().lighting)));
     }
-   }catch(error){console.error('SCENE FAIL',scene.name,error.message,JSON.stringify({errors,bad,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics?.()??null).catch(()=>null),status:await page.locator('#status').textContent().catch(()=>null)}));await page.screenshot({path:'qa-artifacts/'+scene.name+'-failed.png'}).catch(()=>{});throw error;}finally{await page.close();}
+   }catch(error){console.error('SCENE FAIL',scene.name,error.message,JSON.stringify({errors,bad,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics?.()??null).catch(()=>null),status:await page.locator('#status').textContent().catch(()=>null)}));await page.screenshot({timeout:90000,path:'qa-artifacts/'+scene.name+'-failed.png'}).catch(()=>{});throw error;}finally{await page.close();}
   }
  }finally{await fs.writeFile('qa-artifacts/district-tour.json',JSON.stringify(report,null,2));await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -3,6 +3,9 @@ import {heightAt} from '../world/civil-mesh.mjs';
 import {cellAt,scale} from '../world/layout.mjs';
 const inside=(x,z,b,pad=0)=>x>=b.min.x-pad&&x<=b.max.x+pad&&z>=b.min.z-pad&&z<=b.max.z+pad;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Rotation/world transforms round exact contact by a few ULPs. Do not turn
+// touching faces into overlapping collision volumes; this is 0.1 micrometre.
+const CONTACT_EPS=1e-7;
 // Walkable surfaces are authored static geometry; do not rebuild the full retail nav graph for each movement substep.
 const floorCache=new WeakMap();
 function walkableSurfaces(site){if(!floorCache.has(site))floorCache.set(site,site.navigation()?.surfaces??[]);return floorCache.get(site);}
@@ -12,7 +15,7 @@ export function groundAt(world,x,z,feetY,maxRise=.32){let best=heightAt(x,z);con
  // Some furnished markets expose their navigation floor as nodes, not a surface list.
  if(site.id==='D01'&&Math.abs(q[0])<=17.7&&Math.abs(q[2])<=11.7){const wy=site.localToWorld([q[0],.15,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}
  }return best;}
-export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(!p.every(Number.isFinite)||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);for(const c of (site.group?.collisionNear?.(q[1],height)??site.collision())){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy||q[1]+height<=y-hy)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius&&Math.abs(oz)<hz+radius)return false;}}return true;}
+export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(!p.every(Number.isFinite)||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);for(const c of (site.group?.collisionNear?.(q[1],height)??site.collision())){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy-CONTACT_EPS||q[1]+height<=y-hy+CONTACT_EPS)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius-CONTACT_EPS&&Math.abs(oz)<hz+radius-CONTACT_EPS)return false;}}return true;}
 export function movePlayer(world,p,dx,dz,{radius=.23,height=1.68,stepHeight=.32,resolveY=null,settle=false}={}){
  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12));let pos=[...p];
  for(let i=0;i<count;i++){
