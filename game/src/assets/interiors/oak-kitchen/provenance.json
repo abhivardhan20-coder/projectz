@@ -1,0 +1,102 @@
+{
+  "source": "oak-kitchen-showcase.html",
+  "sourceSha256": "3e7a649a3e658f457ef4e2c95c36292ee77458d5de9d8aa230384f2f0e9dd04e",
+  "sourceBytes": 5206369,
+  "donorThreeRevision": 187,
+  "hostThreeRevisionExpected": 170,
+  "sourceCoreSha256": "0cd578f9da2943c3217077ca383d166df0d21a64d803b3538629fdc179dbb1ed",
+  "generatedModuleSha256": "95dc8551ec7fa2d016dd7f22abd13540acc3a79877f0243664e0e53cf9c2e63a",
+  "sourceCoreUtf8Start": 646049,
+  "sourceCoreUtf8EndExclusive": 725087,
+  "aliases": {
+    "R": "Vector3",
+    "zn": "BoxGeometry",
+    "pn": "Group",
+    "nt": "Mesh",
+    "Kc": "CylinderGeometry",
+    "Ea": "LatheGeometry",
+    "ne": "Vector2",
+    "Qc": "TubeGeometry",
+    "_f": "CatmullRomCurve3",
+    "jc": "TorusGeometry",
+    "$t": "MathUtils",
+    "no": "DataTexture",
+    "yn": "RGBAFormat",
+    "kt": "SRGBColorSpace",
+    "ai": "NoColorSpace",
+    "Yi": "RepeatWrapping",
+    "Xt": "LinearFilter",
+    "Un": "LinearMipmapLinearFilter",
+    "Ki": "MeshStandardMaterial",
+    "Et": "BufferGeometry",
+    "Bt": "BufferAttribute",
+    "vm": "TrianglesDrawMode",
+    "_c": "TriangleFanDrawMode",
+    "Kd": "TriangleStripDrawMode",
+    "At": "Box3",
+    "De": "Matrix4",
+    "ba": "Shape",
+    "qr": "Path",
+    "ir": "ExtrudeGeometry",
+    "ut": "Float32BufferAttribute",
+    "Ta": "SphereGeometry"
+  },
+  "segments": [
+    {
+      "name": "spec-and-geometry",
+      "htmlUtf8Start": 646049,
+      "htmlUtf8EndExclusive": 651255,
+      "moduleUtf8Start": 747,
+      "moduleUtf8EndExclusive": 5953,
+      "sha256": "3056a77d1ac87dd8dce2876d3e286a91b97dec0ec18bb6a6075aacdec44ddd2c"
+    },
+    {
+      "name": "materials",
+      "htmlUtf8Start": 651255,
+      "htmlUtf8EndExclusive": 654840,
+      "moduleUtf8Start": 5953,
+      "moduleUtf8EndExclusive": 9538,
+      "sha256": "4a8f894a0defd29a7a1f16780233a029cf3c2ab4f22d69c7fff0898235fbc7e2"
+    },
+    {
+      "name": "geometry-merge",
+      "htmlUtf8Start": 654840,
+      "htmlUtf8EndExclusive": 660082,
+      "moduleUtf8Start": 9538,
+      "moduleUtf8EndExclusive": 14780,
+      "sha256": "bf4416122aee4c412f866bd01345c28bc04effbe6ce23a78edce384f037f1f96"
+    },
+    {
+      "name": "handle-and-articulation",
+      "htmlUtf8Start": 660082,
+      "htmlUtf8EndExclusive": 667838,
+      "moduleUtf8Start": 14780,
+      "moduleUtf8EndExclusive": 22536,
+      "sha256": "f6107e29205645c5f9105f32754b23f1a97960b5650f9d01fa327a11cbf76a44"
+    },
+    {
+      "name": "worktops",
+      "htmlUtf8Start": 667838,
+      "htmlUtf8EndExclusive": 672499,
+      "moduleUtf8Start": 22536,
+      "moduleUtf8EndExclusive": 27197,
+      "sha256": "1181d4f2b21d25c597ea2ff3c928a4362e1fd03a128bb5973abd89511f64497b"
+    },
+    {
+      "name": "cabinetry-and-furniture",
+      "htmlUtf8Start": 672499,
+      "htmlUtf8EndExclusive": 719994,
+      "moduleUtf8Start": 27197,
+      "moduleUtf8EndExclusive": 74692,
+      "sha256": "0b4ee082253d7bd80a07e0f616faae09e31516dad61aefed689ae07385760827"
+    },
+    {
+      "name": "catalog",
+      "htmlUtf8Start": 719994,
+      "htmlUtf8EndExclusive": 725087,
+      "moduleUtf8Start": 74692,
+      "moduleUtf8EndExclusive": 79785,
+      "sha256": "14309a48ce3b7258487af612f053b8d954bba7a3d49ca8eb3387e4cd0987bdaa"
+    }
+  ]
+}

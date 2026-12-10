@@ -31,7 +31,9 @@ await fs.mkdir(path.join(dst,'assets/native'),{recursive:true});
 await fs.copyFile(path.join(root,'index.html'),path.join(dst,'index.html'));
 const rights=JSON.parse(await fs.readFile(path.join(root,'game/data/assets/public-rights.json'),'utf8'));
 for(const [file,digest] of Object.entries(rights.embeddedFactories??{})){if(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex')!==digest)throw Error('Embedded factory digest mismatch '+file);}
-await fs.cp(path.join(root,'game/src'),path.join(dst,'game/src'),{recursive:true});
+// Recovered Oak source is not yet host-integrated or cleared for public packaging.
+const pendingOak=path.join(root,'game/src/assets/interiors/oak-kitchen');
+await fs.cp(path.join(root,'game/src'),path.join(dst,'game/src'),{recursive:true,filter:p=>p!==pendingOak&&!p.startsWith(pendingOak+path.sep)});
 await fs.copyFile(registryPath,path.join(dst,'game/data/native-registry.json'));
 for(const [name,bytes] of files)await fs.writeFile(path.join(dst,'assets/native',name),bytes);
 console.log('Public-source alpha build ready:',entries.size,'cleared converted assets;',files.size,'native payloads');

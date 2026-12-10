@@ -1307,7 +1307,7 @@
       "nativeConversions": 0,
       "noticePaths": [],
       "sources": [],
-      "status": "extraction-incomplete"
+      "status": "native-source-recovered-host-integration-pending"
     },
     {
       "name": "project-z-groceries-source.zip",
