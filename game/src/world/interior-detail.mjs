@@ -64,16 +64,17 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
    if(f.id.endsWith(':coffee-table'))tasks.push({type:'food',f,id:'PRES_CannedBeans',offset:[-.12,-.10]});
+   if(f.id.endsWith(':dining-table'))for(const [id,item,offset] of [['PRES_CannedBeans','beans',[-.25,0]],['PRES_CannedSoup','soup',[.25,0]]])tasks.push({type:'food',f,id,item,support:{width:1.16,depth:.63,height:.75},offset});
    if(site.id==='A01'&&f.id.endsWith(':coffee-table'))tasks.push({type:'bag',f,id:'BAG_SmallCivilianBackpack',offset:[.12,.08]});
    if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
   }
   if(site.id==='D01')tasks.push({type:'market'});
   if(site.id==='E01')tasks.push({type:'workshop'});
-  if(tasks.length)live.set(site.id,{site,tasks,index:0,leases:[],models:new Set(),stock:[],cancelled:false,skipped:0});
+  if(tasks.length)live.set(site.id,{site,tasks,index:0,leases:[],models:new Set(),stock:[],props:[],cancelled:false,skipped:0});
  }
  function remove(id){
   const o=live.get(id);if(!o)return;o.cancelled=true;live.delete(id);
-  for(const release of o.leases.reverse())release();o.leases=[];o.stock=[];
+  for(const release of o.leases.reverse())release();o.leases=[];o.stock=[];o.props=[];
  }
  async function mount(o,task){
   const {site}=o;if(task.type==='workshop'){const h=await decorateWorkshop(site);if(closed||o.cancelled){h.dispose();return;}o.leases.push(()=>h.dispose());if(h.count)o.models.add('workshop-tools');return;}if(task.type==='market'){
@@ -122,15 +123,18 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
     visual=fit.root;original.visible=false;f.visualAsset=task.id;f.visualPack=task.pack??'converted-alpha';
    }else{
     root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root,true),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3()),[x,y,z]=f.collider.center,[w,h,d]=f.collider.size,[dx,dz]=task.offset??[.05,.02];
-    if(Math.abs(dx)+size.x/2>w/2-.025||Math.abs(dz)+size.z/2>d/2-.025||size.y>.65||![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0)){leaseRelease(lease);o.skipped++;return;}
-    center.y=box.min.y;visual=new T.Group();visual.add(root);visual.position.set(x+dx-center.x,y+h/2+.002-center.y,z+dz-center.z);
+    const support=task.support;const sw=support?.width??w,sd=support?.depth??d;
+    if(Math.abs(dx)+size.x/2>sw/2-.025||Math.abs(dz)+size.z/2>sd/2-.025||size.y>.65||![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0)){leaseRelease(lease);o.skipped++;return;}
+    center.y=box.min.y;visual=new T.Group();visual.add(root);
+    if(support){original.updateWorldMatrix(true,false);const point=site.worldToLocal(original.localToWorld(new T.Vector3(dx,support.height+.002,dz)).toArray());visual.position.fromArray(point).sub(center);}else visual.position.set(x+dx-center.x,y+h/2+.002-center.y,z+dz-center.z);
    }
-   visual.name='Alpha detail:'+task.id+':'+f.id;site.group.add(visual);o.models.add(task.id);
+   visual.name='Alpha detail:'+task.id+':'+f.id;site.group.add(visual);o.models.add(task.id);if(task.item)o.props.push({container:f.id,item:task.item,root});
    o.leases.push(()=>{visual.removeFromParent();if(task.type==='replace'){original.visible=true;delete f.visualAsset;delete f.visualPack;}leaseRelease(lease);});
   }catch(error){if(lease)leaseRelease(lease);throw error;}
  }
  function syncStock(containers){
   if(!containers)return;
+  for(const o of live.values())for(const p of o.props){const contents=containers[p.container];p.root.visible=contents===undefined||(contents[p.item]??0)>0;}
   for(const o of live.values())for(const record of o.stock){
    // Preserve stock identities and reflect the exact persistent quantity. Remaining
    // stock is allocated deterministically within each fixture, never respawned.
@@ -145,5 +149,5 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   if(!list.length)return;const o=list[0].o,task=o.tasks[o.index++];
   current=new Promise(resolve=>setTimeout(resolve,0)).then(()=>{if(!closed&&!o.cancelled)return mount(o,task);}).catch(error=>{o.skipped++;onError('interior detail',o.site.id+':'+(task.id??task.type),error);}).finally(()=>{current=null;});
  }
- return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}}};
+ return {register,remove,tick,syncStock,whenIdle:()=>current??Promise.resolve(),stats:()=>({sites:live.size,models:[...new Set([...live.values()].flatMap(o=>[...o.models]))],tableStock:[...live.values()].reduce((n,o)=>n+o.props.length,0),replacements:[...live.values()].reduce((n,o)=>n+(o.site.furnishings??[]).filter(f=>f.visualAsset).length,0),marketSlots:[...live.values()].reduce((n,o)=>n+o.stock.reduce((m,b)=>m+b.rows.length,0),0),skipped:[...live.values()].reduce((n,o)=>n+o.skipped,0)}),async close(){closed=true;for(const id of [...live.keys()])remove(id);await current;await wave.close();if(foodPromise){try{(await foodPromise).kit.dispose();}catch{}}if(bagPromise){try{(await bagPromise).dispose();}catch{}}}};
 }
