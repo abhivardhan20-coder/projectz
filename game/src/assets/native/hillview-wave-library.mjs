@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.mjs';
+import {restoreClimbingArchive} from './climbing-revisions.mjs';
 
 // One shared engine. Donors are importable on demand, never at game bootstrap.
 const load={
@@ -75,6 +76,16 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
    dispose(){if(!live)return;live=false;instances.delete(result);group.removeFromParent();h.dispose?.();}};
   instances.add(result);return result;
  }
+ // Explicit archive loading is separate from default R02 hosted placement.
+ async function restoreClimbing(input,{lod=2,season='summer'}={}){
+  if(closed)throw Error('Wave library closed');
+  if(!Number.isInteger(lod)||lod<0||lod>3||!['spring','summer','autumn','winter'].includes(season))throw Error('Invalid climbing archive presentation');
+  const {archive,pack,graph}=await restoreClimbingArchive(input,moduleFor);
+  if(closed)throw Error('Wave library closed');
+  const h=await create(pack,archive.source.variantId,{lod,season,structure:graph});
+  h.archive=archive;h.group.userData.climbingArchive={registryId:archive.registryId,stateId:archive.stateId,version:archive.source.version};
+  return h;
+ }
  async function grassBatch(id,points){
   if(closed)throw Error('Wave library closed');
   const m=await moduleFor('grassland');if(closed)throw Error('Wave library closed');
@@ -110,5 +121,5 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   lib.uniforms.vegTime.value=time;
   lib.setWind(wind,angle,gust);
  }
- return {create,grassBatch,groundClutterBatch,prepareGroundResourceProjection,hostedClimbing,setGroundClutterMoisture,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
+ return {create,restoreClimbing,grassBatch,groundClutterBatch,prepareGroundResourceProjection,hostedClimbing,setGroundClutterMoisture,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
 }

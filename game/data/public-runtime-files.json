@@ -82,6 +82,7 @@
     "game/src/assets/interiors/bedroom/bedroom-realistic-r02/three-adapter.mjs",
     "game/src/assets/interiors/office/office-r01/index.mjs",
     "game/src/assets/materials/forge-pbr.mjs",
+    "game/src/assets/native/climbing-revisions.mjs",
     "game/src/assets/native/hillview-wave-library.mjs",
     "game/src/assets/native/native-asset.mjs",
     "game/src/assets/native/native-library.mjs",

@@ -3672,7 +3672,7 @@
         "bytes": 56879,
         "module": "game/src/assets/environment/vegetation/climbing-r01/index.mjs",
         "revisionStatus": "historical",
-        "status": "historical",
+        "status": "historical native revision; exact viewer-state restore; R02 preferred world placement",
         "models": [
           {
             "id": "CV-01-01",

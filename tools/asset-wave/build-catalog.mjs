@@ -5,7 +5,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),file='game/data/asse
 const read=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
 const src=await read('game/data/assets/hillview-wave-02-sources.json'),registry=await read(file);
 const strategies={
- 'bedroom-lab':'historical', 'bedroom-realistic-r02':'alternative','climbing-r01':'historical',
+ 'bedroom-lab':'historical', 'bedroom-realistic-r02':'alternative','climbing-r01':'historical native revision; exact viewer-state restore; R02 preferred world placement',
  'clothing-r01':'inspection-rig-only', 'ground-clutter':'habitat-aware chunk instances; fit-checked host resource projections', 'climbing-r02':'native support-chart vegetation; revision-qualified shears pruning',
  'shrubs-r02':'chunk-instanced habitats; fit-checked modular hedges and revision-qualified maintenance', 'office-r01':'selected interactive assets in authored study rooms','bedroom-foundry-r02':'preferred fit-checked native residential bedroom candidate',
 };
