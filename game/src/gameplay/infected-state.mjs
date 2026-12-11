@@ -84,19 +84,25 @@ export function clearSight(world,from,to){
  for(let i=0;i<=steps;i++){const t=i/steps,p=a.map((v,j)=>v+(b[j]-v)*t),id=cellAt(p[0]/scale,p[2]/scale);if(!id||!world.stream.canEnterCell(id))return false;if(world.obstructs?.(p,{radius:.06,height:.12,from:null}))return false;}
  return true;
 }
+export function infectedMovementNoise(before,after,{crouched=false,sprinting=false}={}){
+ if(crouched||![before,after].every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))||distance(before,after)<=1e-5)return null;
+ return {kind:'locomotion',position:after.slice(),intensity:sprinting?1.2:.6};
+}
 // Provisional gameplay bands retain the existing 7/11/16 metre limits.
 // Cross-floor, out-of-habitat and blocked signals do not produce target coordinates.
 export function perceiveInfected(world,actor,site,position,noise=0){
  const none={seen:false,heard:false,position:null};
  if(!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite))return none;
- const d=distance(actor.position,position);
- if(Math.abs(position[1]-actor.position[1])>=1.1||distance(position,[site.x,0,site.z])>=24)return none;
- const dx=position[0]-actor.position[0],dz=position[2]-actor.position[2];
+ const within=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&Math.abs(p[1]-actor.position[1])<1.1&&distance(p,[site.x,0,site.z])<24;
+ const d=distance(actor.position,position),dx=position[0]-actor.position[0],dz=position[2]-actor.position[2];
  const forward=dx*Math.sin(actor.yaw)+dz*Math.cos(actor.yaw);
- const canSee=d<7&&(d<.01||forward>=0);
- const canHear=Number.isFinite(noise)&&noise>.1&&d<(noise>1?16:11);
- if((!canSee&&!canHear)||!clearSight(world,actor.position,position))return none;
- return {seen:canSee,heard:canHear,position:position.slice()};
+ const candidate=within(position)&&d<7&&(d<.01||forward>=0);
+ const event=typeof noise==='number'?{position,intensity:noise}:noise?.kind==='locomotion'?noise:null;
+ const intensity=event?.intensity,origin=event?.position;
+ const audible=Number.isFinite(intensity)&&intensity>.1&&within(origin)&&distance(actor.position,origin)<(intensity>1?16:11);
+ const seen=candidate&&clearSight(world,actor.position,position);
+ const heard=audible&&(candidate&&origin.every((v,i)=>v===position[i])?seen:clearSight(world,actor.position,origin));
+ return seen||heard?{seen,heard,position:(seen?position:origin).slice()}:none;
 }
 export const INFECTED_STRIKE_TIMING=Object.freeze({impact:.62,end:1.15,recovery:1.25});
 function mode(a,next){if(a.mode!==next&&infectedTransitionAllowed(a.mode,next)){a.mode=next;a.elapsed=0;a.hit=false;}}

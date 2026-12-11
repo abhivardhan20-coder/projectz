@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance,createMeleeIntent} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance,createMeleeIntent,infectedMovementNoise} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -134,4 +134,15 @@ test('restored strikes commit only at the impact crossing, never from a stale ov
  assert.equal(committed.player.health,88);assert.equal(committed.player.bleeding,8);
  a.elapsed=.9;const stale=validateSave(state);stepInfected(stale,empty,site,.1);
  assert.equal(stale.player.health,100);assert.equal(stale.world.actors[site.id].hit,true);
+});
+
+test('gameplay noise comes from resolved locomotion, not held keys or render motion',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),from=[site.x,y,site.z-3],to=[site.x,y,site.z-2.9];
+ assert.equal(infectedMovementNoise(from,from,{sprinting:true}),null);
+ assert.equal(infectedMovementNoise(from,to,{crouched:true,sprinting:true}),null);
+ assert.equal(infectedMovementNoise(from,[from[0],y+.1,from[2]]),null);
+ const walk=infectedMovementNoise(from,to),sprint=infectedMovementNoise(from,to,{sprinting:true});
+ assert.equal(walk.intensity,.6);assert.equal(sprint.intensity,1.2);assert.notEqual(walk.position,to);
+ const state=newGame([site.x,y,site.z]),a=ensureInfected(state,site),hidden=[site.x,y+3,site.z+2];
+ assert.deepEqual(perceiveInfected(empty,a,site,hidden,walk),{seen:false,heard:true,position:to});
 });

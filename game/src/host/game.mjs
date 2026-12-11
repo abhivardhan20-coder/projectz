@@ -37,7 +37,7 @@ import {createFramePolicy,worldFrameEnvironment} from './frame-policy.mjs';
 import {createWorldLighting,daylightAt} from './world-lighting.mjs';
 import {createPortableLightingView} from './portable-lighting-view.mjs';
 import {portableHudText} from '../gameplay/portable-light-state.mjs';
-import {createMeleeIntent,tickMelee} from '../gameplay/infected-state.mjs';
+import {createMeleeIntent,infectedMovementNoise,tickMelee} from '../gameplay/infected-state.mjs';
 const oakQA=document.documentElement.dataset.pzQaBuild==='oak-kitchen';
 const $=id=>document.getElementById(id), menu=$('menu'),hud=$('hud'),overlay=$('overlay'),status=$('status'),keys=createPlayerInput(),saveStore=createSaveStore(oakQA?{name:'projectz-hillview-oak-qa-v1'}:{});
 let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,streamAt=0,streaming=null,hudAt=0,runId=0,quality='auto';
@@ -274,7 +274,7 @@ function simulate(dt){
  p.position=move.position;if(move.mode==='swim')crouched=false;
  const velocity=p.position.map((n,i)=>(n-old[i])/dt);
  const weather=environmentEnabled?weatherAt(state.world.time,params.get('weather')??'auto'):environmentWeather;
- activateWater(p.position[0]);water?.tick(dt,{position:p.position,velocity,weather,camera});activateWildlife(p.position[0]);wildlife?.step(dt,state,water,sprint?1.2:len?.6:0);activateInfected();if(infectedLoading?.exhausted||wildlifeLoading?.exhausted){showPanel('pause');$('overlay-content').append(row('Required actor initialization failed. Save your progress or return to the menu and continue to retry.'));return;}infected?.tick(state,world,dt,sprint?1.2:crouch?0:len?.6:0);tickMelee(state,dt);if(meleeIntent.take())infected?.attack(state,world);
+ activateWater(p.position[0]);water?.tick(dt,{position:p.position,velocity,weather,camera});activateWildlife(p.position[0]);wildlife?.step(dt,state,water,sprint?1.2:len?.6:0);activateInfected();if(infectedLoading?.exhausted||wildlifeLoading?.exhausted){showPanel('pause');$('overlay-content').append(row('Required actor initialization failed. Save your progress or return to the menu and continue to retry.'));return;}infected?.tick(state,world,dt,infectedMovementNoise(old,p.position,{crouched,sprinting:sprint}));tickMelee(state,dt);if(meleeIntent.take())infected?.attack(state,world);
  lastEnvironment=environmentEnabled?{actorVelocity:velocity}:undefined;
  for(const a of world.stream.activeBuildings())a.group.hens?.step(state,dt);flashlightView?.tick(dt);tickSurvival(state,dt,{moving:len>0,sprinting:sprint,swimming:move.mode==='swim',resting:keys.has('KeyR')&&!len&&move.mode!=='swim'});if(p.health<=0)showPanel('death');
  // Camera presentation is interpolated independently on every display frame.
