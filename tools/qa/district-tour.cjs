@@ -3,7 +3,7 @@
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve('dist'),types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
 const server=createServer(async(req,res)=>{try{const src=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!src.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(src)]??'application/octet-stream');res.end(await fs.readFile(src));}catch{res.statusCode=404;res.end();}});
-async function scenarios(){
+async function scenarios({includeUtility=process.argv.includes('--utility-only')}={}){
  const {heightAt}=await import('../../game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import('../../game/src/world/native-sites.mjs'),{createClinic,createFarm}=await import('../../game/src/world/district-extensions.mjs'),{canOccupy,groundAt}=await import('../../game/src/player/navigation.mjs'),{planMarketStock,marketContainers}=await import('../../game/src/world/interior-detail.mjs'),{preservedFood}=await import('../../game/src/assets/equipment/food-equipment.mjs'),{installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
  const {newGame}=await import('../../game/src/gameplay/survival-state.mjs');let reset=installCanvasDouble();const lib=makeSiteLibrary({textureSize:64}),all=[];
  const yaw=(p,q)=>Math.atan2(-(q[0]-p[0]),-(q[2]-p[2]));
@@ -24,7 +24,7 @@ async function scenarios(){
   workshop=lib.instantiate('E01');const bench=workshop.group.userData.utility.craftingAnchors.find(a=>a.id==='REPAIR_BENCH'),storage=workshop.furnishings.find(a=>a.id==='E01:BENCH_STORAGE'),targetBench=workshop.localToWorld(bench.localPosition),approach=workshop.localToWorld(storage.localPosition);
   seed('workshop-night',near(workshop,approach,[.01,.3,.6,.9]),targetBench,'E01');
   const night=all.at(-1).state;night.world.time=1*3600;night.player.inventory.flashlight=1;night.player.inventory.battery=1;night.player.flashlight={on:false,charge:54};
-  if(process.argv.includes('--utility-only')){const bay=workshop.localToWorld([8.4,.15,-6.0]);seed('utility-workshop',near(workshop,bay,[.01,.3,.7]),workshop.localToWorld([8.4,.15,9.5]),'E01');compound=lib.instantiate('F01');const gate=compound.localToWorld([0,0,-15.2]);seed('utility-compound',near(compound,gate,[.01,.3,.6]),compound.localToWorld([0,.06,5]),'F01');const p=farm.group.utilityRecords[0].asset.position.toArray(),shed=farm.localToWorld([p[0]+.6,0,p[2]-4.6]);seed('utility-shed',near(farm,shed,[.01,.3,.6]),farm.localToWorld(p),'G01');}
+  if(includeUtility){const bay=workshop.localToWorld([8.4,.15,-6.0]);seed('utility-workshop',near(workshop,bay,[.01,.3,.7]),workshop.localToWorld([8.4,.15,9.5]),'E01');compound=lib.instantiate('F01');const gate=compound.localToWorld([0,0,-15.2]);seed('utility-compound',near(compound,gate,[.01,.3,.6]),compound.localToWorld([0,.06,5]),'F01');const p=farm.group.utilityRecords[0].asset.position.toArray(),shed=farm.localToWorld([p[0]+.6,0,p[2]-4.6]);seed('utility-shed',near(farm,shed,[.01,.3,.6]),farm.localToWorld(p),'G01');}
   // Stand on the dry bank outside the crocodile's attack corridor, looking east.
   seed('estuary-wildlife',[272,heightAt(272,150),150],[283,0,150]);
   seed('infected-road',[154,heightAt(154,123.5),123.5],[154,0,125]);
@@ -33,7 +33,8 @@ async function scenarios(){
  }finally{house?.dispose();homes.dispose();compound?.dispose();workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
-(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
+module.exports={scenarios};
+if(require.main===module)(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
  const report=[];try{
   const utilityOnly=process.argv.includes('--utility-only'),scenes=(await scenarios()).filter(s=>!utilityOnly||s.name.startsWith('utility-'));const priority=s=>s.name==='supermarket'||s.name.startsWith('market-')?2:s.name.startsWith('apartment-')?1:0;scenes.sort((a,b)=>priority(b)-priority(a));browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
   for(const scene of scenes){
