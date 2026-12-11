@@ -23,3 +23,9 @@ Phase 1 hosted build 48813750948: 502/502 Node tests passed, zero failures; prov
 
 ## Outstanding
 Matched Full HD benchmarks, CPU/GPU attribution, measured chunk/vegetation/interior/lighting/water optimizations, independent higher-resolution choices and Medium/Ultra, full browser gates, physical-device testing, long-session memory/streaming and prior workload defects. No 30/60 FPS guarantees. Release remains NO-GO until relevant gates pass. No deployment.
+
+## Phase 2 correction: preserve exact source provenance
+
+Hosted run 48814702326 rejected the traffic writer experiment in both selected-source catalogue and donor extraction verification. Restored the original pinned factory (SHA-256 098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b), retained its 32-texture golden-byte/cache regression, and kept the experiment in Git history. The 23.66% microbenchmark result is historical, not an active runtime improvement. No source hashes or verification requirements were weakened.
+
+Phase 1 run 48813750948 also exposed stale compatibility assertions in gameplay-lifecycle and district-gameplay, and a driver-loss/event ordering race in the frame guard (inventory recovery). The actual release-browser subtest verified both new and resumed sessions at 1920 x 1080, plus asset retry, door and save restoration; its software-rendered startup was 7229/8155 ms, not physical GPU performance. The native loss race now takes the normal recovery route; invalid live framebuffers still fail. Local 23/23 focused tests passed. Updated native gameplay and streaming tests retain existing movement distances, inventory, save and stream-state assertions and verify actual framebuffer diagnostics. District browser waits accommodate software rendering; no throughput or visual budget thresholds changed. Hosted validation pending. No deployment.

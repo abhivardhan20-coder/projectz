@@ -14,12 +14,12 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
  assert.equal(door(seed),1);
  const report={legs:[],errors:[],failed:[],samples:0,peakTemplates:0,peakLeases:0,peakSites:0};await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
-  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:800,height:560}});
+  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:800,height:560}});
   page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.failed.push(r.status()+' '+r.url());});
-  const url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&quality=low&renderer=2d&dressing=off&infected=off&environment=off';
+  const url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&quality=low&dressing=off&infected=off&environment=off';
   const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
-  const start=async()=>{await page.locator('#continue').click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());};
+  const start=async()=>{await page.locator('#continue').click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());const d=await diag();assert.equal(d.renderMode,'webgl2');assert.deepEqual(d.framebuffer,{width:1920,height:1080,compliant:true});};
   const save=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await waitForManualSave(page,{timeout});return read();};
   await page.goto(url,{waitUntil:'domcontentloaded',timeout});await page.evaluate(async s=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(s);}finally{await store.close();}},seed);await start();
   await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='A03'),null,{timeout});
@@ -28,7 +28,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
    await page.keyboard.down(key);
    try{while(sign*(d.position[2]-target)<0){
     assert.ok(Date.now()-at<180000,'Route movement timed out at '+d.position.join(','));
-    assert.ok(d.health>0);assert.ok(Math.abs(d.position[0]-x)<.2,'Route drift');
+    assert.equal(d.renderMode,'webgl2');assert.deepEqual(d.framebuffer,{width:1920,height:1080,compliant:true});assert.ok(d.health>0);assert.ok(Math.abs(d.position[0]-x)<.2,'Route drift');
     const next=new Set(d.activeSites.map(s=>s.id));for(const id of next){sites.add(id);if(!previous.has(id))events.push('enter:'+id);}for(const id of previous)if(!next.has(id))events.push('exit:'+id);previous=next;
     cells.add(Math.floor(d.position[2]/30));report.samples++;report.peakSites=Math.max(report.peakSites,next.size);report.peakTemplates=Math.max(report.peakTemplates,d.nativeLibrary.templates);report.peakLeases=Math.max(report.peakLeases,d.nativeLibrary.active);
     await page.waitForTimeout(500);d=await diag();
