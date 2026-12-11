@@ -46,3 +46,14 @@ jobs:
       - name: Audit public build
         if: always()
         run: npm run audit:public
+      - name: Install isolated Chromium for bedroom comparison
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Bedroom native comparison and playable-world screenshots
+        run: node tools/qa/bedroom-foundry-browser.cjs
+      - name: Archive bedroom browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bedroom-foundry-browser
+          path: qa-artifacts/bedroom-browser/
+          if-no-files-found: warn
