@@ -30,7 +30,8 @@ const oakQA=document.documentElement.dataset.pzQaBuild==='oak-kitchen';
 const $=id=>document.getElementById(id), menu=$('menu'),hud=$('hud'),overlay=$('overlay'),status=$('status'),keys=new Set(),saveStore=createSaveStore(oakQA?{name:'projectz-hillview-oak-qa-v1'}:{});
 let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,previous=0,acc=0,streamAt=0,streaming=null,hudAt=0,runId=0,quality='auto';
 let saveJob=null,readingSave=false,crouched=false,autoSaveArmed=false,autoSaveAt=Infinity,saveNotice='';
-const AUTOSAVE_WORLD_SECONDS=120*48;
+const AUTOSAVE_WORLD_SECONDS=120*48,CONTEXT_LOSS_MENU='Graphics context lost. New and continued games will use 2D compatibility mode.';
+let graphicsContextLost=false;
 const params=new URLSearchParams(location.search);
 if(['high','low','auto'].includes(params.get('quality')))quality=params.get('quality');
 const renderBudget=createRenderBudget(devicePixelRatio),presentation=createCameraPresentation(),framePolicy=createFramePolicy();let lastEnvironment=null,sampling=null,samplingAt=0,streamKey=null,streamReady=false;const FIXED=1/60;
@@ -123,16 +124,17 @@ function installRenderer(selection){
   event.preventDefault();if(renderMode!=='webgl2'||event.target!==canvas)return;
   try{
    const old=renderer,selection=selectGameRenderer(canvas,{forceCompatibility:true,makeCompatibility:createCompatibilityRenderer});
-   old.dispose();installRenderer(selection);resize();
+   old.dispose();installRenderer(selection);graphicsContextLost=true;resize();
    // These systems drive only 3D lighting and effects, not game state.
    atmosphere?.dispose();atmosphere=null;lighting?.dispose();lighting=null;
-   if(loading||!state)return;
+   if(loading)return;
    if(!menu.hidden){
-    // A retained session can still lose its renderer after returning to the
-    // main menu. Keep New/Continue reachable; no play loop is running here.
-    if(!status.classList.contains('danger'))status.textContent='Graphics context lost. New and continued games will use 2D compatibility mode.';
+    // The reusable renderer outlives a retired world. No active session is
+    // needed to report a successful compatibility-mode fallback.
+    if(!status.classList.contains('danger'))status.textContent=CONTEXT_LOSS_MENU;
     return;
    }
+   if(!state)return;
    if(overlay.hidden)showPanel('pause');
    const notice=row('Graphics context lost. Continue in 2D compatibility mode; your current game is preserved.');
    notice.setAttribute('role','status');$('overlay-content').append(notice);
@@ -223,7 +225,7 @@ async function returnToMenu({save=false}={}){
  if(save){if(!await saveGame())return;}
  else if(state.player.health>0&&!window.confirm('Return to main menu? Progress since the last successful save will be discarded.'))return;
  loading=true;paused=true;overlay.inert=true;cancelAnimationFrame(frame);++runId;keys.clear();$('new').disabled=$('continue').disabled=true;
- try{if(streaming)await streaming;await releaseSession();status.textContent='Ready to initialize';status.classList.remove('danger');}
+ try{if(streaming)await streaming;await releaseSession();status.textContent=graphicsContextLost?CONTEXT_LOSS_MENU:'Ready to initialize';status.classList.remove('danger');}
  catch(error){fail(error);}
  finally{overlay.inert=false;overlay.hidden=true;hud.hidden=true;menu.hidden=false;loading=false;$('new').disabled=$('continue').disabled=false;}
 }
