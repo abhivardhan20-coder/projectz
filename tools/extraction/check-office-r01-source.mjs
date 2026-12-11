@@ -1,0 +1,21 @@
+// Verify the exact uploaded office donor and its existing manifest entry.
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url);
+const data=JSON.parse(await readFile(new URL('game/data/assets/hillview-wave-02-sources.json',root),'utf8'));
+const rows=data.packs.filter(p=>p.key==='office-r01');
+assert.equal(rows.length,1,'Duplicate or missing office source registration');
+const p=rows[0];
+assert.equal(p.sourcePath,'authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html');
+const raw=await readFile(new URL(p.sourcePath,root));
+assert.equal(raw.length,737153);
+assert.equal(raw.length,p.bytes);
+const hash=createHash('sha256').update(raw).digest('hex');
+assert.equal(hash,'747c3597c7e8dcd74a93578d2b96da91063a526f9f503355798464f3a59b3be7');
+assert.equal(hash,p.sourceSha256);
+const source=raw.toString('utf8');
+const runtime=await readFile(new URL(p.module,root),'utf8');
+const section=(s,start,end)=>{const a=s.indexOf(start),b=s.indexOf(end,a+start.length);assert.ok(a>=0&&b>a,'Missing source section '+start);return s.slice(a,b);};
+assert.equal(section(runtime,'const Registry=(()=>{','const Materials=(()=>{'),section(source,'const Registry=(()=>{','const Materials=(()=>{'),'Office registry diverged from original authoring source');
+console.log('Office Foundry source checksum and original registry verified');

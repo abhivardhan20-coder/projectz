@@ -87,7 +87,8 @@
       "sourceSha256": "747c3597c7e8dcd74a93578d2b96da91063a526f9f503355798464f3a59b3be7",
       "bytes": 737153,
       "module": "game/src/assets/interiors/office/office-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html"
     },
     {
       "key": "shrubs-r02",
