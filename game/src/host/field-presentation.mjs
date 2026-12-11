@@ -33,6 +33,12 @@ export function playableSaveMessage(result){
  return result?.exists?'No playable saved game or recovery snapshot.':'No saved game exists';
 }
 
+export function saveFailureMessage(error){
+ if(error?.name==='SaveConflictError')return 'Save changed in another tab. Continue the latest save before trying again.';
+ if(error?.name==='QuotaExceededError')return 'Browser storage is full. Your existing save is unchanged.';
+ if(error?.name==='SecurityError'||error?.name==='NotAllowedError')return 'Browser storage is unavailable. Your existing save is unchanged.';
+ return 'Could not save. Existing records are unchanged.';
+}
 export function craftRejection(availability,definitions){
  const label=Object.hasOwn(definitions,availability.item)?definitions[availability.item].name:'the required item';
  if(availability.reason==='missing-ingredients')return 'Cannot craft: need '+label+' × '+availability.required+'; you have '+availability.available+'.';

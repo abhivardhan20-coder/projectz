@@ -2,7 +2,7 @@ import {createPlayerInput,isTextInput} from '../player/player-input.mjs';
 import {createFixedTimestep} from '../core/fixed-timestep.mjs';
 import {markMenuReady} from './title-intro.mjs';
 import {createLoadingPresentation,yieldLoadingPaint,submitInitialFrame} from './loading-presentation.mjs';
-import {craftRejection,mapPixels,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
+import {craftRejection,saveFailureMessage,mapPixels,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
 import {createNewGameConfirmation,requestNewSession} from './new-game-confirmation.mjs';
 import {createMenuSaveProbe,installMenuArtwork} from './menu-presentation.mjs';
 import {seedWorkshopStock} from '../gameplay/resource-stock.mjs';
@@ -324,7 +324,7 @@ function saveGame({automatic=false,onCommitted=null}={}){
    await saveStore.save(snapshot);
    if(state===sessionState&&id===runId){sessionState.world.sites=sites;if(snapshot.world.environment)sessionState.world.environment=snapshot.world.environment;autoSaveArmed=true;autoSaveAt=sessionState.world.time+AUTOSAVE_WORLD_SECONDS;saveNotice=automatic?'Autosaved':'Saved to IndexedDB';onCommitted?.(snapshot);}
    if(msg){msg.classList.add('save-success');msg.textContent='Saved to IndexedDB';}return true;
-  }catch(e){autoSaveArmed=false;saveNotice='Save failed: '+e.message;fail(e);if(msg){msg.textContent=saveNotice;msg.classList.add('danger','save-failed');}return false;}
+  }catch(e){autoSaveArmed=false;saveNotice=saveFailureMessage(e);fail(e);if(msg){msg.textContent=saveNotice;msg.classList.add('danger','save-failed');}return false;}
  })().finally(()=>{overlay.inert=false;saveJob=null;if(!automatic&&!overlay.hidden&&saveFocus?.isConnected)saveFocus.focus({preventScroll:true});simulationClock.reset(performance.now());if(document.hidden&&state&&!paused)showPanel('pause');});return saveJob;
 }
 async function retryGraphics(){

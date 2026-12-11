@@ -64,3 +64,11 @@ test('legacy minimum v1 stays valid and unknown formats are not rewritten on val
  }
  assert.deepEqual(old,untouched);
 });
+
+test('save failure presentation distinguishes conflicts, storage limits and permission without echoing internals',async()=>{
+ const {saveFailureMessage}=await import('../game/src/host/field-presentation.mjs');
+ assert.match(saveFailureMessage({name:'SaveConflictError'}),/another tab/);
+ assert.match(saveFailureMessage({name:'QuotaExceededError'}),/storage is full/);
+ assert.match(saveFailureMessage({name:'SecurityError'}),/storage is unavailable/);
+ assert.doesNotMatch(saveFailureMessage({message:'internal implementation'}),/internal/);
+});
