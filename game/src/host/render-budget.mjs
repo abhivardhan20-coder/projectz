@@ -41,7 +41,10 @@ export function createRenderBudget(_deviceRatio=1,quality='auto'){
  function reset(){lastSample=null;average=0;slow=fast=count=0;lastChange=-Infinity;samples=[];p95=p99=0;}
  function setQuality(q){if(!Object.hasOwn(framebufferPixelLimits,q))throw Error('Unknown graphics quality');mode=q;detail=q==='auto'?'medium':q;reset();return 1;}
  function setViewport(w,h,maxWidth=4096,maxHeight=maxWidth){plan=framebufferPlan(w,h,mode,maxWidth,maxHeight);return 1;}
- function setPlan(next){plan=next;return 1;}
+ function setPlan(next){
+  if(next?.width!==MIN_WIDTH||next.height!==MIN_HEIGHT||next.ratio!==1)throw Error('Invalid native render plan');
+  plan={...next};return 1;
+ }
  setQuality(mode);
  function sample(now){
   if(!Number.isFinite(now))return null;

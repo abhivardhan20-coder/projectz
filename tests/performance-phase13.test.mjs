@@ -7,3 +7,10 @@ test('all current quality and viewport plans retain one native full HD framebuff
   const p=framebufferPlan(w,h,quality);assert.deepEqual([p.width,p.height,p.ratio],[1920,1080,1]);
  }
 });
+
+test('a budget cannot accept a smaller primary allocation or retain a caller-mutated plan',()=>{
+ const budget=createRenderBudget(),native=framebufferPlan(1280,720);
+ assert.throws(()=>budget.setPlan({...native,width:1280,height:720}),/Invalid native/);
+ assert.throws(()=>budget.setPlan({...native,ratio:.5}),/Invalid native/);
+ budget.setPlan(native);native.width=1;assert.equal(budget.stats().width,1920);
+});
