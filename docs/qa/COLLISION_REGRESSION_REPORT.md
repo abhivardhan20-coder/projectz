@@ -1,0 +1,5 @@
+# Collision regression — P02-005
+
+Old validation could accept a NaN radius in an otherwise open cell, and sweep work grew without bound with requested displacement (an infinite request could fail to terminate). The new regression fails on baseline before malformed work is issued and passes after finite dimension and bounded request checks. The first candidate's 3.84 m cap failed curb and utility traversal fixtures. The corrected guard preserves legal intra-world sweeps and rejects inputs greater than the world diagonal or nonfinite requests without entering the sweep. A legal 6 m test remains exact. This is algorithmic workload, not a frame-rate claim.
+
+Focused Node: navigation, D01 collision parity, layout, civil terrain, water and apartment fixtures; includes actual A01 closed/open door, grounding, approach and boundary, and actual native apartment/water surfaces. This is not all mandatory routes, full visual/collision comparison or native GPU performance. No placement, asset, saved coordinate or step threshold changed.

@@ -1,0 +1,5 @@
+# Lightweight physics architecture — P02-005
+
+Baseline: P02-004 tested local snapshot; pin the consolidated successor separately. The [navigation module](../../game/src/player/navigation.mjs) resolves metre-space feet positions against authored support surfaces, civil terrain, current road/waste heights and site-local floor/ramp geometry. A sweep uses <=0.12 m steps and diagonal then axis slide; the default overlap footprint uses radius .23 m and 1.68 m standing height. Crouch clearance, supported saved positions and [water transition](../../game/src/player/water-locomotion.mjs) are existing gameplay, not a general rigid-body or free-fall/jump simulation. Do not introduce a physics engine or new mechanics without proof and owner approval.
+
+Broad phase: world/cell readiness, site extents, D01 indexed static candidates and optional interior floor queries. Narrow: compare vertical span and local yaw-oriented bounds with contact epsilon; apply active dynamic doors/gates and world obstruction independent of view LOD. Spatial interactions have their own eligible-shape/reach tests. Site-local metres use one mounting transform; only logical layout multiplies by three.

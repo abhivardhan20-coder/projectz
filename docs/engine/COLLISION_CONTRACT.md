@@ -1,0 +1,6 @@
+# Collision contract
+
+- [canOccupy](../../game/src/player/navigation.mjs) is the authoritative eligibility query: finite three-component position, finite nonnegative radius, positive height, valid 300 m envelope, active prepared cell and no relevant shape overlap. Collider classification distinguishes walkable/support and explicit nonblocking shapes from blockers.
+- [groundAt](../../game/src/player/navigation.mjs) is a support sampler, not permission to traverse. Active sites, real steps, terrain and road support determine height; retain the .32 m step limit, bounded rollback and protected upper-floor fall edge. Map/mesh/floor and camera pose are not interchangeable.
+- Nonfinite or beyond-world-diagonal displacement is a no-op, capping admitted work at 3,536 steps without changing legal intra-world sweeps. Fixed-step player movement uses far fewer steps; long QA paths are not truncated. Do not use the sweep to teleport or to skip unready cells.
+- Keep stable dynamic obstacle IDs and independently test doors before/mid/after opening, inactive/reloaded site retirement, visual suppression, narrow paths and water bounds. Exact collision stays independent of scene detail, shared batching and renderer recovery.
