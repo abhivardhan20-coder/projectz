@@ -90,3 +90,13 @@ test('estuary footprint and support across real bank/water, retained state and o
   s.world.actors[h.id].x=200;assert.throws(()=>validateSave(s),/estuary actor/);
  }finally{v.close();water.dispose();}assert.equal(root.children.length,0);
 });
+
+test('an existing estuary visual cannot mint a missing saved actor by rendering or inspection',()=>{
+ const water=createWaterSystem(),root=new T.Group(),h=habitats[1],s=newGame([250,1,h.z]),v=createEstuaryWildlife({parent:root,atlasWorker:false});
+ try{
+  v.step(.1,s,water);assert.ok(s.world.actors[h.id]);assert.equal(v.stats().actors.length,1);
+  const visual=root.children[0].children[0];delete s.world.actors[h.id];
+  v.render(s,water);assert.equal(visual.visible,false);assert.deepEqual(v.markers(),[]);
+  assert.equal(Object.hasOwn(s.world.actors,h.id),false);
+ }finally{v.close();water.dispose();}
+});

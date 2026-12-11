@@ -31,3 +31,12 @@ test('contact shadow geometry is bounded to nearby terrain in normal modes',()=>
  const trees=Array.from({length:100},(_,i)=>({x:15+Math.floor(i/10)*30,z:15+(i%10)*30,pad:3,radius:.2})),all=contactPlan([],trees),near=localContactPlan(all,[15,5,15],'auto'),high=localContactPlan(all,[15,5,15],'high');
  assert.ok(near.length>0&&near.length<all.length/3);assert.ok(high.length>near.length);const root=new T.Group(),v=createGroundShading(root);v.update([],trees,1,[15,5,15],'auto');assert.ok(v.stats().patches<all.length/3);v.update([],trees,1,[285,1,285],'auto');assert.ok(v.stats().patches<all.length/3);v.dispose();
 });
+
+test('estuary simulation rejects a malformed existing actor rather than replacing it',()=>{
+ const s=newGame([250,6,150]),h=habitats[1],a=ensureCrocodile(s,h);
+ assert.equal(ensureCrocodile(s,h),a);
+ a.x=200;
+ const bad=structuredClone(s);
+ assert.throws(()=>ensureCrocodile(s,h),/Invalid estuary actor/);
+ assert.deepEqual(s,bad);
+});

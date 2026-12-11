@@ -1,7 +1,7 @@
 /* Streamed R04 wildlife. Exact native geometry and source poses, a shared
  * near atlas generated in a worker, and a single rig per active actor. */
 import * as T from '../vendor/three.mjs';
-import {habitats,ensureCrocodile,advanceCrocodile,crocodilePose,crocodileSupport,crocodileWater} from '../gameplay/estuary-wildlife.mjs';
+import {habitats,ensureCrocodile,readCrocodile,advanceCrocodile,crocodilePose,crocodileSupport,crocodileWater} from '../gameplay/estuary-wildlife.mjs';
 import {createThree,build,pose,B} from '../assets/animals/crocodile-game.mjs';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=n=>Math.atan2(Math.sin(n),Math.cos(n));
 export function chooseCrocodileLOD(px,previous=-1){
@@ -45,8 +45,8 @@ export function createEstuaryWildlife({parent,onError=()=>{},atlasWorker=typeof 
   for(const h of habitats){
    const nearby=x>237&&Math.abs(z-h.z)<46;
    if(!nearby){remove(h.id);continue;}
-   let v=live.get(h.id);if(!v){try{v=create(h);}catch(e){failed=true;onError('estuary wildlife',h.id,e);return;}}
-   v.acc+=dt;const a0=ensureCrocodile(state,h),dist=Math.hypot(x-a0.x,z-a0.z),stride=dist<18?1/30:.1;let a=a0;
+   let v=live.get(h.id),a0;try{a0=ensureCrocodile(state,h);if(!v)v=create(h);}catch(e){failed=true;onError('estuary wildlife',h.id,e);return;}
+   v.acc+=dt;const dist=Math.hypot(x-a0.x,z-a0.z),stride=dist<18?1/30:.1;let a=a0;
    while(v.acc>=stride-1e-9){v.acc=Math.max(0,v.acc-stride);a=advanceCrocodile(state,h,water,stride,{playerNoise,active:true})??a;steps++;}
    if(['alert','approach','bite'].includes(a.mode))lastWarning=a.mode==='bite'?'Crocodile strike — move away!':'Crocodile nearby — retreat to land';
   }
@@ -54,7 +54,8 @@ export function createEstuaryWildlife({parent,onError=()=>{},atlasWorker=typeof 
  function render(state,water,camera=null,dt=1/30,options={}){
   if(closed||!water)return;quality=options.quality??quality;
   for(const v of live.values()){
-   const a=ensureCrocodile(state,v.h),support=crocodileSupport(a,water),anim=crocodilePose(a,support.swim>.5);
+   const a=readCrocodile(state,v.h);v.mesh.visible=!!a;if(!a)continue;
+   const support=crocodileSupport(a,water),anim=crocodilePose(a,support.swim>.5);
    v.mesh.position.set(a.x,support.y,a.z);v.mesh.rotation.set(0,a.heading,support.pitch,'YXZ');
    const p=camera?.position??new T.Vector3(...state.player.position),distance=p.distanceTo(v.mesh.position),px=4.97*(options.viewportHeight??700)/(2*Math.tan((camera?.fov??60)*Math.PI/360)*Math.max(.5,distance));
    const lod=chooseCrocodileLOD(px,v.lod);if(lod!==v.lod){v.mesh.geometry=geometry(lod);v.lod=lod;}
@@ -73,7 +74,7 @@ export function createEstuaryWildlife({parent,onError=()=>{},atlasWorker=typeof 
    if(blend===1)v.from=null;
   }
  }
- function markers(){if(!stateRef)return [];return [...live.values()].map(v=>{const a=ensureCrocodile(stateRef,v.h);return {id:v.h.id,x:a.x,z:a.z,heading:a.heading,mode:a.mode,lod:v.lod};});}
+ function markers(){if(!stateRef)return [];return [...live.values()].map(v=>{const a=readCrocodile(stateRef,v.h);return a?{id:v.h.id,x:a.x,z:a.z,heading:a.heading,mode:a.mode,lod:v.lod}:null;}).filter(Boolean);}
  return {step,render,markers,warning:()=>lastWarning,stats:()=>({active:live.size,triangles:[...live.values()].reduce((n,v)=>n+v.mesh.geometry.index.count/3,0),bones:B.length,atlas:high?2048:template?512:0,atlasStatus,lods:[0,1,2].map(i=>[...live.values()].filter(v=>v.lod===i).length),steps,actors:markers()}),
  close(){if(closed)return;closed=true;worker?.terminate();worker=null;for(const id of [...live.keys()])remove(id);for(const [i,g] of geometries)if(i!==2)g.dispose();geometries.clear();if(high){high.map.dispose();high.bumpMap.dispose();high.dispose();high=null;}template?.dispose();template=null;root.removeFromParent();root.clear();stateRef=null;}};
 }

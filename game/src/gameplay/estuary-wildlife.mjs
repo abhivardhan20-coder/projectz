@@ -10,9 +10,16 @@ export const actorModes=Object.freeze(['rest','patrol','alert','approach','bite'
 export function validateCrocodile(a,h){
  return !!a&&a.version===1&&isHabitat(a.x,a.z,h)&&validNumber(a.z,h.z-24,h.z+24)&&validNumber(a.heading,-Math.PI,Math.PI)&&validNumber(a.phase,0,1e7)&&actorModes.includes(a.mode)&&validNumber(a.elapsed,0,1e6)&&validNumber(a.cooldown,0,20)&&typeof a.hit==='boolean';
 }
+export function readCrocodile(state,h){
+ const ledger=state.world.actors;if(!Object.hasOwn(ledger,h.id))return null;
+ const a=ledger[h.id];return validateCrocodile(a,h)?a:null;
+}
 export function ensureCrocodile(state,h){
- const a=state.world.actors[h.id];
- if(validateCrocodile(a,h))return a;
+ if(Object.hasOwn(state.world.actors,h.id)){
+  const a=readCrocodile(state,h);
+  if(!a)throw Error('Invalid estuary actor '+h.id);
+  return a;
+ }
  return state.world.actors[h.id]={version:1,x:shorelineAt(h.z)+3.8,z:h.z,heading:Math.PI/2,phase:.6+h.z*.03,mode:'rest',elapsed:0,cooldown:0,hit:false};
 }
 export function isHabitat(x,z,h){
