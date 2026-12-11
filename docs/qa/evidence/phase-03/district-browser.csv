@@ -1,0 +1,10 @@
+district,case,result,width,height,backend,preset,draws,triangles,geometries,textures,console_errors,failed_requests,active_sites,capture
+A,residential-kitchen,True,1920,1080,webgl2,low,458,258285,696,152,0,0,A01;A02;A04;A05;A03;A06,A-residential-kitchen.jpg
+B,apartment-b01-floor-1,True,1920,1080,webgl2,low,655,645904,455,115,0,0,B01,B-apartment-b01-floor-1.jpg
+C,clinic,True,1920,1080,webgl2,low,269,109241,286,101,0,0,C01,C-clinic.jpg
+D,supermarket,True,1920,1080,webgl2,low,421,542300,404,275,0,0,D01,D-supermarket.jpg
+E,workshop-night,True,1920,1080,webgl2,low,223,187382,239,89,0,0,E01;F01,E-workshop-night.jpg
+F,utility-compound,True,1920,1080,webgl2,low,369,193339,364,218,0,0,F01;E01,F-utility-compound.jpg
+G,farm,True,1920,1080,webgl2,low,173,138260,141,70,0,0,G01;G01-HOUSE,G-farm.jpg
+H,woodland,True,1920,1080,webgl2,low,122,113368,135,91,0,0,A04;A01,H-woodland.jpg
+I,estuary-wildlife,True,1920,1080,webgl2,low,29,71384,30,26,0,0,F01,I-estuary-wildlife.jpg
