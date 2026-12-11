@@ -1,0 +1,12 @@
+axis,coordinate,screen_center_m,site,parcel_overlap_m,mounted_aabb_overlap_along_axis_m,evidence_scope
+west,X,43.31,A01,1.56,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+west,X,43.31,A04,1.56,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+east,X,248.86,B02,9.39,5.41,axis-only screen using M69 mounted bounds; not collider or clearance certification
+east,X,248.86,F01,9.39,6.01,axis-only screen using M69 mounted bounds; not collider or clearance certification
+central,Z,148.17,A04,2.08,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+central,Z,148.17,A05,2.08,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+central,Z,148.17,A06,2.08,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+central,Z,148.17,C01,5.08,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+south,Z,235.41,D01,4.84,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+south,Z,235.41,E01,1.84,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
+south,Z,235.41,F01,1.84,0.00,axis-only screen using M69 mounted bounds; not collider or clearance certification
