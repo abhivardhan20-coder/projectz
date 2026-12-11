@@ -1,0 +1,3 @@
+# Survival transaction regressions
+
+[2,000 seeded transfer attempts](../../tests/inventory-conservation.test.mjs) assert per-ID conservation, kg caps, exact no-op rejection, stable serialization and no reinitialization. [Both recipes](../../tests/crafting-transaction.test.mjs) independently check expected quantities and same-validator preview. [Vitals](../../tests/survival-state.test.mjs) check no double application of a depleted bandage, and no idle sprint or contradictory rest advantages. Production art variants and render state never define the ledger. Pending generic long-action reservation and timed commit, nested storage and dynamically timed consumption.
