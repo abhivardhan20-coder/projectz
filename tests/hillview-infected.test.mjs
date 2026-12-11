@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -52,4 +52,16 @@ test('native strike cue peaks at the authoritative impact and recovers without a
   m.pose({...actor,elapsed:end});assert.ok(extended<m.rig.bones[5].rotation.x);
   assert.equal(actor.health,50);assert.throws(()=>makeInfectedModel(6,pool),RangeError);
  }finally{m.dispose();pool.dispose();}
+});
+
+test('terminal mode cannot retarget a live survivor or receive a new melee hit',()=>{
+ const site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z+1.1),site.z+1.1]),a=ensureInfected(s,site);
+ Object.assign(a,{mode:'dead',health:25,elapsed:2});
+ const dead=validateSave(s),record=dead.world.actors[site.id],prior=structuredClone(record);
+ for(let i=0;i<25;i++)stepInfected(dead,empty,site,.1,{noise:1.2});
+ assert.deepEqual(record,prior);assert.equal(dead.player.health,100);assert.equal(melee(dead,empty,[record]).hit,false);
+ assert.equal(infectedTransitionAllowed('strike','chase'),false);
+ assert.equal(infectedTransitionAllowed('stagger','strike'),false);
+ assert.equal(infectedTransitionAllowed('dead','chase'),false);
+ assert.equal(infectedTransitionAllowed('walk','strike'),true);
 });

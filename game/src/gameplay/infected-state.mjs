@@ -26,7 +26,17 @@ function legacyAnchorDistance(position,site){
  const legacy=legacyAnchors[Number(site.id?.split(':')[1])];
  return legacy?Math.hypot(position[0]-legacy[0],position[2]-legacy[1]):Infinity;
 }
-export function validInfected(a,site){return !!(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&(distance(a.position,[site.x,0,site.z])<=25||legacyAnchorDistance(a.position,site)<=25)&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode));}
+const transitions=Object.freeze({
+ idle:Object.freeze(['walk','chase','strike','stagger','dead']),
+ walk:Object.freeze(['idle','chase','strike','stagger','dead']),
+ chase:Object.freeze(['idle','walk','strike','stagger','dead']),
+ strike:Object.freeze(['idle','stagger','dead']),
+ stagger:Object.freeze(['idle','dead']),
+ dead:Object.freeze([])
+});
+export const infectedTransitionAllowed=(from,to)=>Object.hasOwn(transitions,from)&&(from===to||transitions[from].includes(to));
+export const infectedDefeated=a=>a.health<=0||a.mode==='dead';
+export function validInfected(a,site){return !!(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&(distance(a.position,[site.x,0,site.z])<=25||legacyAnchorDistance(a.position,site)<=25)&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&Object.hasOwn(transitions,a.mode));}
 export function validateInfectedLedger(state){
  for(const [id,a] of Object.entries(state.world.actors)){
   if(!id.startsWith('infected:'))continue;
@@ -65,7 +75,7 @@ export function clearSight(world,from,to){
  return true;
 }
 export const INFECTED_STRIKE_TIMING=Object.freeze({impact:.62,end:1.15,recovery:1.25});
-function mode(a,next){if(a.mode!==next){a.mode=next;a.elapsed=0;a.hit=false;}}
+function mode(a,next){if(a.mode!==next&&infectedTransitionAllowed(a.mode,next)){a.mode=next;a.elapsed=0;a.hit=false;}}
 function walk(world,a,site,target,speed,dt){
  const p=a.position,dx=target[0]-p[0],dz=target[2]-p[2],d=Math.hypot(dx,dz);
  if(d<.15)return false;
@@ -77,7 +87,7 @@ function walk(world,a,site,target,speed,dt){
 export function stepInfected(state,world,site,dt,{noise=0}={}){
  if(!Number.isFinite(dt)||dt<=0||dt>.25)return null;
  const a=ensureInfected(state,site),p=state.player.position;
- if(a.health<=0){mode(a,'dead');return a;}
+ if(infectedDefeated(a)){mode(a,'dead');return a;}
  a.elapsed+=dt;a.phase=(a.phase+dt)%10000;a.cooldown=Math.max(0,a.cooldown-dt);
  const d=distance(a.position,p),seen=d<(noise>1?16:noise>.1?11:7)&&Math.abs(p[1]-a.position[1])<1.1&&distance(p,[site.x,0,site.z])<24&&clearSight(world,a.position,p);
  if(a.mode==='strike'){
@@ -99,7 +109,7 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
 export function melee(state,world,actors){
  const p=state.player;if(p.health<=0||p.stamina<9||(p.meleeCooldown??0)>0)return {hit:false,reason:'Not ready'};
  const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=hasRepairTool(p.inventory),reach=tool?1.95:1.55;
- let best=null;for(const a of actors){if(a.health<=0)continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
+ let best=null;for(const a of actors){if(infectedDefeated(a))continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
  p.stamina=clamp(p.stamina-9,0,100);p.meleeCooldown=tool?.85:.7;
  if(!best)return {hit:false,reason:'Miss'};
  best.a.health=Math.max(0,best.a.health-(tool?46:26));mode(best.a,best.a.health?'stagger':'dead');best.a.cooldown=1.3;
