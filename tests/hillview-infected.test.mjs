@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -64,4 +64,15 @@ test('terminal mode cannot retarget a live survivor or receive a new melee hit',
  assert.equal(infectedTransitionAllowed('stagger','strike'),false);
  assert.equal(infectedTransitionAllowed('dead','chase'),false);
  assert.equal(infectedTransitionAllowed('walk','strike'),true);
+});
+
+test('perception separates facing and hearing; invalid floors and walls reveal no target',()=>{
+ const site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z),site.z]),a=ensureInfected(s,site);
+ const target=[site.x,a.position[1],site.z-4];
+ assert.deepEqual(perceiveInfected(empty,a,site,target),{seen:false,heard:false,position:null});
+ assert.deepEqual(perceiveInfected(empty,a,site,target,.6),{seen:false,heard:true,position:target});
+ assert.notEqual(perceiveInfected(empty,a,site,target,.6).position,target);
+ assert.equal(perceiveInfected(empty,a,site,[site.x,a.position[1],site.z+4]).seen,true);
+ assert.equal(perceiveInfected(empty,a,site,[site.x,a.position[1]+3,site.z-4],1.2).position,null);
+ assert.equal(perceiveInfected({...empty,obstructs:p=>Math.abs(p[2]-(site.z-2))<.12},a,site,target,1.2).position,null);
 });
