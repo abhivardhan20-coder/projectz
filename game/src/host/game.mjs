@@ -260,7 +260,7 @@ function simulate(dt){
  const p=state.player;if(p.health<=0){showPanel('death');return;}presentation.beforeStep(p.position);
  if(keys.has('ArrowLeft'))p.yaw+=dt*1.8;if(keys.has('ArrowRight'))p.yaw-=dt*1.8;
  const {forward,side,length:len}=keys.axes();
- const crouch=crouched=playerCrouch(world,p.position,{requested:keys.has('KeyC'),previous:crouched,swimming:locomotion.mode==='swim'}),sprint=keys.has('ShiftLeft')&&!crouch&&p.stamina>1&&locomotion.mode==='dry';
+ const crouch=crouched=playerCrouch(world,p.position,{requested:keys.has('KeyC'),previous:crouched,swimming:locomotion.mode==='swim'}),sprint=len>0&&keys.has('ShiftLeft')&&!crouch&&p.stamina>1&&locomotion.mode==='dry';
  const speed=crouch?1.3:sprint?4.8:2.6,sin=Math.sin(p.yaw),cos=Math.cos(p.yaw);
  const dx=len?(-sin*forward+cos*side)/len*speed*dt:0,dz=len?(-cos*forward-sin*side)/len*speed*dt:0;
  // Until the required water module is ready, never enter its simulated

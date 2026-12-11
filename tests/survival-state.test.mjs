@@ -15,3 +15,17 @@ test('host and actors share one bounded damage operation without importing the s
  const s=newGame([64,6,74]);actorDamage(s,150,150);assert.deepEqual([s.player.health,s.player.bleeding],[0,100]);
  const before=structuredClone(s);assert.throws(()=>actorDamage(s,1,-1),/Invalid damage/);assert.deepEqual(s,before);
 });
+
+test('a stationary sprint request does not apply sprint metabolism or fatigue',()=>{
+ const idle=newGame([64,6,74]),held=structuredClone(idle),active=structuredClone(idle);
+ idle.player.stamina=held.player.stamina=active.player.stamina=80;
+ for(let i=0;i<60;i++){
+  tickSurvival(idle,1/60);
+  tickSurvival(held,1/60,{moving:false,sprinting:true});
+  tickSurvival(active,1/60,{moving:true,sprinting:true});
+ }
+ assert.deepEqual(held,idle);
+ assert.ok(active.player.thirst<idle.player.thirst);
+ assert.ok(active.player.stamina<idle.player.stamina);
+ assert.ok(active.player.fatigue>idle.player.fatigue);
+});

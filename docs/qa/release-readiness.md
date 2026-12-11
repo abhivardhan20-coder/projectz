@@ -229,3 +229,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 04 asset review (2026-12-11)
 
 **BLOCKED** for asset-library signoff. [Acceptance](PHASE_04_ACCEPTANCE_REPORT.md), [evidence](PHASE_04_TEST_EVIDENCE.md), [63-category matrix](MASTER_ASSET_ACCEPTANCE_MATRIX.md). Exact public payload is unchanged from the map-correction commit. Full per-asset evidence, rights gaps, matched game performance and exact-map placement remain open. No production deploy or unapproved construction.
+
+## P07-001 survival baseline (2026-12-11)
+
+[Scope and ownership](../survival/SURVIVAL_SYSTEM_BASELINE.md): fixed false exertion on stationary sprint input and verified scoped survival tests. This does not change prior map/asset/player acceptance or approve a Vercel deployment.
