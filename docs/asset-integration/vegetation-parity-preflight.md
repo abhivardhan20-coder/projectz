@@ -38,3 +38,9 @@ Three.js r170 runtime; embedded preview engines remain authoring-only. Existing 
 - The existing bamboo/woodland runtime changes remain in this branch; separate branch conifer/shrub/climbing integration must not be claimed merged. Main remains untouched.
 
 Release certification is blocked until the above gates and gameplay/design constraints are resolved.
+
+## Additional verified CI evidence — 2026-12-11
+
+[Run 48811834962](https://github.com/abhivardhan20-coder/projectz/actions/runs/48811834962), tested runtime commit `56a017867ebbe49c4879366003a1a3f00b5d844a`: 36 focused bamboo and 19 focused woodland/provenance regressions passed; 511 repository tests passed, zero failed. Asset, provenance, canonical world and repeated deterministic public audits passed. Exact 414-file manifest c286a1f0d2d5c4e2e2b91d0df64218fdbcd56bac5ebf21aa5394add58aef10c0; 31,289,063 bytes; public budget gate explicitly passed at unchanged 31,292,043 ceiling. Seven existing browser release gates began; their final results were not yet verified. Bamboo renderer passed; woodland renderer repeated a 30-second Playwright screenshot timeout. QA-only correction captures the exact rendered WebGL canvas PNG directly after completed render (same camera and geometry), removing the compositor screenshot wait. This correction still requires its own CI result; it does not suppress renderer errors or change the benchmark geometry.
+
+[Run 48812187078](https://github.com/abhivardhan20-coder/projectz/actions/runs/48812187078), tested `83d239096487dd6e5a96192b53c3a3d77d91228b`: new focused Grassland R01 step completed successfully, including the full 21,600-state native catalog, atlas/forge tests, field validation, shared geometry/texture ownership, mixed LOD/quality, terrain and repeated disposal checks. The expanded full-suite run was still in progress at inspection. No final latest-head production acceptance claim.
