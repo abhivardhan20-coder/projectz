@@ -45,7 +45,7 @@ test('season-qualified canonical geometry leases retain independent visible/dept
    const points=new T.Box3().setFromBufferAttribute(ga.geometry.attributes.position);assert.ok(ga.geometry.boundingBox.containsBox(points));let freed=0;ga.geometry.addEventListener('dispose',()=>freed++);
    a.dispose();a.dispose();assert.equal(freed,0);b.dispose();assert.equal(freed,1);c.dispose();
   }
-  const a=await lib.create('woodland-r03','T4-01',{lod:3,season:'summer'}),b=await lib.create('woodland-r03','T4-01',{lod:3,season:'winter'});handles.push(a,b);assert.deepEqual(a.blocks,b.blocks);assert.notEqual(a.group.children[0].geometry,b.group.children[0].geometry);assert.equal(b.group.getObjectByName('VIS_Leaf_Crown'),undefined);
+  const a=await lib.create('woodland-r03','T4-01',{lod:3,season:'summer'}),b=await lib.create('woodland-r03','T4-01',{lod:3,season:'winter'});handles.push(a,b);assert.deepEqual(a.blocks,b.blocks);assert.notEqual(a.group.children[0].geometry,b.group.children[0].geometry);const transform=new T.Matrix4().makeRotationY(.73).setPosition(13,2,29),ab=a.handle.placementBounds(transform),bb=b.handle.placementBounds(transform);assert.deepEqual(ab.min.toArray(),bb.min.toArray());assert.deepEqual(ab.max.toArray(),bb.max.toArray());assert.equal(b.group.getObjectByName('VIS_Leaf_Crown'),undefined);
  }finally{for(const h of handles)h.dispose();await lib.close();reset();}
 });
 test('native woodland placement fixture is deterministic and far batches preserve hysteresis and shared resources',()=>{
@@ -68,4 +68,22 @@ test('canonical woodland anchors and winter/summer streamed collisions remain st
  }for(const p of results)assert.deepEqual(p,results[0]);}finally{reset();}
  assert.throws(()=>createTerrainDressing({woodlandSeason:'monsoon'}),/Invalid woodland season/);
  console.log('Canonical woodland planned anchors',planned);
+});
+
+test('all canonical planned woodland fits and collision ownership are independent of the four seasons',async()=>{
+ const reset=installCanvasDouble(),lib=createWaveLibrary(),bounds=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
+ let planned=0,summerPreviouslyAccepted=0,allSeasonAccepted=0;
+ const fits=b=>b.min.x>=0&&b.min.z>=0&&b.max.x<=300&&b.max.z<=300&&!bounds.some(([x0,z0,x1,z1])=>b.min.x<x1+.15&&b.max.x>x0-.15&&b.min.z<z1+.15&&b.max.z>z0-.15);
+ const assets=new Map();
+ try{
+  for(const id of ['T1-02','T2-03','T4-01'])assets.set(id,await Promise.all(seasons.map(season=>lib.create('woodland-r03',id,{lod:3,season}))));
+  for(let x=0;x<10;x++)for(let z=0;z<10;z++)for(const p of dressingPlan(x+':'+z).filter(p=>p.key==='woodland-r03')){
+   planned++;const handles=assets.get(p.id),all=[];
+   for(const h of handles){h.group.position.set(p.x,p.y,p.z);h.group.rotation.y=p.yaw;h.group.updateWorldMatrix(true,true);all.push(h.handle.placementBounds(h.group.matrixWorld));}
+   const union=all[0];for(let i=0;i<handles.length;i++){assert.deepEqual(all[i].min.toArray(),union.min.toArray());assert.deepEqual(all[i].max.toArray(),union.max.toArray());assert.deepEqual(handles[i].blocks,handles[0].blocks);assert.ok(union.containsBox(new T.Box3().setFromObject(handles[i].group,true)));}
+   if(fits(new T.Box3().setFromObject(handles[1].group,true)))summerPreviouslyAccepted++;if(fits(union))allSeasonAccepted++;
+  }
+  assert.ok(planned>0&&allSeasonAccepted>0);assert.ok(allSeasonAccepted<=summerPreviouslyAccepted);
+  console.log('Woodland seasonal placement fit audit',JSON.stringify({planned,summerPreviouslyAccepted,allSeasonAccepted}));
+ }finally{await lib.close();reset();}
 });

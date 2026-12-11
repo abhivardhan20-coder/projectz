@@ -71,7 +71,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     try{
      const h=await library.create(p.key,p.id,{lod:p.lod,...(p.key==='woodland-r03'?{season:woodlandSeason}:{})});if(c.cancelled||closed){h.dispose();break;}
      h.group.position.set(p.x,p.y,p.z);h.group.rotation.y=p.yaw;h.group.updateWorldMatrix(true,true);
-     const bounds=new T.Box3().setFromObject(h.group,true);
+     const bounds=p.key==='woodland-r03'&&h.handle?.placementBounds?h.handle.placementBounds(h.group.matrixWorld):new T.Box3().setFromObject(h.group,true);
      if(bounds.isEmpty()||bounds.min.x<0||bounds.min.z<0||bounds.max.x>300||bounds.max.z>300||
        envelopes.some(([x0,z0,x1,z1])=>bounds.min.x<x1+.15&&bounds.max.x>x0-.15&&bounds.min.z<z1+.15&&bounds.max.z>z0-.15)){
       h.dispose();continue;

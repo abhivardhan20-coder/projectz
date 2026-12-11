@@ -82,5 +82,17 @@
   {
     "from": "for(const x of resources)x.dispose();for(const l of leases)l.release();}};",
     "to": "for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();}};"
+  },
+  {
+    "from": "points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());points.push(end);",
+    "to": "points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());end[1]=cutHeight;points.push(end);"
+  },
+  {
+    "from": "return {graph:e.graph,parts:e.parts,stats:e.stats,release(){",
+    "to": "return {graph:e.graph,parts:e.parts,stats:e.stats,\n  placementBounds(matrix){\n   // Lazy exact vertex union across the four authored seasons. Called by\n   // the terrain owner at its existing LOD3; never regenerate per frame.\n   // One accepted placement/collider must not depend on foliage season.\n   if(!e.placementPoints){\n    const points=Object.values(e.parts).map(g=>g.attributes.position.array);\n    for(const s of ['spring','summer','autumn','winter'])if(s!==season){const b=buildWoodlandBuffers(e.graph,lod,s);for(const k of ['wood','leaf','cut'])if(b[k].position.length)points.push(new Float32Array(b[k].position));}\n    e.placementPoints=points;\n   }\n   const bounds=new T.Box3(),v=new T.Vector3();\n   for(const points of e.placementPoints)for(let i=0;i<points.length;i+=3)bounds.expandByPoint(v.fromArray(points,i).applyMatrix4(matrix));\n   return bounds;\n  },release(){"
+  },
+  {
+    "from": "return {group,structure:graph,stats:{height:graph.height,",
+    "to": "return {group,structure:graph,placementBounds:geometry.placementBounds,stats:{height:graph.height,"
   }
 ]

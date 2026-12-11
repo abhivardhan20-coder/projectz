@@ -361,7 +361,20 @@ function leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}){
   e={graph,parts,stats:{triangles:buffers.triangles,leafCount:buffers.leafCount,shootCount:buffers.shootCount},refs:0};if(key!==null)pool.set(key,e);
  }
  e.refs++;let released=false;
- return {graph:e.graph,parts:e.parts,stats:e.stats,release(){if(released)return;released=true;if(--e.refs===0){if(key!==null)pool.delete(key);for(const g of Object.values(e.parts))g.dispose();}}};
+ return {graph:e.graph,parts:e.parts,stats:e.stats,
+  placementBounds(matrix){
+   // Lazy exact vertex union across the four authored seasons. Called by
+   // the terrain owner at its existing LOD3; never regenerate per frame.
+   // One accepted placement/collider must not depend on foliage season.
+   if(!e.placementPoints){
+    const points=Object.values(e.parts).map(g=>g.attributes.position.array);
+    for(const s of ['spring','summer','autumn','winter'])if(s!==season){const b=buildWoodlandBuffers(e.graph,lod,s);for(const k of ['wood','leaf','cut'])if(b[k].position.length)points.push(new Float32Array(b[k].position));}
+    e.placementPoints=points;
+   }
+   const bounds=new T.Box3(),v=new T.Vector3();
+   for(const points of e.placementPoints)for(let i=0;i<points.length;i+=3)bounds.expandByPoint(v.fromArray(points,i).applyMatrix4(matrix));
+   return bounds;
+  },release(){if(released)return;released=true;if(--e.refs===0){if(key!==null)pool.delete(key);for(const g of Object.values(e.parts))g.dispose();}}};
 }
 function createBlueprintWoodlandTree(T,{id="T1-01",seed,dimensions,lod=0,season="summer",structure}={}){
  const geometry=leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}),graph=geometry.graph,group=new T.Group();group.name="PZ_WOODLAND_BLUEPRINT_"+graph.id;
@@ -379,7 +392,7 @@ function createBlueprintWoodlandTree(T,{id="T1-01",seed,dimensions,lod=0,season=
  try{build(geometry.parts.wood,"bark","VIS_Trunk_Branches");build(geometry.parts.leaf,"leaf","VIS_Leaf_Crown");build(geometry.parts.cut,"cut","VIS_Cut_Surface");}
  catch(error){group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();throw error;}
  let disposed=false;const height=graph.family==="stump"?graph.height:graph.height*.76;
- return {group,structure:graph,stats:{height:graph.height,...geometry.stats,drawCalls:group.children.length,lod,season},collider:{type:"cylinder",radius:graph.diameter*.5,height,center:[0,height*.5,0]},setWind(strength,angle=0){uniforms.uPzStrength.value=clamp(Number(strength)||0,0,2);uniforms.uPzWind.value.set(Math.cos(angle),0,Math.sin(angle));},update(dt){if(!disposed)uniforms.uPzTime.value+=clamp(Number(dt)||0,0,.1);},setTime(t){if(Number.isFinite(t))uniforms.uPzTime.value=t;},dispose(){if(disposed)return;disposed=true;group.removeFromParent();group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();}};
+ return {group,structure:graph,placementBounds:geometry.placementBounds,stats:{height:graph.height,...geometry.stats,drawCalls:group.children.length,lod,season},collider:{type:"cylinder",radius:graph.diameter*.5,height,center:[0,height*.5,0]},setWind(strength,angle=0){uniforms.uPzStrength.value=clamp(Number(strength)||0,0,2);uniforms.uPzWind.value.set(Math.cos(angle),0,Math.sin(angle));},update(dt){if(!disposed)uniforms.uPzTime.value+=clamp(Number(dt)||0,0,.1);},setTime(t){if(Number.isFinite(t))uniforms.uPzTime.value=t;},dispose(){if(disposed)return;disposed=true;group.removeFromParent();group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();}};
 }
 function selectWoodlandLOD(distance,previous=0,quality="medium"){
  if(!Number.isFinite(distance)||distance<0||!Number.isInteger(previous)||previous<0||previous>3)throw Error("Invalid LOD input");
@@ -388,7 +401,7 @@ function selectWoodlandLOD(distance,previous=0,quality="medium"){
 }
 function deriveWoodlandStump(graph,cutHeight=.5){
  if(graph.family==="stump"||!Number.isFinite(cutHeight)||cutHeight<=0||cutHeight>=graph.height)throw Error("Invalid cut height");
- const src=graph.nodes[0],t=cutHeight/graph.height,end=sample(src.points,t),points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());points.push(end);
+ const src=graph.nodes[0],t=cutHeight/graph.height,end=sample(src.points,t),points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());end[1]=cutHeight;points.push(end);
  const r1=mix(src.r1,src.r0,Math.pow(1-t,.82));
  const nodes=[{...src,points,r1},...graph.nodes.filter(n=>n.kind==="root").map((n,i)=>({...n,id:i+1,points:n.points.map(p=>[p[0],Math.min(p[1],cutHeight),p[2]])}))];
  const width=2*Math.max(graph.diameter*.5,...nodes.flatMap(n=>n.points.map(p=>Math.hypot(p[0],p[2]))));
