@@ -1,0 +1,3 @@
+# Botanical validation
+
+**37/37 tests passed**: bamboo-r01-integration, grassland-r01-integration, woodland-r03-integration, conifer-r03-integration, shrubs-r02-integration and climbing-r02-integration. Tested source-native geometries, representative season/LOD transitions, occupied reserves, independent leases and actual host planting/streaming. Shrub fixtures verify 120 IDs across five seasons and three LODs; approved botanical appearance is not inferred for every individual asset. Dense scene 1080p physical GPUs and independent matched-reference botanical views remain open. No new species, variants or new ecological systems were introduced.

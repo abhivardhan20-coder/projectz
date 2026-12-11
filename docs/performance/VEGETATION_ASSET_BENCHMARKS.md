@@ -1,0 +1,3 @@
+# Vegetation assets: evidence and benchmark
+
+Current [fixture evidence](../qa/VEGETATION_ASSET_VALIDATION.md) covers native geometry, counts, identity and repeated leases. No new matched physical GPU botanical benchmark was run. Reuse [cultivated and woodland work fixtures](HILLVIEW_WORLD_BENCHMARKS.md) at identical density, camera, weather, season, draw buffer, LOD settings and hardware. Capture first use, steady median/P95/P99, draw/triangle/geometry/texture counts, then repeated eviction; separate CPU work and software pipeline timings from GPU. No visual density or close-geometry cut is approved here.
