@@ -42,3 +42,11 @@ test('cached patrol axes match every authored anchor and a movable noncanonical 
  }
  for(const site of [...infectedSites,{x:62,z:35,variant:2}])for(let t=0;t<24;t++)assert.deepEqual(patrolTarget(site,t*.37),old(site,t*.37));
 });
+
+test('bounded timing ring preserves exact rolling quantiles on native output',()=>{
+ const b=createRenderBudget(1,'low'),ref=[];b.sample(0);let now=0;
+ for(let i=1;i<=360;i++){const dt=9+(i*171%67);now+=dt;b.sample(now);ref.push(dt);if(ref.length>120)ref.shift();}
+ ref.sort((a,b)=>a-b);const stats=b.stats();
+ assert.equal(stats.p95FrameMs,ref[Math.ceil(ref.length*.95)-1]);assert.equal(stats.p99FrameMs,ref[Math.ceil(ref.length*.99)-1]);
+ assert.deepEqual([stats.width,stats.height,stats.ratio],[1920,1080,1]);
+});

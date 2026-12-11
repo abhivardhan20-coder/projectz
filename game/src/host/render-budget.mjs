@@ -36,9 +36,9 @@ export function allocateFullHD(renderer,width,height,quality){
 }
 export function preferLowMemoryGraphics(quality){return quality!=='high';}
 export function createRenderBudget(_deviceRatio=1,quality='auto'){
- let mode=quality,detail='medium',lastSample=null,average=0,slow=0,fast=0,lastChange=-Infinity,samples=[],count=0,p95=0,p99=0;
+ let mode=quality,detail='medium',lastSample=null,average=0,slow=0,fast=0,lastChange=-Infinity,samples=[],cursor=0,count=0,p95=0,p99=0;
  let plan=framebufferPlan(MIN_WIDTH,MIN_HEIGHT,quality);
- function reset(){lastSample=null;average=0;slow=fast=count=0;lastChange=-Infinity;samples=[];p95=p99=0;}
+ function reset(){lastSample=null;average=0;slow=fast=count=0;lastChange=-Infinity;samples=[];cursor=0;p95=p99=0;}
  function setQuality(q){if(!Object.hasOwn(framebufferPixelLimits,q))throw Error('Unknown graphics quality');mode=q;detail=q==='auto'?'medium':q;reset();return 1;}
  function setViewport(w,h,maxWidth=4096,maxHeight=maxWidth){plan=framebufferPlan(w,h,mode,maxWidth,maxHeight);return 1;}
  function setPlan(next){
@@ -49,7 +49,7 @@ export function createRenderBudget(_deviceRatio=1,quality='auto'){
  function sample(now){
   if(!Number.isFinite(now))return null;
   const delta=lastSample===null?0:now-lastSample;lastSample=now;if(delta<=0)return null;
-  average=average===0?delta:average*.85+delta*.15;samples.push(delta);if(samples.length>120)samples.shift();
+  average=average===0?delta:average*.85+delta*.15;if(samples.length<120)samples.push(delta);else{samples[cursor]=delta;cursor=(cursor+1)%120;}
   if(++count%12===0||count===1){const ordered=samples.slice().sort((a,b)=>a-b);p95=ordered[Math.ceil(ordered.length*.95)-1];p99=ordered[Math.ceil(ordered.length*.99)-1];}
   if(mode!=='auto')return null;
   if(average>40){slow++;fast=0;}else if(average<23&&p95<30){fast++;slow=0;}else{slow=fast=0;}
