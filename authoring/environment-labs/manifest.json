@@ -80,6 +80,22 @@
         "PZ_Woodland_Assets_R03_Individual_Leaves(2).html",
         "PZ_Woodland_Assets_R03_Individual_Leaves(3).html"
       ]
+    },
+    {
+      "category": "grassland-r01",
+      "sourceFile": "PZ_Grassland_Showcase(1).html",
+      "path": "authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html",
+      "sourceSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
+      "archiveSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
+      "sourceBytes": 691042,
+      "archiveBytes": 691042,
+      "referenceStillRemoved": false,
+      "filenameAliases": [
+        "PZ_Grassland_Showcase(1).html",
+        "PZ_Grassland_Showcase(3).html"
+      ],
+      "previewEngine": "three.js r187",
+      "previewLicense": "authoring/environment-labs/grassland/source/THREE-LICENSE.txt"
     }
   ]
 }

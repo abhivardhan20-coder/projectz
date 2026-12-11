@@ -69,4 +69,22 @@ if woodland_path.exists():
     records.append(r)
 elif manifest.exists() and any(r['category']=='woodland-r03' for r in json.loads(manifest.read_text())['sources']):
     raise SystemExit('Woodland R03 archive missing')
+# Preserve the exact separately archived Grassland R01 preview, including
+# its original embedded renderer. Never replace the interactive V3 reference.
+grass_path = base/'grassland/source/PZ_Grassland_Showcase(3).html'
+if grass_path.exists():
+    if not manifest.exists():
+        raise SystemExit('Grassland R01 archive exists without its provenance manifest')
+    existing = [r for r in json.loads(manifest.read_text())['sources'] if r['category'] == 'grassland-r01']
+    if len(existing) != 1:
+        raise SystemExit('Missing or duplicate Grassland R01 provenance')
+    r = existing[0]
+    digest = hashlib.sha256(grass_path.read_bytes()).hexdigest()
+    if digest != '179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5' or digest != r['archiveSha256'] or digest != r['sourceSha256'] or grass_path.stat().st_size != 691042 or r['path'] != grass_path.relative_to(args.repo).as_posix():
+        raise SystemExit('Grassland R01 archive differs from pinned provenance')
+    if not (args.repo/r['previewLicense']).is_file():
+        raise SystemExit('Missing Grassland R01 preview license')
+    records.append(r)
+elif manifest.exists() and any(r['category']=='grassland-r01' for r in json.loads(manifest.read_text())['sources']):
+    raise SystemExit('Grassland R01 archive missing')
 manifest.write_text(json.dumps({'schema':1,'sources':records},indent=2)+'\n')

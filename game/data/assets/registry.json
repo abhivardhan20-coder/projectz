@@ -5616,6 +5616,13 @@
         "bytes": 691042,
         "module": "game/src/assets/environment/vegetation/grassland/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html",
+        "filenameAliases": [
+          "PZ_Grassland_Showcase(1).html",
+          "PZ_Grassland_Showcase(3).html"
+        ],
+        "previewEngine": "three.js r187",
+        "previewLicense": "authoring/environment-labs/grassland/source/THREE-LICENSE.txt",
         "status": "selected variants in streamed terrain",
         "models": [
           {

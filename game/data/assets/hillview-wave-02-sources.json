@@ -77,7 +77,14 @@
       "sourceSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
       "bytes": 691042,
       "module": "game/src/assets/environment/vegetation/grassland/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html",
+      "filenameAliases": [
+        "PZ_Grassland_Showcase(1).html",
+        "PZ_Grassland_Showcase(3).html"
+      ],
+      "previewEngine": "three.js r187",
+      "previewLicense": "authoring/environment-labs/grassland/source/THREE-LICENSE.txt"
     },
     {
       "key": "ground-clutter",
