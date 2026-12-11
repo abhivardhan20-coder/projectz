@@ -29,3 +29,18 @@ test('a stationary sprint request does not apply sprint metabolism or fatigue',(
  assert.ok(active.player.stamina<idle.player.stamina);
  assert.ok(active.player.fatigue>idle.player.fatigue);
 });
+
+test('deprivation applies one bounded drain, independently from bleeding and wall clock',()=>{
+ const s=newGame([64,6,74]),p=s.player,t=s.world.time;
+ Object.assign(p,{health:10,hunger:0,thirst:0,bleeding:30});
+ tickSurvival(s,1);
+ assert.ok(Math.abs(p.health-9.3)<1e-9);
+ assert.equal(s.world.time,t+48);
+ assert.equal(p.hunger,0);assert.equal(p.thirst,0);
+ const snapshot=structuredClone(s);
+ assert.throws(()=>tickSurvival(s,Infinity),/Invalid simulation step/);
+ assert.deepEqual(s,snapshot);
+ assert.deepEqual(validateSave(s),s);
+ p.health=.1;tickSurvival(s,1);assert.equal(p.health,0);
+ const dead=structuredClone(s);tickSurvival(s,1);assert.deepEqual(s,dead);
+});

@@ -1,0 +1,3 @@
+# Core vitals validation
+
+[Survival state tests](../../tests/survival-state.test.mjs) exercise bounded depletion, basic consumption, wounds, invalid timestep no-op, death freeze and live-save round trip. The new simultaneous deprivation/bleeding probe checks 10 → 9.3 after one second, both reserves remain zero and game time advances 48 seconds; either deprivation source contributes only once. [Fixed-timestep replay](../../tests/fixed-timestep.test.mjs) confirms equivalent 30/144-frame input gives identical state and paused/suspended time is not imported. No new difficulty or clock authority introduced.

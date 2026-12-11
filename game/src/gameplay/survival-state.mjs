@@ -1,6 +1,6 @@
 import {validateClimbingState} from './climbing-state.mjs';
 import {validateShrubState} from './shrub-state.mjs';
-import {clampVital as clamp} from './player-vitals.mjs';
+import {clampVital as clamp,VITAL_TUNING as R} from './player-vitals.mjs';
 export {damage} from './player-vitals.mjs';
 import {assertPlainData} from '../core/plain-data.mjs';
 import {validateCrocodileLedger} from './estuary-wildlife.mjs';
@@ -25,7 +25,19 @@ export function transfer(state,containerId,item,count,direction='take'){if(state
 export function registerContainer(state,id,initial){if(!safeId(id))throw Error('Invalid container ID');if(Object.hasOwn(state.world.containers,id))return state.world.containers[id];if(!record(initial))throw Error('Invalid loot');for(const [k,n] of Object.entries(initial))if(!Object.hasOwn(items,k)||!Number.isSafeInteger(n)||n<0||n>10000)throw Error('Invalid loot');return state.world.containers[id]=copy(initial);}
 export function consume(state,id){const p=state.player,item=items[id];if(!Object.hasOwn(items,id)||!(p.inventory[id]>0)||(!item.food&&!item.drink&&!item.heal)||p.health<=0)return false;if(item.food)p.hunger=clamp(p.hunger+item.food);if(item.drink)p.thirst=clamp(p.thirst+item.drink);if(item.heal){p.health=clamp(p.health+item.heal);p.bleeding=clamp(p.bleeding-30);}if(--p.inventory[id]===0)delete p.inventory[id];return true;}
 export function craft(state,id){if(state.player.health<=0||!Object.hasOwn(recipes,id))return false;const r=recipes[id],p=state.player,inv={...p.inventory};for(const [k,n] of Object.entries(r.inputs)){if((inv[k]??0)<n)return false;inv[k]-=n;if(!inv[k])delete inv[k];}for(const [k,n] of Object.entries(r.outputs)){if((inv[k]??0)+n>10000)return false;inv[k]=(inv[k]??0)+n;}if(carriedWeight(state,inv)>p.capacity+1e-8)return false;p.inventory=inv;return true;}
-export function tickSurvival(state,dt,{moving=false,sprinting=false,resting=false,swimming=false}={}){if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid simulation step');const p=state.player;if(p.health<=0)return;const exert=(moving&&sprinting)||swimming;if(moving&&exert)p.stamina=clamp(p.stamina-dt*(swimming?8:11));else p.stamina=clamp(p.stamina+dt*(resting?13:6));p.hunger=clamp(p.hunger-dt*(exert?.035:.015));p.thirst=clamp(p.thirst-dt*(exert?.09:.025));p.fatigue=clamp(p.fatigue+dt*(resting?-.2:exert?.06:.015));if(!p.hunger||!p.thirst)p.health=clamp(p.health-dt*.4);if(p.bleeding)p.health=clamp(p.health-dt*p.bleeding*.01);state.world.time+=dt*48;}
+export function tickSurvival(state,dt,{moving=false,sprinting=false,resting=false,swimming=false}={}){
+ if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid simulation step');
+ const p=state.player;if(p.health<=0)return;
+ const exert=(moving&&sprinting)||swimming;
+ if(moving&&exert)p.stamina=clamp(p.stamina-dt*(swimming?R.swimDrain:R.sprintDrain));
+ else p.stamina=clamp(p.stamina+dt*(resting?R.restRecovery:R.walkingRecovery));
+ p.hunger=clamp(p.hunger-dt*(exert?R.exertionHunger:R.idleHunger));
+ p.thirst=clamp(p.thirst-dt*(exert?R.exertionThirst:R.idleThirst));
+ p.fatigue=clamp(p.fatigue+dt*(resting?-R.restFatigueRecovery:exert?R.exertionFatigue:R.idleFatigue));
+ if(!p.hunger||!p.thirst)p.health=clamp(p.health-dt*R.deprivationDamage);
+ if(p.bleeding)p.health=clamp(p.health-dt*p.bleeding*R.bleedDamagePerUnit);
+ state.world.time+=dt*R.gameSecondsPerSecond;
+}
 
 // One carried flashlight charge state. Older saves omit it and continue unchanged.
 export function toggleFlashlight(state){const p=state.player;if(!(p.inventory.flashlight>0)||(hasWearableHand(state)||hasPortableHand(state))&&!p.flashlight?.on)return false;p.flashlight??={on:false,charge:100};if(p.flashlight.charge<=0){p.flashlight.on=false;return false;}p.flashlight.on=!p.flashlight.on;return true;}
