@@ -10,8 +10,8 @@ const release=gl=>{try{gl?.getExtension?.('WEBGL_lose_context')?.loseContext();}
 export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCompatibility=false,lowMemory=false,createCanvas=()=>original.cloneNode(false)}={}){
  const attempts=[];
  // A cloned canvas retains the old drawing buffer dimensions. Never create
- // a second context with a large inherited framebuffer. On recovery (and
- // default adaptive quality), prefer non-multisampled contexts.
+ // a second context with a large inherited framebuffer. On recovery and
+ // large viewports, prefer non-multisampled contexts.
  const profiles=lowMemory?contextProfiles.filter(p=>!p.antialias):contextProfiles;
  const fresh=()=>{const canvas=createCanvas();canvas.width=canvas.height=1;return canvas;};
  if(!forceCompatibility)for(const profile of profiles){

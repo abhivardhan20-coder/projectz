@@ -5,9 +5,9 @@ const field=(label,input,hint)=>{const row=el('div',undefined,'setting-field'),t
 const option=(value,label)=>{const o=el('option',label);o.value=value;return o;};
 export function renderSettings(content,preferences,{update,reset,compatibility=false}){
  content.append(el('p','Changes apply immediately. Preferences are stored on this browser, separately from your saved game.','hint'),sectionTitle('Graphics & camera'));
- const quality=el('select');quality.id='setting-quality';quality.append(option('auto','Adaptive (recommended)'),option('low','Low'),option('high','High'));quality.value=preferences.quality;
+ const quality=el('select');quality.id='setting-quality';quality.append(option('auto','Adaptive (recommended)'),option('low','Low (reduced resolution)'),option('high','High'));quality.value=preferences.quality;
  quality.onchange=()=>update({...preferences,quality:quality.value});
- content.append(field('Graphics quality',quality,compatibility?'2D compatibility mode is active; this setting applies to native 3D when available.':'Adaptive resolution and detail respond to measured frame times. High may enable directional shadows.'));
+ content.append(field('Graphics quality',quality,compatibility?'2D compatibility mode is active; this setting applies to native 3D when available.':'Adaptive preserves display-pixel clarity within GPU limits and adjusts scene detail. Low reduces resolution; High may enable directional shadows.'));
  const sensitivity=el('input');sensitivity.id='setting-sensitivity';sensitivity.type='range';sensitivity.min='.5';sensitivity.max='2';sensitivity.step='.1';sensitivity.value=preferences.sensitivity;
  const readout=el('output',preferences.sensitivity.toFixed(1)+'×');readout.htmlFor=sensitivity.id;sensitivity.oninput=()=>readout.textContent=Number(sensitivity.value).toFixed(1)+'×';sensitivity.onchange=()=>update({...preferences,sensitivity:Number(sensitivity.value)});
  const sensitivityField=field('Mouse sensitivity',sensitivity,'Changes mouse-look speed, not player movement or simulation.');sensitivityField.append(readout);content.append(sensitivityField);

@@ -23,7 +23,7 @@ import {weatherAt} from '../systems/environment/weather.mjs';
 import {selectGameRenderer} from './renderer-startup.mjs';
 import {createCompatibilityRenderer} from './compatibility-renderer.mjs';
 import {createAtmosphere} from './atmosphere.mjs';
-import {createRenderBudget} from './render-budget.mjs';
+import {createRenderBudget,preferLowMemoryGraphics} from './render-budget.mjs';
 import {createCameraPresentation,createSamplingPolicy} from './smooth-presentation.mjs';
 import {createFramePolicy,worldFrameEnvironment} from './frame-policy.mjs';
 import {createWorldLighting,daylightAt} from './world-lighting.mjs';
@@ -174,7 +174,7 @@ function setupRenderer({retryGraphics=false}={}){
  framePolicy.reset();
  if(retryGraphics&&renderMode==='compatibility-2d'&&params.get('renderer')!=='2d'){
   const selection=selectRenderer(true);renderer?.dispose();installRenderer(selection);graphicsContextLost=renderMode!=='webgl2';
- }else if(!renderer){installRenderer(selectRenderer(quality==='auto'||(quality==='low'&&innerWidth*innerHeight>2560*1440)));}
+ }else if(!renderer){installRenderer(selectRenderer(preferLowMemoryGraphics(quality,innerWidth,innerHeight)));}
  // Determine the viewport cap before setting a new quality or allocating.
  renderBudget.setViewport(Math.max(1,innerWidth),Math.max(1,innerHeight),graphicsDimensionLimit());renderBudget.setQuality(quality);sizeRenderer();renderer.shadowMap.enabled=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;scene=new T.Scene();scene.background=new T.Color(0xb5c4c9);scene.fog=new T.Fog(0xb5c4c9,90,230);camera=new T.PerspectiveCamera(66,innerWidth/innerHeight,.15,230);camera.rotation.order='YXZ';const hemi=new T.HemisphereLight(0xdbeaff,0x6f6b52,1.45);scene.add(hemi,camera);sun=new T.DirectionalLight(0xfff0ce,2.0);sun.position.set(-45,65,-28);scene.add(sun);if(renderMode==='webgl2'){lighting=createWorldLighting(scene,renderer,sun,hemi);}if(renderMode==='webgl2'&&params.get('atmosphere')!=='off')atmosphere=createAtmosphere(scene);}
 function resize(){if(!renderer||!camera)return;sizeRenderer();camera.aspect=innerWidth/Math.max(1,innerHeight);camera.updateProjectionMatrix();framePolicy.invalidate();}

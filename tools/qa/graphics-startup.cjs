@@ -1,5 +1,6 @@
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const {waitForManualSave}=require('./save-feedback.cjs');
 (async()=>{
  const root=path.resolve('dist');
  const server=createServer(require('./public-http.cjs').servePublic(root));
@@ -20,7 +21,19 @@ const {chromium}=require('playwright');
    // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
    const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:12000});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics()),prompt:await page.locator('#prompt').textContent()}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
    const after=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])>.4,'player moves in '+mode);
-   await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.getByRole('button',{name:/save game/i}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();
+   await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.getByRole('button',{name:/save game/i}).click();await waitForManualSave(page);
+   // Verify the actual drawing buffer at the reported desktop size, not
+   // merely the policy's ratio. Preserve the same disposable saved session.
+   if(mode==='retry'){
+    for(const [width,height] of [[1917,856],[960,540]]){
+     await page.setViewportSize({width,height});
+     await page.waitForFunction(([w,h])=>{
+      const c=document.querySelector('#view'),gl=c.getContext('webgl2');
+      return gl&&!gl.isContextLost()&&gl.drawingBufferWidth===w&&gl.drawingBufferHeight===h;
+     },[width,height],{timeout:75000});
+     console.log('SHARP BUFFER PASS',width,height);
+    }
+   }
    // Exercise same-document teardown and reconstruction, not only a fresh tab.
    if(mode==='denied'){
     await page.getByRole('button',{name:'Return to main menu',exact:true}).click();

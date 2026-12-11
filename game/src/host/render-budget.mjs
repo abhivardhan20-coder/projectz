@@ -6,17 +6,26 @@ export function framebufferRatioLimit(width,height,quality='auto',maxDimension=4
  if(!Object.hasOwn(framebufferPixelLimits,quality)||![width,height,maxDimension].every(n=>Number.isFinite(n)&&n>=1))throw Error('Invalid framebuffer budget');
  return Math.min(Math.sqrt(framebufferPixelLimits[quality]/(width*height)),maxDimension/width,maxDimension/height);
 }
+// Keep normal desktop Auto sessions on the antialiased profile. Large
+// viewports retain the existing allocation guard and single-sample path.
+export function preferLowMemoryGraphics(quality,width,height){
+ const area=width*height;
+ return quality==='auto'&&area>framebufferPixelLimits.auto||quality==='low'&&area>framebufferPixelLimits.high;
+}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function createRenderBudget(deviceRatio=1,quality='auto'){
  const dpr=clamp(Number(deviceRatio)||1,.75,3);
- let width=1,height=1,maxDimension=4096,top=Math.min(dpr,1.5),min=Math.min(top,.65);
+ let width=1,height=1,maxDimension=4096,top=Math.min(dpr,1.5),min=Math.min(top,1);
  let mode=quality,ratio=top,detail='medium',lastChange=-Infinity,lastDetail=-Infinity,lastSample=null,average=0,slow=0,fast=0,detailSlow=0,detailFast=0,p95=0,samples=[],count=0;
  const fixed=q=>Math.min(q==='high'?Math.min(dpr,2):q==='low'?Math.min(dpr,.65):Math.min(dpr,1.5),framebufferRatioLimit(width,height,q,maxDimension));
- function bounds(){top=fixed('auto');min=Math.min(.65,top,top<.65?top*.65:top);}
+ // Protect one drawing-buffer pixel per CSS pixel where the hardware and
+ // pixel ceilings allow. Adapt scene detail first rather than reducing Auto
+ // to explicit Low quality. Supersampling can still be reduced.
+ function bounds(){top=fixed('auto');min=Math.min(1,top);}
  function setViewport(w,h,limit=4096){
   // Do not allocate an intermediate oversized buffer when a window grows.
   framebufferRatioLimit(w,h,mode,limit);width=w;height=h;maxDimension=Math.min(4096,limit);bounds();
-  ratio=mode==='auto'?Math.min(ratio,top):fixed(mode);return ratio;
+  ratio=mode==='auto'?clamp(ratio,min,top):fixed(mode);return ratio;
  }
  function reset(){lastSample=null;average=0;slow=0;fast=0;detailSlow=0;detailFast=0;lastChange=-Infinity;lastDetail=-Infinity;samples=[];count=0;p95=0;}
  function setQuality(q){if(!['auto','low','high'].includes(q))throw Error('Unknown graphics quality');mode=q;ratio=fixed(q);detail=q==='auto'?'medium':q;reset();return ratio;}

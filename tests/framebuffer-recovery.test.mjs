@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRenderBudget,framebufferPixelLimits} from '../game/src/host/render-budget.mjs';
+import {createRenderBudget,framebufferPixelLimits,preferLowMemoryGraphics} from '../game/src/host/render-budget.mjs';
 import {selectGameRenderer,contextProfiles} from '../game/src/host/renderer-startup.mjs';
 import {createCompatibilityRenderer} from '../game/src/host/compatibility-renderer.mjs';
 const pixels=(w,h,r)=>Math.floor(w*r)*Math.floor(h*r);
@@ -21,14 +21,14 @@ test('respect GPU dimension cap, and preserve explicit quality behavior on small
 test('severe repeated stalls trigger immediate auto resolution and detail backoff',()=>{
  const b=createRenderBudget(1.5);b.setViewport(960,540);b.sample(0);b.sample(180);assert.equal(b.stats().detail,'medium');
  assert.equal(b.sample(360),1.08);assert.equal(b.stats().detail,'low');
- for(let t=540;t<=3600;t+=180)b.sample(t);assert.ok(b.stats().ratio>=.65&&b.stats().ratio<.7);
+ for(let t=540;t<=3600;t+=180)b.sample(t);assert.equal(b.stats().ratio,1);
  const low=b.stats().ratio;for(let i=1;i<=360;i++)b.sample(3600+i*16);assert.ok(b.stats().ratio>low);assert.equal(b.stats().detail,'medium');
 });
 function rendererFixture(lowMemory,deny=false){
  const calls=[],canvases=[];const gl={isContextLost:()=>false};
  const selected=selectGameRenderer({}, {lowMemory,createCanvas(){const canvas={width:7680,height:4320,getContext(type,attrs){calls.push({type,attrs,width:this.width,height:this.height});return deny?null:gl;}};canvases.push(canvas);return canvas;},makeWebGL:opts=>({opts}),makeCompatibility:canvas=>({canvas})});return {selected,calls,canvases};
 }
-test('adaptive and retry graphics initialize a fresh minimal non-multisampled context',()=>{
+test('large viewport and retry graphics initialize a fresh minimal non-multisampled context',()=>{
  const {selected,calls}=rendererFixture(true);assert.equal(selected.mode,'webgl2');assert.equal(calls.length,1);assert.equal(calls[0].attrs.antialias,false);assert.equal(calls[0].width,1);assert.equal(calls[0].height,1);
  const regular=rendererFixture(false);assert.equal(regular.calls[0].attrs.antialias,true);
 });
@@ -37,4 +37,28 @@ test('denied recovery remains compatible without multisample retries or inherite
 });
 test('compatibility renderer applies a large-viewport ratio without a hidden .5 floor',()=>{
  const canvas={getContext:()=>({})},renderer=createCompatibilityRenderer(canvas),b=createRenderBudget(3,'low'),ratio=b.setViewport(7680,4320);renderer.setDrawingBufferSize(7680,4320,ratio);assert.ok(canvas.width*canvas.height<=framebufferPixelLimits.low);assert.equal(canvas.width,1280);assert.equal(canvas.height,720);
+});
+
+test('Auto retains native CSS resolution at reported desktop size during sustained stalls',()=>{
+ const b=createRenderBudget(1);b.setViewport(1917,856);b.sample(0);
+ for(let i=1;i<=100;i++){assert.equal(b.sample(i*180),null);assert.equal(b.stats().ratio,1);}
+ assert.equal(b.stats().detail,'low');assert.equal(pixels(1917,856,b.stats().ratio),1917*856);
+});
+test('Auto never reduces the framebuffer below the capped native-CSS floor and restores it after resizing',()=>{
+ const b=createRenderBudget(2);b.setViewport(3840,2160);assert.equal(b.stats().ratio,.5);b.sample(0);
+ for(let i=1;i<=30;i++){assert.equal(b.sample(i*180),null);assert.equal(b.stats().ratio,.5);}
+ assert.equal(b.setViewport(1917,856),1);assert.equal(b.stats().ratio,1);
+ assert.equal(b.setViewport(1920,1080,1024),1024/1920);
+ assert.equal(b.setViewport(960,540),1);
+ assert.equal(b.setQuality('low'),.65);
+});
+test('normal desktop Auto requests antialiasing; large viewports and explicit retry retain low-memory profiles',()=>{
+ for(const [w,h] of [[800,560],[1917,856],[1920,1080]]){
+  assert.equal(preferLowMemoryGraphics('auto',w,h),false);
+  assert.equal(rendererFixture(preferLowMemoryGraphics('auto',w,h)).calls[0].attrs.antialias,true);
+ }
+ assert.equal(preferLowMemoryGraphics('auto',3840,2160),true);
+ assert.equal(preferLowMemoryGraphics('low',3840,2160),true);
+ assert.equal(preferLowMemoryGraphics('low',960,540),false);
+ assert.equal(rendererFixture(true).calls[0].attrs.antialias,false);
 });
