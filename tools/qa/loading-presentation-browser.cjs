@@ -10,18 +10,30 @@ async function loadingState(page){
  await page.keyboard.press('KeyI');await page.keyboard.press('KeyW');assert.ok(await page.locator('#overlay').isHidden());return state;
 }
 async function watchFirstFrame(page){
- // This fixture exercises Canvas 2D. Observe a real draw, not just a flag
- // set by the loading presenter. Restore the prototype on the first draw.
+ // Observe a real native draw in the shipped game canvas, not a flag or a
+ // Canvas2D call made by a menu, texture generator, or decorative map.
  await page.evaluate(()=>{
-  window.qaFirstLoadingFrame=null;const proto=CanvasRenderingContext2D.prototype,fill=proto.fillRect;
-  proto.fillRect=function(...args){const result=fill.apply(this,args);if(this.canvas.id==='view'&&window.qaFirstLoadingFrame===null){window.qaFirstLoadingFrame={loadingVisible:!document.querySelector('#session-loading').hidden,hudHidden:document.querySelector('#hud').hidden};proto.fillRect=fill;}return result;};
-  window.qaRestoreFirstFrame=()=>{proto.fillRect=fill;};
+  window.qaFirstLoadingFrame=null;
+  const proto=WebGL2RenderingContext.prototype,methods=['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','drawRangeElements'],originals=new Map();
+  const restore=()=>{for(const [name,method] of originals)proto[name]=method;originals.clear();};
+  window.qaRestoreFirstFrame=restore;
+  for(const name of methods){
+   const original=proto[name];if(typeof original!=='function')continue;originals.set(name,original);
+   proto[name]=function(...args){
+    const result=original.apply(this,args);
+    if(this.canvas.id==='view'&&window.qaFirstLoadingFrame===null){
+     window.qaFirstLoadingFrame={loadingVisible:!document.querySelector('#session-loading').hidden,hudHidden:document.querySelector('#hud').hidden,width:this.drawingBufferWidth,height:this.drawingBufferHeight};
+     restore();
+    }
+    return result;
+   };
+  }
  });
 }
 async function ready(page){
  await page.waitForFunction(()=>document.querySelector('#menu').hidden&&!document.querySelector('#hud').hidden&&document.querySelector('#session-loading').hidden,null,{timeout});
  assert.equal(await page.locator('#status').textContent(),'Playable development scene initialized');assert.ok(await page.locator('#loading-progress').isHidden());
- assert.deepEqual(await page.evaluate(()=>window.qaFirstLoadingFrame),{loadingVisible:true,hudHidden:true});
+ assert.deepEqual(await page.evaluate(()=>window.qaFirstLoadingFrame),{loadingVisible:true,hudHidden:true,width:1920,height:1080});
 }
 async function captureStage(page,output,filename,artSelector,statusFirst){
  await page.setViewportSize({width:1920,height:1080});
