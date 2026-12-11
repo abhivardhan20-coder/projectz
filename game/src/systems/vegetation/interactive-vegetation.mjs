@@ -164,6 +164,7 @@ export function createInteractiveVegetation({extent=300,size=384,terrainHeight=n
    if(!c.batch)continue;
    const d=inside(camera,c.batch.x,c.batch.z), mesh=c.batch.asset.group;
    const quality=environment?.quality;
+   if(c.batch.asset.setView){c.batch.asset.setView(d,quality);continue;}
    const max=quality==='low'?25:quality==='high'?62:quality==='ultra'?78:48;
    if(d>max+3)mesh.visible=false;
    else if(d<max-3)mesh.visible=true;

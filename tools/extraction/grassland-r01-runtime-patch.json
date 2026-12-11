@@ -6,5 +6,37 @@
   {
     "from": "return {toGeometry,buildAtlasCanvas,BotanicalLibrary,VegetationSystem};",
     "to": "return {toGeometry,buildAtlasCanvas,buildRuntimeGrassAtlas,BotanicalLibrary,VegetationSystem};"
+  },
+  {
+    "from": "if(!f||!STAGES[stage]||!STATES.includes(state)||![0,1,2,3].includes(lod))",
+    "to": "if(!f||!Object.hasOwn(STAGES,stage)||!STATES.includes(state)||![0,1,2,3].includes(lod))"
+  },
+  {
+    "from": "if(![heightScale,widthScale,density,radiusScale].every(n=>Number.isFinite(n)&&n>0&&n<=3))throw Error('Invalid scale or density');",
+    "to": "if(![heightScale,widthScale,density,radiusScale].every(n=>Number.isFinite(n)&&n>0&&n<=3))throw Error('Invalid scale or density');\n if(dryness!==undefined&&!Number.isFinite(dryness)||flexibility!==undefined&&!Number.isFinite(flexibility)||palette!==undefined&&(!Array.isArray(palette)||palette.length!==2||!palette.every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))))throw Error('Invalid botanical appearance');"
+  },
+  {
+    "from": "if(!Number.isInteger(size)||size<8||size>1024||!(extent>0))",
+    "to": "if(!Number.isInteger(size)||size<8||size>1024||!Number.isFinite(extent)||extent<=0||!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite))"
+  },
+  {
+    "from": " restore(snapshot){if(snapshot?.version!==1||snapshot.size!==this.size||snapshot.extent!==this.extent||!Array.isArray(snapshot.origin)||snapshot.origin.some((v,i)=>v!==this.origin[i])||!Array.isArray(snapshot.cells))throw Error('Incompatible vegetation state');this.clear();for(const [i,c,u] of snapshot.cells)if(Number.isInteger(i)&&i>=0&&i<this.size*this.size&&[c,u].every(Number.isFinite))this.active.set(i,{x:0,z:0,crush:clamp(c),cut:clamp(u)});this.tick(0)}",
+    "to": " restore(snapshot){\n  if(snapshot?.version!==1||snapshot.size!==this.size||snapshot.extent!==this.extent||!Array.isArray(snapshot.origin)||snapshot.origin.length!==2||snapshot.origin.some((v,i)=>v!==this.origin[i])||!Array.isArray(snapshot.cells)||snapshot.cells.length>this.size*this.size)throw Error('Incompatible vegetation state');\n  const cells=new Map();\n  for(const row of snapshot.cells){if(!Array.isArray(row)||row.length!==3)throw Error('Invalid vegetation cell');const [i,c,u]=row;if(!Number.isInteger(i)||i<0||i>=this.size*this.size||cells.has(i)||![c,u].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error('Invalid vegetation cell');cells.set(i,{x:0,z:0,crush:c,cut:u});}\n  this.clear();for(const [i,v] of cells)this.active.set(i,v);this.tick(0);\n }"
+  },
+  {
+    "from": "if(!(extent>0&&chunkSize>0&&density>=0&&maxDensity>0))throw Error('Invalid placement parameters');const chunks=[];",
+    "to": "if(![extent,chunkSize,density,maxDensity].every(Number.isFinite)||!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite)||!(extent>0&&chunkSize>0&&density>=0&&maxDensity>0))throw Error('Invalid placement parameters');if(density===0)return [];const chunks=[];"
+  },
+  {
+    "from": "if(!ZONES[zone]||blocked(x,z))continue;",
+    "to": "if(!Object.hasOwn(ZONES,zone)||blocked(x,z))continue;"
+  },
+  {
+    "from": "atlasTile=192,atlasCanvas=null}={}){this.T=T;this.field=field;this.disposed=false;this.cache=new Map();this.texture=new T.DataTexture(field.data,field.size,field.size,T.RGBAFormat,T.UnsignedByteType);this.texture.minFilter=this.texture.magFilter=T.LinearFilter;this.texture.generateMipmaps=false;this.texture.needsUpdate=true;",
+    "to": "atlasTile=192,atlasCanvas=null,fieldTexture=null}={}){this.T=T;this.field=field;this.disposed=false;this.cache=new Map();this.ownsFieldTexture=!fieldTexture;this.texture=fieldTexture??new T.DataTexture(field.data,field.size,field.size,T.RGBAFormat,T.UnsignedByteType);if(this.ownsFieldTexture){this.texture.minFilter=this.texture.magFilter=T.LinearFilter;this.texture.generateMipmaps=false;this.texture.needsUpdate=true;}"
+  },
+  {
+    "from": "this.atlas.dispose();this.texture.dispose();this.field.clear()",
+    "to": "this.atlas.dispose();if(this.ownsFieldTexture)this.texture.dispose();this.field.clear()"
   }
 ]

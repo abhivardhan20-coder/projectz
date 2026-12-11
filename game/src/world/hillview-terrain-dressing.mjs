@@ -5,7 +5,7 @@ import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
 import {heightAt,surfaceAt,WORLD_METRES,terrainAllowsVegetation} from './civil-mesh.mjs';
 import {createInteractiveVegetation,createVegetationMotion} from '../systems/vegetation/interactive-vegetation.mjs';
 
-const span=scale*chunkSize, envelopes=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
+const span=scale*chunkSize, roadEnvelopes=roads.map(physicalRoadBounds),envelopes=roadEnvelopes.concat(sites.map(s=>s.bounds.map(v=>v*scale)));
 const hits=(x,z,pad,[x0,z0,x1,z1])=>x+pad>x0&&x-pad<x1&&z+pad>z0&&z-pad<z1;
 function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
 const cover=[['grassland','G2-02',.7],['grassland','G7-01',.6],['grassland','G8-01',.8],['ground-clutter','GC-09-01',.4],['ground-clutter','GC-02-01',.7],['shrubs-r02','SW-05-01',1.05]];
@@ -39,7 +39,8 @@ export function grassPatchPlan(cell,maxPoints=64){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
   if((type!=='grass'&&type!=='woodland')||!terrainAllowsVegetation(x,z)||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
-  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.78+rand()*.48,tint:.82+rand()*.27});
+  const zone=type==='woodland'?'forest':roadEnvelopes.some(e=>hits(x,z,3,e))?'roadside':'meadow';
+  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.78+rand()*.48,tint:.82+rand()*.27,zone});
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
@@ -86,9 +87,11 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     }catch(error){onError('decoration',c.tile.id,error);}
    }
    if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
-    const {points,id,x,z}=grassPatchPlan(c.tile.id,grassDensity);
+    const plan=grassPatchPlan(c.tile.id,grassDensity),{id,x,z}=plan;
+    const cover=c.assets.filter(a=>['grassland','ground-clutter'].includes(a.group.userData.hillviewAsset?.key)).map(a=>a.group.position);
+    const points=plan.points.filter(p=>!c.blocks.some(b=>Math.hypot(p.x-b.x,p.z-b.z)<b.radius+.35*p.size)&&!cover.some(v=>Math.hypot(p.x-v.x,p.z-v.z)<.55));
     if(points.length){
-     const h=await library.grassBatch(id,points);
+     const h=library.grassBatches?await library.grassBatches(c.tile.id,points):await library.grassBatch(id,points);
      if(c.cancelled||closed){h.dispose();return;}
      c.tile.group.add(h.group);c.assets.push(h);c.batch={asset:h,count:points.length,x,z};
     }
