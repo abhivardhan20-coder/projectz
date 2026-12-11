@@ -14,3 +14,7 @@
 | Orphan/unknown metadata | 1,480 inventoried entries cover named registry, sources, variants and design rows; factory-local unnamed pieces are not fake asset IDs. Unknown exact placement/scale/interaction on candidate entries stands. | Phase 04 resolves module-to-host use, procedural nested entities, candidate sockets, per-variant dimensions and approved versions. Flag orphan assets missing registration, missing path or no gameplay mounting; no automatic source deletion. |
 
 Prioritize actual approved P0 clothes/pack/A01 routes, food/health and one native resource before broader additions. Keep all source archives out of public builds and re-audit package bytes for placement bundles.
+
+## P04-001 audit update
+
+[Baseline](PHASE_04_ASSET_BASELINE.md) rechecked **1,480** unique manifest IDs and **87** native public representations: IDs and descriptor hashes are consistent with the live registry, 189 distinct tracked runtime paths resolved, and 93 repository-linked source files were hashed. The unresolved source-label count includes historical references, not missing assets. Evidence/registration and provenance gaps in [the new prioritized backlog](ASSET_PRODUCTION_BACKLOG.md) remain open until tested per family, rather than assumed fixed or converted.

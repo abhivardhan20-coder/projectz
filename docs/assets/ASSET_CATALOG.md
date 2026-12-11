@@ -36,3 +36,7 @@ The [machine-readable catalog](../../game/data/assets/registry.json) is authorit
 ## Phase 01 production view (2026-12-11)
 
 The [asset production manifest](ASSET_PRODUCTION_MANIFEST.json) is a read-only view pinned to the [inspected main](../design/PROJECT_BASELINE.md). The runtime registry remains authoritative for loading. Snapshot: 1,480 unique design records, including 87 public native representations, 53 catalog families, 1,156 Wave 02 model IDs, 45 Forge deliverables, 45 Oak catalog models, 53 source-factory units, 29 package records, 6 public artwork manifests and 6 logged gap entries. Counts describe different levels; they are **not** unique world placements or total public models when summed by asset meaning. Standalone source references and aliases are retained. See [gaps](ASSET_GAP_ANALYSIS.md), [provenance](ASSET_PROVENANCE_REGISTER.md) and [acceptance](ASSET_ACCEPTANCE_CHECKLIST.md).
+
+## Phase 04 intake
+
+See the [audited asset baseline](PHASE_04_ASSET_BASELINE.md), [source versions](ASSET_VERSION_REGISTER.md) and [verified evidence gaps](ASSET_PRODUCTION_BACKLOG.md). Reproduce the checked runtime paths and 87 public native descriptors with the manifest audit; do not infer readiness from a registry entry.
