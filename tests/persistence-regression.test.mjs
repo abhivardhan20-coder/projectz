@@ -54,3 +54,13 @@ test('an active authorized drill charge can be checkpointed without changing liv
  assert.equal(restored.world.workshopControls.tool_drill.charge,71);
  assert.equal(s.world.workshopCharging,true);
 });
+
+test('legacy minimum v1 stays valid and unknown formats are not rewritten on validation',()=>{
+ const old=newGame([63,6,75]);const untouched=structuredClone(old);
+ assert.deepEqual(validateSave(old),untouched);
+ for(const version of [0,2,99]){
+  const unfamiliar={...old,version};assert.throws(()=>validateSave(unfamiliar),/Invalid save/);
+  assert.equal(unfamiliar.version,version);
+ }
+ assert.deepEqual(old,untouched);
+});
