@@ -1,0 +1,15 @@
+# Hillview districts — authored baseline and acceptance intent
+
+Bounds below are logical [minX,minZ,maxX,maxZ]; multiply by 3 for metres. [M68 exact road/terrain/parcel export](../../authoring/blueprints/forge/world/M68-hillview-world.json) is authoritative for technical coordinates. Descriptions of risk are design intent; actor/resource placement follows runtime evidence, not new spawn rules.
+
+| ID and bounds | Geography, connections and infrastructure | Sites, interior/resources and threat | Streaming acceptance |
+|---|---|---|---|
+| A Residential [14,15,48,49] | NW built plots off west/central and WR–MR cross street; fenced yards and verges. | A01–A06; household furnished rooms, doors, food/water/medical stocks where authored; sightlines/corners and local infected risk. | A01 entry/return, stocked room and disappearance/remount without persisted reset. |
+| B Apartments [54,15,84,35] | Northeast court off upper loop/central arterials, pedestrian paths and parking. | B01 east-entry 3 storeys and B02 west-entry 4; lobby, stairs, units, balcony where authored; scarcity and limited exits. | Shared court loads one owner per building; traverse actual distinct stairs and top floors; doorway/loot state durable. |
+| C Clinic [54,36,84,49] | East of central arterial, north of Z=53 road; access through mapped approaches. | C01 medical rooms, public/staff entries and approved stock; treatment is fixture-specific. | Both entries and six surveyed doors evaluated; load collision before use. |
+| D Supermarket [14,57,48,80] | Southwest of main crossing, public/loading sides and service parking. | D01 aisles, cold stock, checkout; exposure/visibility varies by approach. | Actual aisle loot, leave active site set, return/remount and do not refill. |
+| E Workshop [54,57,73,80] | Southeast blocks between main/east roads; service and utility frontage. | E01 tool/repair bench, racks, lamps and bounded stock. Retain night readability. | One owner per station and each resource rack; change detail without duplicating stock. |
+| F Utilities [74,57,85,80] | East loop approach; fenced F01 access and equipment. | Real gate/power equipment and authored storage where present; don't imply autonomous power network. | Trigger gate/power, stream out/back and verify consumers and gate collision reload. |
+| G Rural [17,85,48,99] | South of loop; authored terrain, farm plots and shelter. | G01-HOUSE and G01 pen/fields, hens/eggs where authorized; cultivation/shelter as bounded goals. | Keep pen/house and road passage distinct; actor and stock durable. |
+| H Woodland [0,0,10,100] | West belt beside the road loop; natural grass, trunks, canopy and routes. | No parcel; cover and found resources; not a new road or spawn catalog. | Continuous trail by seam; near-leaf fidelity vs measured far batches, no inaccessible blocker. |
+| I Estuary [90,0,100,100] | East basin past east road; physical shore sampled from civil/water data. | No building parcel; reeds, deep/shallow water and native crocodile habitat. | Safe marked entry/exit, local water system and wildlife wake without unload/reset errors. |
