@@ -17,7 +17,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off';
  const names=(process.env.PZ_GAMEPLAY_CASES??'death,death-continue,unsupported,rest,market,swim').split(',');
- assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim'].includes(n)),'Unknown gameplay case');
+ assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim','daylight-noon','daylight-night'].includes(n)),'Unknown gameplay case');
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   async function run(name,state,work,{environment=false,expectedError=false}={}){
@@ -91,6 +91,23 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    await page.reload({waitUntil:'domcontentloaded',timeout});await start();await open();await page.getByText('Empty',{exact:true}).waitFor({timeout});assert.equal(await page.getByRole('button',{name:'Take',exact:true}).count(),0);
    return {shelfDepleted:true,inventory:s.player.inventory,health:s.player.health,bleeding:s.player.bleeding,thirst:s.player.thirst,reloadDepletion:true};
   });
+  for(const [name,hour,day] of [['daylight-noon',12,1],['daylight-night',0,0]]){
+   if(!names.includes(name))continue;
+   const sample=newGame(street);sample.world.time=86400+hour*3600;
+   await run(name,sample,async({page,diag,save,start})=>{
+    const first=await diag();
+    assert.deepEqual(first.initialDaylight,{seconds:sample.world.time,hour,day});
+    if(process.env.PZ_DAYLIGHT_DIR){
+     await fs.mkdir(process.env.PZ_DAYLIGHT_DIR,{recursive:true});
+     await page.screenshot({path:path.join(process.env.PZ_DAYLIGHT_DIR,name+'.jpg')});
+    }
+    const saved=await save();const paused=await save();
+    assert.equal(paused.world.time,saved.world.time);
+    await page.reload({waitUntil:'domcontentloaded',timeout});await start();
+    assert.equal((await diag()).initialDaylight.seconds,saved.world.time);
+    return {initialDaylight:first.initialDaylight,restoredTime:saved.world.time,framebuffer:first.framebuffer,drawCalls:first.renderer.calls,triangles:first.renderer.triangles,renderBudget:first.renderBudget};
+   },{environment:true});
+  }
   if(names.includes('swim')){
    const water=createWaterSystem({quality:'low'}),x=290,z=150,q=water.sample(x,z);water.dispose();
    const swimming=newGame([x,Math.max(q.ground,q.meanSurface-1.08),z]);swimming.player.yaw=Math.PI/2;

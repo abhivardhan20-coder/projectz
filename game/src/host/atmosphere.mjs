@@ -1,5 +1,6 @@
 /* Small procedural atmospheric dome, no additional network dependency or postprocess. */
 import * as T from '../vendor/three.mjs';
+import {daylightAngle} from '../systems/environment/weather.mjs';
 const vertex=`varying vec3 direction;
 void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_Position.z=gl_Position.w*.999999;}`;
 const fragment=`varying vec3 direction;uniform vec3 horizon,zenith,sunColor,sunDirection;uniform float daylight,overcast;uniform sampler2D cloudMap;
@@ -17,6 +18,6 @@ export function createAtmosphere(scene){
  const material=new T.ShaderMaterial({uniforms:u,vertexShader:vertex,fragmentShader:fragment,side:T.BackSide,depthTest:false,depthWrite:false});
  const geo=new T.SphereGeometry(75,24,12),mesh=new T.Mesh(geo,material);mesh.name='Hillview atmosphere';mesh.renderOrder=-10000;mesh.frustumCulled=false;scene.add(mesh);
  const dayH=new T.Color(0xd3e2e2),dayZ=new T.Color(0x568dbd),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
- function update(camera,hour,weather={}){const angle=(hour-6)*Math.PI/12,day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(-Math.cos(angle),Math.sin(angle),-.42).normalize();mesh.position.copy(camera.position);scene.fog?.color.copy(u.horizon.value);}
+ function update(camera,hour,weather={}){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(-Math.cos(angle),Math.sin(angle),-.42).normalize();mesh.position.copy(camera.position);scene.fog?.color.copy(u.horizon.value);}
  return {update,dispose(){mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
 }

@@ -1,0 +1,3 @@
+# World time and environmental projection
+
+[Survival](../../game/src/gameplay/player-vitals.mjs) and the [fixed host](../../game/src/host/game.mjs) keep the existing 48 game seconds per active simulation second; saved world seconds are the only clock. [Pure views](../../game/src/systems/environment/weather.mjs) derive 0-based day index and [0,24) local hour with exact midnight rollover. Solar angle uses one shared continuous function. Pause, hidden-tab suspension, recovery and reloading never earn offline time. Cosmetic deformation can use bounded elapsed steps; it doesn't own world time. No geography, latitude, seasonal calendar or sleep policy inferred.

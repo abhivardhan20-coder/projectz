@@ -1,0 +1,3 @@
+# Day-night validation
+
+[Environment clock test](../../tests/environment-time.test.mjs) asserts saved time/day rollover, continuous evening, opposite noon and night illumination, and deterministic weather from identical persisted time. [Fixed-step tests](../../tests/fixed-timestep.test.mjs) verify rejecting stale timestamps, limiting stalled frames and no elapsed pause import. Scoped native browser scenarios in [the actual harness](../../tools/qa/gameplay-lifecycle-browser.cjs) verify first-frame noon/night projection and paused save/reload time on a disposable copy. Records and screenshots are included with the phase evidence when captured; no physical GPU claim.

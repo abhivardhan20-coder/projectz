@@ -1,0 +1,3 @@
+# Native day/night presentation
+
+[World lights](../../game/src/host/world-lighting.mjs) and [sky](../../game/src/host/atmosphere.mjs) consume one solar phase and shared weather at the current saved time. The engine now applies lighting and sky **before the first playable draw**, including Continue/retry, instead of displaying the default daytime resources first. Daybreak and sunset at the existing art curve's approximate 06:00 and 18:00 are appearance assumptions, not astronomy. Sky/night presets and reduced ambient directional orientation remain intentional. Bounded shadow resources are reused; no alternative renderer or moon simulation added.

@@ -10,3 +10,10 @@ export function weatherAt(worldSeconds,mode='auto'){
  const rain=mode==='rain'?.5:mode==='storm'?.9:mode==='auto'?clamp((front-.58)*1.6,0,.66):0;
  return {wind:[Math.cos(angle)*speed*gust,Math.sin(angle)*speed*gust],windSpeed:speed*gust,rain,wetness:clamp(rain*1.2,0,1)};
 }
+
+// Pure views of the saved host clock; nothing here advances or owns it.
+export function worldTimeAt(worldSeconds){
+ const seconds=Math.max(0,finite(worldSeconds,0));
+ return {seconds,dayIndex:Math.floor(seconds/86400),hour:(seconds%86400)/3600};
+}
+export const daylightAngle=hour=>(((finite(hour,0)%24)+24)%24-6)*Math.PI/12;
