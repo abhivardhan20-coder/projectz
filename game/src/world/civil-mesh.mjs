@@ -76,7 +76,7 @@ export function heightAt(x,z){
 export const meshHeightAt=heightAt;
 export function normalAt(x,z){const h=.03,dx=(heightAt(x+h,z)-heightAt(x-h,z))/(2*h),dz=(heightAt(x,z+h)-heightAt(x,z-h))/(2*h),n=Math.hypot(dx,1,dz);return [-dx/n,1/n,-dz/n];}
 export function terrainTypeAt(x,z){return terrainTypeFor(x,z,surfaceAt(x,z));}
-export function terrainFieldAt(x,z){return foundryFieldAt(x,z,surfaceAt(x,z));}
+export function terrainFieldAt(x,z,visual){return foundryFieldAt(x,z,surfaceAt(x,z),visual);}
 export function terrainSampleAt(x,z,{water=null,roads=null}={}){
  const normal=normalAt(x,z),slope=Math.acos(clamp(normal[1],-1,1))*180/Math.PI,field=terrainFieldAt(x,z),wet=water?.sample?.(x,z),waterDepth=wet?.wet?Math.max(0,wet.depth):0,paved=roads?.heightAt(x,z);
  return {terrainType:terrainTypeAt(x,z),height:Number.isFinite(paved)?Math.max(heightAt(x,z),paved):heightAt(x,z),normal,...fieldTraversal(field,slope,waterDepth),vegetation:field.veg};

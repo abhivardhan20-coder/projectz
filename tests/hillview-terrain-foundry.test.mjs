@@ -39,4 +39,24 @@ test('coarse natural terrain retains every fine boundary sample and positive tri
  assert.ok(reduced>0,'natural LOD must actually reduce triangles');console.log('Bounded natural far LOD cells',reduced);
 });
 
-test('donor shader adapter avoids GLSL reserved identifiers without changing archived source',()=>{const g=createFoundryGround({size:32});try{const s={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <map_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>'};g.material.onBeforeCompile(s);assert.match(s.vertexShader,/attribute vec4 terrainMat2/);assert.doesNotMatch(s.vertexShader,/attribute vec4 mat2\b/);assert.match(s.fragmentShader,/float terrainPatch=/);assert.doesNotMatch(s.fragmentShader,/\bfloat patch\b/);assert.match(s.fragmentShader,/textureGrad/);}finally{g.dispose();}});
+test('donor shader adapter avoids GLSL reserved identifiers without changing archived source',()=>{const g=createFoundryGround({size:32});try{const s={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <map_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>'};g.material.onBeforeCompile(s);assert.match(s.vertexShader,/attribute vec4 terrainMat2/);assert.doesNotMatch(s.vertexShader,/attribute vec4 mat2\b/);assert.match(s.fragmentShader,/float terrainPatch=/);assert.doesNotMatch(s.fragmentShader,/\bfloat patch\b/);assert.match(s.fragmentShader,/textureGrad/);assert.match(s.fragmentShader,/dFdx\(world\)\*freq/);assert.match(s.fragmentShader,/dFdy\(world\)\*freq/);assert.doesNotMatch(s.fragmentShader,/dFd[xy]\(p\)/);}finally{g.dispose();}});
+
+test('woodland path feather is confined to the shared native render material',()=>{
+ const path=terrainRegions.find(r=>r.id==='H-path').bounds;
+ for(const [x,z] of [[path[0]-.01,120],[15,path[3]+.01],[70,80],[270,90],[294,90]])
+  assert.deepEqual(terrainFieldAt(x,z,true),terrainFieldAt(x,z));
+ const baseline=terrainSampleAt(15,135),physical=terrainFieldAt(15,135);
+ const visual=terrainFieldAt(15,135,true);
+ assert.equal(baseline.terrainType,'dirt');
+ assert.ok(visual.w[1]<physical.w[1],'less exposed soil near the trail edge');
+ assert.ok(near(visual.w.reduce((a,b)=>a+b,0),1));
+ assert.ok(visual.w.every(n=>n>=0&&Number.isFinite(n)));
+ assert.deepEqual(terrainSampleAt(15,135),baseline);
+ const geometry=createFoundryGeometry(T,0,4);
+ try{
+  const {position,terrainMat0}=geometry.attributes;
+  const i=Array.from({length:position.count},(_,i)=>i).find(i=>position.getX(i)===15&&position.getZ(i)===135);
+  assert.equal(position.getY(i),Math.fround(baseline.height));
+  assert.equal(terrainMat0.getY(i),visual.w[1]);
+ }finally{geometry.dispose();}
+});

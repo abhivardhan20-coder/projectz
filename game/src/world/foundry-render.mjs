@@ -1,4 +1,4 @@
-/* Shared native Terrain Foundry atlas, single ground material, safe far LOD. */
+/* Shared Terrain Foundry PBR atlas. */
 import * as T from '../vendor/three.mjs';
 import {TerrainTextureGenerator,TerrainMaterialLibrary} from '../assets/environment/terrain-foundry-atlas.mjs';
 import {makeCivilChunk,terrainFieldAt,terrainTypeAt,heightAt,normalAt} from './civil-mesh.mjs';
@@ -7,19 +7,18 @@ const cache=new Map(),protectedBounds=[...sites.map(s=>s.bounds.map(v=>v*scale))
 export function foundryAttributes(d){
  const key=d.id+':'+(d.lod??0);if(cache.has(key))return cache.get(key);
  const count=d.position.length/3,terrainMat0=new Float32Array(count*4),terrainMat1=new Float32Array(count*4),terrainMat2=new Float32Array(count*4),terrainAux=new Float32Array(count*4);
- for(let i=0;i<count;i++){const x=d.position[i*3],z=d.position[i*3+2],f=terrainFieldAt(x,z),k=i*4;terrainMat0.set(f.w.subarray(0,4),k);terrainMat1.set(f.w.subarray(4,8),k);terrainMat2.set(f.w.subarray(8,12),k);terrainAux.set([f.moisture,f.wear,f.veg,(d.lod??0)/3],k);}
+ for(let i=0;i<count;i++){const x=d.position[i*3],z=d.position[i*3+2],f=terrainFieldAt(x,z,true),k=i*4;terrainMat0.set(f.w.subarray(0,4),k);terrainMat1.set(f.w.subarray(4,8),k);terrainMat2.set(f.w.subarray(8,12),k);terrainAux.set([f.moisture,f.wear,f.veg,(d.lod??0)/3],k);}
  const out={terrainMat0,terrainMat1,terrainMat2,terrainAux};cache.set(key,out);return out;
 }
 export function createFoundryGround({size=128,seed=482917,renderer=null}={}){
  const generator=new TerrainTextureGenerator(),library=new TerrainMaterialLibrary(generator),atlas=library.useAtlas(size,seed),material=library.terrain;
  const aniso=Math.min(8,renderer?.capabilities?.getMaxAnisotropy?.()??4);for(const t of [atlas.color,atlas.packed,atlas.normal]){t.anisotropy=aniso;t.needsUpdate=true;}
  library.uniforms.uDetail.value=.65;material.name='Terrain Foundry shared PBR';
- // Keep the donor shader and atlas. In sustained low-detail mode, skip the
- // third material lookup and the derivative height perturbation only.
+ // Differentiate position before applying the discrete atlas frequency.
  const donor=material.onBeforeCompile;
  material.onBeforeCompile=(shader,renderer)=>{donor(shader,renderer);shader.vertexShader=shader.vertexShader.replace(/\bmat0\b/g,'terrainMat0').replace(/\bmat1\b/g,'terrainMat1').replace(/\bmat2\b/g,'terrainMat2');const f=shader.fragmentShader.replace(/\bpatch\b/g,'terrainPatch');
-  shader.fragmentShader=f.replace('sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);','if(uDetail>=0.5){sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);}else{c2=c1;d2=d1;nm2=nm1;}').replace('normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);','if(uDetail>=0.5)normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);');
- };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v1';
+  shader.fragmentShader=f.replace(/dFd([xy])\(p\)/g,'dFd$1(world)*freq').replace('sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);','if(uDetail>=0.5){sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);}else{c2=c1;d2=d1;nm2=nm1;}').replace('normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);','if(uDetail>=0.5)normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);');
+ };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v2';
  return {material,stats:()=>({atlasBytes:atlas.bytes,textureSize:atlas.size,materials:1,textureChannels:3,fieldCells:cache.size,anisotropy:aniso}),setDetail(q){library.uniforms.uDetail.value=q==='low'?.35:q==='high'?1:.65;},dispose(){library.dispose();cache.clear();}};
 }
 export function createFoundryGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));for(const [name,v] of Object.entries(foundryAttributes(d)))g.setAttribute(name,new T.BufferAttribute(v,4));g.setIndex(new T.BufferAttribute(d.index,1));g.computeBoundingBox();g.computeBoundingSphere();return g;}

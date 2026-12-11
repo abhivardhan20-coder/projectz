@@ -52,7 +52,7 @@ function oneHot(i,moisture=.18,veg=0){const w=new Float32Array(12);w[i]=1;return
 function blend(a,b,t){if(t<=0)return a;if(t>=1)return b;const w=new Float32Array(12);for(let i=0;i<12;i++)w[i]=a.w[i]*(1-t)+b.w[i]*t;return {w,moisture:a.moisture+(b.moisture-a.moisture)*t,wear:a.wear+(b.wear-a.wear)*t,veg:a.veg+(b.veg-a.veg)*t};}
 function regionAt(x,z,legacy){if(['asphalt','sidewalk','verge','estuary-bed'].includes(legacy))return null;const shared=districtBSurfaceAt(x,z);if(shared)return shared;for(const r of terrainRegions)if(atRect(x,z,r.bounds)>=0)return r;return null;}
 export function terrainTypeFor(x,z,legacy){return regionAt(x,z,legacy)?.type??canonical(legacy);}
-export function foundryFieldAt(x,z,legacy){
+export function foundryFieldAt(x,z,legacy,visual){
  if(legacy==='asphalt')return oneHot(2,.12);
  if(legacy==='sidewalk')return oneHot(6,.13);
  const type=canonical(legacy),base=field(config(type,type==='forest'?'mixed':type==='mud'?'trampled':undefined),x,z,true);
@@ -61,10 +61,10 @@ export function foundryFieldAt(x,z,legacy){
  const r=regionAt(x,z,legacy);if(!r)return base;
  const b=r.bounds,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,d=r.distance??atRect(x,z,b);
  const f=r.type==='parking'||r.type==='sidewalk'?oneHot(r.type==='parking'?2:6,.18):field(config(r.type,r.variant,r.transition),x-cx,z-cz,true);
- return blend(base,f,smooth(0,Math.min(1.5,(b[2]-b[0])/2,(b[3]-b[1])/2),d));
+ const feather=visual&&r.id==='H-path'?1.7+fbm(x*.47,z*.47,seed):1.5;
+ return blend(base,f,smooth(0,Math.min(feather,(b[2]-b[0])/2,(b[3]-b[1])/2),d));
 }
-// Source relief is restrained and suppressed on pads and road corridors.
-// The existing 8m west-to-east macro grade is not replaced by demo hills.
+// Preserve the macro grade and suppress relief on pads and roads.
 export function foundryRelief(x,z,legacy){
  if(x<=0||x>=size*scale||z<=0||z>=size*scale||['asphalt','sidewalk','verge','estuary-bed'].includes(legacy))return 0;
  let d=Infinity;for(const b of pads){d=Math.min(d,outside(x,z,b));if(d===0)return 0;}for(const b of corridors){d=Math.min(d,outside(x,z,b));if(d===0)return 0;}
