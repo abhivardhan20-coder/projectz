@@ -1,7 +1,7 @@
 /* Menu-only presentation. A separate read-only save probe never mutates the
  * active session's observed revision or replaces Continue's real load. */
 export function describeMenuSave(result){
- if(result?.state&&result.state.player?.health!==0)return {state:'available',message:result.recovered?'Previous valid save available for recovery.':''};
+ if(Number.isFinite(result?.state?.player?.health)&&result.state.player.health>0)return {state:'available',message:result.recovered?'Previous valid save available for recovery.':''};
  if(result?.exists)return {state:'unavailable',message:'No valid save or recovery snapshot. Existing records preserved.'};
  return {state:'empty',message:'No saved game yet.'};
 }

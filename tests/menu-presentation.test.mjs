@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMenuSaveProbe,describeMenuSave,installMenuArtwork} from '../game/src/host/menu-presentation.mjs';
 test('menu distinguishes valid, recovered, absent and malformed records',()=>{
- assert.deepEqual(describeMenuSave({state:{player:{}},exists:true}),{state:'available',message:''});
- assert.match(describeMenuSave({state:{},recovered:true}).message,/recovery/);
+ assert.deepEqual(describeMenuSave({state:{player:{health:80}},exists:true}),{state:'available',message:''});
+ assert.match(describeMenuSave({state:{player:{health:43}},recovered:true}).message,/recovery/);
  assert.equal(describeMenuSave({exists:false,state:null}).state,'empty');
  assert.equal(describeMenuSave({exists:true,state:null}).state,'unavailable');
+ for(const state of [{},{player:{}},{player:{health:0}},{player:{health:Infinity}}])assert.equal(describeMenuSave({exists:true,state}).state,'unavailable');
 });
 test('probe is read-only and reports blocked storage without claiming no save exists',async()=>{
  let read=0;const events=[];const p=createMenuSaveProbe({inspect:async()=>{read++;throw Error('blocked');},apply:v=>events.push(v),isActive:()=>true});
