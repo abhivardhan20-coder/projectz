@@ -44,3 +44,17 @@ test('deprivation applies one bounded drain, independently from bleeding and wal
  p.health=.1;tickSurvival(s,1);assert.equal(p.health,0);
  const dead=structuredClone(s);tickSurvival(s,1);assert.deepEqual(s,dead);
 });
+
+test('rest cannot grant recovery while moving or swimming, and does not waive thirst cost',()=>{
+ const seed=newGame([64,6,74]);seed.player.stamina=40;seed.player.fatigue=50;
+ for(const activity of [{moving:true},{moving:true,sprinting:true},{moving:true,swimming:true},{swimming:true}]){
+  const a=structuredClone(seed),b=structuredClone(seed);
+  tickSurvival(a,1,activity);tickSurvival(b,1,{...activity,resting:true});
+  assert.deepEqual(b,a);
+ }
+ const active=structuredClone(seed),rest=structuredClone(seed);
+ tickSurvival(active,1);tickSurvival(rest,1,{resting:true});
+ assert.equal(rest.player.thirst,active.player.thirst);
+ assert.equal(rest.player.stamina,53);
+ assert.equal(rest.player.fatigue,49.8);
+});

@@ -28,12 +28,12 @@ export function craft(state,id){if(state.player.health<=0||!Object.hasOwn(recipe
 export function tickSurvival(state,dt,{moving=false,sprinting=false,resting=false,swimming=false}={}){
  if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid simulation step');
  const p=state.player;if(p.health<=0)return;
- const exert=(moving&&sprinting)||swimming;
+ const exert=(moving&&sprinting)||swimming,canRest=resting&&!moving&&!swimming;
  if(moving&&exert)p.stamina=clamp(p.stamina-dt*(swimming?R.swimDrain:R.sprintDrain));
- else p.stamina=clamp(p.stamina+dt*(resting?R.restRecovery:R.walkingRecovery));
+ else p.stamina=clamp(p.stamina+dt*(canRest?R.restRecovery:R.walkingRecovery));
  p.hunger=clamp(p.hunger-dt*(exert?R.exertionHunger:R.idleHunger));
  p.thirst=clamp(p.thirst-dt*(exert?R.exertionThirst:R.idleThirst));
- p.fatigue=clamp(p.fatigue+dt*(resting?-R.restFatigueRecovery:exert?R.exertionFatigue:R.idleFatigue));
+ p.fatigue=clamp(p.fatigue+dt*(canRest?-R.restFatigueRecovery:exert?R.exertionFatigue:R.idleFatigue));
  if(!p.hunger||!p.thirst)p.health=clamp(p.health-dt*R.deprivationDamage);
  if(p.bleeding)p.health=clamp(p.health-dt*p.bleeding*R.bleedDamagePerUnit);
  state.world.time+=dt*R.gameSecondsPerSecond;

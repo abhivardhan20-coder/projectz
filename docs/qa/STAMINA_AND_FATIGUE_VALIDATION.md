@@ -1,0 +1,3 @@
+# Stamina and fatigue validation
+
+Independent [state regressions](../../tests/survival-state.test.mjs) cover continuous exertion and exhaustion, idle Shift, genuine rest (40 → 53 stamina and 50 → 49.8 fatigue over one second), rejected contradictory rest flags, no exemption from thirst drain, and v1 save. [Clock replay](../../tests/fixed-timestep.test.mjs) validates deterministic advancement and no paused-time recovery. A [real native browser baseline](../survival/SURVIVAL_SYSTEM_BASELINE.md) exercised the existing in-world rest input. Final encumbrance modifiers, validated travel pace and old-to-new rest policy in every environment remain pending.
