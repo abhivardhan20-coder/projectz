@@ -163,5 +163,5 @@ function restoreClimbingState(state){if(state?.version!==2)throw Error('This R02
 function selectClimbingLOD(distance,previous=0){if(!Number.isFinite(distance)||distance<0||!Number.isInteger(previous)||previous<0||previous>3)throw Error('Invalid LOD selection');let a=previous,limits=[12,25,48];while(a<3&&distance>limits[a]+2)a++;while(a>0&&distance<limits[a-1]-2)a--;return a;}
 // Standalone inspection viewer. Uses the production generator above.
 
-export {VARIANTS,createClimbingStructure,buildClimbingBuffers,createClimbingAsset,createSplineModule,pruneClimbingStructure,serializeClimbingState,restoreClimbingState,selectClimbingLOD,defaultHost};
+export {VARIANTS,createClimbingStructure,buildClimbingBuffers,createClimbingAsset,createSplineModule,pruneClimbingStructure,serializeClimbingState,restoreClimbingState,selectClimbingLOD,defaultHost,leafTexture,stemTexture};
 export const models=VARIANTS;
