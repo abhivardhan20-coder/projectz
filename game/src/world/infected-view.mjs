@@ -3,7 +3,7 @@
 import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
-import {infectedSites,ensureInfected,stepInfected,melee,INFECTED_STRIKE_TIMING} from '../gameplay/infected-state.mjs';
+import {nearbyInfected,infectedLocalBudget,stepInfected,melee,INFECTED_STRIKE_TIMING} from '../gameplay/infected-state.mjs';
 import {mixAngle} from '../host/smooth-presentation.mjs';
 const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05'],['DJ-03','JN-03','BT-01'],['RJ-02','TR-05','BT-04'],['TF-03','SH-02','SN-02']];
 export function infectedStrikePose(elapsed){
@@ -40,11 +40,10 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
  function tick(state,world,dt,noise){
   if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
   if(acc<.1-1e-9)return;const elapsed=Math.min(.2,acc);lastStep=elapsed;acc=0;
-  const p=state.player.position;
-  const candidates=infectedSites.map(s=>{const a=ensureInfected(state,s);return {s,a,d:Math.hypot(p[0]-a.position[0],p[2]-a.position[2])};}).filter(v=>v.d<31).sort((a,b)=>a.d-b.d||a.s.id.localeCompare(b.s.id));
-  const wanted=new Set(candidates.slice(0,4).map(v=>v.s.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
-  let created=false;for(const {s,a,d} of candidates.slice(0,4)){
-   if(!created&&!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
+  const candidates=nearbyInfected(state);
+  const wanted=new Set(candidates.map(v=>v.site.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
+  let created=false;for(const {site:s,actor:a,d} of candidates){
+   if(!created&&!live.has(s.id)&&d<infectedLocalBudget.mountWithin&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
     let model,releaseWearable;
     try{
      model=makeInfectedModel(s.variant,pool);releaseWearable=world.wearables?.mountActor(s.id,model.rig);

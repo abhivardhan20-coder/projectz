@@ -60,6 +60,16 @@ export function ensureInfected(state,site){
  if(Object.hasOwn(state.world.actors,site.id))throw Error('Invalid infected actor '+site.id);
  return state.world.actors[site.id]={version:1,position:[site.x,heightAt(site.x,site.z),site.z],yaw:0,health:100,mode:'idle',elapsed:0,phase:site.variant*.41,cooldown:0,hit:false};
 }
+export const infectedLocalBudget=Object.freeze({mountWithin:23,retireAt:31,maxLocal:4});
+export function nearbyInfected(state,{limit=infectedLocalBudget.maxLocal}={}){
+ const position=state.player.position,near=[];
+ for(const site of infectedSites){
+  const actor=ensureInfected(state,site),d=distance(position,actor.position);
+  if(d<infectedLocalBudget.retireAt)near.push({site,actor,d});
+ }
+ near.sort((a,b)=>a.d-b.d||a.site.id.localeCompare(b.site.id,'en'));
+ return near.slice(0,limit);
+}
 // Segment against an authored oriented box in the site's local space.
 // A continuous slab test prevents thin doors or walls slipping between sample points.
 function intersectsBox(from,to,shape){

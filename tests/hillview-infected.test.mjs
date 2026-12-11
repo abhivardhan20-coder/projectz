@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance,createMeleeIntent,infectedMovementNoise} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance,createMeleeIntent,infectedMovementNoise,nearbyInfected,infectedLocalBudget} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -145,4 +145,14 @@ test('gameplay noise comes from resolved locomotion, not held keys or render mot
  assert.equal(walk.intensity,.6);assert.equal(sprint.intensity,1.2);assert.notEqual(walk.position,to);
  const state=newGame([site.x,y,site.z]),a=ensureInfected(state,site),hidden=[site.x,y+3,site.z+2];
  assert.deepEqual(perceiveInfected(empty,a,site,hidden,walk),{seen:false,heard:true,position:to});
+});
+
+test('population selection retains defeated identity through repeated relevance and save cycles',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),s=newGame([site.x,y,site.z-10]),a=ensureInfected(s,site);
+ Object.assign(a,{health:0,mode:'dead'});
+ const first=nearbyInfected(s);assert.ok(first.length<=infectedLocalBudget.maxLocal);assert.equal(first[0].actor,a);
+ const restored=validateSave(s);restored.player.position=[70,6,70];nearbyInfected(restored);
+ restored.player.position=[site.x,y,site.z-10];
+ const again=nearbyInfected(restored);assert.deepEqual(again.map(v=>v.site.id),first.map(v=>v.site.id));
+ assert.deepEqual(again[0].actor,a);assert.equal(Object.keys(restored.world.actors).filter(k=>k.startsWith('infected:')).length,infectedSites.length);
 });
