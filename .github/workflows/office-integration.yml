@@ -1,0 +1,37 @@
+name: Hillview office integration validation
+on:
+  push:
+    branches: [integration/hillview-asset-expansion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  office:
+    if: github.ref == 'refs/heads/integration/hillview-asset-expansion'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Office integration regression
+        run: node --test tests/office-r01-integration.test.mjs
+      - name: Complete Node suite
+        if: always()
+        run: npm test
+      - name: Asset catalog
+        if: always()
+        run: npm run validate:assets
+      - name: Source provenance
+        if: always()
+        run: npm run validate:provenance
+      - name: Public build
+        if: always()
+        run: npm run build:public
+      - name: Audit public build
+        if: always()
+        run: npm run audit:public
