@@ -10,6 +10,7 @@ export function climbingGraph(recipe,cuts=[]){
  return g;
 }
 export function canonicalCuts(recipe,cuts){
+ if(!cuts.length)return [];
  const g=climbingGraph(recipe),unique=[...new Set(cuts)].sort((a,b)=>a-b),out=[];let current=g;
  for(const id of unique){const s=g.stems.find(s=>s.id===id);if(!s||s.order===0)throw Error('Invalid R02 side-branch cut '+id);if(current.stems.some(s=>s.id===id)){out.push(id);current=pruneClimbingStructure(current,id);}}
  return out;
@@ -38,7 +39,7 @@ export function fitClimbingGraph(recipe,project){
  for(let lod=0;lod<4;lod++)if(!projectedClimbingBuffers(g,lod,'summer',project))return null;
  return g;
 }
-export function createHostedClimbingPool(T,{maxIdle=24}={}){
+export function createHostedClimbingPool(T,{maxIdle=24,maxIdleBytes=16*1024*1024}={}){
  const materials=new Map(),geometryCache=new Map(),live=new Set();let disposed=false,clock=0;
  const u={uTime:{value:0},uWind:{value:new T.Vector3(1,0,0)},uStrength:{value:.35},uGust:{value:0}};
  // Same R02 wind kernel and safe outward normal projection; the geometry is
@@ -56,7 +57,7 @@ export function createHostedClimbingPool(T,{maxIdle=24}={}){
  }
  function evict(){
   const idle=[...geometryCache.values()].filter(e=>e.refs===0).sort((a,b)=>a.last-b.last);
-  while(idle.length>maxIdle){const e=idle.shift();geometryCache.delete(e.key);for(const p of e.parts)p.geo.dispose();}
+  let bytes=idle.reduce((n,e)=>n+e.bytes,0);while(idle.length>maxIdle||bytes>maxIdleBytes){const e=idle.shift();bytes-=e.bytes;geometryCache.delete(e.key);for(const p of e.parts)p.geo.dispose();}
  }
  function acquire(spec,graph,cuts,lod,season){
   if(disposed)throw Error('Hosted climbing pool disposed');
@@ -70,7 +71,7 @@ export function createHostedClimbingPool(T,{maxIdle=24}={}){
     // Max hosted wind strength is .65; keep the complete displaced bounds.
     const margin=graph.hanging?.24:.04;geo.boundingBox.expandByScalar(margin);geo.boundingSphere.radius+=margin;
    }}catch(err){for(const p of parts)p.geo.dispose();throw err;}
-   e={key,parts,refs:0,last:0,stats:{triangles:data.triangles,vertices:data.vertices,draws:data.draws,leafCount:data.leafCount,min:data.min,max:data.max}};geometryCache.set(key,e);
+   e={key,parts,bytes:parts.reduce((n,p)=>n+p.geo.index.array.byteLength+Object.values(p.geo.attributes).reduce((a,v)=>a+v.array.byteLength,0),0),refs:0,last:0,stats:{triangles:data.triangles,vertices:data.vertices,draws:data.draws,leafCount:data.leafCount,min:data.min,max:data.max}};geometryCache.set(key,e);
   }
   e.refs++;e.last=++clock;let active=true;return {entry:e,release(){if(!active)return;active=false;e.refs--;e.last=++clock;evict();}};
  }
@@ -82,7 +83,7 @@ export function createHostedClimbingPool(T,{maxIdle=24}={}){
    if(closed)throw Error('Hosted climbing asset disposed');if(![0,1,2,3].includes(nextLOD)||!['spring','summer','autumn','winter'].includes(nextSeason))throw Error('Invalid hosted climbing detail');
    const normalized=canonicalCuts(spec.recipe,nextCuts);
    if(nextLOD===currentLOD&&nextSeason===currentSeason&&JSON.stringify(normalized)===JSON.stringify(currentCuts))return false;
-   const nextGraph=climbingGraph(spec.recipe,normalized),lease=acquire(spec,nextGraph,normalized,nextLOD,nextSeason),staged=new T.Group();
+   const nextGraph=graph&&JSON.stringify(normalized)===JSON.stringify(currentCuts)?graph:climbingGraph(spec.recipe,normalized),lease=acquire(spec,nextGraph,normalized,nextLOD,nextSeason),staged=new T.Group();
    try{for(const p of lease.entry.parts){
     const m=material(p.name,nextGraph.hanging),mesh=new T.Mesh(p.geo,m.mat);mesh.name=p.name;mesh.customDepthMaterial=m.depth;mesh.castShadow=nextLOD<=1;mesh.receiveShadow=true;staged.add(mesh);
    }}catch(e){staged.clear();lease.release();throw e;}

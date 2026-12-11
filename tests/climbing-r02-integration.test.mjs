@@ -48,7 +48,7 @@ test('actual house and apartment source charts select fit-checked, distinct faca
    const a=lib.instantiate(id),candidates=siteClimbingCandidates(a,{reserved:reserved(a)}),s=fit(candidates);
    if(s){
     const g=climbingGraph(s.recipe);assert.deepEqual(siteClimbingCandidates(a,{reserved:reserved(a)}).map(row),candidates.map(row));
-    const matrix=a.group.matrixWorld.clone().invert();
+    const matrix=a.group.matrixWorld.clone().invert(),collisions=a.collision().filter(c=>!c.walkable&&c.blocksMovement!==false).map(c=>({c,shape:collisionShape(c)})).filter(r=>r.shape);
     for(let lod=0;lod<4;lod++){
      const b=projectedClimbingBuffers(g,lod,'summer',s.project);assert.ok(b&&b.triangles>0,s.id);
      for(const p of Object.values(b.parts)){
@@ -56,8 +56,7 @@ test('actual house and apartment source charts select fit-checked, distinct faca
        const w=new T.Vector3(pos[i],pos[i+1],pos[i+2]),q=w.applyMatrix4(matrix).toArray();
        assert.ok(q.every(Number.isFinite),s.id);
        // Exclude all authored static wall volumes, including thin exterior skins.
-       const collisions=a.collision().filter(c=>!c.walkable&&c.blocksMovement!==false);
-       for(const c of collisions){const shape=collisionShape(c);if(!shape)continue;const dx=q[0]-shape.center[0],dz=q[2]-shape.center[2],co=Math.cos(shape.yaw),si=Math.sin(shape.yaw);assert.ok(!(Math.abs(q[1]-shape.center[1])<shape.half[1]-.004&&Math.abs(dx*co-dz*si)<shape.half[0]-.004&&Math.abs(dx*si+dz*co)<shape.half[2]-.004),s.id+' penetrates '+(c.id??c.kind));}
+       for(const {c,shape} of collisions){const dx=q[0]-shape.center[0],dz=q[2]-shape.center[2],co=Math.cos(shape.yaw),si=Math.sin(shape.yaw);assert.ok(!(Math.abs(q[1]-shape.center[1])<shape.half[1]-.004&&Math.abs(dx*co-dz*si)<shape.half[0]-.004&&Math.abs(dx*si+dz*co)<shape.half[2]-.004),s.id+' penetrates '+(c.id??c.kind));}
       }
      }
     }
