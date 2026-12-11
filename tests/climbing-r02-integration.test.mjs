@@ -108,7 +108,7 @@ test('revision-qualified branch cuts retain identity across pruning and save loa
  assert.equal(hostedClimbingLOD(4,'high'),0);assert.equal(hostedClimbingLOD(70,'high'),3);
 });
 test('streamed world wall plant supports existing shears, line of sight, pruning and repeat eviction',async()=>{
- const reset=installCanvasDouble(),errors=[],world=createNativeWorld({dressTerrain:true,interactiveVegetation:false,richTown:false,streamOptions:{radius:0,maxNewTerrain:1,maxNewSites:8,terrainCache:0,siteCache:0},siteOptions:{textureSize:64},onError:(...e)=>errors.push(e)});
+ const reset=installCanvasDouble(),errors=[],world=createNativeWorld({dressTerrain:true,interactiveVegetation:false,richTown:false,streamOptions:{radius:1,maxNewTerrain:9,maxNewSites:8,terrainCache:0,siteCache:0},siteOptions:{textureSize:64},onError:(...e)=>errors.push(e)});
  const state=newGame([100,5,75]);world.climbing.bindState(state);
  try{
   const def=sites.find(s=>s.id==='A02'),at=def.center.map(v=>v*scale);
@@ -117,7 +117,7 @@ test('streamed world wall plant supports existing shears, line of sight, pruning
   const env={actorPosition:[at[0],heightAt(...at),at[1]],quality:'high',worldTime:0};
   for(let i=0;i<10&&!world.climbing.records('site:A02').length;i++){world.tick(.1,null,env);await world.dressing.whenIdle();await world.climbing.whenIdle();}
   const r=world.climbing.records('site:A02')[0];assert.ok(r,'No streamed A02 host');assert.ok(r.spec.approach);
-  state.player.position=r.spec.approach.slice();const cam=new T.PerspectiveCamera();cam.position.set(state.player.position[0],state.player.position[1]+1.35,state.player.position[2]);
+  state.player.position=r.spec.approach.slice();assert.ok(canOccupy(world,state.player.position),'Authored approach must be in a loaded, traversable cell');const cam=new T.PerspectiveCamera();cam.position.set(state.player.position[0],state.player.position[1]+1.35,state.player.position[2]);
   assert.equal(world.climbing.prune(world,cam),false,'No tool');state.player.inventory.tool_shears=1;assert.ok(equipWorkshop(state,'tool_shears'));
   let target=null;
   for(const s of r.handle.graph.stems.filter(s=>s.order>0)){
