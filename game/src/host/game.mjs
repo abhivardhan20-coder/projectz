@@ -308,7 +308,7 @@ function mapView(){
  const marker=mapPixels(state.player.position,c.width);
  if(marker){const [x,z]=marker;ctx.fillStyle='#f5db70';ctx.beginPath();ctx.arc(x,z,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f5db70';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,z);ctx.lineTo(x-14*Math.sin(state.player.yaw),z-14*Math.cos(state.player.yaw));ctx.stroke();}
  c.setAttribute('role','img');c.setAttribute('aria-label','North-up Hillview map with site IDs, roads and current player heading');return c;}
-function saveGame({automatic=false}={}){
+function saveGame({automatic=false,onCommitted=null}={}){
  if(saveJob||loading||!world||!state||state.player.health<=0||!automatic&&!paused)return saveJob??Promise.resolve(false);
  const session=world,sessionState=state,id=runId,saveFocus=document.activeElement;
  overlay.inert=true;clearPlayerInput();
@@ -322,7 +322,7 @@ function saveGame({automatic=false}={}){
    const sites=await session.stream.saveSnapshot(),snapshot=structuredClone(sessionState);
    snapshot.world.sites=sites;if(water)snapshot.world.environment={version:1,water:water.serialize()};
    await saveStore.save(snapshot);
-   if(state===sessionState&&id===runId){sessionState.world.sites=sites;if(snapshot.world.environment)sessionState.world.environment=snapshot.world.environment;autoSaveArmed=true;autoSaveAt=sessionState.world.time+AUTOSAVE_WORLD_SECONDS;saveNotice=automatic?'Autosaved':'Saved to IndexedDB';}
+   if(state===sessionState&&id===runId){sessionState.world.sites=sites;if(snapshot.world.environment)sessionState.world.environment=snapshot.world.environment;autoSaveArmed=true;autoSaveAt=sessionState.world.time+AUTOSAVE_WORLD_SECONDS;saveNotice=automatic?'Autosaved':'Saved to IndexedDB';onCommitted?.(snapshot);}
    if(msg){msg.classList.add('save-success');msg.textContent='Saved to IndexedDB';}return true;
   }catch(e){autoSaveArmed=false;saveNotice='Save failed: '+e.message;fail(e);if(msg){msg.textContent=saveNotice;msg.classList.add('danger','save-failed');}return false;}
  })().finally(()=>{overlay.inert=false;saveJob=null;if(!automatic&&!overlay.hidden&&saveFocus?.isConnected)saveFocus.focus({preventScroll:true});simulationClock.reset(performance.now());if(document.hidden&&state&&!paused)showPanel('pause');});return saveJob;
@@ -336,9 +336,11 @@ async function retryGraphics(){
   if(state){
    if(!paused||state.player.health<=0)return;
    graphicsMessage.textContent='Saving your current game before retrying 3D…';
-   if(!await saveGame()){graphicsMessage.textContent='Save failed. Your current game is retained; retry the save or wait for 3D recovery.';return;}
+   let saved;
+   if(!await saveGame({onCommitted:snapshot=>{saved=snapshot;}})){graphicsMessage.textContent='Save failed. Your current game is retained; retry the save or wait for 3D recovery.';return;}
    if(!graphicsContextLost)return;
-   const saved=await saveStore.load();if(!saved)throw Error('Saved game unavailable; current game retained');
+   if(!saved)throw Error('Committed snapshot unavailable; current game retained');
+   await saveStore.assertUnchanged();
    if(!graphicsContextLost)return;
    // Only tear down after a successful explicit save. A denied replacement
    // returns to the menu with that save intact, never into a 2D session.
