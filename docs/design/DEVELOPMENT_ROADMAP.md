@@ -21,3 +21,7 @@ Source: [15-phase planning brief](https://chatgpt.com/library?file_id=libfile_e3
 | 15 | Release stages | Technical prototype → pre-alpha → internal alpha → public alpha → beta → 1.0; no promotion without owner approval and manual deploy. |
 
 The numbered engineering phases are not release labels. Slice V1.0 is a playable milestone, not Version 1.0. Early performance, map and save tests are dependencies throughout, not deferred until phases 12–14.
+
+## Design checkpoint
+
+Phase 01 is [ready for owner review](PHASE_01_ACCEPTANCE_REPORT.md), not approved. Resolve source interpretation, measured hardware tiers and the P0 garment/route decisions. The [Phase 02 backlog](PHASE_02_IMPLEMENTATION_BACKLOG.md) is prepared only; no implementation starts automatically.

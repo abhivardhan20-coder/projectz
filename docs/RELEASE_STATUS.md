@@ -1,5 +1,7 @@
 # Hillview Alpha — development checkpoint 0.0.3
 
+> The original checkpoint paragraph below is historical. For the audited main and current design/release separation, use the [Phase 01 baseline](design/PROJECT_BASELINE.md) and [acceptance report](design/PHASE_01_ACCEPTANCE_REPORT.md).
+
 Development only; not a playable production release. Remote includes the 21 procedural factories, pinned vendor runtime, two PNGs, world streaming and native site adapters, player collision, survival and inventory, save adapter, native asset loader/registry builder, house furnishing adapter, browser host and development build script. Local checkpoint contains the complete 210 native payload/descriptor files, the generated registry, development build and 112 passing Node tests. Remote still lacks 208 native files and generated asset metadata; the browser host therefore cannot initialize from the remote tree alone. The local browser navigation restriction prevents visual/gameplay or performance certification. C01, G01, third-person/infected actors, complete wildlife, furnishing and other requested systems remain incomplete. Asset rights review outstanding. Do not promote to production.
 
 
