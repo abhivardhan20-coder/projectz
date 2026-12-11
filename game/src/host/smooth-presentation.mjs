@@ -4,16 +4,17 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 export const mixAngle=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 export function createCameraPresentation(){
- let previous=null,eye=null,ready=false;
- function reset(position,eyeHeight=1.62){previous=[...position];eye=position[1]+eyeHeight;ready=true;}
- function beforeStep(position){previous=[...position];}
+ const previous=[0,0,0];let eye=null,ready=false;
+ function beforeStep([x,y,z]){previous[0]=x;previous[1]=y;previous[2]=z;}
+ function reset(position,eyeHeight=1.62){beforeStep(position);eye=position[1]+eyeHeight;ready=true;}
  function sample(position,eyeHeight,fraction,dt,reducedMotion=false){
-  if(!ready||!previous||Math.hypot(...position.map((v,i)=>v-previous[i]))>2)reset(position,eyeHeight);
-  const t=clamp(fraction,0,1),p=position.map((v,i)=>mix(previous[i],v,t)),target=p[1]+eyeHeight;
+  const [x,y,z]=position;
+  if(!ready||Math.hypot(x-previous[0],y-previous[1],z-previous[2])>2)reset(position,eyeHeight);
+  const t=clamp(fraction,0,1),target=mix(previous[1],y,t)+eyeHeight;
   // Short vertical-only damping for curbs, stairs and crouch. Horizontal
   // position is interpolated exactly; mouse orientation is never delayed.
   if(reducedMotion||Math.abs(target-eye)>1.3)eye=target;else eye=mix(eye,target,1-Math.exp(-22*clamp(dt,0,.1)));
-  return [p[0],eye,p[2]];
+  return [mix(previous[0],x,t),eye,mix(previous[2],z,t)];
  }
  return {reset,beforeStep,sample};
 }

@@ -14,3 +14,9 @@ test('multisample alpha coverage and anisotropy apply once without changing inte
  try{policy.tune(g);assert.equal(mat.alphaToCoverage,true);assert.equal(tex.anisotropy,8);assert.equal(tex.minFilter,T.LinearMipmapLinearFilter);assert.equal(interaction.minFilter,T.NearestFilter);const version=mat.version,tv=tex.version;policy.tune(g);assert.equal(mat.version,version);assert.equal(tex.version,tv);assert.deepEqual(policy.stats(),{antialias:true,samples:4,alphaCoverage:true,anisotropy:8,filtered:1,cutouts:1});}finally{mesh.geometry.dispose();mat.dispose();tex.dispose();interaction.dispose();}
 });
 test('non-multisampled fallback does not enable alpha coverage',()=>{const mat=new T.MeshStandardMaterial({alphaTest:.4}),mesh=new T.Mesh(new T.BoxGeometry(),mat);const p=createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>2}});try{p.tune(mesh);assert.equal(mat.alphaToCoverage,false);assert.equal(p.stats().alphaCoverage,false);}finally{mesh.geometry.dispose();mat.dispose();}});
+
+test('camera retains private previous-position values and returns independent samples',()=>{
+ const camera=createCameraPresentation(),p=[1,2,3];camera.reset(p);camera.beforeStep(p);p[0]=2;
+ const a=camera.sample(p,1.62,.5,.016,true);assert.deepEqual(a,[1.5,3.62,3]);
+ a[0]=99;assert.deepEqual(camera.sample(p,1.62,.5,.016,true),[1.5,3.62,3]);
+});

@@ -14,3 +14,5 @@
 | Soak | Proposed ≥60 min including repeated A–I/checkpoints, mutation, saves and recovery, with no unrecovered loss, save corruption or sustained retained-resource growth after equilibration. | Log fixed route loops, starting/ending time series, runtime errors and physical renderer. |
 
 Keep the older [report](../PERFORMANCE_OPTIMIZATION_REPORT.md) pinned; timings from old sub-Full-HD and different runner fingerprints cannot prove a match or regression. Reduce scene complexity via spatial batches/culling, stable LOD, shared material/texture, bounded queues and view retirement before changing visual intent. Seek owner review before changing a measured budget.
+
+Phase 02 [benchmark scenarios](BENCHMARK_SCENARIOS.md) and [camera optimization](CORE_ENGINE_OPTIMIZATION_REPORT.md) add isolated evidence, not a new hardware qualification or relaxed workload ceiling.
