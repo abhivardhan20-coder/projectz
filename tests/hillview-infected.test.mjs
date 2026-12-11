@@ -19,4 +19,11 @@ test('a wall introduced before the attack window prevents damage, and the player
 
 test('malformed sight positions fail closed rather than treating NaN as an unobstructed path',()=>{assert.equal(clearSight(empty,{position:[154,4,125]},[154,4,126]),false);assert.equal(clearSight(empty,[154,NaN,125],[154,4,126]),false);});
 
-test('expanded population preserves original IDs, stays on authored roads and has a bounded local model budget',()=>{assert.equal(infectedSites.length,24);assert.equal(new Set(infectedSites.map(s=>s.id)).size,24);assert.deepEqual([infectedSites[0].x,infectedSites[0].z],[154,125]);for(const site of infectedSites)for(let i=0;i<30;i++){const p=patrolTarget(site,i);assert.equal(surfaceAt(p[0],p[2]),'asphalt',site.id);assert.ok(Math.hypot(p[0]-site.x,p[2]-site.z)<9);}const s=newGame([100,heightAt(100,100.5),100.5]),system=createInfectedSystem({parent:new T.Group()});try{for(let i=0;i<5;i++)system.tick(s,empty,.1,0);assert.ok(system.stats().active>=2&&system.stats().active<=4);assert.equal(Object.keys(s.world.actors).filter(k=>k.startsWith('infected:')).length,24);assert.deepEqual(validateSave(s),s);}finally{system.close();}});
+test('expanded population preserves original IDs, stays on authored roads and has a bounded local model budget',()=>{assert.equal(infectedSites.length,24);assert.equal(new Set(infectedSites.map(s=>s.id)).size,24);assert.deepEqual([infectedSites[0].x,infectedSites[0].z],[148.8,125]);for(const site of infectedSites)for(let i=0;i<30;i++){const p=patrolTarget(site,i);assert.equal(surfaceAt(p[0],p[2]),'asphalt',site.id);assert.ok(Math.hypot(p[0]-site.x,p[2]-site.z)<9);}const s=newGame([100,heightAt(100,100.5),100.5]),system=createInfectedSystem({parent:new T.Group()});try{for(let i=0;i<5;i++)system.tick(s,empty,.1,0);assert.ok(system.stats().active>=2&&system.stats().active<=4);assert.equal(Object.keys(s.world.actors).filter(k=>k.startsWith('infected:')).length,24);assert.deepEqual(validateSave(s),s);}finally{system.close();}});
+
+test('previous map infected coordinates still deserialize without rewriting their identity or position',()=>{
+ const state=newGame([64.5,6.435,75]),site=infectedSites[0],actor=ensureInfected(state,site);
+ actor.position=[178,heightAt(178,125),125];
+ const result=validateSave(state);
+ assert.deepEqual(result.world.actors[site.id],actor);
+});

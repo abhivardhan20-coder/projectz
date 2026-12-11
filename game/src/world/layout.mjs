@@ -10,7 +10,12 @@ export const sites=Object.freeze([
  ['C01','C','clinic',[62,38,79,49],0,'S','CLINIC',1],['D01','D','market',[19,63,38,78],0,'S','MARKET',1],['E01','E','utility',[58,62,70,77],0,'S','UTIL_U06',1],['F01','F','utility',[75,62,84,77],0,'S','UTIL_U04',1],
  ['G01-HOUSE','G','house',[18,88,28,98],0,'S','H03',1],['G01','G','farm',[29,87,47,99],0,'W','CHICKEN_HABITAT',1]
 ].map(([id,district,family,bounds,quarterTurns,entry,variant,storeys])=>Object.freeze({id,district,family,bounds:Object.freeze(bounds),quarterTurns,entry,variant,storeys,center:Object.freeze([(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2])})));
-export const roadNodes=Object.freeze({NW:[11.5,9],NT:[51.3,9],NE:[87.5,9],WM:[11.5,53],MID:[51.3,53],EM:[87.5,53],SW:[11.5,82.5],ST:[51.3,82.5],SE:[87.5,82.5],NR:[51.3,0],SR:[51.3,100],WR:[11.5,33.5],MR:[51.3,33.5]});
+// Alpha 1.0 raster registration: the original drawing, not the overlaid audit lines,
+// is the source. These two axes are constrained by matching multiple visible controls.
+// Preserve the surveyed precision; the raster does not define millimetre coordinates.
+export const ROAD_REGISTRATION=Object.freeze({frame:Object.freeze([74,91,896,837]),arterialX:49.6,northZ:7.85});
+const {arterialX:X,northZ:N}=ROAD_REGISTRATION;
+export const roadNodes=Object.freeze({NW:[11.5,N],NT:[X,N],NE:[87.5,N],WM:[11.5,53],MID:[X,53],EM:[87.5,53],SW:[11.5,82.5],ST:[X,82.5],SE:[87.5,82.5],NR:[X,0],SR:[X,100],WR:[11.5,33.5],MR:[X,33.5]});
 export const roads=Object.freeze([['NW','NT'],['NT','NE'],['NW','WR'],['WR','WM'],['WM','SW'],['SW','ST'],['ST','SE'],['NE','EM'],['EM','SE'],['NR','NT'],['NT','MR'],['MR','MID'],['MID','ST'],['ST','SR'],['WM','MID'],['MID','EM'],['WR','MR']].map(([a,b])=>({id:a+'-'+b,a,b,from:roadNodes[a],to:roadNodes[b],...roadSection})));
 export function logicalToWorld(x,z,y=0){if(![x,z,y].every(Number.isFinite))throw Error('Nonfinite position');return [x*scale,y,z*scale]}
 export function worldToLogical(x,y,z){if(![x,y,z].every(Number.isFinite))throw Error('Nonfinite position');return [x/scale,z/scale,y]}

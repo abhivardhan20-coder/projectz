@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {makeCivilChunk,heightAt,surfaceAt,shorelineAt,MATERIALS} from '../game/src/world/civil-mesh.mjs';
-import {sites,scale,grade,roads} from '../game/src/world/layout.mjs';
+import {sites,scale,grade,roads,roadNodes} from '../game/src/world/layout.mjs';
 test('civil surfaces respect exact lane, verge and sidewalk cross sections',()=>{
- const x=51.3*scale,z=22*scale;for(const [d,expected] of [[0,'asphalt'],[3.24,'asphalt'],[3.26,'verge'],[4.24,'verge'],[4.26,'sidewalk'],[6.24,'sidewalk'],[6.26,'grass']]){assert.equal(surfaceAt(x+d,z),expected);assert.equal(surfaceAt(x-d,z),expected);}
- assert.equal(surfaceAt(51.3*scale,53*scale),'asphalt');assert.equal(surfaceAt(3,90),'woodland');assert.equal(surfaceAt(299,90),'estuary-bed');assert.equal(surfaceAt(shorelineAt(90)-1,90),'shore');
+ const x=roadNodes.MID[0]*scale,z=22*scale;for(const [d,expected] of [[0,'asphalt'],[3.24,'asphalt'],[3.26,'verge'],[4.24,'verge'],[4.26,'sidewalk'],[6.24,'sidewalk'],[6.26,'grass']]){assert.equal(surfaceAt(x+d,z),expected);assert.equal(surfaceAt(x-d,z),expected);}
+ assert.equal(surfaceAt(roadNodes.MID[0]*scale,53*scale),'asphalt');assert.equal(surfaceAt(3,90),'woodland');assert.equal(surfaceAt(299,90),'estuary-bed');assert.equal(surfaceAt(shorelineAt(90)-1,90),'shore');
  for(const r of roads)assert.equal(surfaceAt((r.from[0]+r.to[0])*scale/2,(r.from[1]+r.to[1])*scale/2),'asphalt');
 });
 test('flat native foundations, continuous transition, and sloped estuary bed',()=>{

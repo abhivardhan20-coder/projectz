@@ -18,7 +18,7 @@ test('M68 preserves the native 300 metre transform, boundaries and plotted heigh
  assert.deepEqual(data.roadSectionM,{asphalt:6.5,verge:1,sidewalk:2,total:12.5});
  assert.equal(data.parcels.length,14);assert.equal(data.roads.length,17);
  const mid=data.roadNodes.find(x=>x.id==='MID');
- assert.deepEqual(mid.world.filter((_,j)=>j!==1),[153.9,159]);
+ assert.deepEqual(mid.world.filter((_,j)=>j!==1),[148.8,159]);
  for(const p of data.parcels){
   assert.deepEqual(p.boundsM,p.boundsLogical.map(v=>v*scale));
   assert.equal(cellAt(...p.centerLogical),p.ownerChunk);

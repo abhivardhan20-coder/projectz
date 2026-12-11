@@ -1,0 +1,11 @@
+# Owner-selected Hillview blueprint: implementation pass 01
+
+The 2026-12-11 attachment with “implement this exact map” was byte-identical to the delivered screening composite (SHA-256 `86c0795fe126aa82bb58ca7c8ffb727f80283465c42eaa3694594573b0a04aaa`). That composite overlays a runtime survey on the unchanged [original raster](CANONICAL_BLUEPRINT_REGISTER.md). Use the drawing underneath as the intended geography, not the cyan old-runtime axes or the gold measurement marks. Keep the approved 100×100 grid at 3 m per cell, and preserve models, IDs and saves. The submitted image is a reference, not a runtime texture.
+
+## Landed scope
+
+- North perimeter: centreline Z **27 → 23.55 m**; north/south arterial centreline X **153.9 → 148.8 m**. Source is the [original registration](BLUEPRINT_CALIBRATION.md) and named controls. The adjusted NT centre differs from its screening pick by **0.24 m** instead of **5.96 m**; MID and ST axial X differences are at most 0.26 m. Raster pick uncertainty is larger than these residuals, so this is not survey-level accuracy.
+- This change runs through the [shared layout](../../game/src/world/layout.mjs), native modular road surface, draw/height data, traffic, and streamed collision. Infected spawn axis references follow the same authored roads while old actor positions and IDs continue to deserialize. No road IDs, topology, structural sites, Y datum, world boundaries, schema or model geometry were changed. The regenerated [M68](../../authoring/blueprints/forge/world/M68-hillview-world.json) is derived from runtime. [After-pass residuals](../qa/evidence/phase-03/junction-owner-map-pass-01.csv) remain distinct from the historical as-audited CSV.
+- Keep exact geometry acceptance open. West/east perimeter traces, central and southern cross axes, lower approach bend, surface-edge/curvature fidelity, all source parcel/roof comparisons and the estuary line still differ or need independent measurement. Do not silently move interiors, change a save's absolute transforms, or force roads into current occupied plots. Resolving these requires coordinated geometry, fit and save/route validation, not asset replacement.
+
+The [Phase 03 acceptance report](../qa/PHASE_03_ACCEPTANCE_REPORT.md) remains historical evidence for its reviewed commit and does not certify these further changes.

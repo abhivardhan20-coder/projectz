@@ -6,7 +6,7 @@ import {townPlan,createTownDressing} from '../game/src/world/town-dressing.mjs';
 import {createTrafficVisualClock,stopBarPlan} from '../game/src/world/traffic-dressing.mjs';
 import {roadNodes,roadSection,scale,sites} from '../game/src/world/layout.mjs';
 import {surfaceAt,heightAt} from '../game/src/world/civil-mesh.mjs';
-import {createModularRoadSystem,validateRoadPlan} from '../game/src/world/modular-roads.mjs';
+import {createModularRoadSystem,roadModulePlan,validateRoadPlan} from '../game/src/world/modular-roads.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 const plans=()=>Array.from({length:100},(_,i)=>townPlan(Math.floor(i/10)+':'+i%10)).flat();
 const fixtures=()=>plans().filter(p=>p.trafficFixture);
@@ -30,7 +30,7 @@ test('all four MID approaches, eight pedestrian signals and minor signs have sta
 test('all low fixture vertices avoid asphalt, full mast heads clear actual modular road surface',()=>{
  const reset=installCanvasDouble(),mats=new Map(keys.map(k=>[k,new T.MeshBasicMaterial()])),road=createModularRoadSystem({materials:mats}),kit=createTrafficInfrastructureKit({THREE:T});let clearance=Infinity;
  try{
-  assert.equal(validateRoadPlan().errors.length,0);assert.equal(road.stats().connected,153);assert.equal(road.stats().features['stop-bar'],6);
+  assert.equal(validateRoadPlan().errors.length,0);assert.equal(road.stats().connected,roadModulePlan().length);assert.equal(road.stats().features['stop-bar'],6);
   for(const p of fixtures()){
    const h=kit.create(p.id,p.options);try{
     const g=h.root;g.position.set(p.x,road.heightAt(p.x,p.z)??heightAt(p.x,p.z),p.z);g.rotation.y=p.yaw;g.updateMatrixWorld(true);

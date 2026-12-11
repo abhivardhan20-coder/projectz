@@ -3,12 +3,17 @@ import {hasRepairTool} from './workshop-state.mjs';
  * The roads are authored Hillview positions, not a second navigation world. */
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
 import {canOccupy,movePlayer,collisionShape} from '../player/navigation.mjs';
-import {cellAt,scale,roads} from '../world/layout.mjs';
+import {cellAt,scale,roads,roadNodes} from '../world/layout.mjs';
 import {damage} from './player-vitals.mjs';
-// Existing eight IDs and positions stay unchanged for old saves. The added
-// population occupies real streets in each town district, not arbitrary lawns.
-export const infectedSites=Object.freeze([[154,125],[34.5,182],[154,216],[262.5,111],[262.5,220],[154,268],[100,27],[210,27],
- [85,100.5],[116,100.5],[34.5,75],[154,73],[154,156],[115,159],[202,159],[227,159],[84,247.5],[201,247.5],[248,247.5],[34.5,222],[262.5,60],[52,27],[123,27],[240,27]].map(([x,z],i)=>Object.freeze({id:'infected:'+i,x,z,variant:i<8?i%3:i%6})));
+// Stable ID order and legacy saved anchors. Spawn axes come from the same
+// layout as the rendered and physical roads, not a second placement dataset.
+const legacyAnchors=[[154,125],[34.5,182],[154,216],[262.5,111],[262.5,220],[154,268],[100,27],[210,27],
+ [85,100.5],[116,100.5],[34.5,75],[154,73],[154,156],[115,159],[202,159],[227,159],[84,247.5],[201,247.5],[248,247.5],[34.5,222],[262.5,60],[52,27],[123,27],[240,27]];
+export const infectedSites=Object.freeze(legacyAnchors.map(([lx,lz],i)=>{
+ const x=lx===154?roadNodes.MID[0]*scale:lx===34.5?roadNodes.WM[0]*scale:lx===262.5?roadNodes.EM[0]*scale:lx;
+ const z=lz===27?roadNodes.NT[1]*scale:lz===159?roadNodes.MID[1]*scale:lz===247.5?roadNodes.ST[1]*scale:lz===100.5?roadNodes.WR[1]*scale:lz;
+ return Object.freeze({id:'infected:'+i,x,z,variant:i<8?i%3:i%6});
+}));
 export function patrolTarget(site,phase){
  const candidates=roads.map(r=>{const [x,z]=r.from.map(v=>v*scale),[X,Z]=r.to.map(v=>v*scale),dx=X-x,dz=Z-z,l=Math.hypot(dx,dz),ux=dx/l,uz=dz/l,t=Math.max(0,Math.min(l,(site.x-x)*ux+(site.z-z)*uz));return {x,z,ux,uz,l,t,d:Math.hypot(site.x-x-t*ux,site.z-z-t*uz)};}).sort((a,b)=>a.d-b.d);
  const r=candidates[0],along=Math.max(1,Math.min(r.l-1,r.t+Math.sin(phase*.19+site.variant*.7)*6)),side=Math.cos(phase*.23+site.variant)*.65;
@@ -17,7 +22,11 @@ export function patrolTarget(site,phase){
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),angle=(a)=>Math.atan2(Math.sin(a),Math.cos(a));
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
-export function validInfected(a,site){return !!(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&distance(a.position,[site.x,0,site.z])<=25&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode));}
+function legacyAnchorDistance(position,site){
+ const legacy=legacyAnchors[Number(site.id?.split(':')[1])];
+ return legacy?Math.hypot(position[0]-legacy[0],position[2]-legacy[1]):Infinity;
+}
+export function validInfected(a,site){return !!(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&(distance(a.position,[site.x,0,site.z])<=25||legacyAnchorDistance(a.position,site)<=25)&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode));}
 export function validateInfectedLedger(state){
  for(const [id,a] of Object.entries(state.world.actors)){
   if(!id.startsWith('infected:'))continue;
