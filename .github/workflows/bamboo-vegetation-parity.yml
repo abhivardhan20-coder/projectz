@@ -1,4 +1,4 @@
-name: Hillview bamboo vegetation parity
+name: Hillview vegetation parity
 on:
   push:
     branches: [integration/hillview-vegetation-parity]
@@ -33,6 +33,14 @@ jobs:
           set -o pipefail
           node tools/extraction/check-woodland-r03-source.mjs
           node --test --test-concurrency=1 tests/woodland-r03-integration.test.mjs tests/woodland-textures.test.mjs tests/release-hardening-core.test.mjs 2>&1 | tee qa-artifacts/woodland-r03/regression.txt
+      - name: Grassland R01 exact source, atlas, states and terrain regression
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/grassland-r01
+          set -o pipefail
+          node tools/extraction/check-grassland-r01-source.mjs
+          node --test --test-concurrency=1 tests/grassland-r01-integration.test.mjs tests/grass-atlas.test.mjs tests/forge-grass.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-town-detail.test.mjs 2>&1 | tee qa-artifacts/grassland-r01/regression.txt
       - name: Full repository tests
         if: always()
         run: npm test
