@@ -34,3 +34,13 @@ test('depleted site containers stay empty through repeated snapshots and re-regi
   assert.deepEqual(state.world.containers[id],{});assert.equal(state.player.inventory.soda,1);
  }
 });
+
+test('time and a defeated infected persist together without reinitialization',async()=>{
+ const {infectedSites,ensureInfected}=await import('../game/src/gameplay/infected-state.mjs');
+ const {weatherAt}=await import('../game/src/systems/environment/weather.mjs');
+ const state=newGame([148.8,4,125]),site=infectedSites[0];
+ state.world.time=93201.75;Object.assign(ensureInfected(state,site),{mode:'dead',health:0});
+ const again=validateSave(JSON.parse(JSON.stringify(state)));
+ assert.deepEqual(weatherAt(again.world.time,'auto'),weatherAt(state.world.time,'auto'));
+ assert.deepEqual(ensureInfected(again,site),state.world.actors[site.id]);
+});
