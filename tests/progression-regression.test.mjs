@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame,reloadFlashlight,toggleFlashlight,planMaterialCosts} from '../game/src/gameplay/survival-state.mjs';
+import {newGame,reloadFlashlight,toggleFlashlight,planMaterialCosts,consumptionAvailability,consume} from '../game/src/gameplay/survival-state.mjs';
 
 test('a non-viable survivor cannot consume a battery or switch a legacy torch',()=>{
  const state=newGame([64.5,6.43,78.83]);
@@ -46,4 +46,12 @@ test('G01 candidate farm plots map exactly to existing authored bed and row tran
   assert.deepEqual(farm.group.children.filter(o=>o.name==='garden furrow').map(o=>o.position.x),rows.map(r=>r.x));
   assert.equal(farm.group.getObjectByName('Cultivated crop leaves').count,525);
  }finally{farm?.dispose();reset();}
+});
+
+test('consumption preview is read-only and a missing or malformed serving grants no meal effect',()=>{
+ const s=newGame([64.5,6.43,78.83]);s.player.hunger=40;
+ const snapshot=structuredClone(s);assert.equal(consumptionAvailability(s,'beans').ok,true);assert.deepEqual(s,snapshot);
+ assert.equal(consume(s,'beans'),true);assert.equal(s.player.hunger,66);
+ assert.equal(consume(s,'beans'),false);assert.equal(s.player.hunger,66);
+ s.player.inventory.beans=.5;assert.equal(consume(s,'beans'),false);assert.equal(s.player.hunger,66);
 });

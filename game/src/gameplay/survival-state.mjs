@@ -25,7 +25,21 @@ export const inventoryWeight=inv=>Object.entries(inv).reduce((n,[k,c])=>n+(items
 export const carriedWeight=(state,inv=state.player.inventory)=>inventoryWeight(inv)+wearableWeight(state)+portableWeight(state);
 export function transfer(state,containerId,item,count,direction='take'){if(state.player.health<=0||!safeId(containerId)||!Object.hasOwn(items,item)||!Number.isSafeInteger(count)||count<=0||!['take','put'].includes(direction))return false;const c=state.world.containers[containerId];if(!Object.hasOwn(state.world.containers,containerId)||!record(c)||isHenEgg(containerId)&&(direction!=='take'||item!=='egg'||count!==1))return false;const p=state.player.inventory,[from,to]=direction==='take'?[c,p]:[p,c];if((from[item]??0)<count||(to[item]??0)+count>10000)return false;if(isWorkshopItem(item)&&(!validToolContainer(item,containerId)||count!==1||(to[item]??0)!==0||containerId===dropId(item)&&!state.world.workshopDrops?.[item]))return false;if(direction==='put'&&item==='duct_tape'&&containerId==='E01:BENCH_STORAGE'&&(to[item]??0)+count>1)return false;if(direction==='put'&&RESOURCE_CAPS[containerId]?.[item]!==undefined&&(to[item]??0)+count>RESOURCE_CAPS[containerId][item])return false;if(direction==='take'&&carriedWeight(state)+count*items[item].weight>state.player.capacity+1e-8)return false;from[item]-=count;if(!from[item])delete from[item];to[item]=(to[item]??0)+count;if(isWorkshopItem(item)){if(direction==='put'){if(item==='tool_drill')stopWorkshopCharge(state);if(state.player.equippedTool===item)equipWorkshop(state,null);}else if(containerId===dropId(item))delete state.world.workshopDrops[item];}return true;}
 export function registerContainer(state,id,initial){if(!safeId(id))throw Error('Invalid container ID');if(Object.hasOwn(state.world.containers,id))return state.world.containers[id];if(!record(initial))throw Error('Invalid loot');for(const [k,n] of Object.entries(initial))if(!Object.hasOwn(items,k)||!Number.isSafeInteger(n)||n<0||n>10000)throw Error('Invalid loot');return state.world.containers[id]=copy(initial);}
-export function consume(state,id){const p=state.player,item=items[id];if(!Object.hasOwn(items,id)||!(p.inventory[id]>0)||(!item.food&&!item.drink&&!item.heal)||p.health<=0)return false;if(item.food)p.hunger=clamp(p.hunger+item.food);if(item.drink)p.thirst=clamp(p.thirst+item.drink);if(item.heal){p.health=clamp(p.health+item.heal);p.bleeding=clamp(p.bleeding-30);}if(--p.inventory[id]===0)delete p.inventory[id];return true;}
+export function consumptionAvailability(state,id){
+ const p=state.player;
+ if(p.health<=0)return {ok:false,reason:'player-unavailable'};
+ if(!Object.hasOwn(items,id)||(!items[id].food&&!items[id].drink&&!items[id].heal))return {ok:false,reason:'not-consumable'};
+ const count=p.inventory[id];if(!Number.isSafeInteger(count)||count<1||count>10000)return {ok:false,reason:'missing-item'};
+ return {ok:true};
+}
+export function consume(state,id){
+ if(!consumptionAvailability(state,id).ok)return false;
+ const p=state.player,item=items[id];
+ if(item.food)p.hunger=clamp(p.hunger+item.food);
+ if(item.drink)p.thirst=clamp(p.thirst+item.drink);
+ if(item.heal){p.health=clamp(p.health+item.heal);p.bleeding=clamp(p.bleeding-30);}
+ if(--p.inventory[id]===0)delete p.inventory[id];return true;
+}
 // Prepare a prospective inventory without mutating ownership. Placement and
 // cooking callers must validate their own approved catalog and destination.
 export function planMaterialCosts(state,costs){
