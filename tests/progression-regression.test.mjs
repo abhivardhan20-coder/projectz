@@ -18,3 +18,19 @@ test('material preflight conserves canonical items and rejects unapproved or mal
  for(const bad of [{},{wood:0},{wood:.5},{wood:Infinity},{unknown:1},[]])assert.equal(planMaterialCosts(s,bad).reason,'invalid-material-cost');
  assert.deepEqual(s,before);
 });
+
+test('authored residential room evidence survives visual roof and floor toggles',async()=>{
+ const {authoredHouseShelterAt}=await import('../game/src/world/authored-shelter.mjs');
+ const {makeSiteLibrary}=await import('../game/src/world/native-sites.mjs');
+ const lib=makeSiteLibrary({textureSize:32,utilityQuality:'mobile'}),site=lib.instantiate('A01');
+ try{
+  const model=site.group.userData.houseModel,room=model.recipe.rooms.find(r=>r.id==='F0_LIVING'),[l,r,n,f]=room.bounds;
+  const at=site.localToWorld([(l+r)/2,model.config.foundationHeight,(n+f)/2]);
+  const expected={siteId:'A01',roomId:room.id,floor:0};
+  assert.deepEqual(authoredHouseShelterAt(site,at),expected);
+  model.roofVisible=false;model.activeFloor=-1;
+  assert.deepEqual(authoredHouseShelterAt(site,at),expected);
+  assert.equal(authoredHouseShelterAt(site,[at[0],at[1]+7,at[2]]),null);
+  assert.equal(authoredHouseShelterAt(site,site.localToWorld([0,.3,9])),null);
+ }finally{site.dispose();lib.dispose();}
+});
