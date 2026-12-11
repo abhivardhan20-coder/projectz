@@ -16,3 +16,5 @@
 Keep the older [report](../PERFORMANCE_OPTIMIZATION_REPORT.md) pinned; timings from old sub-Full-HD and different runner fingerprints cannot prove a match or regression. Reduce scene complexity via spatial batches/culling, stable LOD, shared material/texture, bounded queues and view retirement before changing visual intent. Seek owner review before changing a measured budget.
 
 Phase 02 [benchmark scenarios](BENCHMARK_SCENARIOS.md) and [camera optimization](CORE_ENGINE_OPTIMIZATION_REPORT.md) add isolated evidence, not a new hardware qualification or relaxed workload ceiling.
+
+Phase 13 retains this budget and separates native software results from hardware sign-off. No existing scene threshold was changed.
