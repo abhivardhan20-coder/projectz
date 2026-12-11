@@ -80,14 +80,19 @@ export function yardHedgePlan(site,base=[]){
  });
  // Test real right-angle returns at either rear corner and at several
  // setback distances. Both arms must actually fit, or the elbow is declined.
- for(const offset of [1.65,2.35,3.05])for(const sx of [1,-1]){
-  const x=sx>0?x0+offset:x1-offset,z=inward>0?z0+offset:z1-offset,key='elbow-'+offset+'-'+sx,
-   rotation=sx>0?(inward>0?0:Math.PI/2):(inward>0?-Math.PI/2:Math.PI),
+ // Allow asymmetric setbacks: a legacy litter/salvage pocket may occupy
+ // the exact parcel corner while a nearby return on the same border fits.
+ // The front returns are also tested, with the identical door-corridor
+ // and road guards; no corner may overwrite a legacy resource.
+ for(const iz of [inward,-inward])for(const ox of [1.65,2.35,3.05,3.75,4.45,5.15])for(const oz of [1.65,2.35,3.05,3.75,4.45,5.15])for(const sx of [1,-1]){
+  if(Math.min(ox,oz)>2.35)continue;
+  const x=sx>0?x0+ox:x1-ox,z=iz>0?z0+oz:z1-oz,key='elbow-'+ox+'-'+oz+'-'+sx+'-'+iz,
+   rotation=sx>0?(iz>0?0:Math.PI/2):(iz>0?-Math.PI/2:Math.PI),
    corner=make(x,z,'SW-01-09',rotation,key,'corner',{pad:1.56,dimensions:{width:1.6,depth:1.6}});
   if(!valid(corner))continue;
-  const a=makeArm(x,z,sx,0,key+'-rear',5),b=makeArm(x,z,0,inward,key+'-side',4);
+  const a=makeArm(x,z,sx,0,key+'-edge',5),b=makeArm(x,z,0,iz,key+'-side',4);
   if(!a.length||!b.length)continue;
-  const rows=[corner,...finish(a,sx,0,false),...finish(b,0,inward,false)];candidates.push({rows,corner:true});
+  const rows=[corner,...finish(a,sx,0,false),...finish(b,0,iz,false)];candidates.push({rows,corner:true});
  }
  // Side and rear straight runs provide a safe alternative where a tree,
  // existing fence or exterior exit occupies a corner. Never fill a break.
