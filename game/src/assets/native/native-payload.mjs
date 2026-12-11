@@ -11,10 +11,16 @@ function failWithCleanup(error,images){
 export async function loadOwnedNativePayload(meta,{get,decodeImage,build}){
  // Wait for every decode even when a sibling request fails: late successful
  // decodes must be retired too, not abandoned by a fail-fast Promise.all.
- const jobs=[Promise.resolve().then(async()=> (await get(meta.geometryBuffer)).arrayBuffer()),...meta.images.map(im=>Promise.resolve().then(async()=>decodeImage(await (await get(im.file)).blob())))];
- const [geometry,...decoded]=await Promise.allSettled(jobs),images=decoded.filter(r=>r.status==='fulfilled').map(r=>r.value);
+ // The same file can appear at several descriptor image indices (with
+ // independent texture/sampler state). Share only immutable decoded images
+ // within this load; retain the original descriptor order for construction.
+ const files=[...new Set(meta.images.map(im=>im.file))];
+ const jobs=[Promise.resolve().then(async()=> (await get(meta.geometryBuffer)).arrayBuffer()),...files.map(file=>Promise.resolve().then(async()=>decodeImage(await (await get(file)).blob())))];
+ const [geometry,...decoded]=await Promise.allSettled(jobs),successful=decoded.filter(r=>r.status==='fulfilled').map(r=>r.value);
  const errors=[geometry,...decoded].filter(r=>r.status==='rejected').map(r=>r.reason);
- if(errors.length)failWithCleanup(errors.length===1?errors[0]:new AggregateError(errors,'Native payload load failed'),images);
+ if(errors.length)failWithCleanup(errors.length===1?errors[0]:new AggregateError(errors,'Native payload load failed'),successful);
+ const byFile=new Map(files.map((file,i)=>[file,decoded[i].value]));
+ const images=meta.images.map(im=>byFile.get(im.file));
  let template;try{template=build(meta,geometry.value,{images});}catch(error){failWithCleanup(error,images);}
  const owned=new Set(images);
  return {meta:template.meta,instantiate:()=>template.instantiate(),get active(){return template.active;},dispose(){

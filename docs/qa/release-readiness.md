@@ -87,3 +87,20 @@ QA-002 and the workload portion of QA-001: the prior presentation comparator sil
 The release baseline records exact artifact IDs and extends the existing 25% workload headroom to the six missing presentation districts and all nine profile scenes, using the maximum observed count for each new limit. Original B/D/I, package size and night luminance ceilings are unchanged. Both report checkers fail on missing budgets, malformed counts or a single excess call/triangle. The complete two archived software reports and all 18 archived presentation workload rows pass replay (36 measured scene rows); three focused Node regression tests pass, including coverage deletion, exact-limit and limit+1 cases. No scene, geometry, material, quality setting, test assertion or deployment configuration changed.
 
 This is a severe rendering-work regression guard, not an FPS target, visual-equivalence certification or proven performance optimization. Full new hosted evaluation is pending. Comparable-runner timing calibration, spatial visual regression, actual device optimization and physical GPU/soak acceptance remain open. Do not automatically raise a failing threshold.
+
+## Native image decode deduplication (2026-12-11)
+
+Reference parent: `ea62ba4ec50d417125872f642037eba04749e679`. The previous save-feedback fix passed the hosted recovery job on both e2537400 (run 48747934147, job 149857229129) and ea62ba4e (run 48748403477, job 149858969208). The latter also passed the new all-district presentation budget gate (job 149858969037). Complete latest-run status was still pending at the start of this cycle.
+
+Runtime startup/resource optimization: the native payload loader fetched and decoded once per descriptor image index, even where multiple indices referred to the same content-addressed filename. Three approved descriptors contain repeated files: LR_AssembledRoom_LOD1 (34 -> 22), LR_Sofa_3Seat_LOD0 (9 -> 7), LU_Washer_FrontLoad_LOD0 (4 -> 2). The change shares decoded bitmap ownership within a single template load, retaining the original ordered image slots and independent Three.js texture/material/sampler settings. No cross-template global cache, donor edits, geometry reductions, or changes to retirement/error propagation. Failed sibling decodes still settle before cleanup, and each unique owned image closes once.
+
+Reproduction and benchmark: byte-verified native-payload and native-asset modules from the e3d5707 hosted public artifact (16501825559), unchanged at ea62ba4e. All six new regression cases fail on the original loader and pass after the change. The 12 existing native payload/resource lifecycle tests, verified against their Git blob hashes, also pass (18/18 total, Node 22.16.0). Reproduce with node --test tests/native-payload.test.mjs tests/native-resource-lifecycle.test.mjs tests/native-image-dedup.test.mjs. A local replay loads and instantiates all 87 approved descriptors using real file bytes and Response objects with an instrumented dimension-reading decoder stub, then retires every lease/template:
+
+| Metric | Original | Candidate |
+| --- | ---: | ---: |
+| Image fetch/decode/close operations | 87 / 87 / 87 | 71 / 71 / 71 |
+| Image payload bytes processed | 3371393 | 2650001 |
+| Sum of decoded image pixels | 4024320 | 3074048 |
+| RGBA8 equivalent bytes (estimate, not peak/GPU memory) | 16097280 | 12296192 |
+
+16 duplicate fetch/decode operations removed (18.4% across one load of each approved descriptor), 721392 fewer bytes processed and 3801088 fewer RGBA8-equivalent bytes. The same scene signature (mesh names, geometry counts, instance counts, world transforms, material type, texture dimensions/sampler/color-space/transforms, clip count) was recorded before/after: `5ca8814d6152e34bfae370c084de7f5298928f27ff3901089b304418e5e8d3fc`. This is a structural comparison with a stub decoder, not visual pixel equivalence or measured browser/GPU memory. No wire-transfer or FPS improvement is asserted. Full hosted regression, browser rendering and soak acceptance remain required. No deployment was performed.
