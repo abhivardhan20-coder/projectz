@@ -58,7 +58,7 @@ export function foundryFieldAt(x,z,legacy,visual){
  const type=canonical(legacy),base=field(config(type,type==='forest'?'mixed':type==='mud'?'trampled':undefined),x,z,true);
  if(legacy==='estuary-bed')return blend(base,oneHot(10,.97),.72);
  if(legacy==='verge')return base;
- const r=regionAt(x,z,legacy);if(!r)return base;
+ const r=regionAt(x,z,legacy);if(!r)return visual&&type==='forest'?blend(base,oneHot(8,.46,.7),.66*smooth(.30,.68,fbm(x*.19,z*.19,seed+61))):base;
  const b=r.bounds,cx=(b[0]+b[2])/2,cz=(b[1]+b[3])/2,d=r.distance??atRect(x,z,b);
  const f=r.type==='parking'||r.type==='sidewalk'?oneHot(r.type==='parking'?2:6,.18):field(config(r.type,r.variant,r.transition),x-cx,z-cz,true);
  const feather=visual&&r.id==='H-path'?1.7+fbm(x*.47,z*.47,seed):1.5;

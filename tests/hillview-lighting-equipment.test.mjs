@@ -35,3 +35,14 @@ test('ground contact cache follows same-count caster movement and avoids unrelat
 test('night readability lift is bounded to twilight and does not add shadow passes or alter daylight',()=>{
  const night=daylightAt(1),noon=daylightAt(12);assert.ok(night.ambient>=.59&&night.ambient<=.61);assert.ok(Math.abs(noon.ambient-1.32)<1e-9);assert.equal(night.direct,.07);assert.equal(night.day,0);assert.equal(noon.day,1);
 });
+
+test('woodland canopy shade follows the sun without shifting trunk contact',()=>{
+ const trees=[{x:15,z:130,pad:4,radius:.28},{x:45,z:130,pad:4,radius:.28}];
+ const morning=contactPlan([],trees,9),afternoon=contactPlan([],trees,15);
+ assert.equal(morning.length,4);
+ assert.ok(morning[0].x>15&&afternoon[0].x<15);
+ assert.ok(morning[0].z>130&&morning[0].alpha>morning[2].alpha);
+ assert.deepEqual(morning.slice(1),afternoon.slice(1));
+ assert.equal(morning[1].x,15);
+ assert.equal(morning[1].z,130);
+});

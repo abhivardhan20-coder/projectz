@@ -34,14 +34,13 @@ export function grassPatchPlan(cell,maxPoints=64){
  const [ix,iz]=cell.split(':').map(Number);
  if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid grass cell '+cell);
  const rand=rng(0x4193+14197*ix+18371*iz),points=[];
- // Grass nodes are only placed inside an existing meadow/woodland surface.
- // A world-space reserve also keeps the maximum wobble clear of paved areas.
+ // Reserve paved and built areas from ground cover.
  for(let i=0;i<Math.max(288,maxPoints*4)&&points.length<maxPoints;i++){
   const x=ix*span+1+rand()*(span-2),z=iz*span+1+rand()*(span-2),type=surfaceAt(x,z);
   if((type!=='grass'&&type!=='woodland')||!terrainAllowsVegetation(x,z)||envelopes.some(e=>hits(x,z,1.2,e)))continue;
   const y=heightAt(x,z);if(y<.23)continue;
   const zone=type==='woodland'?'forest':roadEnvelopes.some(e=>hits(x,z,3,e))?'roadside':'meadow';
-  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:.78+rand()*.48,tint:.82+rand()*.27,zone});
+  points.push({x,y:y-.012,z,yaw:rand()*Math.PI*2,size:(.78+rand()*.48)*(zone==='forest'?1.28+.38*Math.sin(x*.62+Math.cos(z*.44)):1),tint:.82+rand()*.27,zone});
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
@@ -73,12 +72,11 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
    }
    return;
   }c.loaded=true;
-  // Let the host paint the first playable frame. Build at most one cell at a time.
+  // Yield before building one cell.
   current=(async()=>{if(!await yieldTask(c.controller.signal))return;
-   const base=dressingPlan(c.tile.id),trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
+   const base=dressingPlan(c.tile.id),trees=c.trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
    for(const p of base){
-    // Existing two generic GC anchors remain reservations for old resource
-    // placement, not duplicate renderers beside the new habitat population.
+    // Generic clutter anchors are reserved, not rendered twice.
     if(naturalClutter&&library.groundClutterBatch&&p.key==='ground-clutter')continue;
     if(climbing&&p.key==='climbing-r02')continue;
     if(shrubs&&p.key==='shrubs-r02')continue;
@@ -143,15 +141,14 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     const dist=(u,v)=>(b.segment||b.shape==='box')&&naturalModule?naturalModule.naturalObstacleDistance(b,u,v):Math.hypot(u-b.x,v-b.z);
     const distance=dist(x,z);
     if(distance>=radius+b.radius)continue;
-    // A pre-wave save or streaming player can already overlap a newly loaded
-    // trunk. Permit only movement that strictly escapes that overlap.
+    // A restored overlap permits escape, never deeper penetration.
     if(from&&from[1]+height>b.y&&from[1]+.025<b.y+b.height&&
       distance>dist(from[0],from[2])+1e-6)continue;
     return true;
    }
   return false;
  }
- return {register,remove,tick,obstructs,naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+ return {register,remove,tick,obstructs,shadowCasters:()=>[...activeCells].flatMap(id=>id.startsWith('0:')?byCell.get(id)?.trees??[]:[]),naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
   close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{
    const errors=[];for(const id of [...byCell.keys()])try{remove(id);}catch(error){errors.push(error);}
    try{await current;}catch(error){errors.push(error);}try{await library.close();}catch(error){errors.push(error);}try{ecology?.close();}catch(error){errors.push(error);}

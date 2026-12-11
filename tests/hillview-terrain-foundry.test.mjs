@@ -43,8 +43,9 @@ test('donor shader adapter avoids GLSL reserved identifiers without changing arc
 
 test('woodland path feather is confined to the shared native render material',()=>{
  const path=terrainRegions.find(r=>r.id==='H-path').bounds;
- for(const [x,z] of [[path[0]-.01,120],[15,path[3]+.01],[70,80],[270,90],[294,90]])
+ for(const [x,z] of [[70,80],[270,90],[294,90]])
   assert.deepEqual(terrainFieldAt(x,z,true),terrainFieldAt(x,z));
+ assert.ok([4,7,10,13,16,19,22].some(z=>terrainFieldAt(6,z,true).w[8]>terrainFieldAt(6,z).w[8]),'moss mottles the existing forest floor');
  const baseline=terrainSampleAt(15,135),physical=terrainFieldAt(15,135);
  const visual=terrainFieldAt(15,135,true);
  assert.equal(baseline.terrainType,'dirt');

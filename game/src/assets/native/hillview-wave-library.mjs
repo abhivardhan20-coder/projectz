@@ -97,7 +97,7 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   mesh.name='Streamed meadow '+id;mesh.customDepthMaterial=lib.depthMaterials[1];mesh.receiveShadow=true;mesh.userData.hillviewAsset={key:'grassland',id};
   let largest=1,lod=2;
   for(let i=0;i<points.length;i++){
-   const p=points[i];dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.size);dummy.updateMatrix();
+   const p=points[i];dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.set(p.size,p.zone==='forest'?Math.min(p.size,1.49):p.size,p.size);dummy.updateMatrix();
    mesh.setMatrixAt(i,dummy.matrix);color.setRGB(p.tint,p.tint,p.tint);mesh.setColorAt(i,color);largest=Math.max(largest,p.size);
   }
   mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
@@ -133,7 +133,7 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
    for(const p of parts)p.setLOD(detail);
    const full=parts.reduce((n,p)=>n+p.count*p.group.geometry.index.count/3,0);
    const budget=detail===0?(q==='ultra'?24000:12000):detail===1?16000:Infinity;
-   const ratio=Math.min(1,budget/Math.max(1,full))*(q==='low'?.68:1)*[1,.88,.62,.35][detail];
+   const ratio=Math.min(1,budget/Math.max(1,full))*(q==='low'?(cell.startsWith('0:')&&distance<16?.86:.68):1)*[1,.88,.62,.35][detail];
    for(const p of parts){p.group.count=Math.floor(p.count*ratio);p.group.visible=p.group.count>0;p.group.castShadow=q==='ultra'&&detail===0&&distance<8&&!p.group.name.includes('G1-');}
   },dispose(){if(!live)return;live=false;instances.delete(result);for(const p of parts)p.dispose();group.removeFromParent();group.clear();}};
   try{for(const [id,rows] of bins){const h=await grassBatch(id,rows);parts.push(h);group.add(h.group);}if(closed)throw Error('Wave library closed');instances.add(result);return result;}

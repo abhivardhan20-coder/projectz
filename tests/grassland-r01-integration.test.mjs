@@ -91,6 +91,10 @@ test('mixed habitat batch selection is deterministic, bounded, and switches real
   for(const [distance,q,lod] of checks){a.setView(distance,q);assert.ok(a.group.visible);assert.ok(a.parts.every(p=>p.lod===lod));assert.ok(a.parts.every(p=>p.group.count<=p.count));const tris=a.parts.reduce((n,p)=>n+p.group.count*p.group.geometry.index.count/3,0);if(lod===0)assert.ok(tris<=12000);if(lod===1)assert.ok(tris<=16000);}
   a.setView(90,'high');assert.equal(a.group.visible,false);
   for(const [q,lod] of [['low',2],['medium',1],['high',0],['ultra',0]]){a.setView(0,q);assert.ok(a.group.visible&&a.parts.every(p=>p.lod===lod));}
+  a.setView(0,'low');const near=a.parts.reduce((n,p)=>n+p.group.count,0);
+  a.setView(17,'low');const mid=a.parts.reduce((n,p)=>n+p.group.count,0);
+  assert.ok(near>mid,'woodland undergrowth gains a bounded near-camera density boost');
+  assert.ok(a.parts.every(p=>p.group.count<=p.count));
   a.dispose();a.dispose();assert.equal(a.group.children.length,0);assert.ok(b.group.children.length>0);b.dispose();
  }finally{await lib.close();reset();}
 });

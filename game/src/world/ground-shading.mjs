@@ -1,6 +1,4 @@
-/* Ground-contact shading is deliberately cheap and independent of collision.
- * Two texture-backed batches, terrain-conforming vertices, no extra lights.
- * Directional cast shadows are a separate high-quality option. */
+/* Terrain-conforming contact shading: two batches, no lights. */
 import * as T from '../vendor/three.mjs';
 import {heightAt} from './civil-mesh.mjs';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -14,8 +12,8 @@ export function contactTexture(kind,n=64){
  }
  const t=new T.DataTexture(a,n,n,T.RGBAFormat);t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.needsUpdate=true;return t;
 }
-export function contactPlan(buildings,trees){
- const out=[];
+export function contactPlan(buildings,trees,hour=12){
+ const out=[],sun=Math.cos((hour-6)*Math.PI/12);
  for(const a of buildings){
   if(a.id==='G01'||!a.bounds)continue;const b=a.bounds,w=b.max.x-b.min.x,d=b.max.z-b.min.z;
   if(w<=0||d<=0||w>60||d>60)continue;
@@ -23,7 +21,8 @@ export function contactPlan(buildings,trees){
  }
  for(const t of trees){
   if(!(t.pad>0)||!Number.isFinite(t.x+t.z))continue;
-  out.push({kind:'ellipse',x:t.x,z:t.z,w:t.pad*1.7,d:t.pad*1.7,alpha:.23});
+  const forest=t.x<30,shift=forest?t.pad*.45:0;
+  out.push({kind:'ellipse',x:t.x+sun*shift,z:t.z+shift*.52,w:t.pad*1.7,d:t.pad*(forest?2:1.7),alpha:forest?.36:.23});
   out.push({kind:'ellipse',x:t.x,z:t.z,w:Math.max(.55,t.radius*5),d:Math.max(.55,t.radius*5),alpha:.49});
  }
  return out;
@@ -45,19 +44,18 @@ export function buildContactGeometry(rows){
 }
 export function localContactPlan(plan,position,quality='auto'){
  if(!position)return plan;const radius=quality==='high'?96:quality==='low'?45:62;
- // Camera-relative budget: only nearby terrain contributes, regardless of map-wide tree count.
+ // Keep receiver geometry near the player.
  return plan.filter(r=>Math.hypot(Math.max(0,Math.abs(r.x-position[0])-r.w/2),Math.max(0,Math.abs(r.z-position[2])-r.d/2))<=radius);
 }
 export function createGroundShading(parent){
  const root=new T.Group();root.name='Ground contact shading';parent.add(root);
  const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x253025,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh,rows:[]};});
  let patches=0;
- // Compare the actual visible descriptors, not object counts or array identities.
- // Unchanged building patches survive tree streaming and vice versa.
+ // Rebuild only batches whose descriptors changed.
  const sameRows=(a,b)=>a.length===b.length&&a.every((r,i)=>['x','z','w','d','alpha'].every(k=>Object.is(r[k],b[i][k])));
- function update(buildings,trees,day=1,position=null,quality='auto'){
+ function update(buildings,trees,day=1,position=null,quality='auto',hour=12){
   const anchor=position?[Math.floor(position[0]/12)*12+6,position[1],Math.floor(position[2]/12)*12+6]:null;
-  const plan=localContactPlan(contactPlan(buildings,trees),anchor,quality);patches=plan.length;
+  const plan=localContactPlan(contactPlan(buildings,trees,hour),anchor,quality);patches=plan.length;
   for(const l of layers){const rows=plan.filter(p=>p.kind===l.kind);if(sameRows(rows,l.rows))continue;
    const geometry=buildContactGeometry(rows),previous=l.mesh.geometry;l.mesh.geometry=geometry;l.mesh.visible=geometry.index.count>0;l.rows=rows;previous.dispose();
   }
