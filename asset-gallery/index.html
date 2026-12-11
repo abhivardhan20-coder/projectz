@@ -3,5 +3,7 @@
 <main><aside><label>Search <input id="search" type="search" placeholder="Name, ID or package"></label><label>Category <select id="category"><option value="">All</option></select></label><div id="results"></div></aside>
 <section><h2 id="name">Choose an asset</h2><div id="details"></div><div id="controls" hidden>
 <label>Model <select id="variant"></select></label><label>View <select id="view"><option>Three-quarter</option><option>Front</option><option>Side</option><option>Top</option><option>Rear</option></select></label>
+<label>Lighting <select id="lighting"><option>Studio</option><option>Overcast gameplay</option></select></label>
+<label><input type="checkbox" id="grid"> 1 m grid</label><label><input type="checkbox" id="collision"> Physical collision</label>
 <label><input type="checkbox" id="wire"> Wireframe</label><label><input type="checkbox" id="bounds"> Bounds and pivot</label><label>Animation <select id="clip"><option value="">None</option></select></label></div>
-<p id="status" role="status"></p><div id="viewport"></div></section></main><script type="module" src="./gallery.mjs"></script></body></html>
+<p id="status" role="status"></p><div id="viewport"></div><p id="measurements" aria-live="off"></p><p id="materials"></p></section></main><script type="module" src="./gallery.mjs"></script></body></html>

@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:projectz:asset-production:1",
+  "title": "Project Z native asset production record",
+  "description": "Authoring intake record, not a runtime registry entry. Unknown physical facts and approval are not invented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assetId",
+    "category",
+    "version",
+    "source",
+    "runtime",
+    "dimensionsMeters",
+    "pivot",
+    "materials",
+    "lods",
+    "collision",
+    "animations",
+    "interactionAnchors",
+    "gameplayReferences",
+    "placementEligibility",
+    "validation"
+  ],
+  "properties": {
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]+$"
+    },
+    "category": {
+      "enum": [
+        "architecture",
+        "interior-furnishings",
+        "infrastructure",
+        "vegetation",
+        "characters-and-wildlife",
+        "equipment-and-resources",
+        "environmental-detail"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "rightsStatus"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/repositoryPath"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rightsStatus": {
+          "enum": [
+            "verified",
+            "pending",
+            "restricted",
+            "not-cleared"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "rightsStatus": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "factory"
+      ],
+      "properties": {
+        "format": {
+          "const": "native-threejs"
+        },
+        "factory": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))game/src/[A-Za-z0-9_./-]+\\.mjs$"
+        },
+        "payload": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))public/assets/native/[A-Za-z0-9_./-]+\\.json$"
+        }
+      },
+      "if": {
+        "properties": {
+          "factory": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "payload"
+        ]
+      }
+    },
+    "dimensionsMeters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "depth"
+      ],
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/dimension"
+        },
+        "height": {
+          "$ref": "#/$defs/dimension"
+        },
+        "depth": {
+          "$ref": "#/$defs/dimension"
+        }
+      }
+    },
+    "pivot": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "materials": {
+      "$ref": "#/$defs/stringList"
+    },
+    "lods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "reference"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "collision": {
+      "type": "object",
+      "description": "Use the factory/adapter's existing descriptor. Empty means unknown, not no collision."
+    },
+    "animations": {
+      "$ref": "#/$defs/stringList"
+    },
+    "interactionAnchors": {
+      "$ref": "#/$defs/stringList"
+    },
+    "gameplayReferences": {
+      "$ref": "#/$defs/stringList"
+    },
+    "placementEligibility": {
+      "$ref": "#/$defs/stringList"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geometry",
+        "visual",
+        "collision",
+        "performance",
+        "ownerApproval"
+      ],
+      "properties": {
+        "geometry": {
+          "$ref": "#/$defs/check"
+        },
+        "visual": {
+          "$ref": "#/$defs/check"
+        },
+        "collision": {
+          "$ref": "#/$defs/check"
+        },
+        "performance": {
+          "$ref": "#/$defs/check"
+        },
+        "ownerApproval": {
+          "enum": [
+            "pending",
+            "approved",
+            "declined"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "repositoryPath": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]+:)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "check": {
+      "enum": [
+        "not-run",
+        "passed",
+        "failed",
+        "blocked",
+        "not-applicable"
+      ]
+    }
+  }
+}
