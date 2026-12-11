@@ -155,3 +155,28 @@ jobs:
           name: woodland-r03-browser
           path: qa-artifacts/woodland-r03-browser/
           if-no-files-found: warn
+  grassland-renderer:
+    if: github.ref == 'refs/heads/integration/hillview-vegetation-parity'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Exact native atlas bake comparison
+        run: node tools/build/bake-grass-atlas.cjs --check
+      - name: Grassland species, source stress fixture and combined Hillview captures
+        run: node tools/qa/grassland-r01-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: grassland-r01-browser
+          path: qa-artifacts/grassland-r01-browser/
+          if-no-files-found: warn
