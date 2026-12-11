@@ -94,5 +94,6 @@
   {
     "from": "return {group,structure:graph,stats:{height:graph.height,",
     "to": "return {group,structure:graph,placementBounds:geometry.placementBounds,stats:{height:graph.height,"
-  }
+  },
+  {"from": "opts.bumpScale=graph.family==='birch'?.025:.11;", "to": "opts.bumpScale=graph.family==='birch'?.025:.135;"}
 ]

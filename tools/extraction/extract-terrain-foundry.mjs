@@ -13,5 +13,12 @@ function extract(text){
 const text=await fs.readFile(new URL("authoring/terrain-foundry/source/modular_terrain_tile_kit.html",root),'utf8');
 if(createHash('sha256').update(text).digest('hex')!=='6b25f8e87889a1023bbb134fc0db1d4a8394dc2b1ca906281aac326a7e3433ad')throw Error('Donor checksum mismatch');
 const outputs=extract(text);
+// Production-only texture and shader changes; the archived donor and the
+// extracted geometry/physics core remain byte-for-byte reproducible.
+const patches=JSON.parse(await fs.readFile(new URL('./terrain-foundry-runtime-patch.json',import.meta.url),'utf8'));
+for(const {from,to} of patches){
+ if(!from||outputs[1].split(from).length!==2)throw Error('Terrain runtime delta does not match exactly once: '+from?.slice(0,80));
+ outputs[1]=outputs[1].replace(from,()=>to);
+}
 for(const [i,path] of ["game/src/assets/environment/terrain-foundry-core.mjs","game/src/assets/environment/terrain-foundry-atlas.mjs"].entries()){const dest=new URL(path,root);if(process.argv.includes('--check')){if(await fs.readFile(dest,'utf8')!==outputs[i])throw Error('Generated source differs: '+path);}else await fs.writeFile(dest,outputs[i]);}
 console.log('Terrain Foundry source and extraction verified');

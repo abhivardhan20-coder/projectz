@@ -385,7 +385,7 @@ function createBlueprintWoodlandTree(T,{id="T1-01",seed,dimensions,lod=0,season=
  function build(g,kind,name){
   if(!g)return;
   const foliage=kind==="leaf",lease=leaseTexture(T,foliage&&lod<=1?"individualLeaf":kind,foliage?graph.leafSpecies:graph.barkSpecies,foliage?season:"summer");leases.push(lease);
-  const opts={map:lease.texture,vertexColors:true,roughness:foliage?.66:.96,side:(foliage||kind==='cut')?T.DoubleSide:T.FrontSide,alphaTest:foliage?.38:0};if(kind==="bark"){opts.bumpMap=lease.texture;opts.bumpScale=graph.family==='birch'?.025:.11;}
+  const opts={map:lease.texture,vertexColors:true,roughness:foliage?.66:.96,side:(foliage||kind==='cut')?T.DoubleSide:T.FrontSide,alphaTest:foliage?.38:0};if(kind==="bark"){opts.bumpMap=lease.texture;opts.bumpScale=graph.family==='birch'?.025:.135;}
   if(foliage){opts.emissive=0x243419;opts.emissiveIntensity=.065;}const m=deform(new T.MeshStandardMaterial(opts)),d=deform(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:foliage?lease.texture:null,alphaTest:opts.alphaTest,side:opts.side}));resources.push(m,d);
   const mesh=new T.Mesh(g,m);mesh.name=name;mesh.castShadow=lod<=1;mesh.receiveShadow=true;mesh.customDepthMaterial=d;group.add(mesh);
  }

@@ -18,7 +18,7 @@ export function createFoundryGround({size=128,seed=482917,renderer=null}={}){
  const donor=material.onBeforeCompile;
  material.onBeforeCompile=(shader,renderer)=>{donor(shader,renderer);shader.vertexShader=shader.vertexShader.replace(/\bmat0\b/g,'terrainMat0').replace(/\bmat1\b/g,'terrainMat1').replace(/\bmat2\b/g,'terrainMat2');const f=shader.fragmentShader.replace(/\bpatch\b/g,'terrainPatch');
   shader.fragmentShader=f.replace(/dFd([xy])\(p\)/g,'dFd$1(world)*freq').replace('sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);','if(uDetail>=0.5){sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);}else{c2=c1;d2=d1;nm2=nm1;}').replace('normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);','if(uDetail>=0.5)normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);');
- };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v2';
+ };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v3';
  return {material,stats:()=>({atlasBytes:atlas.bytes,textureSize:atlas.size,materials:1,textureChannels:3,fieldCells:cache.size,anisotropy:aniso}),setDetail(q){library.uniforms.uDetail.value=q==='low'?.35:q==='high'?1:.65;},dispose(){library.dispose();cache.clear();}};
 }
 export function createFoundryGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));for(const [name,v] of Object.entries(foundryAttributes(d)))g.setAttribute(name,new T.BufferAttribute(v,4));g.setIndex(new T.BufferAttribute(d.index,1));g.computeBoundingBox();g.computeBoundingSphere();return g;}

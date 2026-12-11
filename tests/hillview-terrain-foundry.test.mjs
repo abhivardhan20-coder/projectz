@@ -61,3 +61,30 @@ test('woodland path feather is confined to the shared native render material',()
   assert.equal(terrainMat0.getY(i),visual.w[1]);
  }finally{geometry.dispose();}
 });
+
+import {TerrainTextureGenerator} from '../game/src/assets/environment/terrain-foundry-atlas.mjs';
+test('woodland surface atlas is seeded and wraps color, material and normal gutters',()=>{
+ const first=new TerrainTextureGenerator(),second=new TerrainTextureGenerator();
+ const size=128,pad=8,span=size-2*pad,a=first.generate(size,482917),b=second.generate(size,482917);
+ try{
+  assert.equal(first.generate(size,482917),a);
+  const digest=(bytes)=>createHash('sha256').update(bytes).digest('hex');
+  const digests=new Set();
+  for(const id of [1,5,8,11]){
+   const x=id%4*size,y=Math.floor(id/4)*size;
+   const pixel=(data,u,v)=>{const i=((y+v)*a.dim+x+u)*4;return data.subarray(i,i+4);};
+   for(const channel of ['color','packed','normal']){
+    const {data}=a[channel].image;
+    assert.deepEqual(data,b[channel].image.data);
+    for(let n=0;n<size;n++){
+     assert.deepEqual(pixel(data,pad-1,n),pixel(data,pad-1+span,n));
+     assert.deepEqual(pixel(data,n,pad-1),pixel(data,n,pad-1+span));
+    }
+    assert.ok(new Set(Array.from({length:span},(_,i)=>pixel(data,pad+i,51).join(","))).size>8);
+    if(channel==='color')digests.add(digest(Buffer.concat(Array.from({length:span},(_,i)=>pixel(data,pad+i,51)))));
+   }
+  }
+  assert.equal(digests.size,4);
+  assert.equal(a.bytes,128*128*12*4*3);
+ }finally{first.dispose();second.dispose();}
+});
