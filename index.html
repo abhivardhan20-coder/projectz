@@ -7,14 +7,19 @@
  <p id="title-skip-hint" class="title-sr-only">When the menu is ready, press Enter, Space or Escape, or click to skip the introduction.</p>
  <noscript><p class="title-noscript" role="alert">JavaScript is required to play Project Z. Enable JavaScript and reload; your saved game is unchanged.</p></noscript>
 </section>
-<main id="menu" class="screen" inert>
+<main id="menu" class="screen" inert data-save-state="checking">
+ <img id="menu-art" src="assets/ui/main-menu-background.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low">
  <section class="panel menu-panel" aria-labelledby="game-title">
-  <header class="identity"><span class="wordmark">PROJECT <b>Z</b></span><span class="build-mark">HILLVIEW / ALPHA</span></header>
-  <div class="menu-grid">
-   <div class="menu-story"><p class="eyebrow">FIELD JOURNAL / 001</p><h1 id="game-title" tabindex="-1">HILLVIEW<span>ALPHA</span></h1><p class="tagline">Explore. Scavenge. Survive.</p><p class="intro">An authored abandoned town. Search its buildings for supplies, manage your inventory and make every resource count.</p><div class="world-facts"><span><b>300 × 300 m</b>World</span><span><b>09</b>Districts</span><span><b>Single player</b>Local save</span></div></div>
-   <div class="menu-actions"><p class="eyebrow">SESSION</p><button id="continue" class="primary">Continue saved game</button><button id="new">New game</button><button id="settings">Settings &amp; controls</button><div class="startup-state"><p id="status" role="status">Ready to initialize</p><progress id="loading-progress" aria-label="Loading game resources" hidden></progress></div><p class="hint">Desktop keyboard and mouse. If WebGL2 is unavailable, the game uses a top-down 2D compatibility view with the same gameplay and saves. Enable graphics acceleration and restart your browser for native 3D.</p></div>
+  <h1 id="game-title" class="menu-brand" tabindex="-1"><span class="title-sr-only">Project Z — Hillview</span><img id="menu-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="menu-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></h1>
+  <div class="menu-actions">
+   <nav class="menu-navigation" aria-label="Main menu">
+    <button id="continue" aria-label="Continue saved game" aria-describedby="save-availability">Continue</button>
+    <button id="new">New game</button>
+    <button id="settings">Settings &amp; controls</button>
+   </nav>
+   <div class="startup-state"><p id="save-availability" aria-live="polite"></p><p id="status" role="status">Ready to initialize</p><progress id="loading-progress" aria-label="Loading game resources" hidden></progress></div>
   </div>
-  <footer class="menu-foot"><p class="warning">Development preview, not a production release. Some asset collections, final character artwork and hardware performance validation are not complete.</p><p id="control-summary" class="hint">WASD move · Shift sprint · C crouch · E interact · R search / rest · I inventory · M map · Esc pause</p></footer>
+  <footer class="menu-foot"><p class="build-mark">HILLVIEW / ALPHA</p><p class="menu-build-status">DEVELOPMENT BUILD — WORK IN PROGRESS</p><p class="warning title-sr-only">Development preview, not a production release. Some asset collections, final character artwork and hardware performance validation are not complete.</p><p class="hint title-sr-only">Desktop keyboard and mouse. If WebGL2 is unavailable, the game uses a top-down 2D compatibility view with the same gameplay and saves. Enable graphics acceleration and restart your browser for native 3D.</p><p id="control-summary" class="hint title-sr-only">WASD move · Shift sprint · C crouch · E interact · R search / rest · I inventory · M map · Esc pause</p></footer>
  </section>
 </main>
 <section id="hud" hidden aria-label="Survival status" aria-live="off"><div id="stats"></div><div id="place"></div><div id="render-mode" hidden></div><button id="pause" class="small" aria-label="Pause">Pause <span aria-hidden="true">Esc</span></button><div id="crosshair" aria-hidden="true">+</div><div id="prompt"></div></section>

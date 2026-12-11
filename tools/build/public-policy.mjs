@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {approvedTitleArtwork} from './title-artwork.mjs';
+import {approvedMenuArtwork} from './menu-artwork.mjs';
 import {validateNativeRegistry} from '../../game/src/assets/native/native-library.mjs';
 import {nativeLimits,nativeFilename,validateNativeDescriptor,imageDimensions,validateNativeBuffer} from '../../game/src/assets/native/native-security.mjs';
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
@@ -48,6 +49,7 @@ export async function publicFileMap(root,{oakQA=false}={}){
  }
  for(const file of await runtimeFiles(root))files.set(file,await regularFile(root,file));
  const title=await approvedTitleArtwork((name,limit)=>regularFile(root,name,limit));files.set(title.output,title.bytes);
+ for(const asset of await approvedMenuArtwork((name,limit)=>regularFile(root,name,limit)))files.set(asset.output,asset.bytes);
  const html=await regularFile(root,'index.html');
  files.set('index.html',oakQA?Buffer.from(html.toString('utf8').replace('<html lang="en">','<html lang="en" data-pz-qa-build="oak-kitchen">').replace('HILLVIEW / ALPHA','OAK KITCHEN / QA ONLY').replace('Development preview, not a production release.','Isolated Oak kitchen QA build. Do not deploy.').replace('E interact','E interact · K operate kitchen doors · R search')):html);
  if(oakQA){

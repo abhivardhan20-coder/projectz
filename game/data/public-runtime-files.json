@@ -113,6 +113,7 @@
     "game/src/host/flashlight-view.mjs",
     "game/src/host/frame-policy.mjs",
     "game/src/host/game.mjs",
+    "game/src/host/menu-presentation.mjs",
     "game/src/host/portable-lighting-view.mjs",
     "game/src/host/presentation-settings.mjs",
     "game/src/host/presentation-ui.mjs",

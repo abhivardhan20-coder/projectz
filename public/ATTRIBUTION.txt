@@ -10,3 +10,6 @@ game/src/vendor/LICENSE-three.txt
 Official Project Z title artwork (PZ-UI-001): supplied and authorized for game
 integration/publication by the requester on 2026-12-11. Independent legal
 review not performed. The runtime WebP derives from the supplied PNG.
+PZ-UI-002 main menu: supplied and authorized for game integration by the
+requester; original reference retained in authoring, runtime plate and brand
+derived from that reference. No independent third-party rights determination.

@@ -35,7 +35,9 @@ async function verifyTitleIntro(browser,url,output='qa-artifacts/title-intro'){
    await page.setViewportSize({width,height});
    const metrics=await page.evaluate(()=>{const art=document.querySelector('#title-art'),r=art.getBoundingClientRect(),s=getComputedStyle(art),scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight);return {width:innerWidth,height:innerHeight,box:[r.x,r.y,r.width,r.height],natural:[art.naturalWidth,art.naturalHeight],fit:s.objectFit,content:[art.naturalWidth*scale,art.naturalHeight*scale],scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight]};});
    assert.deepEqual(metrics.box,[0,0,width,height]);assert.deepEqual(metrics.natural,[2048,1152]);assert.equal(metrics.fit,'contain');assert.deepEqual(metrics.scroll,[width,height]);assert.ok(metrics.content[0]<=width+.01&&metrics.content[1]<=height+.01);
-   const file=path.join(output,`title-${width}x${height}.png`);await page.screenshot({path:file,animations:'disabled',timeout});report.viewports.push({...metrics,file:path.basename(file)});
+   const file=path.join(output,`title-${width}x${height}.png`);
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('#title-art')).opacity==='1',null,{timeout});
+   const cdp=await page.context().newCDPSession(page);try{const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});await fs.writeFile(file,Buffer.from(data,'base64'));}finally{await cdp.detach();}report.viewports.push({...metrics,file:path.basename(file)});
   }
   // A click/Enter while the game module is pending must not select a session.
   await page.mouse.click(200,200);await page.keyboard.press('Enter');assert.equal(await page.locator('#menu').evaluate(el=>el.inert),true);

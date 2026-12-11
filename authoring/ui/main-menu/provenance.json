@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-002",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied the official main-menu artwork and expressly requested preservation, derivatives and public game integration on 2026-12-11. No independent authorship or legal determination.",
+  "source": {
+    "path": "authoring/ui/main-menu/main menu.png",
+    "bytes": 4213054,
+    "sha256": "98166df34f13b857b0bd03f5a017116cb6b102bf9ebd4fe91706140c34f9a2ef",
+    "width": 2048,
+    "height": 1152,
+    "parts": [
+      {
+        "path": "authoring/ui/main-menu/main-menu.png.part-00",
+        "bytes": 2107392,
+        "sha256": "151ff875e092673c55d0146be97cb6e0fbb7a4618741eb491f8b8f104963f607"
+      },
+      {
+        "path": "authoring/ui/main-menu/main-menu.png.part-01",
+        "bytes": 2105662,
+        "sha256": "6f7fabd48d27742993140461a430cc3d5a97304c598f82a8f262dc96af1bc99d"
+      }
+    ],
+    "storage": "exact-byte-split-v1"
+  },
+  "runtime": {
+    "background": {
+      "path": "public/assets/ui/main-menu-background.webp",
+      "bytes": 450196,
+      "sha256": "4b857467e6a9c0e7613e39571f88e99371e6cb1938922ad88afcf24025a7b4bb",
+      "width": 2048,
+      "height": 1152
+    },
+    "wordmark": {
+      "path": "public/assets/ui/project-z-wordmark.webp",
+      "bytes": 44650,
+      "sha256": "31090b31c7edaeb44f215fc9d47bbc5268b5c1cbfc056c9cfe0a1a1ed9148a02",
+      "width": 500,
+      "height": 182
+    }
+  },
+  "encoding": {
+    "background": "WebP quality 96, method 6; feathered reconstruction confined to left UI rectangles; source pixels at x>=660 unchanged before encoding",
+    "wordmark": "lossless transparent WebP; original glyphs matted against reconstructed plate; crop [80,210,580,392]",
+    "encoder": "Pillow 12.3.0 / libwebp 1.6.0"
+  },
+  "sourceFilename": "main menu(1).png",
+  "methodology": "Non-generative extraction: reconstruct only seven feathered left UI rectangles from adjacent scanlines, matte the exact glyph pixels including subtitle, retain the source right region x>=660 unchanged before compression.",
+  "sourceRegionMaskPixels": 251194
+}

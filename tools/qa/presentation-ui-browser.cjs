@@ -1,6 +1,7 @@
 /* Accessible controls and actual movement in the shipped compatibility path. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright');
 const {verifyTitleIntro}=require('./title-intro-browser.cjs');
+const {captureMenu}=require('./menu-presentation-browser.cjs');
 const {waitForManualSave}=require('./save-feedback.cjs');
 const root=path.resolve(process.env.PZ_DIST??'dist'),timeout=45000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
@@ -28,9 +29,11 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   await page.locator('#setting-motion').uncheck();await page.locator('#setting-motion').check();
   await page.keyboard.press('Escape');await page.reload({waitUntil:'domcontentloaded',timeout});await page.locator('#settings').click();
   assert.equal(await page.locator('#setting-quality').inputValue(),'low');assert.equal(await page.locator('#setting-sensitivity').inputValue(),'1.6');assert.equal(await page.locator('#binding-KeyW').inputValue(),'KeyZ');assert.equal(await page.locator('#setting-motion').isChecked(),true);await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('#menu').dataset.saveState==='empty',null,{timeout});assert.equal(await page.locator('#continue').evaluate(el=>getComputedStyle(el,'::before').opacity),'0');
   await page.locator('#continue').click();await page.getByText('No saved game exists',{exact:true}).waitFor({timeout});assert.ok(await page.locator('#settings').isEnabled());
   const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),{heightAt}=await import('../../game/src/world/civil-mesh.mjs');const seed=newGame([154,heightAt(154,125),125]);
   await page.evaluate(async s=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(s);}finally{await store.close();}},seed);
+  await page.reload({waitUntil:'domcontentloaded',timeout});report.cinematicMenu=await captureMenu(browser,page,url);
   await page.locator('#continue').click();await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());
   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());const first=(await diag()).position;await page.keyboard.down('KeyW');await page.waitForTimeout(600);await page.keyboard.up('KeyW');assert.deepEqual((await diag()).position,first);
   await page.keyboard.down('KeyZ');try{await page.waitForFunction(p=>{const q=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(q[0]-p[0],q[2]-p[2])>.2;},first,{timeout});}finally{await page.keyboard.up('KeyZ');}

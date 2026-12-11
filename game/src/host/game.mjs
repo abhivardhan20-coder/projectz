@@ -1,4 +1,5 @@
 import {markMenuReady} from './title-intro.mjs';
+import {createMenuSaveProbe,installMenuArtwork} from './menu-presentation.mjs';
 import {seedWorkshopStock} from '../gameplay/resource-stock.mjs';
 import {migrateWorkshopStock,isWorkshopItem,hasRepairTool,controlsFor,workshopChannels,TOOL_ITEMS,validToolContainer} from '../gameplay/workshop-state.mjs';
 /* Local development host. No production certification or fallback substitute assets. */
@@ -39,6 +40,12 @@ const AUTOSAVE_WORLD_SECONDS=120*48,CONTEXT_LOSS_MENU='Graphics context lost. Ne
 let graphicsContextLost=false;
 const retryMenuButton=document.createElement('button');retryMenuButton.type='button';retryMenuButton.textContent='Retry 3D graphics';retryMenuButton.hidden=true;$('settings').after(retryMenuButton);
 retryMenuButton.onclick=()=>void retryGraphics();
+installMenuArtwork(document);
+const menuSaveProbe=createMenuSaveProbe({
+ inspect:async()=>{const probe=createSaveStore(oakQA?{name:'projectz-hillview-oak-qa-v1'}:{});try{return await probe.inspect();}finally{await probe.close();}},
+ apply:({state,message})=>{menu.dataset.saveState=state;$('save-availability').textContent=message;},
+ isActive:()=>!menu.hidden&&!loading&&!readingSave&&!saveJob
+});
 const params=gameParameters(location);
 let preferenceStorage;try{preferenceStorage=localStorage;}catch{}
 const motionPreference=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
@@ -197,9 +204,9 @@ async function startNew(){
  finally{readingSave=false;if(!loading)$('settings').disabled=$('new').disabled=$('continue').disabled=false;}
 }
 $('new').onclick=startNew;$('continue').onclick=async()=>{
- if(loading||readingSave)return;readingSave=true;$('settings').disabled=$('new').disabled=$('continue').disabled=true;
- try{if(saveJob)await saveJob;const s=await saveStore.load();if(!s)status.textContent='No saved game exists';else await startGame(s);}
- catch(e){fail(e);}finally{readingSave=false;if(!loading)$('settings').disabled=$('new').disabled=$('continue').disabled=false;}
+ if(loading||readingSave)return;menuSaveProbe.invalidate();readingSave=true;$('settings').disabled=$('new').disabled=$('continue').disabled=true;
+ try{if(saveJob)await saveJob;const s=await saveStore.load();if(!s){status.textContent='No saved game exists';menuSaveProbe.set({state:'empty',message:'No saved game yet.'});}else await startGame(s);}
+ catch(e){fail(e);menuSaveProbe.set({state:'unavailable',message:'Save could not be opened. Existing records preserved.'});}finally{readingSave=false;if(!loading)$('settings').disabled=$('new').disabled=$('continue').disabled=false;}
 };
 function nearbyLoot(p){const buildings=world.stream.activeBuildings();let best=nearestFurnishingLoot(world,state,p,buildings);for(const a of buildings)best=a.group.hens?.nearbyEgg(p,best)??best;best=world.waste?.nearbyLoot(p,best)??best;best=world.town?.clutter.nearbyLoot(p,best)??best;best=world.town?.resources.nearbyLoot(p,best)??best;return world.workshop?.nearestDrop(p,best,world)??best;}
 function utilityPowerAccess(){return world?.stream.activeBuildings().some(a=>a.group.utilityPowerAccess?.(a.worldToLocal(state.player.position)));}
@@ -288,7 +295,7 @@ async function returnToMenu({save=false}={}){
  loading=true;paused=true;overlay.inert=true;cancelAnimationFrame(frame);++runId;keys.clear();$('new').disabled=$('continue').disabled=true;
  try{if(streaming)await streaming;await releaseSession();status.textContent=graphicsContextLost?CONTEXT_LOSS_MENU:'Ready to initialize';status.classList.remove('danger');}
  catch(error){fail(error);}
- finally{overlay.inert=false;hud.hidden=true;menu.hidden=false;panelNavigation.end({restore:false});loading=false;$('settings').disabled=$('new').disabled=$('continue').disabled=false;$('continue').focus();}
+ finally{overlay.inert=false;hud.hidden=true;menu.hidden=false;panelNavigation.end({restore:false});loading=false;$('settings').disabled=$('new').disabled=$('continue').disabled=false;(menu.dataset.saveState==='available'?$('continue'):$('new')).focus();void menuSaveProbe.refresh();}
 }
 function renderWorkshopPanel(content,key){
  const service=world.workshop,channels=workshopChannels(key),s=controlsFor(state,key),message=document.createElement('p');message.setAttribute('role','status');
@@ -373,4 +380,5 @@ function showPanel(type,id){if(loading||readingSave||saveJob||!state)return;if(s
 $('pause').onclick=()=>showPanel('pause');$('close').onclick=()=>{if(settingsOrigin){const origin=settingsOrigin;settingsOrigin=null;if(origin==='menu')panelNavigation.end();else showPanel('pause');return;}if(!saveJob&&state?.player.health>0){paused=false;framePolicy.invalidate();panelNavigation.end();previous=performance.now();acc=0;presentation.reset(state.player.position,crouched?1.07:1.62);renderBudget.reset();}};document.addEventListener('keydown',e=>{if(e.defaultPrevented)return;if(settingsOrigin){if(e.code==='Escape'&&!e.repeat){e.preventDefault();$('close').click();}return;}if(loading||readingSave||saveJob||!state||menu.hidden===false||state.player.health<=0)return;if(!paused&&e.code==='Space'&&e.target?.closest?.('button'))return;if(!paused&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat){if(e.code==='Escape'){e.preventDefault();if(paused)$('close').click();else showPanel('pause');return;}if(paused){if(e.code==='KeyI')showPanel('inventory');else if(e.code==='KeyM')showPanel('map');return;}if(e.code==='KeyB'&&!paused&&world.wearables){showPanel('wearable');return;}if(e.code==='KeyI'){showPanel('inventory');return;}if(e.code==='KeyH'&&!paused){const a=world.medical?.nearby(state.player.position,world);if(a?.length)showPanel('medical',a[0].id);return;}if(e.code==='KeyT'&&!paused){const k=world.workshop?.inspectKey(world);if(k)showPanel('workshop',k);return;}if(e.code==='KeyM'){showPanel('map');return;}if(e.code==='KeyE'){interact();return;}if(e.code==='KeyK'&&!paused){nearestOakControl(world,state.player.position)?.toggle(world);return;}if(e.code==='KeyR'&&!paused){const loot=nearbyLoot(state.player.position);if(loot){showPanel('container',loot.id);return;}}if(e.code==='KeyP'&&!paused&&utilityPowerAccess()){state.world.power=!state.world.power;return;}if(e.code==='KeyF'&&!paused){flashlightView?.switch();return;}if(e.code==='KeyL'&&!paused&&flashlightView){showPanel('portable-lighting');return;}if(e.code==='KeyQ'&&!paused){infected?.attack(state,world);return;}}if(!paused){const code=movementCode(e.code,preferences.bindings);if(code)keys.add(code);}});document.addEventListener('keyup',e=>{const code=movementCode(e.code,preferences.bindings);if(code)keys.delete(code);});
 
 // The menu's original session handlers are now installed; retire the intro.
+void menuSaveProbe.refresh();
 markMenuReady();
