@@ -51,22 +51,34 @@ jobs:
           def put(p,s):
               pathlib.Path(p).write_text(s,encoding='utf-8')
               git('add','--',p)
-          def merge_disjoint(base,ours,theirs):
-              # Only reconcile exact, nonoverlapping edits. No union of arbitrary code.
-              def edits(s):
-                  return [(i,j,s[k:l]) for tag,i,j,k,l in difflib.SequenceMatcher(None,base,s,autojunk=False).get_opcodes() if tag!='equal']
-              a,b=edits(ours),edits(theirs)
-              result=list(a)
-              for x in b:
-                  if x in result: continue
-                  i,j,_=x
-                  for k,l,_ in result:
-                      if (max(i,k)<min(j,l) or (i==j and k<=i<=l) or (k==l and i<=k<=j)):
-                          raise RuntimeError('Overlapping source edits require review')
-                  result.append(x)
-              for i,j,s in sorted(result, key=lambda x:(x[0],x[1]), reverse=True):
-                  base=base[:i]+s+base[j:]
-              return base
+          def merge_exact_lines(base,ours,theirs,path):
+              # Apply the reviewed branch's exact hunks to current main.
+              # This is not a take-ours/take-theirs blanket conflict policy.
+              a,b,c=base.splitlines(True),ours.splitlines(True),theirs.splitlines(True)
+              hunks=[(i,j,c[k:l]) for tag,i,j,k,l in difflib.SequenceMatcher(None,a,c,autojunk=False).get_opcodes() if tag!='equal']
+              for i,j,added in reversed(hunks):
+                  removed=a[i:j]
+                  if not removed:
+                      if i==0:
+                          assert path.endswith('survival-state.mjs') and [x.strip() for x in added]==["import {validateClimbingState} from './climbing-state.mjs';","import {validateShrubState} from './shrub-state.mjs';"]
+                          assert not any(x in b for x in added)
+                          b[0:0]=added
+                          continue
+                      matches=[k for k in range(len(b)) if b[k]==a[i]]
+                      assert len(matches)==1,('Ambiguous insertion',path,i)
+                  else:
+                      matches=[k for k in range(len(b)-len(removed)+1) if b[k:k+len(removed)]==removed]
+                      if not matches and path.endswith('/game.mjs') and len(removed)==len(added)==1 and removed[0].startswith("$('pause').onclick"):
+                          old='previous=performance.now();acc=0'
+                          new='simulationClock.reset(performance.now())'
+                          assert removed[0].count(old)==added[0].count(old)==1
+                          removed=[removed[0].replace(old,new)]
+                          added=[added[0].replace(old,new)]
+                          matches=[k for k in range(len(b)) if b[k:k+1]==removed]
+                      assert len(matches)==1,('Unexpected overlapping edit',path,i)
+                  k=matches[0]
+                  b[k:k+len(removed)]=added
+              return ''.join(b)
           conflicts=git('diff','--name-only','--diff-filter=U','-z').decode().strip('\0').split('\0')
           for p in filter(None,conflicts):
               if p=='game/data/public-runtime-files.json':
@@ -77,12 +89,7 @@ jobs:
                   put(p,json.dumps(ours,indent=2)+'\n')
               elif p in ('game/src/host/game.mjs','game/src/gameplay/survival-state.mjs'):
                   base,ours,theirs=[stage(n,p) for n in (1,2,3)]
-                  # Use exact line edits first; fall back to character edits for
-                  # independent changes to one long source line.
-                  try:
-                      merged=''.join(merge_disjoint(base.splitlines(True),ours.splitlines(True),theirs.splitlines(True)))
-                  except RuntimeError:
-                      merged=merge_disjoint(base,ours,theirs)
+                  merged=merge_exact_lines(base,ours,theirs,p)
                   put(p,merged)
               else:
                   raise RuntimeError('Unexpected conflict: '+p)
