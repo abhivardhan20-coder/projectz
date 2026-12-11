@@ -8,17 +8,53 @@
     "maxBytes": 31292043
   },
   "viewpointBudgets": {
+    "A": {
+      "baselineDrawCalls": 470,
+      "baselineTriangles": 262619,
+      "maxDrawCalls": 588,
+      "maxTriangles": 328274
+    },
     "B": {
       "baselineDrawCalls": 655,
       "baselineTriangles": 645904,
       "maxDrawCalls": 819,
       "maxTriangles": 807380
     },
+    "C": {
+      "baselineDrawCalls": 262,
+      "baselineTriangles": 106975,
+      "maxDrawCalls": 328,
+      "maxTriangles": 133719
+    },
     "D": {
       "baselineDrawCalls": 420,
       "baselineTriangles": 540388,
       "maxDrawCalls": 525,
       "maxTriangles": 675485
+    },
+    "E": {
+      "baselineDrawCalls": 229,
+      "baselineTriangles": 188986,
+      "maxDrawCalls": 287,
+      "maxTriangles": 236233
+    },
+    "F": {
+      "baselineDrawCalls": 373,
+      "baselineTriangles": 190601,
+      "maxDrawCalls": 467,
+      "maxTriangles": 238252
+    },
+    "G": {
+      "baselineDrawCalls": 180,
+      "baselineTriangles": 132342,
+      "maxDrawCalls": 225,
+      "maxTriangles": 165428
+    },
+    "H": {
+      "baselineDrawCalls": 126,
+      "baselineTriangles": 114578,
+      "maxDrawCalls": 158,
+      "maxTriangles": 143223
     },
     "I": {
       "baselineDrawCalls": 29,
@@ -31,5 +67,81 @@
     "baselineMean": 12.104990476190476,
     "minMean": 6,
     "maxMean": 30
+  },
+  "softwareProfileBudgets": {
+    "starting-residence": {
+      "baselineDrawCalls": 393,
+      "baselineTriangles": 229636,
+      "maxDrawCalls": 492,
+      "maxTriangles": 287045
+    },
+    "apartment-b01-floor-1": {
+      "baselineDrawCalls": 856,
+      "baselineTriangles": 682910,
+      "maxDrawCalls": 1070,
+      "maxTriangles": 853638
+    },
+    "clinic": {
+      "baselineDrawCalls": 348,
+      "baselineTriangles": 116463,
+      "maxDrawCalls": 435,
+      "maxTriangles": 145579
+    },
+    "supermarket": {
+      "baselineDrawCalls": 440,
+      "baselineTriangles": 544518,
+      "maxDrawCalls": 550,
+      "maxTriangles": 680648
+    },
+    "workshop-night": {
+      "baselineDrawCalls": 442,
+      "baselineTriangles": 216636,
+      "maxDrawCalls": 553,
+      "maxTriangles": 270795
+    },
+    "utility-compound": {
+      "baselineDrawCalls": 400,
+      "baselineTriangles": 198925,
+      "maxDrawCalls": 500,
+      "maxTriangles": 248657
+    },
+    "farm": {
+      "baselineDrawCalls": 244,
+      "baselineTriangles": 141714,
+      "maxDrawCalls": 305,
+      "maxTriangles": 177143
+    },
+    "woodland": {
+      "baselineDrawCalls": 184,
+      "baselineTriangles": 121959,
+      "maxDrawCalls": 230,
+      "maxTriangles": 152449
+    },
+    "estuary-wildlife": {
+      "baselineDrawCalls": 29,
+      "baselineTriangles": 68830,
+      "maxDrawCalls": 37,
+      "maxTriangles": 86038
+    }
+  },
+  "renderWorkEvidence": {
+    "browser": "141.0.7390.37",
+    "basis": "A/C/E/F/G/H presentation and all nine profile ceilings: maximum observed draw calls and triangles across the two hosted samples, rounded up with the existing 25% workload headroom. B/D/I presentation and package/night limits remain unchanged. Software timings vary across CPU models and are recorded only; no timing or hardware acceptance claimed.",
+    "runs": [
+      {
+        "commit": "38c25947c67fb2dcbbb316dce9440e2b3a54c581",
+        "runId": 48736986533,
+        "presentationArtifact": 16497367460,
+        "profileArtifact": 16496844001,
+        "cpu": "Intel(R) Xeon(R) 6975P-C"
+      },
+      {
+        "commit": "e3d570728c2b480927624d98758047d53c49e54d",
+        "runId": 48745965073,
+        "presentationArtifact": 16502191107,
+        "profileArtifact": 16502456867,
+        "cpu": "AMD EPYC 7763 64-Core Processor"
+      }
+    ]
   }
 }
