@@ -7,12 +7,12 @@ export function createCameraPresentation(){
  let previous=null,eye=null,ready=false;
  function reset(position,eyeHeight=1.62){previous=[...position];eye=position[1]+eyeHeight;ready=true;}
  function beforeStep(position){previous=[...position];}
- function sample(position,eyeHeight,fraction,dt){
+ function sample(position,eyeHeight,fraction,dt,reducedMotion=false){
   if(!ready||!previous||Math.hypot(...position.map((v,i)=>v-previous[i]))>2)reset(position,eyeHeight);
   const t=clamp(fraction,0,1),p=position.map((v,i)=>mix(previous[i],v,t)),target=p[1]+eyeHeight;
   // Short vertical-only damping for curbs, stairs and crouch. Horizontal
   // position is interpolated exactly; mouse orientation is never delayed.
-  if(Math.abs(target-eye)>1.3)eye=target;else eye=mix(eye,target,1-Math.exp(-22*clamp(dt,0,.1)));
+  if(reducedMotion||Math.abs(target-eye)>1.3)eye=target;else eye=mix(eye,target,1-Math.exp(-22*clamp(dt,0,.1)));
   return [p[0],eye,p[2]];
  }
  return {reset,beforeStep,sample};

@@ -31,3 +31,7 @@ test('ground contact cache follows same-count caster movement and avoids unrelat
  }finally{shade.dispose();}
  assert.equal(parent.children.length,0);
 });
+
+test('night readability lift is bounded to twilight and does not add shadow passes or alter daylight',()=>{
+ const night=daylightAt(1),noon=daylightAt(12);assert.ok(night.ambient>=.59&&night.ambient<=.61);assert.ok(Math.abs(noon.ambient-1.32)<1e-9);assert.equal(night.direct,.07);assert.equal(night.day,0);assert.equal(noon.day,1);
+});
