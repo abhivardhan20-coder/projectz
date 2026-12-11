@@ -155,7 +155,6 @@
     "game/src/vendor/three.mjs",
     "game/src/world/apartment-hillview.mjs",
     "game/src/world/apartment-loot.mjs",
-    "game/src/world/authored-shelter.mjs",
     "game/src/world/civil-mesh.mjs",
     "game/src/world/climbing-hosts.mjs",
     "game/src/world/climbing-world.mjs",

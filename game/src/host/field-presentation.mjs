@@ -13,8 +13,7 @@ export function fieldLocation(position){
  return {id:site?.id??d?.id??'',name:d?.name??'Hillview',district:d?.id??null};
 }
 export function destinationLabel(position){const p=fieldLocation(position);return p.district?'District: '+p.district+' / '+p.name:'Location: Hillview';}
-// inspect() owns the observed revision; never re-read it after accepting an
-// unseen concurrent write. An invalid/dead snapshot cannot become New Game.
+// Restore only the confirmed, observed snapshot.
 function playableHealth(snapshot){
  const health=snapshot?.player?.health;
  return Number.isFinite(health)&&health>0;
@@ -47,10 +46,6 @@ export function craftRejection(availability,definitions){
  return 'Cannot craft: this action is unavailable.';
 }
 export function itemStackWeight(definition,count){return (definition.weight*count).toFixed(2)+' kg';}
-export function updateFieldLocation(root,location,time){
- const label=(location.id?location.id+' / ':'')+location.name+' · '+time;if(root.dataset.label===label)return false;
- root.dataset.label=label;const id=root.ownerDocument.createElement('span'),name=root.ownerDocument.createElement('span');id.className='place-id';id.textContent=location.id?location.id+' / ':'';name.textContent=location.name+' · '+time;root.replaceChildren(id,name);return true;
-}
 export function bindTransferSelection({container,carried,take,put,selection={},remember=()=>{}}){
  const groups={take:container,put:carried},buttons={take,put};
  const entries=kind=>[...groups[kind].querySelectorAll('[data-transfer-key]')];

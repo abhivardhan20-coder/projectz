@@ -49,7 +49,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    const store=createSaveStore();try{return await store.load();}finally{await store.close();}
   });
   const save=async()=>{
-   await p.keyboard.press('Escape');await p.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await p.getByRole('button',{name:'Save game',exact:true}).click();
+   await p.keyboard.press('Escape');await p.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await p.getByRole('button',{name:'Save game',exact:true}).click({timeout});
    await waitForManualSave(p,{timeout});
    return read();
   };
