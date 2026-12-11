@@ -5,8 +5,16 @@ export function createNewGameConfirmation(doc){
  const brand=doc.getElementById('confirmation-wordmark'),fallback=doc.getElementById('confirmation-brand-fallback');
  const art=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};
  brand.addEventListener('load',art);brand.addEventListener('error',art);art();
- let pending=null;
- function ask(){
+ let pending=null,acceptedHold=null;
+ // Keep the accepted cinematic frame visible while the existing controller
+ // verifies the observed save revision. Release in the same task that opens
+ // loading (or in the failure/cancel cleanup), never briefly reveal the menu.
+ function releaseAccepted(){
+  if(!acceptedHold)return false;
+  acceptedHold.abort();acceptedHold=null;yes.disabled=no.disabled=false;
+  dialog.removeAttribute('aria-busy');if(dialog.open)dialog.close();return true;
+ }
+ function ask({retainAccepted=false}={}){
   if(pending||dialog.open)return Promise.resolve(false);
   return new Promise((resolve,reject)=>{
    const lifetime=new AbortController();
@@ -15,7 +23,12 @@ export function createNewGameConfirmation(doc){
    const finish=accepted=>{
     if(pending!==token)return;
     pending=null;lifetime.abort();
-    if(dialog.open)dialog.close();resolve(accepted);
+    if(accepted&&retainAccepted){
+     acceptedHold=new AbortController();yes.disabled=no.disabled=true;dialog.setAttribute('aria-busy','true');
+     dialog.addEventListener('cancel',event=>event.preventDefault(),{signal:acceptedHold.signal});
+     dialog.addEventListener('close',()=>{if(!dialog.open)releaseAccepted();},{signal:acceptedHold.signal});
+    }else if(dialog.open)dialog.close();
+    resolve(accepted);
    };
    listen(yes,'click',()=>finish(true));listen(no,'click',()=>finish(false));
    listen(dialog,'cancel',event=>{event.preventDefault();finish(false);});
@@ -37,7 +50,7 @@ export function createNewGameConfirmation(doc){
    catch(error){pending=null;lifetime.abort();reject(error);}
   });
  }
- return {ask,get active(){return pending!==null;}};
+ return {ask,releaseAccepted,get active(){return pending!==null;},get acceptedPending(){return acceptedHold!==null&&dialog.open;}};
 }
 
 // Keep the observed revision from the original inspection across the user's

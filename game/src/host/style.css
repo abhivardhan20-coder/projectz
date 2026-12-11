@@ -98,3 +98,29 @@
 @media(max-aspect-ratio:4/3){.confirmation-brand{width:min(52%,52vh);margin-top:7vh}#new-survival-heading{font-size:clamp(28px,5.8vh,75px);line-height:1.04;transform:none}#new-survival-warning{width:88%;font-size:clamp(12px,1.9vh,25px);letter-spacing:.09em}.confirmation-divider-upper,.confirmation-divider-lower{width:75%}.confirmation-actions{gap:14px}}
 @media(max-width:650px),(max-height:520px){.survival-confirmation-content{justify-content:center;gap:clamp(12px,2.4vh,24px);padding:clamp(16px,4vw,28px)}.confirmation-brand{width:min(65%,290px);margin:0}.confirmation-divider-upper,.confirmation-divider-lower,#new-survival-heading,#new-survival-warning,.confirmation-actions{margin:0}.confirmation-divider-upper,.confirmation-divider-lower{width:85%}#new-survival-heading{font-size:clamp(26px,5.8vw,46px);line-height:1.04;transform:none}#new-survival-warning{font-size:clamp(12px,2.3vw,17px);width:100%;letter-spacing:.07em}.confirmation-actions{width:100%;gap:10px}.confirmation-actions button{font-size:clamp(16px,3.5vw,24px)}}
 @media(max-width:460px){.confirmation-actions{flex-direction:column}.confirmation-separator{width:32%;height:1px}.confirmation-actions button{width:100%}}
+
+/* PZ-UI-004: a DOM-only loading layer using the real session status and progress.
+ * Artwork is decorative; its availability is never a readiness dependency. */
+#session-loading{position:fixed;inset:0;z-index:20;isolation:isolate;background:#080a09;color:#e5e2d7;overflow:auto;outline:none;overscroll-behavior:contain}
+#session-loading-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;pointer-events:none}
+.session-loading-brand{position:absolute;left:3.1%;top:5%;width:min(18vw,33vh);line-height:1}
+#session-loading-wordmark{display:block;width:100%;height:auto}
+#session-loading-brand-fallback{display:grid;gap:.5rem;text-align:center}
+#session-loading-brand-fallback strong{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(22px,3.1vw,100px);font-weight:900;letter-spacing:-.04em}
+#session-loading-brand-fallback>span{font-size:clamp(10px,1.05vw,32px);letter-spacing:.4em;color:#c5a46b}
+#session-loading-info{position:absolute;left:3.1%;bottom:5.4%;width:min(92%,58vw);display:grid;gap:1.7vh}
+#session-loading-heading{font-family:Impact,"Arial Narrow","Liberation Sans Narrow",sans-serif;font-size:clamp(25px,4.3vh,88px);line-height:1.05;font-weight:900;letter-spacing:.015em;-webkit-text-stroke:.012em currentColor;text-transform:uppercase;margin:0;max-width:100%}
+#session-loading-progress-slot{width:min(30vw,100%);min-width:min(210px,100%);height:clamp(4px,.5vh,12px);position:relative;background:#363b38;overflow:hidden}
+#session-loading #loading-progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:100%;margin:0;border:0;border-radius:0;background:#363b38;accent-color:#c5a46b}
+#session-loading #loading-progress::-webkit-progress-bar{background:#363b38;border-radius:0}
+#session-loading #loading-progress::-webkit-progress-value{background:#c5a46b;border-radius:0}
+#session-loading #loading-progress::-moz-progress-bar{background:#c5a46b;border-radius:0}
+#session-loading #loading-progress:indeterminate{opacity:0}
+#session-loading-progress-slot:has(progress:indeterminate)::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:#c5a46b;animation:pz-loading-sweep 1.8s ease-in-out infinite alternate}
+@keyframes pz-loading-sweep{from{transform:translateX(0)}to{transform:translateX(163%)}}
+#session-loading #status{font:clamp(13px,2.3vh,40px)/1.4 ui-monospace,"Courier New",monospace;color:#b8b7ac;margin:0;overflow-wrap:anywhere;max-width:100%}
+@media(max-aspect-ratio:4/3){.session-loading-brand{width:min(38vw,31vh)}#session-loading-info{width:90%}#session-loading-progress-slot{width:min(65vw,100%)}}
+@media(max-height:430px){.session-loading-brand{width:min(24vw,28vh);top:4%}#session-loading-info{bottom:4%;gap:8px}#session-loading-heading{font-size:clamp(18px,5vh,30px)}#session-loading #status{font-size:clamp(12px,3.5vh,16px)}}
+@media(prefers-reduced-motion:reduce){#session-loading-progress-slot:has(progress:indeterminate)::after{animation:none!important}}
+:root[data-reduced-motion=true] #session-loading-progress-slot:has(progress:indeterminate)::after{animation:none!important}
+#session-loading #status.danger{color:#e28b7c}

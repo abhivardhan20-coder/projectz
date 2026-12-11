@@ -24,6 +24,11 @@
 </main>
 <section id="hud" hidden aria-label="Survival status" aria-live="off"><div id="stats"></div><div id="place"></div><div id="render-mode" hidden></div><button id="pause" class="small" aria-label="Pause">Pause <span aria-hidden="true">Esc</span></button><div id="crosshair" aria-hidden="true">+</div><div id="prompt"></div></section>
 <section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><span class="eyebrow">PROJECT Z / FIELD INTERFACE</span><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
+<section id="session-loading" hidden tabindex="-1" role="region" aria-labelledby="session-loading-heading">
+ <img id="session-loading-art" data-src="assets/ui/loading-initial.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low">
+ <div class="session-loading-brand"><span class="title-sr-only">Project Z — Hillview</span><img id="session-loading-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="session-loading-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>
+ <div id="session-loading-info"><h2 id="session-loading-heading">Initializing Hillview</h2><div id="session-loading-progress-slot"></div><div id="session-loading-status-slot"></div></div>
+</section>
 <dialog id="new-game-confirmation" aria-labelledby="new-survival-heading" aria-describedby="new-survival-warning">
  <div class="survival-confirmation-content">
   <div class="confirmation-brand" aria-label="Project Z — Hillview"><img id="confirmation-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async"><span id="confirmation-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>

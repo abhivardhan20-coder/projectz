@@ -7,6 +7,7 @@ import {regularFile} from '../build/public-policy.mjs';
 import {approvedTitleArtwork} from '../build/title-artwork.mjs';
 import {approvedMenuArtwork} from '../build/menu-artwork.mjs';
 import {verifyConfirmationReference} from '../build/confirmation-artwork.mjs';
+import {approvedLoadingArtwork} from '../build/loading-artwork.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const readJSON=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
@@ -80,6 +81,8 @@ export async function validateCatalog(){
  console.log('Validated approved PZ-UI-002 menu artwork');
  await verifyConfirmationReference((name,limit)=>regularFile(root,name,limit));
  console.log('Validated PZ-UI-003 original confirmation reference (shared runtime artwork)');
+ await approvedLoadingArtwork((name,limit)=>regularFile(root,name,limit));
+ console.log('Validated approved PZ-UI-004 loading artwork');
  console.log(`Validated ${packages.size} packages, ${entries.size} catalog entries and ${native.size} native IDs`);
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await validateCatalog();
