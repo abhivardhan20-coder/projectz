@@ -100,3 +100,19 @@ test('an existing estuary visual cannot mint a missing saved actor by rendering 
   assert.equal(Object.hasOwn(s.world.actors,h.id),false);
  }finally{v.close();water.dispose();}
 });
+
+test('R08 seeded flock resumes a deterministic bounded movement replay from a valid snapshot',()=>{
+ const s=newGame([64,6,74]);ensureHens(s);
+ const run=(state,start,stop)=>{for(let i=start;i<stop;i++){
+  state.world.time+=4.8;
+  const player=i%24<9?[-4.8,HEN_GROUND,-3.3]:[25,HEN_GROUND,40];
+  stepHens(state,.1,{player,canStand:(x,z)=>!(Math.abs(x)<.2&&Math.abs(z)<.6)});
+  for(const id of HEN_IDS){const h=state.world.actors[id];assert.ok(inHenRun(h.x,h.z));}
+ }};
+ run(s,0,155);
+ const restored=validateSave(s);
+ run(s,155,520);run(restored,155,520);
+ assert.deepEqual(restored.world,s.world);
+ assert.equal(Object.keys(s.world.actors).length,HEN_IDS.length);
+ assert.ok(new Set(HEN_IDS.map(id=>s.world.actors[id].seed)).size>1);
+});
