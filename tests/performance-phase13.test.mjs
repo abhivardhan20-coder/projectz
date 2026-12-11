@@ -14,3 +14,10 @@ test('a budget cannot accept a smaller primary allocation or retain a caller-mut
  assert.throws(()=>budget.setPlan({...native,ratio:.5}),/Invalid native/);
  budget.setPlan(native);native.width=1;assert.equal(budget.stats().width,1920);
 });
+
+test('market detail fails closed on invalid distance without changing nearby geometry tier',async()=>{
+ const {marketProductBudget}=await import('../game/src/world/site-view.mjs');
+ for(const x of [NaN,Infinity,-1])assert.deepEqual(marketProductBudget(x,true,'high'),{visible:false,lod:2});
+ assert.deepEqual(marketProductBudget(5,true,'high'),{visible:true,lod:0});
+ assert.deepEqual(marketProductBudget(17,false,'high'),{visible:false,lod:2});
+});

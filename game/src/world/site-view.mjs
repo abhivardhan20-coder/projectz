@@ -6,7 +6,7 @@ const distToRect=(p,b)=>Math.hypot(Math.max(b[0]-p[0],0,p[0]-b[1]),Math.max(b[2]
 const modeCache=new WeakMap();
 export function viewDistance(bounds,p){return Math.hypot(Math.max(bounds.min.x-p[0],0,p[0]-bounds.max.x),Math.max(bounds.min.z-p[2],0,p[2]-bounds.max.z));}
 export function marketProductBudget(distance,interior,quality='auto'){
- if(!interior||distance>(quality==='high'?38:quality==='low'?14:22))return {visible:false,lod:2};
+ if(!interior||!Number.isFinite(distance)||distance<0||distance>(quality==='high'?38:quality==='low'?14:22))return {visible:false,lod:2};
  return {visible:true,lod:quality==='high'&&distance<8?0:distance<9?1:2};
 }
 export function updateSiteView(site,camera,quality='auto'){
