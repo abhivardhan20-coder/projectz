@@ -82,7 +82,8 @@
       "sourceSha256": "ce7139553b42044a5ba4283f2184ae414ae830f457e07c1fcbb7d22fd55aa65f",
       "bytes": 741451,
       "module": "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html"
     },
     {
       "key": "office-r01",
