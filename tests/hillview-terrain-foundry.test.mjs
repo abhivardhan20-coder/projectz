@@ -69,6 +69,12 @@ test('woodland surface atlas is seeded and wraps color, material and normal gutt
  try{
   assert.equal(first.generate(size,482917),a);
   const digest=(bytes)=>createHash('sha256').update(bytes).digest('hex');
+  // Lock the exact pre-optimization bytes, including every gutter texel.
+  assert.deepEqual(['color','packed','normal'].map(channel=>digest(a[channel].image.data)),[
+   '27fbb03311436351b9ac3073a7d5b52d21cf0fc903e97fde13356fe9b124574e',
+   '11a390a8e5a8d26cc2aa0bec6c5ebf3201cab5d628ddfc8984691e4652c0a66b',
+   'a78782bfbb05aabe9288ba0b0c04e2d6433594210897d96b316f9aa27dfb20f4',
+  ]);
   const digests=new Set();
   for(const id of [1,5,8,11]){
    const x=id%4*size,y=Math.floor(id/4)*size;
