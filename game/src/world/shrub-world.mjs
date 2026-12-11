@@ -6,7 +6,6 @@ import {canOccupy} from '../player/navigation.mjs';
 import {shrubMutation,effectiveShrubState,storeShrubMutation,validateShrubState} from '../gameplay/shrub-state.mjs';
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]),V=a=>new T.Vector3(...a);
 const small=r=>r.kind>=4&&r.kind!==7;
-const ordered=(a,b)=>Number(a.slice(1))-Number(b.slice(1));
 export function createShrubWorld({onError=()=>{}}={}){
  let closed=false,state=null,pool=null,api=null,loading=null,closeJob=null,elapsed=0,nextDetail=0,nextTrample=0,lastActor=null;
  const owners=new Map(),active=new Set();
@@ -48,7 +47,7 @@ export function createShrubWorld({onError=()=>{}}={}){
    o.rows=rows.filter(x=>x.r&&!failed.has(x.p.hedgeRun)).map(x=>x.r);
    if(new Set(o.rows.map(r=>r.id)).size!==o.rows.length)throw Error('Duplicate shrub identity '+owner);
    // Accept all modules of a run or none, never leave accidental holes.
-   o.handle=pool.buildChunk(parent,o.rows);refresh(o,environment);return o;
+   o.blocks=o.rows.filter(r=>r.block);o.handle=pool.buildChunk(parent,o.rows);refresh(o,environment);return o;
   }catch(e){remove(owner);throw e;}
  }
  function remove(id){const o=owners.get(id);if(!o)return;owners.delete(id);active.delete(id);o.cancelled=true;o.handle?.dispose();o.rows.length=0;}
@@ -59,7 +58,7 @@ export function createShrubWorld({onError=()=>{}}={}){
   // The caller owns tool/reach checks. Trampling is a host movement event.
   const next=pool.applyEvent(base,{type,id},{approve:()=>true});if(next===base)return false;
   const mode=type==='cut'?'cut':type==='trample'?'trampled':next.state==='trimmed'?'trimmed':'mature';
-  storeShrubMutation(state,r,mode,next.removed);return true;
+  storeShrubMutation(state,r,mode,next.removed);optionsFor(r,time(),api.shrubSeason(time()));return true;
  }
  function tick(tiles,sites,dt,environment={}){
   if(closed)return;active.clear();for(const t of tiles){active.add('terrain:'+t.id);active.add('town:'+t.id);}for(const s of sites)active.add('site:'+s.id);
@@ -78,7 +77,7 @@ export function createShrubWorld({onError=()=>{}}={}){
  }
  function obstructs(p,{radius,height,from=null}){
   const [x,y,z]=p;
-  for(const r of actorRows()){
+  for(const id of active)for(const r of owners.get(id)?.blocks??[]){
    const b=r.block;if(!b||y+height<=b.y||y+.025>=b.y+b.h)continue;
    const co=Math.cos(b.yaw),si=Math.sin(b.yaw),dist=(u,v)=>{const dx=u-b.x,dz=v-b.z;return Math.hypot(Math.max(0,Math.abs(dx*co-dz*si)-b.hx),Math.max(0,Math.abs(dx*si+dz*co)-b.hz));};
    const d=dist(x,z);if(d>=radius)continue;
@@ -94,7 +93,7 @@ export function createShrubWorld({onError=()=>{}}={}){
    const effective=effectiveShrubState(shrubMutation(state,r),time());if(effective.cut||effective.state==='regrowing')continue;
    const type=small(r)?'cut':r.kind<2&&effective.state!=='trimmed'?'trim':'prune',g=r.graph;
    // Target real foliage or side branches, not an arbitrary invisible center.
-   const candidates=type==='prune'?g.nodes.filter(n=>n.order>0).map(n=>({id:n.id,p:n.path.at(-1)})):g.leaves.map(l=>({id:l.id,p:l.pos}));
+   const candidates=type==='prune'?g.nodes.filter(n=>n.order>0).map(n=>({id:n.id,p:n.path.at(-1)})):g.leaves.map(l=>({id:l.id,p:l.pos.map((v,k)=>v+l.dir[k]*l.length*.75)}));
    const q=new T.Quaternion().fromArray(r.quaternion);
    for(const c of candidates){
     const point=V(c.p).multiplyScalar(r.scale).applyQuaternion(q).add(V(r.position)),delta=point.clone().sub(V(eye)),d=delta.length();
