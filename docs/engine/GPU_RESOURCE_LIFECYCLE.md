@@ -1,0 +1,5 @@
+# GPU resource ownership
+
+[Native template](../../game/src/assets/native/native-asset.mjs) owns shared geometries, materials and decoded images. Mutable scene objects, rigs, morph/instance buffers belong to leases, and lease disposal must not dispose another instance's template. Last lease plus cache-retirement policy controls shared destruction. [Owned loader](../../game/src/assets/native/native-payload.mjs) releases images even after partial decode failure, and deduplicates within a template load. [Wave library](../../game/src/assets/native/hillview-wave-library.mjs) owns procedural material/geometry pools separately, not a second canonical converted registry.
+
+On unload detach owned views and leases before shared owners; repeated dispose is safe, failures are reported without suppressing sibling retirement. Same-canvas WebGL restoration rebuilds Three.js GPU backing, while explicit retry closes the prior renderer and reloads via the same identities. Concurrent acquisition/close and external instance ownership are covered by resource tests; no new broad prefetch, physical memory soak or claim of universally leak-free textures.

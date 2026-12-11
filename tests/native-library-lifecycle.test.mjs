@@ -40,3 +40,10 @@ test('closing the library cancels cooperative transport and drains its acquire p
  const acquire=lib.acquire('a'),rejection=assert.rejects(acquire,{name:'AbortError'});await ready.promise;
  assert.equal(await lib.close(),0);await rejection;assert.equal(signal.aborted,true);assert.deepEqual(lib.stats(),{templates:0,active:0,pending:0});
 });
+
+test('native choice preserves lower-LOD ties and rechecks changing rights',async()=>{
+ const assets=[2,0,1].map(lod=>({...registry.assets[0],id:'part'+lod,family:'part',lod}));
+ let denied='part1';const lib=createNativeLibrary({...registry,assets},{allow:s=>s.id!==denied});
+ assert.equal(lib.choose('part',1),'part0');denied='part0';assert.equal(lib.choose('part',0),'part1');
+ assert.equal(lib.choose('part',NaN),'part1');assert.equal(lib.choose('missing'),null);await lib.close();
+});

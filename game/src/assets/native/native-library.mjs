@@ -31,7 +31,15 @@ export function createNativeLibrary(registry,{baseURL='/assets/native/',load=loa
   let done=false;return {...instance,spec:entries.get(id),dispose(){if(done)return;done=true;const errors=[];try{instance.dispose();}catch(error){errors.push(error);}release(e,errors);}};
  }
  function acquire(id){const task=acquireOne(id);acquiring.add(task);const finish=()=>acquiring.delete(task);task.then(finish,finish);return task;}
- function choose(family,lod=0,variant='default'){const matches=[...entries.values()].filter(a=>a.family===family&&a.variant===variant&&allow(a)).sort((a,b)=>Math.abs(a.lod-lod)-Math.abs(b.lod-lod)||a.lod-b.lod);return matches[0]?.id??null;}
+ function choose(family,lod=0,variant='default'){
+  let best=null,distance=Infinity;
+  for(const a of entries.values()){
+   if(a.family!==family||a.variant!==variant||!allow(a))continue;
+   const d=Math.abs(a.lod-lod),next=Number.isNaN(d)?Infinity:d;
+   if(!best||next<distance||next===distance&&a.lod<best.lod){best=a;distance=next;}
+  }
+  return best?.id??null;
+ }
  async function close(){
   closed=true;for(const e of cache.values())if(e.pending)e.controller.abort();
   // Wait for whole acquire operations, not merely their shared download.
