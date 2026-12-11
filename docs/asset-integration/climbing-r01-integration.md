@@ -6,7 +6,7 @@ Original `authoring/hillview-wave-02/climbing-r01/source/PZ_Climbing_Vegetation_
 ## Direct source and metric comparison
 The 80 matching catalog IDs have identical names, family, index and seed. Both revisions use native host charts, sampled splines, rooted attachment, twining/tendril structures, merged buffers and GPU wind. R01 uses individual alpha-cutout leaves with lower tessellation and simpler shading. R02's increased chart sampling and leaf density, petiole/leaf orientation, sculpted lamina meshes and folded midrange blades produce substantially different foliage. R02 also uses higher-resolution leaf textures and bump shading. No donor geometry, leaf texture or material is overwritten by the other.
 
-Local source audit tested both original generator sections, each 80 models × four seasons × four LODs = 2560 valid finite buffer configurations, and 54 prunable default graphs in each revision. Summer totals (complete catalog, not simultaneous world population):
+Local source audit tested both original generator sections, 80 models × four seasons × four LODs per revision = 1280 valid finite buffer configurations per revision (2560 combined), and 54 prunable default graphs in each revision. Summer totals (complete catalog, not simultaneous world population):
 
 | LOD | R01 triangles | R02 triangles | R01 mesh submissions | R02 mesh submissions | R01 lower-triangle IDs |
 |---|---:|---:|---:|---:|---:|
@@ -38,3 +38,32 @@ The original viewer serializes version 1 with variantId, seed, host, stage, stat
 The paired browser runner uses public runtime modules, one Three namespace, same default seed/host, identical camera fitted to both LOD0 meshes, season, frozen wind, light, viewport and culling. It measures all four LODs for nine representative assets covering every family and the relevant wall/fence/tree/ground/hanging techniques; it saves paired PNGs and JSON. The all-ID audit separately measures all 80 IDs. Browser timing is Chromium SwiftShader completed-render time; any non-disjoint WebGL timer queries are software renderer timings, not target hardware GPU results. No unverified lower-cost R01 fallback or additional world placement is enabled. Full suite and visual review must pass before release approval.
 
 The branch-only workflow runs source/provenance, relevant vegetation/serialization/cleanup regressions, all-ID native comparison, public build/audit and paired captures; the existing full repository job retains its original gates.
+
+## Verified CI evidence — 2026-12-11
+
+The original requested feature commit [`89807843`](https://github.com/abhivardhan20-coder/projectz/commit/898078436776c99602aaa96c269ebb555f7d40aa) is already in this branch. [Workflow run 48796550490](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490) tested `0c0aac16faf2f57a14778eb0bf2dfd7d01866618`: climbing-revisions job 150023102240 completed successfully. The subsequent inspected HEAD `ed13557d624f25da83f92222a559e911d3fbb872` differs only in the shrub integration documentation; its own CI run 48797860310 was still in progress at inspection. Earlier [run 48796211158](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796211158) completed successfully across all jobs.
+
+- Exact R01 source archive, native generator and all 80 revision-qualified IDs passed the checksum/provenance verifier. No separate attachment was supplied with this follow-up; this verifies the repository archive against its pinned manifest and verifier, not an independently supplied copy.
+- Focused regression: 47 passed, zero failed, 52.007 seconds. Includes historical raw-state restoration, eight non-default host/anchor/condition cases, pruning closure rejection, shared resource leases, R02-only world placement, neighboring vegetation, serialization and cleanup.
+- All-ID paired audit: 1280 configurations per revision; 54 prunable default recipes per revision; 31 matching default support graphs, 18 matching leaf arrays, zero fully identical buffers across all LODs.
+- Complete repository Node suite, asset catalog, source provenance, public build and audit passed at the tested commit. The paired public audit reported 420 exact public files, 30659662 bytes. No overall completion claim is made for workflows still in progress.
+- Evidence artifacts: [47-test regression](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490/artifacts/16528485897), [all-ID native geometry and allocation comparison](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490/artifacts/16528056560), [paired renderer captures and measurements](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490/artifacts/16528278598). The artifacts were available and unexpired at inspection; their screenshots were not independently visually reviewed.
+
+### Measured native allocation costs
+
+All 80 matching default summer recipes at each LOD, donor textures held warm, revision order alternated. Times are cumulative CPU native allocation times for the catalog on CI, not frame times. Geometry bytes are cumulative typed-array payloads, not resident VRAM.
+
+| LOD | R01 allocation ms | R02 allocation ms | R01 geometry bytes | R02 geometry bytes |
+|---|---:|---:|---:|---:|
+| 0 | 1296.83 | 3690.44 | 61245848 | 127774064 |
+| 1 | 348.76 | 746.34 | 13570456 | 36547920 |
+| 2 | 111.69 | 166.01 | 5095216 | 7590336 |
+| 3 | 41.58 | 59.43 | 1839644 | 2717964 |
+
+Cold texture warm-up was 6249.23 ms for R01 (14 texture keys) and 12387.71 ms for R02 (19 keys).
+
+### Browser comparison and placement decision
+
+The paired Chromium SwiftShader runner completed 36 comparisons (nine representative assets across all four LODs), with fewer R01 draw calls in 24 and equal calls in 12. Both timer-query values were available in 19 pairs; R01 measured lower in those 19. The other 17 pairs lack at least one timer result. These are software renderer observations, not target-device GPU speedups. Completed-render wall-clock samples were often at browser timer resolution, so they are not reliable FPS estimates.
+
+No cross-revision graph or leaf replacement, R01 default placement, or automatic low-cost R01 fallback is justified solely by these results. Retain exact independent donor generators and the same-revision shared wave restoration API, keep R02 the sole default world population, and require visual review plus target-device profiling before changing that decision. Historical viewer archives are supported, but a placed-world R01 ledger and trustworthy host migration mapping were not established. No invented world-save migration or duplicate placement system was added.
