@@ -1,7 +1,7 @@
 /* Offline authoring capture. Use the actual public game and existing QA eye
  * camera, in disposable local browser contexts. Never part of runtime. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createHash}=require('node:crypto'),{createServer}=require('node:http');
-const WIDTH=2048,HEIGHT=1152;
+const WIDTH=1920,HEIGHT=1080;
 const shots=Object.freeze([
  ['street-dusk','residential-street',17.65],
  ['street-dawn','residential-street',6.65],

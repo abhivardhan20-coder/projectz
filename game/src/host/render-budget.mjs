@@ -1,51 +1,52 @@
-/* Hysteretic resolution and detail budgets. Never change physics or saves.
- * Ratio alone does not bound GPU allocation on large/HiDPI windows. These
- * initial framebuffer ceilings count pixels, not estimated VRAM or FPS. */
-export const framebufferPixelLimits=Object.freeze({low:1280*720,auto:1920*1080,high:2560*1440});
-export function framebufferRatioLimit(width,height,quality='auto',maxDimension=4096){
- if(!Object.hasOwn(framebufferPixelLimits,quality)||![width,height,maxDimension].every(n=>Number.isFinite(n)&&n>=1))throw Error('Invalid framebuffer budget');
- return Math.min(Math.sqrt(framebufferPixelLimits[quality]/(width*height)),maxDimension/width,maxDimension/height);
+/* Full HD is a scene allocation floor, not a CSS size. A fixed 16:9 scene
+ * is contained in the presentation viewport; no stretch or hidden upscale.
+ * Detail adaptation does not change the simulation or framebuffer. */
+export const MIN_WIDTH=1920,MIN_HEIGHT=1080,MIN_PIXELS=MIN_WIDTH*MIN_HEIGHT;
+export const framebufferPixelLimits=Object.freeze({low:MIN_PIXELS,auto:MIN_PIXELS,high:MIN_PIXELS});
+export function framebufferPlan(width,height,quality='auto',maxWidth=4096,maxHeight=maxWidth){
+ if(!Object.hasOwn(framebufferPixelLimits,quality)||![width,height,maxWidth,maxHeight].every(n=>Number.isFinite(n)&&n>=1))throw Error('Invalid framebuffer budget');
+ if(maxWidth<MIN_WIDTH||maxHeight<MIN_HEIGHT)throw Error('Native 1080p WebGL2 framebuffer unsupported');
+ const scale=Math.min(width/MIN_WIDTH,height/MIN_HEIGHT);
+ return {width:MIN_WIDTH,height:MIN_HEIGHT,cssWidth:MIN_WIDTH*scale,cssHeight:MIN_HEIGHT*scale,ratio:1,letterboxed:Math.abs(width/height-MIN_WIDTH/MIN_HEIGHT)>.0001};
 }
-// Keep normal desktop Auto sessions on the antialiased profile. Large
-// viewports retain the existing allocation guard and single-sample path.
-export function preferLowMemoryGraphics(quality,width,height){
- const area=width*height;
- return quality==='auto'&&area>framebufferPixelLimits.auto||quality==='low'&&area>framebufferPixelLimits.high;
+export function gpuFramebufferPlan(gl,width,height,quality){
+ if(!gl||gl.isContextLost())throw Error('Native WebGL2 context unavailable');
+ const viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS),texture=gl.getParameter(gl.MAX_TEXTURE_SIZE),buffer=gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
+ if(!viewport||![viewport[0],viewport[1],texture,buffer].every(n=>Number.isFinite(n)&&n>0))throw Error('Unknown WebGL2 framebuffer capabilities');
+ return framebufferPlan(width,height,quality,Math.min(4096,texture,buffer,viewport[0]),Math.min(4096,texture,buffer,viewport[1]));
 }
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-export function createRenderBudget(deviceRatio=1,quality='auto'){
- const dpr=clamp(Number(deviceRatio)||1,.75,3);
- let width=1,height=1,maxDimension=4096,top=Math.min(dpr,1.5),min=Math.min(top,1);
- let mode=quality,ratio=top,detail='medium',lastChange=-Infinity,lastDetail=-Infinity,lastSample=null,average=0,slow=0,fast=0,detailSlow=0,detailFast=0,p95=0,samples=[],count=0;
- const fixed=q=>Math.min(q==='high'?Math.min(dpr,2):q==='low'?Math.min(dpr,.65):Math.min(dpr,1.5),framebufferRatioLimit(width,height,q,maxDimension));
- // Protect one drawing-buffer pixel per CSS pixel where the hardware and
- // pixel ceilings allow. Adapt scene detail first rather than reducing Auto
- // to explicit Low quality. Supersampling can still be reduced.
- function bounds(){top=fixed('auto');min=Math.min(1,top);}
- function setViewport(w,h,limit=4096){
-  // Do not allocate an intermediate oversized buffer when a window grows.
-  framebufferRatioLimit(w,h,mode,limit);width=w;height=h;maxDimension=Math.min(4096,limit);bounds();
-  ratio=mode==='auto'?clamp(ratio,min,top):fixed(mode);return ratio;
- }
- function reset(){lastSample=null;average=0;slow=0;fast=0;detailSlow=0;detailFast=0;lastChange=-Infinity;lastDetail=-Infinity;samples=[];count=0;p95=0;}
- function setQuality(q){if(!['auto','low','high'].includes(q))throw Error('Unknown graphics quality');mode=q;ratio=fixed(q);detail=q==='auto'?'medium':q;reset();return ratio;}
+export function assertFullHD(renderer){
+ const gl=renderer?.getContext(),w=gl?.drawingBufferWidth,h=gl?.drawingBufferHeight;
+ if(!gl||gl.isContextLost()||w<MIN_WIDTH||h<MIN_HEIGHT||w*h<MIN_PIXELS||!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||renderer.getRenderTarget()!==null)throw Error('Native 1080p frame unavailable; retry 3D graphics');
+ return {width:w,height:h,pixels:w*h,compliant:true};
+}
+export function allocateFullHD(renderer,width,height,quality){
+ const gl=renderer.getContext(),plan=gpuFramebufferPlan(gl,width,height,quality);
+ if(renderer.domElement.width!==plan.width||renderer.domElement.height!==plan.height||gl.drawingBufferWidth!==plan.width||gl.drawingBufferHeight!==plan.height)renderer.setDrawingBufferSize(plan.width,plan.height,1);
+ const actual=assertFullHD(renderer);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE||gl.getParameter(gl.DEPTH_BITS)<=0)throw Error('Incomplete native WebGL2 depth framebuffer');
+ if(actual.width!==plan.width||actual.height!==plan.height)throw Error('WebGL2 did not allocate the requested native framebuffer');
+ return plan;
+}
+export function preferLowMemoryGraphics(quality){return quality!=='high';}
+export function createRenderBudget(_deviceRatio=1,quality='auto'){
+ let mode=quality,detail='medium',lastSample=null,average=0,slow=0,fast=0,lastChange=-Infinity,samples=[],count=0,p95=0,p99=0;
+ let plan=framebufferPlan(MIN_WIDTH,MIN_HEIGHT,quality);
+ function reset(){lastSample=null;average=0;slow=fast=count=0;lastChange=-Infinity;samples=[];p95=p99=0;}
+ function setQuality(q){if(!Object.hasOwn(framebufferPixelLimits,q))throw Error('Unknown graphics quality');mode=q;detail=q==='auto'?'medium':q;reset();return 1;}
+ function setViewport(w,h,maxWidth=4096,maxHeight=maxWidth){plan=framebufferPlan(w,h,mode,maxWidth,maxHeight);return 1;}
+ function setPlan(next){plan=next;return 1;}
  setQuality(mode);
  function sample(now){
   if(!Number.isFinite(now))return null;
   const delta=lastSample===null?0:now-lastSample;lastSample=now;if(delta<=0)return null;
-  average=average===0?delta:average*.85+delta*.15;samples.push(delta);if(samples.length>90)samples.shift();
-  if(++count%12===0||count===1){const ordered=samples.slice().sort((a,b)=>a-b);p95=ordered[Math.max(0,Math.ceil(ordered.length*.95)-1)];}
+  average=average===0?delta:average*.85+delta*.15;samples.push(delta);if(samples.length>120)samples.shift();
+  if(++count%12===0||count===1){const ordered=samples.slice().sort((a,b)=>a-b);p95=ordered[Math.ceil(ordered.length*.95)-1];p99=ordered[Math.ceil(ordered.length*.99)-1];}
   if(mode!=='auto')return null;
-  if(average>40){detailSlow++;detailFast=0;}else if(average<23){detailFast++;detailSlow=0;}else{detailSlow=0;detailFast=0;}
-  if(detail==='medium'&&(detailSlow>=6||delta>=120&&detailSlow>=2)&&now-lastDetail>=1000){detail='low';lastDetail=now;detailSlow=0;}
-  if(detail==='low'&&detailFast>=120&&now-lastDetail>=4500){detail='medium';lastDetail=now;detailFast=0;}
-  if(average>27){slow++;fast=0;}else if(average<18.5){fast++;slow=0;}else{slow=0;fast=0;}
-  if(now-lastChange<700&&!(delta>=120&&slow>=2&&now-lastChange>=250))return null;
-  let next=ratio;
-  if(slow>=4||delta>=120&&slow>=2){next=Math.max(min,Math.round(ratio*(average>100?.72:.86)*100)/100);}
-  else if(fast>=100&&now-lastChange>4000){next=Math.min(top,Math.round((ratio+.08)*100)/100);}
-  if(Math.abs(next-ratio)<.01)return null;
-  ratio=next;lastChange=now;slow=0;fast=0;return ratio;
+  if(average>40){slow++;fast=0;}else if(average<23&&p95<30){fast++;slow=0;}else{slow=fast=0;}
+  if(detail==='medium'&&slow>=8&&now-lastChange>=1500){detail='low';lastChange=now;slow=0;}
+  else if(detail==='low'&&fast>=120&&now-lastChange>=5000){detail='medium';lastChange=now;fast=0;}
+  return null;
  }
- return {sample,setQuality,setViewport,reset,stats:()=>({quality:mode,detail,ratio,averageFrameMs:average,p95FrameMs:p95,sampledFrames:count})};
+ return {sample,setQuality,setViewport,setPlan,reset,stats:()=>({quality:mode,detail,ratio:1,width:plan.width,height:plan.height,letterboxed:plan.letterboxed,averageFrameMs:average,p95FrameMs:p95,p99FrameMs:p99,sampledFrames:count})};
 }

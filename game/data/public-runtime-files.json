@@ -109,7 +109,6 @@
     "game/src/gameplay/wearable-state.mjs",
     "game/src/gameplay/workshop-state.mjs",
     "game/src/host/atmosphere.mjs",
-    "game/src/host/compatibility-renderer.mjs",
     "game/src/host/field-presentation.mjs",
     "game/src/host/flashlight-view.mjs",
     "game/src/host/frame-policy.mjs",

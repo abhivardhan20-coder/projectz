@@ -22,6 +22,12 @@ export async function runtimeFiles(root){
  const spec=JSON.parse(await regularFile(root,'game/data/public-runtime-files.json',nativeLimits.registryBytes));
  if(spec.version!==1||!Array.isArray(spec.files)||new Set(spec.files).size!==spec.files.length||spec.files.length>2048)throw Error('Invalid public runtime allowlist');
  for(const file of spec.files)if(!safeRelative(file)||!file.startsWith('game/src/')||file.startsWith('game/src/assets/interiors/oak-kitchen/')||!( /\.(mjs|js|css)$/.test(file)||file==='game/src/vendor/LICENSE-three.txt'))throw Error('Unapproved runtime path '+file);
+ // Narrow production gate: legitimate texture and map Canvas2D remains valid.
+ if(spec.files.some(file=>file.includes('compatibility-renderer')))throw Error('Playable 2D renderer is forbidden');
+ for(const file of ['game/src/host/game.mjs','game/src/host/renderer-startup.mjs']){
+  const host=await regularFile(root,file);
+  if(/createCompatibilityRenderer|makeCompatibility|forceCompatibility|compatibility-2d|\.renderWorld\(/.test(host.toString('utf8')))throw Error('Forbidden playable renderer pathway: '+file);
+ }
  return spec.files;
 }
 export async function publicFileMap(root,{oakQA=false}={}){

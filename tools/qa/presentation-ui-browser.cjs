@@ -1,4 +1,4 @@
-/* Accessible controls and actual movement in the shipped compatibility path. */
+/* Accessible controls and actual movement in the shipped native WebGL2 path. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright');
 const {verifyTitleIntro}=require('./title-intro-browser.cjs');
 const {captureMenu}=require('./menu-presentation-browser.cjs');
@@ -11,7 +11,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const report={viewports:[],errors:[],failed:[]};
  try{
-  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage({viewport:{width:960,height:540},reducedMotion:'reduce'});page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.failed.push(r.status()+' '+r.url());});
   const url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&renderer=2d&dressing=off&infected=off&environment=off';
   report.titleIntro=await verifyTitleIntro(browser,url);
@@ -32,16 +32,16 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   await page.keyboard.press('Escape');await page.reload({waitUntil:'domcontentloaded',timeout});await page.locator('#settings').click();
   assert.equal(await page.locator('#setting-quality input:checked').inputValue(),'low');assert.equal(await page.locator('#setting-sensitivity').inputValue(),'1.6');assert.equal(await page.locator('#binding-KeyW').inputValue(),'KeyZ');assert.equal(await page.locator('#setting-motion').isChecked(),true);await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.querySelector('#menu').dataset.saveState==='empty',null,{timeout});assert.equal(await page.locator('#continue').evaluate(el=>getComputedStyle(el,'::before').opacity),'0');
-  await page.locator('#continue').click();await page.getByText('No saved game exists',{exact:true}).waitFor({timeout});assert.ok(await page.locator('#settings').isEnabled());
+  await page.locator('#continue').click();await page.waitForFunction(()=>document.querySelector('#status').textContent==='No saved game exists',null,{timeout});assert.ok(await page.locator('#settings').isEnabled());
   const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),{heightAt}=await import('../../game/src/world/civil-mesh.mjs');const seed=newGame([154,heightAt(154,125),125]);
   await page.evaluate(async s=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(s);}finally{await store.close();}},seed);
   await page.reload({waitUntil:'domcontentloaded',timeout});report.cinematicMenu=await captureMenu(browser,page,url);
   report.confirmation=await captureConfirmation(page);
   report.loadingFailure=await verifyLoadingFailure(browser,url,seed);
   report.loadingContinue=await captureLoadingContinue(page);assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());
-  // The real HUD uses authoritative live values and hides the 3D reticle in 2D.
+  // The real HUD uses authoritative live values and retains the native 3D reticle.
   await page.waitForFunction(()=>document.querySelector('#place .place-time')?.textContent&&document.querySelectorAll('#stats .vital-value').length===6,null,{timeout});
-  assert.ok(await page.locator('#crosshair').isHidden());assert.ok(await page.locator('#render-mode').isVisible());
+  assert.ok(await page.locator('#crosshair').isVisible());assert.equal(await page.locator('#render-mode').count(),0);assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().framebuffer),{width:1920,height:1080,compliant:true});
   assert.equal(await page.locator('#stats .vital-value').count(),6);assert.ok(await page.locator('#stats .vital-value').evaluateAll(nodes=>nodes.every(n=>/^\d{3}$/.test(n.textContent))));
   assert.ok(await page.locator('#place').innerText());
   assert.equal(await page.getByRole('button',{name:'Pause',exact:true}).count(),1);

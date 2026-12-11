@@ -20,7 +20,7 @@ async function watchFirstFrame(page){
 }
 async function ready(page){
  await page.waitForFunction(()=>document.querySelector('#menu').hidden&&!document.querySelector('#hud').hidden&&document.querySelector('#session-loading').hidden,null,{timeout});
- assert.equal(await page.locator('#status').textContent(),'Playable compatibility scene initialized (2D)');assert.ok(await page.locator('#loading-progress').isHidden());
+ assert.equal(await page.locator('#status').textContent(),'Playable development scene initialized');assert.ok(await page.locator('#loading-progress').isHidden());
  assert.deepEqual(await page.evaluate(()=>window.qaFirstLoadingFrame),{loadingVisible:true,hudHidden:true});
 }
 async function captureStage(page,output,filename,artSelector,statusFirst){

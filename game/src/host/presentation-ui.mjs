@@ -4,13 +4,13 @@ const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undef
 export const sectionTitle=text=>el('h3',text,'section-title');
 const field=(label,input,hint)=>{const row=el('div',undefined,'setting-field'),title=el('label',label);title.htmlFor=input.id;row.append(title,input);if(hint){const p=el('p',hint,'hint');p.id=input.id+'-hint';input.setAttribute('aria-describedby',p.id);row.append(p);}return row;};
 const option=(value,label)=>{const o=el('option',label);o.value=value;return o;};
-export function renderSettings(content,preferences,{update,reset,compatibility=false}){
+export function renderSettings(content,preferences,{update,reset}){
  const grid=el('div',undefined,'field-settings-grid'),settings=el('section',undefined,'field-settings-column'),controls=el('section',undefined,'field-settings-column');grid.append(settings,controls);content.append(grid);
  settings.append(sectionTitle('Settings'));
  const quality=el('fieldset',undefined,'setting-field quality-field');quality.id='setting-quality';quality.append(el('legend','Graphics quality'));
  const segments=el('div',undefined,'field-segments');for(const [value,label] of [['auto','Adaptive'],['low','Low'],['high','High']]){
   const choice=el('label',undefined,'field-segment'),radio=el('input');radio.type='radio';radio.name='setting-quality';radio.id='setting-quality-'+value;radio.value=value;radio.checked=preferences.quality===value;radio.onchange=()=>{if(radio.checked)update({...preferences,quality:value});};choice.append(radio,el('span',label));segments.append(choice);
- }quality.append(segments);settings.append(quality,el('p',compatibility?'2D compatibility mode is active; these settings apply to native 3D.':'Adaptive retains display-pixel clarity within GPU limits. Low reduces resolution; High may enable shadows.','hint'));
+ }quality.append(segments);settings.append(quality,el('p','All presets render native 1920 × 1080. Adaptive adjusts scene detail; Low reduces scene complexity; High enables detailed lighting.','hint'));
  const sensitivity=el('input');sensitivity.id='setting-sensitivity';sensitivity.type='range';sensitivity.min='.5';sensitivity.max='2';sensitivity.step='.1';sensitivity.value=preferences.sensitivity;
  const readout=el('output',preferences.sensitivity.toFixed(2));readout.htmlFor=sensitivity.id;sensitivity.oninput=()=>readout.textContent=Number(sensitivity.value).toFixed(2);sensitivity.onchange=()=>update({...preferences,sensitivity:Number(sensitivity.value)});
  const sensitivityField=field('Mouse sensitivity',sensitivity,'Mouse-look speed, not movement or simulation.');sensitivityField.append(readout);settings.append(sensitivityField);

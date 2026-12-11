@@ -1,7 +1,7 @@
 /* Actual browser IndexedDB and session lifecycle checks; disposable origin. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {createServer}=require('node:http'),{chromium}=require('playwright');
-const root=path.resolve(process.env.PZ_DIST??'dist'),renderer=process.env.PZ_RELIABILITY_RENDERER??'2d',timeout=90000;
+const root=path.resolve(process.env.PZ_DIST??'dist'),renderer='webgl2',timeout=90000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
 const server=createServer(require('./public-http.cjs').servePublic(root));
 (async()=>{
@@ -10,7 +10,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  const ctx=await browser.newContext({viewport:{width:800,height:560}}),url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&quality=low&dressing=off&infected=off&environment=off'+(renderer==='2d'?'&renderer=2d':'');
+  const ctx=await browser.newContext({viewport:{width:800,height:560}}),url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&quality=low&dressing=off&infected=off&environment=off';
   const a=await ctx.newPage(),b=await ctx.newPage();
   for(const p of [a,b]){p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});p.on('response',r=>{if(r.status()>=400)report.failed.push(r.status()+' '+r.url());});await p.goto(url,{waitUntil:'domcontentloaded',timeout});}
   // Deliberately emulate the original version-one DB and raw legacy writes.
@@ -52,7 +52,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
    await pause();const after=await menu(false);assert.equal(await raw(a,'revision'),2);report.cycles.push({before,after});
   }
   report.baselineRetired=retired;
-  if(renderer==='webgl2')for(const c of report.cycles){assert.ok(c.after.geometries<=retired.geometries+5,'retired geometry growth');assert.ok(c.after.textures<=retired.textures+5,'retired texture growth');}
+  for(const c of report.cycles){assert.ok(c.after.geometries<=retired.geometries+5,'retired geometry growth');assert.ok(c.after.textures<=retired.textures+5,'retired texture growth');}
   if(process.env.PZ_RELIABILITY_AUTOSAVE==='1'){
    await start('#continue');assert.equal((await diag()).persistence.autosave,true);
    const begin=Date.now();await a.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().persistence.notice==='Autosaved',null,{timeout:240000});

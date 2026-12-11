@@ -10,7 +10,7 @@ for(const scene of scenes){
  const s=r.scenes.find(x=>x.scene===scene);assert.ok(s&&!s.error,scene+': '+s?.error);
  assert.deepEqual(s.errors,[]);assert.deepEqual(s.failed,[]);assert.equal(s.inventoryInputVerified,true);
  for(const stat of [s.initial,s.afterWarmup]){assert.equal(stat.frames,12);assert.ok([stat.p50,stat.p95,stat.p99,stat.max,stat.mean].every(n=>Number.isFinite(n)&&n>0));assert.ok(stat.p50<=stat.p95&&stat.p95<=stat.p99&&stat.p99<=stat.max);}
- assert.ok(s.after.renderer.calls>0&&s.after.renderer.triangles>0&&s.after.mode==='webgl2');assert.ok(s.resources.requests>0&&s.resources.encodedBytes>0);
+ assert.ok(s.after.renderer.calls>0&&s.after.renderer.triangles>0&&s.after.mode==='webgl2');assert.deepEqual(s.after.framebuffer,{width:1920,height:1080,compliant:true});assert.ok(s.resources.requests>0&&s.resources.encodedBytes>0);
  assert.ok(Number.isFinite(s.initializedMs)&&s.initializedMs>0);
  assert.ok(Number.isFinite(s.sample.heapBefore)&&Number.isFinite(s.sample.heapAfter));
  assertRenderWork(s.after.renderer,budgets.softwareProfileBudgets[scene],scene);
