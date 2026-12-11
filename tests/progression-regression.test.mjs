@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame,reloadFlashlight,toggleFlashlight,planMaterialCosts,consumptionAvailability,consume} from '../game/src/gameplay/survival-state.mjs';
+import {newGame,reloadFlashlight,toggleFlashlight,planMaterialCosts,consumptionAvailability,consume,registerContainer,canTransfer,transfer,validateSave} from '../game/src/gameplay/survival-state.mjs';
 
 test('a non-viable survivor cannot consume a battery or switch a legacy torch',()=>{
  const state=newGame([64.5,6.43,78.83]);
@@ -54,4 +54,14 @@ test('consumption preview is read-only and a missing or malformed serving grants
  assert.equal(consume(s,'beans'),true);assert.equal(s.player.hunger,66);
  assert.equal(consume(s,'beans'),false);assert.equal(s.player.hunger,66);
  s.player.inventory.beans=.5;assert.equal(consume(s,'beans'),false);assert.equal(s.player.hunger,66);
+});
+
+test('storage preflight agrees with the transactional capacity rules without changing stock',()=>{
+ const s=newGame([64.5,6.43,78.83]);registerContainer(s,'E01:SHELF_1',{wood:3});s.player.inventory.wood=1;
+ const prior=structuredClone(s);
+ assert.equal(canTransfer(s,'E01:SHELF_1','wood',1,'put'),false);
+ assert.equal(canTransfer(s,'E01:SHELF_1','wood',1),true);assert.deepEqual(s,prior);
+ assert.equal(transfer(s,'E01:SHELF_1','wood',1),true);
+ const restored=validateSave(s);
+ assert.equal(restored.world.containers['E01:SHELF_1'].wood,2);assert.equal(restored.player.inventory.wood,2);
 });
