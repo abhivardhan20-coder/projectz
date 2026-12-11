@@ -2,7 +2,7 @@ import {createPlayerInput,isTextInput} from '../player/player-input.mjs';
 import {createFixedTimestep} from '../core/fixed-timestep.mjs';
 import {markMenuReady} from './title-intro.mjs';
 import {createLoadingPresentation,yieldLoadingPaint,submitInitialFrame} from './loading-presentation.mjs';
-import {craftRejection,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
+import {craftRejection,mapPixels,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
 import {createNewGameConfirmation,requestNewSession} from './new-game-confirmation.mjs';
 import {createMenuSaveProbe,installMenuArtwork} from './menu-presentation.mjs';
 import {seedWorkshopStock} from '../gameplay/resource-stock.mjs';
@@ -299,7 +299,15 @@ function showSettings(origin){
  const notice=document.createElement('p');notice.setAttribute('role','status');notice.textContent=preferenceNotice;content.append(notice);
 }
 $('settings').onclick=()=>showSettings('menu');
-function mapView(){const c=document.createElement('canvas');c.className='map';c.width=c.height=600;const ctx=c.getContext('2d');ctx.fillStyle='#435640';ctx.fillRect(0,0,600,600);const colors=Object.fromEntries(terrainTypeDefinitions.map(t=>[t.type,t.color]));for(let z=0;z<100;z++)for(let x=0;x<100;x++){ctx.fillStyle=colors[terrainTypeAt((x+.5)*scale,(z+.5)*scale)]??'#435640';ctx.fillRect(x*6,z*6,6,6);}ctx.strokeStyle='#a7a397';ctx.lineWidth=13;for(const road of roads){ctx.beginPath();ctx.moveTo(road.from[0]*6,road.from[1]*6);ctx.lineTo(road.to[0]*6,road.to[1]*6);ctx.stroke();}for(const s of sites){const [x,z,x1,z1]=s.bounds;ctx.fillStyle='#b9b5a7';ctx.fillRect(x*6,z*6,(x1-x)*6,(z1-z)*6);ctx.fillStyle='#111';ctx.font='12px sans-serif';ctx.fillText(s.id,x*6+4,z*6+14);}ctx.fillStyle='#f5db70';ctx.beginPath();ctx.arc(state.player.position[0]*2,state.player.position[2]*2,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f5db70';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(state.player.position[0]*2,state.player.position[2]*2);ctx.lineTo(state.player.position[0]*2-14*Math.sin(state.player.yaw),state.player.position[2]*2-14*Math.cos(state.player.yaw));ctx.stroke();c.setAttribute('role','img');c.setAttribute('aria-label','North-up Hillview map with site IDs, roads and current player heading');return c;}
+let staticMapArt;
+function renderStaticMap(){const c=document.createElement('canvas');c.width=c.height=600;const ctx=c.getContext('2d');ctx.fillStyle='#435640';ctx.fillRect(0,0,600,600);const colors=Object.fromEntries(terrainTypeDefinitions.map(t=>[t.type,t.color]));for(let z=0;z<100;z++)for(let x=0;x<100;x++){ctx.fillStyle=colors[terrainTypeAt((x+.5)*scale,(z+.5)*scale)]??'#435640';ctx.fillRect(x*6,z*6,6,6);}ctx.strokeStyle='#a7a397';ctx.lineWidth=13;for(const road of roads){ctx.beginPath();ctx.moveTo(road.from[0]*6,road.from[1]*6);ctx.lineTo(road.to[0]*6,road.to[1]*6);ctx.stroke();}for(const s of sites){const [x,z,x1,z1]=s.bounds;ctx.fillStyle='#b9b5a7';ctx.fillRect(x*6,z*6,(x1-x)*6,(z1-z)*6);ctx.fillStyle='#111';ctx.font='12px sans-serif';ctx.fillText(s.id,x*6+4,z*6+14);}return c;}
+function mapView(){
+ staticMapArt??=renderStaticMap();
+ const c=document.createElement('canvas');c.className='map';c.width=c.height=600;
+ const ctx=c.getContext('2d');ctx.drawImage(staticMapArt,0,0);
+ const marker=mapPixels(state.player.position,c.width);
+ if(marker){const [x,z]=marker;ctx.fillStyle='#f5db70';ctx.beginPath();ctx.arc(x,z,5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f5db70';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,z);ctx.lineTo(x-14*Math.sin(state.player.yaw),z-14*Math.cos(state.player.yaw));ctx.stroke();}
+ c.setAttribute('role','img');c.setAttribute('aria-label','North-up Hillview map with site IDs, roads and current player heading');return c;}
 function saveGame({automatic=false}={}){
  if(saveJob||loading||!world||!state||state.player.health<=0||!automatic&&!paused)return saveJob??Promise.resolve(false);
  const session=world,sessionState=state,id=runId,saveFocus=document.activeElement;

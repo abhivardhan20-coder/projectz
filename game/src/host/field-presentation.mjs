@@ -1,6 +1,12 @@
 /* Read-only presentation of the authoritative map and saved-session selection. */
-import {sites,districts,scale} from '../world/layout.mjs';
+import {sites,districts,scale,size} from '../world/layout.mjs';
 const inside=(x,z,b)=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
+export function mapPixels(position,pixels=600){
+ if(!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite)||!Number.isFinite(pixels)||pixels<=0)return null;
+ const dim=size*scale,[x,,z]=position;
+ if(x<0||z<0||x>dim||z>dim)return null;
+ return [x*pixels/dim,z*pixels/dim];
+}
 export function fieldLocation(position){
  if(!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite))return {id:'',name:'Hillview',district:null};
  const x=position[0]/scale,z=position[2]/scale,d=districts.find(v=>inside(x,z,v.bounds)),site=d&&sites.find(v=>v.district===d.id&&inside(x,z,v.bounds));

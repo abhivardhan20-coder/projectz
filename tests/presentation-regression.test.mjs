@@ -41,3 +41,10 @@ test('crafting feedback uses canonical item labels and gracefully handles an una
  assert.match(craftRejection(need,{}),/the required item/);
  assert.match(craftRejection({reason:'carrying-limit'},{}),/carrying limit/);
 });
+
+test('north-up Hillview map maps canonical 300 m coordinates without transposition',async()=>{
+ const {mapPixels}=await import('../game/src/host/field-presentation.mjs');
+ assert.deepEqual(mapPixels([0,9,0]),[0,0]);assert.deepEqual(mapPixels([300,0,300]),[600,600]);
+ assert.deepEqual(mapPixels([63,2,75]),[126,150]);
+ assert.equal(mapPixels([-1,0,75]),null);assert.equal(mapPixels([63,0,Infinity]),null);
+});
