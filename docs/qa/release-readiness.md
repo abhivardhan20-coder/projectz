@@ -191,3 +191,7 @@ Reference hosted run 48796097172 passed 494/494 Node tests and deterministic 414
 ## Strict native Full HD — phase 1
 
 The new rendering contract removes the explicit and automatic 2D gameplay pathways and requires a verified 1920 x 1080 default WebGL2 drawing buffer before activation and during recovery. All three existing quality presets retain Full HD; other viewport shapes letterbox. Legacy renderer=2d is ignored. Local focused graphics tests: 21/21. Full browser and physical GPU validation, matched-resolution profiling, Medium/Ultra and higher-resolution choices remain pending. No deployment or relaxed render-work ceiling. See docs/STRICT_3D_RENDERING_CONTRACT.md, docs/NATIVE_1080P_RENDERING_POLICY.md and docs/PERFORMANCE_OPTIMIZATION_REPORT.md for the contract, baseline evidence and outstanding blockers.
+
+### Measured traffic texture optimization
+
+Phase 1 Actions 48813750948 passed 502/502 Node tests, provenance and repeated deterministic 413-file public audits (31,281,710 bytes). The following narrowly scoped traffic pixel-write change passes its local golden-byte and cache regression. Median CPU generation time 995.284 to 759.813 ms across 32 textures, identical 8,388,608 RGBA bytes, six measured trials per version. See performance report for methodology. No gameplay FPS or physical-GPU certification; browser gates pending. No deployment.
