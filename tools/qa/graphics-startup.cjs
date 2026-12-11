@@ -1,6 +1,7 @@
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {waitForManualSave}=require('./save-feedback.cjs');
+const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
 (async()=>{
  const root=path.resolve('dist');
  const server=createServer(require('./public-http.cjs').servePublic(root));
@@ -9,7 +10,7 @@ const {waitForManualSave}=require('./save-feedback.cjs');
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const url='http://127.0.0.1:'+server.address().port;
   for(const mode of ['retry','denied','legacy-2d-url']){
-   const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];
+   const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];page.setDefaultTimeout(75000);
    page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    await page.addInitScript(mode=>{
     const get=HTMLCanvasElement.prototype.getContext;let calls=0,allow=mode!=='denied'||sessionStorage.getItem('pz-qa-3d-allowed')==='yes';
@@ -24,7 +25,7 @@ const {waitForManualSave}=require('./save-feedback.cjs');
     assert.equal(denied.d.graphicsContextLost,true);assert.equal(denied.d.sessionActive,false);assert.equal(denied.d.renderMode,'webgl2');assert.ok(denied.contexts.length>0&&denied.contexts.every(t=>t==='webgl2'));assert.ok(await page.locator('#menu').isVisible());assert.ok(await page.locator('#hud').isHidden());
     // The deliberately denied startup is the only allowed error, not a silent fallback.
     assert.equal(errors.length,1);assert.match(errors[0],/3D graphics unavailable/);errors.length=0;
-    await page.evaluate(()=>window.__pzAllow3D());await page.getByRole('button',{name:'Retry 3D graphics',exact:true}).click();
+    await page.evaluate(()=>window.__pzAllow3D());await activateControl(page.getByRole('button',{name:'Retry 3D graphics',exact:true}));
     await page.waitForFunction(()=>!window.hillviewEnvironmentDiagnostics().graphicsContextLost&&document.querySelector('#status').textContent.includes('3D graphics ready'),null,{timeout:75000});
     await page.getByRole('button',{name:'New game'}).click();
    }
@@ -35,9 +36,9 @@ const {waitForManualSave}=require('./save-feedback.cjs');
    const contexts=await page.evaluate(()=>window.__pzViewContexts);assert.ok(contexts.length>0&&contexts.every(t=>t==='webgl2'));
    const before=diagnostic.position;await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'));await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout:15000});
    // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
-   const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:45000});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics()),prompt:await page.locator('#prompt').textContent()}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
+   const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:75000,polling:250});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,...await page.evaluate(()=>{const d=window.hillviewEnvironmentDiagnostics();return {position:d.position,renderBudget:d.renderBudget,prompt:document.querySelector('#prompt').textContent};})}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
    const after=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])>.4,'player moves in '+mode);
-   await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.getByRole('button',{name:/save game/i}).click();await waitForManualSave(page);
+   await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await activateControl(page.getByRole('button',{name:/^save game$/i}));await waitForManualSave(page);
    // Verify the actual drawing buffer at the reported desktop size, not
    // merely the policy's ratio. Preserve the same disposable saved session.
    {
@@ -45,29 +46,31 @@ const {waitForManualSave}=require('./save-feedback.cjs');
      await page.setViewportSize({width,height});
      await page.waitForFunction(([w,h])=>{
       const c=document.querySelector('#view'),gl=c.getContext('webgl2');
-      return gl&&!gl.isContextLost()&&gl.drawingBufferWidth===1920&&gl.drawingBufferHeight===1080&&getComputedStyle(c).objectFit==='contain';
+      return innerWidth===w&&innerHeight===h&&gl&&!gl.isContextLost()&&gl.drawingBufferWidth===1920&&gl.drawingBufferHeight===1080&&getComputedStyle(c).objectFit==='contain';
      },[width,height],{timeout:75000});
      console.log('NATIVE FULL HD PASS',width,height,'actual',1920,1080);
     }
    }
    // Every preset is checked against the actual GPU buffer before resuming.
    if(mode==='retry'){
-    await page.getByRole('button',{name:'Settings & controls',exact:true}).click();
-    for(const q of ['low','high','auto']){await page.locator('#setting-quality-'+q).check();await page.waitForFunction(q=>{const d=window.hillviewEnvironmentDiagnostics();return d.presentation.quality===q&&d.framebuffer?.compliant&&d.framebuffer.width===1920&&d.framebuffer.height===1080;},q,{timeout:75000});}
+    await activateControl(page.getByRole('button',{name:'Settings & controls',exact:true}));
+    for(const q of ['low','high','auto']){await activateControl(page.locator('#setting-quality-'+q),'Space');await page.waitForFunction(q=>{const d=window.hillviewEnvironmentDiagnostics();return d.presentation.quality===q&&d.framebuffer?.compliant&&d.framebuffer.width===1920&&d.framebuffer.height===1080;},q,{timeout:75000});}
     await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});
    }
    // Exercise same-document teardown and reconstruction, not only a fresh tab.
    if(mode!=='retry'){
-    await page.getByRole('button',{name:'Return to main menu',exact:true}).click();
-    await page.getByRole('button',{name:'Continue saved game',exact:true}).click();
+    await activateControl(page.getByRole('button',{name:'Return to main menu',exact:true}));
+    await activateControl(page.getByRole('button',{name:'Continue saved game',exact:true}));
     await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});
     assert.equal(await page.locator('#menu').evaluate(e=>e.hidden),true);
     assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
     console.log('RESTART PASS',mode,'same-document release and save restoration');
    }
-   await page.reload();await page.getByRole('button',{name:'Continue saved game'}).click();await page.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:75000});
+   await page.reload();await activateControl(page.getByRole('button',{name:'Continue saved game'}));
+   await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});
+   assert.equal(await page.locator('#menu').isHidden(),true,await page.locator('#status').textContent());
    assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
-   assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.screenshot({path:'qa-artifacts/'+mode+'-walk.png',timeout:75000});await page.close();console.log('PASS',mode,'movement, door and save/reload');
+   assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await captureNativeEye(page,'qa-artifacts/'+mode+'-walk.jpg');await page.close();console.log('PASS',mode,'movement, door and save/reload');
   }
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
