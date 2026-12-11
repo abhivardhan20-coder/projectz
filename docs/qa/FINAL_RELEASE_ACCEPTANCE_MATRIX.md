@@ -26,3 +26,5 @@ A scoped fixture is not called a full production pass.
 | 20 | Asset rights and provenance | Exact subset verified; outstanding distribution rights decisions |
 
 No 20/20 result, no release promotion.
+
+Phase 15 reviewed this matrix and left incomplete gate statuses unchanged. No accepted RC.
