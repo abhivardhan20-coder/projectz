@@ -57,7 +57,8 @@
       "sourceSha256": "d1ab70816c6c8d6bfa1c230024e267a1a5a3d1461791fbae34947947323670ca",
       "bytes": 69679,
       "module": "game/src/assets/characters/clothing/clothing-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/clothing-r01/source/PZ_Civilian_Clothing_R01(2).html"
     },
     {
       "key": "conifer-r02",

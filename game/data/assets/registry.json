@@ -4654,6 +4654,7 @@
         "bytes": 69679,
         "module": "game/src/assets/characters/clothing/clothing-r01/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/hillview-wave-02/clothing-r01/source/PZ_Civilian_Clothing_R01(2).html",
         "status": "inspection-rig-only",
         "models": [
           {
