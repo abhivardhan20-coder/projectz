@@ -88,3 +88,12 @@ test('proposed positional audio gain is bounded and monotonic in full 3D',async(
  assert.equal(positionalGain(p,[0,0,10],2,10),0);
  assert.equal(positionalGain(p,[0,0,5],10,2),0);
 });
+
+test('daylight colour and intensity stay finite even if weather is temporarily unavailable',async()=>{
+ const {daylightAt}=await import('../game/src/host/world-lighting.mjs');
+ for(const hour of [0,6,12,18,23.99]){
+  const cloudy=daylightAt(hour,1),clear=daylightAt(hour,0),invalid=daylightAt(hour,NaN);
+  assert.deepEqual(invalid,clear);
+  assert.ok(Number.isFinite(cloudy.direct)&&Number.isFinite(cloudy.ambient));assert.ok(cloudy.direct<clear.direct);
+ }
+});

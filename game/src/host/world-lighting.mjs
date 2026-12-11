@@ -2,7 +2,7 @@
 import * as T from '../vendor/three.mjs';
 import {daylightAngle} from '../systems/environment/weather.mjs';
 export function daylightAt(hour,rain=0){
- const angle=daylightAngle(hour),s=Math.sin(angle),day=Math.max(0,s),wet=Math.max(0,Math.min(1,rain));
+ const angle=daylightAngle(hour),s=Math.sin(angle),day=Math.max(0,s),wet=Number.isFinite(rain)?Math.max(0,Math.min(1,rain)):0;
  const sunDirection=new T.Vector3(-Math.cos(angle),Math.max(.12,s),-.42).normalize();
  return {day,sunDirection,direct:(.07+day*2.05)*(1-wet*.55),ambient:.28+day*1.04+wet*.15+.32*(1-Math.min(1,day*6)),warm:Math.min(1,Math.max(0,1-day*2.1))};
 }
