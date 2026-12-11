@@ -1,0 +1,15 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8');
+const manifest=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),rows=manifest.packs.filter(p=>p.key==='bedroom-foundry-r02');
+assert.equal(rows.length,1);const p=rows[0];assert.equal(p.sourcePath,'authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html');
+const raw=await readFile(new URL(p.sourcePath,root));assert.equal(raw.length,709059);assert.equal(raw.length,p.bytes);
+const hash=createHash('sha256').update(raw).digest('hex');assert.equal(hash,'e112733b9201f52c0e879e710b711c4fd150e6f3c5be6c724f7e2f439597686f');assert.equal(hash,p.sourceSha256);
+const source=raw.toString('utf8'),native=await read(p.module),maths=await read('game/src/assets/native/showcase-maths.mjs');
+const section=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);assert.ok(i>=0&&j>i,'Missing source section '+a);return s.slice(i,j);};
+assert.equal(section(native,'const Mesh=(()=>{','export {Maths,'),section(source,'const Mesh=(()=>{','const PreviewData=(()=>{'));
+assert.equal(maths.slice(0,maths.indexOf('export {Maths};')),section(source,'const Maths=(()=>{','const Mesh=(()=>{'));
+const registry=JSON.parse(await read('game/data/assets/registry.json')),entries=registry.hillviewWave2.collections.filter(x=>x.key===p.key);assert.equal(entries.length,1);assert.equal(entries[0].sourcePath,p.sourcePath);assert.equal(entries[0].sourceSha256,p.sourceSha256);
+const {models}=await import(new URL(p.module,root));assert.equal(models.length,72);assert.equal(new Set(models.map(m=>m.id)).size,72);assert.deepEqual(entries[0].models.map(m=>m.id),models.map(m=>m.id));
+console.log('Bedroom Foundry R02: exact source, generator, shared maths and all 72 registry IDs verified');

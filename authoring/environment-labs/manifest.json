@@ -50,6 +50,52 @@
       "sourceBytes": 119236,
       "archiveBytes": 119236,
       "referenceStillRemoved": false
+    },
+    {
+      "category": "bamboo-r01",
+      "sourceFile": "PZ_Bamboo_Vegetation_R01(1).html",
+      "path": "authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html",
+      "sourceSha256": "c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159",
+      "archiveSha256": "c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159",
+      "sourceBytes": 53808,
+      "archiveBytes": 53808,
+      "referenceStillRemoved": false,
+      "filenameAliases": [
+        "PZ_Bamboo_Vegetation_R01.html",
+        "PZ_Bamboo_Vegetation_R01(1).html",
+        "PZ_Bamboo_Vegetation_R01(3).html"
+      ]
+    },
+    {
+      "category": "woodland-r03",
+      "sourceFile": "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+      "path": "authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html",
+      "sourceSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
+      "archiveSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
+      "sourceBytes": 61929,
+      "archiveBytes": 61929,
+      "referenceStillRemoved": false,
+      "filenameAliases": [
+        "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(2).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(3).html"
+      ]
+    },
+    {
+      "category": "grassland-r01",
+      "sourceFile": "PZ_Grassland_Showcase(1).html",
+      "path": "authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html",
+      "sourceSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
+      "archiveSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
+      "sourceBytes": 691042,
+      "archiveBytes": 691042,
+      "referenceStillRemoved": false,
+      "filenameAliases": [
+        "PZ_Grassland_Showcase(1).html",
+        "PZ_Grassland_Showcase(3).html"
+      ],
+      "previewEngine": "three.js r187",
+      "previewLicense": "authoring/environment-labs/grassland/source/THREE-LICENSE.txt"
     }
   ]
 }

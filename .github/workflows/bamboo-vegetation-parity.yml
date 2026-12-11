@@ -1,0 +1,182 @@
+name: Hillview vegetation parity
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Bamboo R01 exact source and vegetation regression
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/bamboo-r01
+          set -o pipefail
+          node tools/extraction/check-bamboo-r01-source.mjs
+          node --test tests/bamboo-r01-integration.test.mjs tests/hillview-wave.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-environment-host.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/wave-library-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/bamboo-r01/regression.txt
+      - name: Woodland R03 exact source and seasonal geometry regression
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/woodland-r03
+          set -o pipefail
+          node tools/extraction/check-woodland-r03-source.mjs
+          node --test --test-concurrency=1 tests/woodland-r03-integration.test.mjs tests/woodland-textures.test.mjs tests/release-hardening-core.test.mjs 2>&1 | tee qa-artifacts/woodland-r03/regression.txt
+      - name: Grassland R01 exact source, atlas, states and terrain regression
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/grassland-r01
+          set -o pipefail
+          node tools/extraction/check-grassland-r01-source.mjs
+          node --test --test-concurrency=1 tests/grassland-r01-integration.test.mjs tests/grass-atlas.test.mjs tests/forge-grass.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-town-detail.test.mjs 2>&1 | tee qa-artifacts/grassland-r01/regression.txt
+      - name: Full repository tests
+        if: always()
+        run: npm test
+      - name: Asset catalog
+        if: always()
+        run: npm run validate:assets
+      - name: Original source provenance
+        if: always()
+        run: npm run validate:provenance
+      - name: Canonical world validation
+        if: always()
+        run: node tools/validation/forge-world.mjs --check
+      - name: Deterministic public build and audit
+        if: always()
+        id: public
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build:public
+          npm run audit:public
+          npm run build:public
+          PZ_BUILD_MANIFEST=qa-artifacts/build-manifest-repeat.json npm run audit:public
+          cmp qa-artifacts/build-manifest.json qa-artifacts/build-manifest-repeat.json
+          node tools/validation/check-public-budget.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.public.conclusion == 'success'
+        with:
+          name: bamboo-r01-public-build
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bamboo-r01-native
+          path: qa-artifacts/
+          if-no-files-found: warn
+  bamboo-renderer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Bamboo catalog, dense grove and Hillview renderer captures
+        run: node tools/qa/bamboo-r01-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bamboo-r01-browser
+          path: qa-artifacts/bamboo-r01-browser/
+          if-no-files-found: warn
+  browser:
+    needs: validation
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [startup, districts, recovery, persistence, gameplay, presentation, performance]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bamboo-r01-public-build
+          path: dist
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Run existing release gates
+        env:
+          PZ_GATE: ${{ matrix.gate }}
+        run: node tools/qa/run-release-gates.mjs "$PZ_GATE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bamboo-r01-gate-${{ matrix.gate }}
+          path: qa-artifacts/
+          if-no-files-found: warn
+  woodland-renderer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Woodland native species, seasons, source stress and Hillview captures
+        run: node tools/qa/woodland-r03-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: woodland-r03-browser
+          path: qa-artifacts/woodland-r03-browser/
+          if-no-files-found: warn
+  grassland-renderer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Exact pinned atlas repack, canvas upload and procedural repeatability
+        run: node tools/build/bake-grass-atlas.cjs --check
+      - name: Grassland species, source stress fixture and combined Hillview captures
+        run: node tools/qa/grassland-r01-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: grassland-r01-browser
+          path: |
+            qa-artifacts/grassland-r01-browser/
+            qa-artifacts/grass-atlas-comparison.json
+          if-no-files-found: warn

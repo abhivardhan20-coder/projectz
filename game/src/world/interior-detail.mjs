@@ -3,6 +3,7 @@
  * The first playable frame never waits for this visual layer.
  */
 import * as T from '../vendor/three.mjs';
+import {fitVisual} from './home-extra-placement.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {sites} from './layout.mjs';
 import {decorateWorkshop} from './workshop-detail.mjs';
@@ -11,7 +12,12 @@ import {mergeParts} from '../assets/retail/checkout-shelving.mjs';
 import {houseFoodSupports,apartmentFoodSupports,serviceFoodSupports,chooseFoodSupport} from './food-equipment-layout.mjs';
 const nativeIds=Object.freeze({FUR19:'LR_Sofa_3Seat_LOD0',FUR12:'BA_ShowerEnclosure_LOD2',FUR11:'BA_Toilet_LOD2',FUR09:'BA_SinkVanity_LOD2',FUR05:'LU_Washer_FrontLoad_LOD0'});
 const bedroomIds=Object.freeze({FUR17:'BR-02-01',FUR06:'BR-07-01',FUR08:'BR-06-01'});
-const packs=['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-lab'];
+// Keep the original slot assignments for Foundry and R2. Historical Lab was
+// erroneously selected by the third slot; R2 is the equivalent authored
+// visual candidate, subject to the existing collider fit gate. Save IDs and
+// authoritative furniture/container placement remain owned by the host.
+const packs=Object.freeze(['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-realistic-r02']);
+export const bedroomVisualPackForSiteIndex=index=>packs[Math.max(0,index)%packs.length];
 const leaseRelease=h=>(h.release??h.dispose)?.call(h);
 const zero=new T.Matrix4().makeScale(0,0,0);
 // These native labels are authored for close-up asset inspection. The gameplay
@@ -20,22 +26,7 @@ export function reduceLabelResolution(root,maxEdge=512){
  const textures=new Set();root.traverse(m=>{if(m.isMesh)for(const mat of Array.isArray(m.material)?m.material:[m.material])if(mat?.map?.isCanvasTexture)textures.add(mat.map);});
  for(const texture of textures){const source=texture.image;if(!source||Math.max(source.width,source.height)<=maxEdge||typeof document==='undefined')continue;const factor=maxEdge/Math.max(source.width,source.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(source.width*factor));c.height=Math.max(1,Math.round(source.height*factor));const ctx=c.getContext('2d');if(!ctx)continue;ctx.drawImage(source,0,0,c.width,c.height);texture.image=c;texture.anisotropy=Math.min(4,texture.anisotropy);texture.needsUpdate=true;}
 }
-export function fitVisual(root,collider,{minimumScale=.85}={}){
- if(!root?.isObject3D||!collider?.size?.every(v=>Number.isFinite(v)&&v>0)||!collider?.center?.every(Number.isFinite))return null;
- const [w,h,d]=collider.size,[x,y,z]=collider.center;
- root.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(root,true),size=b.getSize(new T.Vector3()),center=b.getCenter(new T.Vector3());
- if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0))return null;
- let best=null;for(const yaw of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
-  const swapped=Math.abs(Math.sin(yaw))>.5,factor=Math.min(1,(w-.002)/(swapped?size.z:size.x),(d-.002)/(swapped?size.x:size.z),(h-.002)/size.y);
-  if(factor>=minimumScale&&(!best||factor>best.factor+1e-6))best={yaw,factor};
- }
- if(!best)return null;
- const anchor=new T.Group();anchor.name='Native visual replacement';anchor.add(root);
- anchor.rotation.y=best.yaw;anchor.scale.setScalar(best.factor);center.y=b.min.y;center.multiplyScalar(best.factor).applyAxisAngle(new T.Vector3(0,1,0),best.yaw);anchor.position.set(x-center.x,y-h/2-center.y,z-center.z);
- anchor.updateMatrixWorld(true);const result=new T.Box3().setFromObject(anchor,true);
- if(result.min.x<x-w/2-.002||result.max.x>x+w/2+.002||result.min.y<y-h/2-.002||result.max.y>y+h/2+.002||result.min.z<z-d/2-.002||result.max.z>z+d/2+.002){root.removeFromParent();return null;}
- return {root:anchor,bounds:result,scale:best.factor};
-}
+export {fitVisual} from './home-extra-placement.mjs';
 // Reserve actual, already-authored merchandise slots. There is no second object on top of an existing can.
 export function planMarketStock(group,definitions,limit=48){
  const eligible=definitions.filter(d=>Object.hasOwn(foodKinds,d.id)),byFixture=new Map();
@@ -77,7 +68,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   const tasks=[],index=sites.findIndex(s=>s.id===site.id),house=site.group.userData.houseModel;
   if(house)for(const f of site.furnishings??[]){
    if(nativeIds[f.asset]&&nativeLibrary?.entries.has(nativeIds[f.asset]))tasks.push({type:'replace',f,id:nativeIds[f.asset]});
-   else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:packs[Math.max(0,index)%packs.length]});
+   else if(bedroomIds[f.asset]&&!f.bedroomFitReviewed)tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:bedroomVisualPackForSiteIndex(index)});
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
    // A few deliberately placed personal belongings. Only clear, flat authored
@@ -85,7 +76,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    if(f.id.endsWith(':dresser')&&f.asset==='FUR07')tasks.push({type:'clutter',f,id:'CLUTTER_AbandonedClothing',offset:[0,0]});
    if(f.id.endsWith(':coffee-table')&&site.id!=='A01')tasks.push({type:'clutter',f,id:'CLUTTER_DiscardedNewspaper',offset:[.19,.02]});
    if(f.id.endsWith(':dining-table'))for(const [id,item,offset] of [['PRES_CannedBeans','beans',[-.25,0]],['PRES_CannedSoup','soup',[.25,0]]])tasks.push({type:'food',f,id,item,support:{width:1.16,depth:.63,height:.78},offset});
-   if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
+   if(f.id.endsWith(':study-desk')&&!f.officeDesktop)for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
   }
   if(house)tasks.push({type:'pack15-house'});
   if(['E01','G01','C01'].includes(site.id))tasks.push({type:'pack15-service'});

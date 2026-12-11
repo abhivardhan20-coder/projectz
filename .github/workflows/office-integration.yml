@@ -1,0 +1,276 @@
+name: Hillview office integration validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  office:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Office integration regression
+        run: node --test tests/office-r01-integration.test.mjs
+      - name: Foundry bedroom and provenance regression
+        run: node --test tests/bedroom-foundry-integration.test.mjs tests/release-hardening-core.test.mjs
+      - name: Civilian clothing compatibility regression
+        run: node --test tests/clothing-r01-integration.test.mjs tests/hillview-infected.test.mjs tests/hillview-wearable-r05.test.mjs tests/save-store.test.mjs
+      - name: Clothing catalog and rig contract audit
+        run: node tools/qa/clothing-r01-catalog.mjs
+      - name: Archive clothing catalog evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clothing-r01-catalog
+          path: qa-artifacts/clothing-r01/
+          if-no-files-found: warn
+      - name: Natural ground clutter regression
+        run: node --test tests/natural-ground-clutter-integration.test.mjs tests/ground-clutter-materials.test.mjs tests/hillview-wave.test.mjs tests/hillview-resources-r01.test.mjs tests/terrain-dressing-lifecycle.test.mjs
+      - name: Ground clutter catalog, map and native batching audit
+        run: node tools/qa/ground-clutter-catalog.mjs
+      - name: Archive natural clutter native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-ground-clutter-native
+          path: qa-artifacts/natural-ground-clutter/
+          if-no-files-found: warn
+      - name: Historical bedroom revision comparison
+        run: node tools/qa/bedroom-revision-comparison.mjs
+      - name: Archive all-variant comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bedroom-revision-comparison
+          path: qa-artifacts/bedroom-revisions/
+          if-no-files-found: warn
+      - name: Complete Node suite
+        if: always()
+        run: npm test
+      - name: Asset catalog
+        if: always()
+        run: npm run validate:assets
+      - name: Source provenance
+        if: always()
+        run: npm run validate:provenance
+      - name: Public build
+        id: public_build
+        if: always()
+        run: npm run build:public
+      - name: Audit public build
+        if: always()
+        run: npm run audit:public
+      - name: Install isolated Chromium for native visual comparisons
+        id: chromium
+        if: always() && steps.public_build.conclusion == 'success'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Climbing R02 actual wall and woodland renderer captures
+        if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
+        run: node tools/qa/climbing-r02-browser.cjs
+      - name: Archive climbing visual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r02-browser
+          path: qa-artifacts/climbing-r02-browser/
+          if-no-files-found: warn
+      - name: Natural clutter renderer and playable woodland/roadside comparison
+        if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
+        run: node tools/qa/ground-clutter-browser.cjs
+      - name: Archive natural clutter browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-ground-clutter-browser
+          path: qa-artifacts/natural-ground-clutter-browser/
+          if-no-files-found: warn
+      - name: Clothing native outfit and animation screenshots
+        if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
+        run: node tools/qa/clothing-r01-browser.cjs
+      - name: Archive clothing animation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clothing-r01-browser
+          path: qa-artifacts/clothing-r01-browser/
+          if-no-files-found: warn
+      - name: Bedroom native comparison and playable-world screenshots
+        if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
+        run: node tools/qa/bedroom-foundry-browser.cjs
+      - name: Archive bedroom browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bedroom-foundry-browser
+          path: qa-artifacts/bedroom-browser/
+          if-no-files-found: warn
+  climbing:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Climbing R02 native host and revision persistence regression
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/climbing-r02
+          set -o pipefail
+          node --test tests/climbing-r02-integration.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-wave.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/climbing-r02/regression.txt
+      - name: Archive climbing native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r02-native
+          path: qa-artifacts/climbing-r02/
+          if-no-files-found: error
+  shrubs:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Shrubs R02 catalog, canonical placement, maintenance and streaming
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/shrubs-r02
+          set -o pipefail
+          node --test tests/shrubs-r02-integration.test.mjs tests/hillview-yard-landscape.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-wave.test.mjs tests/climbing-r02-integration.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/shrubs-r02/regression.txt
+      - name: Archive native shrub evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shrubs-r02-native
+          path: qa-artifacts/shrubs-r02/
+          if-no-files-found: error
+      - name: Build shrub QA public runtime
+        id: shrub_public
+        run: npm run build:public
+      - name: Audit shrub QA public runtime
+        run: npm run audit:public
+      - name: Install isolated Chromium for shrub captures
+        id: shrub_chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Shrubs R02 residential and woodland native/playable captures
+        run: node tools/qa/shrubs-r02-browser.cjs
+      - name: Archive shrub browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shrubs-r02-browser
+          path: qa-artifacts/shrubs-r02-browser/
+          if-no-files-found: warn
+  climbing-revisions:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: R01 source archive and revision compatibility regression
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/climbing-revisions
+          set -o pipefail
+          node tools/extraction/check-climbing-r01-source.mjs
+          node --test tests/climbing-r01-integration.test.mjs tests/climbing-r02-integration.test.mjs tests/hillview-clutter-r01.test.mjs tests/shrubs-r02-integration.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-wave.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/climbing-revisions/regression.txt
+      - name: Archive climbing regression before longer comparisons
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r01-r02-regression
+          path: qa-artifacts/climbing-revisions/regression.txt
+          if-no-files-found: error
+      - name: All 80 paired native climbing allocations and geometry
+        if: always()
+        run: node tools/qa/climbing-revision-comparison.mjs
+      - name: Archive climbing revision native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r01-r02-native
+          path: qa-artifacts/climbing-revisions/
+          if-no-files-found: error
+      - name: Build public runtime for paired climbing comparison
+        id: climbing_public
+        if: always()
+        run: npm run build:public
+      - name: Audit paired climbing public runtime
+        if: always() && steps.climbing_public.conclusion == 'success'
+        run: npm run audit:public
+      - name: Install Chromium for paired climbing captures
+        id: climbing_chromium
+        if: always() && steps.climbing_public.conclusion == 'success'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Paired R01 and R02 visual and software-renderer comparison
+        if: always() && steps.climbing_public.conclusion == 'success' && steps.climbing_chromium.conclusion == 'success'
+        run: node tools/qa/climbing-revision-browser.cjs
+      - name: Archive climbing revision browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r01-r02-browser
+          path: qa-artifacts/climbing-revision-browser/
+          if-no-files-found: warn
+
+  conifer-r03:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Conifer exact source and native catalog regression
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/conifer-r03
+          set -o pipefail
+          node tools/extraction/check-conifer-r03-source.mjs
+          node --test tests/conifer-r03-integration.test.mjs tests/hillview-wave.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/conifer-r03/regression.txt
+      - name: Archive conifer native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conifer-r03-native
+          path: qa-artifacts/conifer-r03/
+          if-no-files-found: error
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Dense conifer software-renderer comparison
+        run: node tools/qa/conifer-r03-browser.cjs
+      - name: Archive conifer browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conifer-r03-browser
+          path: qa-artifacts/conifer-r03-browser/
+          if-no-files-found: warn

@@ -128,5 +128,8 @@
       "sha256": "ba36712c65bf3626dd7d585b240d2e3a8ac8980517fd66c3f3bf3a0ed8d5ff4e"
     }
   ],
-  "note": "Original lexical scopes and indexed RGB art preserved. Native extraction = original factory header + stripped asset-source + newline. Module ranges include trailing inter-module exports where present. Original HTML and blueprint retained in separately supplied source archive; redistribution review remains pending."
+  "note": "Original lexical scopes and indexed RGB art preserved. Native extraction = original factory header + stripped asset-source + newline. Module ranges include trailing inter-module exports where present. Original HTML and blueprint retained in separately supplied source archive; redistribution review remains pending.",
+  "runtimeBytes": 1695947,
+  "runtimeSha256": "b83b255592d1aff39f3fe7e87e9d2e6cbb66aa7a6bbec35068c71d33c2f36c81",
+  "runtimeTransform": "tools/extraction/pack-food-art.mjs: Z85 encode the 12 original palette-indexed artwork arrays, lazily reproduce the exact original base64 strings; all other source bytes unchanged."
 }

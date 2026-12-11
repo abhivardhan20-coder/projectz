@@ -156,20 +156,27 @@ function buildWoodlandBuffers(graph,lod=0,season='summer'){
  if(!Number.isInteger(lod)||lod<0||lod>3||!['spring','summer','autumn','winter'].includes(season))throw Error('Invalid LOD or season');
  const data=()=>({position:[],uv:[],color:[],flex:[],phase:[],index:[]}),wood=data(),leaf=data(),cut=data(),H=graph.height,stump=graph.family==='stump';
  const decayed=stump&&/hollow|rotten/.test(graph.name),broken=/jagged|rotten|broken-top|lightning|snag/.test(graph.name);
+ // LOD1 still renders real leaves. Retain every selected spray's support
+ // chain, including the exact polyline on which the spray was authored.
+ const support=new Set(),woodNodeIds=[];
+ if(lod===1)for(let i=0;i<graph.anchors.length;i+=3){let n=graph.nodes[graph.anchors[i].branch];while(n&&!support.has(n.id)){support.add(n.id);n=n.parent===null?null:graph.nodes[n.parent];}}
  const rng=seeded(graph.seed^0x2f64abc1),R=(a,b)=>mix(a,b,rng());
  function vert(b,pt,uv,col,flex=0,phase=0){let i=b.position.length/3;b.position.push(...pt);b.uv.push(...uv);b.color.push(...col);b.flex.push(flex);b.phase.push(phase);return i;}
  function tube(n){
-  if(n.order>[4,3,2,1][lod])return;
-  if(lod===1&&n.order===3&&n.id%3===0||lod===2&&n.order===2&&n.id%2===0||lod===3&&n.order===1&&n.id%3!==1)return;
+  const required=support.has(n.id);
+  if(!required&&n.order>[4,3,2,1][lod])return;
+  if(!required&&(lod===1&&n.order===3&&n.id%3===0||lod===2&&n.order===2&&n.id%2===0||lod===3&&n.order===1&&n.id%3!==1))return;
   if(n.kind==='root'&&lod>=2&&n.id%2!==1)return;
   const sides=n.kind==='trunk'?[24,14,9,6][lod]:n.kind==='root'?[10,7,5,3][lod]:n.order===1?[12,8,5,4][lod]:n.order===2?[7,5,4,3][lod]:n.order===3?[5,3,3,3][lod]:3;
-  const stride=n.kind==='trunk'?[1,2,4,7][lod]:[1,2,3,4][lod];
+  woodNodeIds.push(n.id);
+  const stride=required?1:n.kind==='trunk'?[1,2,4,7][lod]:[1,2,3,4][lod];
   const pts=n.points.filter((_,i)=>i%stride===0||i===n.points.length-1);const start=wood.position.length/3;let dist=0,frame;const rings=[];
   for(let j=0;j<pts.length;j++){
    const pt=pts[j],t=n.points.indexOf(pt)/(n.points.length-1),tan=unit(sub(pts[Math.min(j+1,pts.length-1)],pts[Math.max(0,j-1)]));if(j)dist+=Math.hypot(...sub(pt,pts[j-1]));const ref=Math.abs(tan[1])>.90?[1,0,0]:[0,1,0];
    frame=frame?unit(sub(frame,mul(tan,dot(frame,tan)))):unit(cross(ref,tan));if(Math.hypot(...frame)<.5)frame=unit(cross(ref,tan));const side=unit(cross(tan,frame));
-   const rootFlare=n.kind==='trunk'?1+.32*Math.exp(-t*20):1;
-   const base=mix(n.r1,n.r0,Math.pow(1-t,n.kind==='trunk'?.82:1.04))*rootFlare;
+   const original=n.kind==='trunk'?graph.sourceTrunk:null,profileT=original?clamp(pt[1]/original.height,0,1):t;
+   const rootFlare=n.kind==='trunk'?1+.32*Math.exp(-profileT*20):1;
+   const base=mix(original?.r1??n.r1,original?.r0??n.r0,Math.pow(1-profileT,n.kind==='trunk'?.82:1.04))*rootFlare;
    const ring=[];
    for(let k=0;k<=sides;k++){
     const a=6.2831853*(k%sides)/sides,grain=.075*Math.sin(a*5+n.phase*9)+.04*Math.sin(a*9+j*.65)+.022*Math.cos(a*13+j*.35),rad=base*(1+grain+(n.kind==='trunk'?.10*Math.exp(-t*15)*Math.sin(a*7):0));
@@ -207,7 +214,7 @@ function buildWoodlandBuffers(graph,lod=0,season='summer'){
    }
   }
  }
- return {wood,leaf,cut,...foliageStats,triangles:(wood.index.length+leaf.index.length+cut.index.length)/3};
+ return {wood,leaf,cut,woodNodeIds,...foliageStats,triangles:(wood.index.length+leaf.index.length+cut.index.length)/3};
 }
 // Fully authored leaf atlases: real leaf silhouettes, shaded veins, layered woody shoots.
 function leafAtlas(T,family,season){
@@ -337,24 +344,55 @@ function makeTexture(T,kind,family,season){
  const tex=new T.DataTexture(bytes,W,H,T.RGBAFormat);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=kind==='bark'?T.RepeatWrapping:T.ClampToEdgeWrapping;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.anisotropy=4;tex.needsUpdate=true;return tex;
 }
 function leaseTexture(T,kind,family,season){let pool=texturePools.get(T);if(!pool){pool=new Map();texturePools.set(T,pool);}const key=kind==="cut"?kind:[kind,family,season].join(":");let e=pool.get(key);if(!e){e={refs:0,tex:makeTexture(T,kind,family,season)};pool.set(key,e);}e.refs++;let done=false;return {texture:e.tex,release(){if(done)return;done=true;if(--e.refs===0){e.tex.dispose();pool.delete(key);}}};}
+// Lease immutable canonical geometry while live. Keep per-tree wind and
+// interaction materials independent; caller-supplied graphs/dimensions cannot
+// collide with a canonical recipe merely because they reuse an ID.
+const woodlandGeometryPools=new WeakMap();
+function leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}){
+ const canonical=structure==null&&dimensions==null,key=canonical?JSON.stringify([id,seed??variants.find(v=>v.id===id)?.seed,lod,season]):null;
+ let pool=woodlandGeometryPools.get(T);if(!pool){pool=new Map();woodlandGeometryPools.set(T,pool);}
+ let e=key===null?null:pool.get(key);
+ if(!e){
+  const graph=structure??createWoodlandStructure(id,{seed,dimensions}),buffers=buildWoodlandBuffers(graph,lod,season),parts={};
+  try{for(const kind of ['wood','leaf','cut']){const b=buffers[kind];if(!b.index.length)continue;const g=new T.BufferGeometry();parts[kind]=g;
+   for(const [name,a,size] of [["position",b.position,3],["uv",b.uv,2],["color",b.color,3],["aFlex",b.flex,1],["aPhase",b.phase,1]])g.setAttribute(name,new T.Float32BufferAttribute(a,size));
+   g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const pad=graph.flex*1.2;g.boundingSphere.radius+=pad;g.boundingBox.expandByScalar(pad);
+  }}catch(error){for(const g of Object.values(parts))g.dispose();throw error;}
+  e={graph,parts,stats:{triangles:buffers.triangles,leafCount:buffers.leafCount,shootCount:buffers.shootCount},refs:0};if(key!==null)pool.set(key,e);
+ }
+ e.refs++;let released=false;
+ return {graph:e.graph,parts:e.parts,stats:e.stats,
+  placementBounds(matrix){
+   // Lazy exact vertex union across the four authored seasons. Called by
+   // the terrain owner at its existing LOD3; never regenerate per frame.
+   // One accepted placement/collider must not depend on foliage season.
+   if(!e.placementPoints){
+    const points=Object.values(e.parts).map(g=>g.attributes.position.array);
+    for(const s of ['spring','summer','autumn','winter'])if(s!==season){const b=buildWoodlandBuffers(e.graph,lod,s);for(const k of ['wood','leaf','cut'])if(b[k].position.length)points.push(new Float32Array(b[k].position));}
+    e.placementPoints=points;
+   }
+   const bounds=new T.Box3(),v=new T.Vector3();
+   for(const points of e.placementPoints)for(let i=0;i<points.length;i+=3)bounds.expandByPoint(v.fromArray(points,i).applyMatrix4(matrix));
+   return bounds;
+  },release(){if(released)return;released=true;if(--e.refs===0){if(key!==null)pool.delete(key);for(const g of Object.values(e.parts))g.dispose();}}};
+}
 function createBlueprintWoodlandTree(T,{id="T1-01",seed,dimensions,lod=0,season="summer",structure}={}){
- const graph=structure??createWoodlandStructure(id,{seed,dimensions}),group=new T.Group();group.name="PZ_WOODLAND_BLUEPRINT_"+graph.id;
- const buffers=buildWoodlandBuffers(graph,lod,season),resources=[],leases=[];
+ const geometry=leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}),graph=geometry.graph,group=new T.Group();group.name="PZ_WOODLAND_BLUEPRINT_"+graph.id;
+ const resources=[],leases=[];
  const uniforms={uPzTime:{value:0},uPzWind:{value:new T.Vector3(1,0,0)},uPzStrength:{value:.65},uPzHeight:{value:graph.height},uPzFlex:{value:graph.flex},uPzPhase:{value:graph.phase}};
  const glsl="uniform float uPzTime,uPzStrength,uPzHeight,uPzFlex,uPzPhase; uniform vec3 uPzWind; attribute float aFlex,aPhase; vec3 pzWoodMove(vec3 p){float t=clamp(p.y/uPzHeight,0.,1.);vec3 wind=uPzWind;float phase=uPzPhase;\n#ifdef USE_INSTANCING\nwind=vec3(dot(normalize(instanceMatrix[0].xyz),uPzWind),0.,dot(normalize(instanceMatrix[2].xyz),uPzWind));phase+=dot(instanceMatrix[3].xz,vec2(.17,.23));\n#endif\nfloat w=sin(uPzTime*1.6+p.y*.37+phase)*.28+.5;vec3 side=vec3(-wind.z,0.,wind.x);return p+uPzFlex*uPzStrength*(wind*w*t*t*.32+side*aFlex*t*sin(uPzTime*6.+aPhase*6.283+phase)*.035);}";
  function deform(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,uniforms);s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\n"+glsl).replace("#include <begin_vertex>","#include <begin_vertex>\ntransformed=pzWoodMove(transformed);");};m.customProgramCacheKey=()=>"PZBlueprintWoodlandR03_"+m.type;return m;}
- function build(b,kind,name){
-  if(!b.index.length)return;
-  const g=new T.BufferGeometry();for(const [key,a,size] of [["position",b.position,3],["uv",b.uv,2],["color",b.color,3],["aFlex",b.flex,1],["aPhase",b.phase,1]])g.setAttribute(key,new T.Float32BufferAttribute(a,size));
-  g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();g.boundingSphere.radius+=graph.flex*1.2;resources.push(g);
+ function build(g,kind,name){
+  if(!g)return;
   const foliage=kind==="leaf",lease=leaseTexture(T,foliage&&lod<=1?"individualLeaf":kind,foliage?graph.leafSpecies:graph.barkSpecies,foliage?season:"summer");leases.push(lease);
   const opts={map:lease.texture,vertexColors:true,roughness:foliage?.66:.96,side:(foliage||kind==='cut')?T.DoubleSide:T.FrontSide,alphaTest:foliage?.38:0};if(kind==="bark"){opts.bumpMap=lease.texture;opts.bumpScale=graph.family==='birch'?.025:.11;}
   if(foliage){opts.emissive=0x243419;opts.emissiveIntensity=.065;}const m=deform(new T.MeshStandardMaterial(opts)),d=deform(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:foliage?lease.texture:null,alphaTest:opts.alphaTest,side:opts.side}));resources.push(m,d);
   const mesh=new T.Mesh(g,m);mesh.name=name;mesh.castShadow=lod<=1;mesh.receiveShadow=true;mesh.customDepthMaterial=d;group.add(mesh);
  }
- build(buffers.wood,"bark","VIS_Trunk_Branches");build(buffers.leaf,"leaf","VIS_Leaf_Crown");build(buffers.cut,"cut","VIS_Cut_Surface");
+ try{build(geometry.parts.wood,"bark","VIS_Trunk_Branches");build(geometry.parts.leaf,"leaf","VIS_Leaf_Crown");build(geometry.parts.cut,"cut","VIS_Cut_Surface");}
+ catch(error){group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();throw error;}
  let disposed=false;const height=graph.family==="stump"?graph.height:graph.height*.76;
- return {group,structure:graph,stats:{height:graph.height,triangles:buffers.triangles,leafCount:buffers.leafCount,shootCount:buffers.shootCount,drawCalls:group.children.length,lod,season},collider:{type:"cylinder",radius:graph.diameter*.5,height,center:[0,height*.5,0]},setWind(strength,angle=0){uniforms.uPzStrength.value=clamp(Number(strength)||0,0,2);uniforms.uPzWind.value.set(Math.cos(angle),0,Math.sin(angle));},update(dt){if(!disposed)uniforms.uPzTime.value+=clamp(Number(dt)||0,0,.1);},setTime(t){if(Number.isFinite(t))uniforms.uPzTime.value=t;},dispose(){if(disposed)return;disposed=true;group.removeFromParent();group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();}};
+ return {group,structure:graph,placementBounds:geometry.placementBounds,stats:{height:graph.height,...geometry.stats,drawCalls:group.children.length,lod,season},collider:{type:"cylinder",radius:graph.diameter*.5,height,center:[0,height*.5,0]},setWind(strength,angle=0){uniforms.uPzStrength.value=clamp(Number(strength)||0,0,2);uniforms.uPzWind.value.set(Math.cos(angle),0,Math.sin(angle));},update(dt){if(!disposed)uniforms.uPzTime.value+=clamp(Number(dt)||0,0,.1);},setTime(t){if(Number.isFinite(t))uniforms.uPzTime.value=t;},dispose(){if(disposed)return;disposed=true;group.removeFromParent();group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();}};
 }
 function selectWoodlandLOD(distance,previous=0,quality="medium"){
  if(!Number.isFinite(distance)||distance<0||!Number.isInteger(previous)||previous<0||previous>3)throw Error("Invalid LOD input");
@@ -363,11 +401,11 @@ function selectWoodlandLOD(distance,previous=0,quality="medium"){
 }
 function deriveWoodlandStump(graph,cutHeight=.5){
  if(graph.family==="stump"||!Number.isFinite(cutHeight)||cutHeight<=0||cutHeight>=graph.height)throw Error("Invalid cut height");
- const src=graph.nodes[0],t=cutHeight/graph.height,end=sample(src.points,t),points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());points.push(end);
- const r1=mix(src.r1,src.r0,Math.pow(1-t,.76));
+ const src=graph.nodes[0],t=cutHeight/graph.height,end=sample(src.points,t),points=src.points.filter(p=>p[1]<cutHeight).map(p=>p.slice());end[1]=cutHeight;points.push(end);
+ const r1=mix(src.r1,src.r0,Math.pow(1-t,.82));
  const nodes=[{...src,points,r1},...graph.nodes.filter(n=>n.kind==="root").map((n,i)=>({...n,id:i+1,points:n.points.map(p=>[p[0],Math.min(p[1],cutHeight),p[2]])}))];
  const width=2*Math.max(graph.diameter*.5,...nodes.flatMap(n=>n.points.map(p=>Math.hypot(p[0],p[2]))));
- return freeze({...graph,id:graph.id+"-stump",family:"stump",height:cutHeight,width,flex:0,nodes,anchors:[]});
+ return freeze({...graph,id:graph.id+"-stump",family:"stump",height:cutHeight,width,flex:0,sourceTrunk:{height:graph.height,r0:src.r0,r1:src.r1},nodes,anchors:[]});
 }
 function sampleWoodlandPlacements({bounds=[0,0,100,100],count=80,seed=840125,sampleGround=()=>0,classify=()=>"woodland",blocked=()=>false,minDistance=3,existing=[]}={}){
  if(bounds.length!==4||!bounds.every(Number.isFinite)||bounds[2]<=bounds[0]||bounds[3]<=bounds[1]||!Number.isInteger(count)||count<0||count>1000||!Number.isFinite(minDistance)||minDistance<=0)throw Error("Invalid placement parameters");

@@ -57,6 +57,18 @@ def extract(root,src,key):
  if key in compact:
   raw,sep,ui=body[0].strip().partition('const $=id=>document.getElementById(id)')
   if not sep or not ui.strip():raise ValueError(key+' no viewer boundary')
+  if key=='bamboo-r01':
+   patch_file=root/'tools/extraction/bamboo-r01-runtime-patch.json'
+   if patch_file.exists():
+    for edit in json.loads(patch_file.read_text()):
+     if raw.count(edit['from'])!=1:raise ValueError('Bamboo R01 runtime patch no longer matches donor')
+     raw=raw.replace(edit['from'],edit['to'])
+  if key=='woodland-r03':
+   patch_file=root/'tools/extraction/woodland-r03-runtime-patch.json'
+   if not patch_file.exists():raise ValueError('Woodland R03 runtime delta missing')
+   for edit in json.loads(patch_file.read_text()):
+    if raw.count(edit['from'])!=1:raise ValueError('Woodland R03 runtime delta no longer matches donor')
+    raw=raw.replace(edit['from'],edit['to'])
   write(dest/'index.mjs',note+raw+'\nexport {'+','.join(compact[key])+'};\nexport const models='+entry[key]+';')
  elif key in bundled:
   raw=body[0].strip(); chunks=list(re.finditer(r'^const (\w+)=\(\(\)=>\{',raw,re.M))
@@ -65,7 +77,16 @@ def extract(root,src,key):
   if not set(bundled[key])<=sections.keys():raise ValueError(key+' missing source blocks')
   requested=bundled[key]
   rel=os.path.relpath(root/'game/src/vendor/three.mjs',dest)
-  write(dest/'index.mjs',note+f'import * as Three from "{rel}";\n'+'\n'.join(sections[k] for k in requested)+'\nexport {'+','.join(requested)+'};\nexport const models='+entry[key]+';')
+  code='\n'.join(sections[k] for k in requested)
+  imports=f'import * as Three from "{rel}";\n'
+  if key=='grassland':
+   patch_file=root/'tools/extraction/grassland-r01-runtime-patch.json'
+   if not patch_file.exists():raise ValueError('Grassland R01 runtime delta missing')
+   for edit in json.loads(patch_file.read_text()):
+    if code.count(edit['from'])!=1:raise ValueError('Grassland R01 runtime delta no longer matches donor')
+    code=code.replace(edit['from'],edit['to'])
+   imports+='import {buildRuntimeGrassAtlas} from "./atlas-64.mjs";\n'
+  write(dest/'index.mjs',note+imports+code+'\nexport {'+','.join(requested)+'};\nexport const models='+entry[key]+';')
   if 'Maths' in requested:
    shared=root/'game/src/assets/native/showcase-maths.mjs'
    shared_src=sections['Maths']+'\nexport {Maths};'
@@ -93,5 +114,17 @@ if __name__=='__main__':
   p=Path(path); data=p.read_bytes(); native=extract(root,data.decode('utf8'),key)
   catalog.append({'key':key,'sourceFile':p.name,'sourceSha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'module':native,
      'revisionStatus':'historical' if key in ('climbing-r01','bedroom-lab') else 'candidate'})
+  if key=='bamboo-r01':
+   archived=root/'authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html'
+   if not archived.exists() or archived.read_bytes()!=data:raise ValueError('Bamboo R01 canonical archive differs')
+   catalog[-1].update(sourceFile='PZ_Bamboo_Vegetation_R01(1).html',sourcePath=archived.relative_to(root).as_posix(),filenameAliases=['PZ_Bamboo_Vegetation_R01.html','PZ_Bamboo_Vegetation_R01(1).html','PZ_Bamboo_Vegetation_R01(3).html'])
+  if key=='woodland-r03':
+   archived=root/'authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html'
+   if not archived.exists() or archived.read_bytes()!=data:raise ValueError('Woodland R03 canonical archive differs')
+   catalog[-1].update(sourceFile='PZ_Woodland_Assets_R03_Individual_Leaves(1).html',sourcePath=archived.relative_to(root).as_posix(),filenameAliases=["PZ_Woodland_Assets_R03_Individual_Leaves(1).html","PZ_Woodland_Assets_R03_Individual_Leaves(2).html","PZ_Woodland_Assets_R03_Individual_Leaves(3).html"])
+  if key=='grassland':
+   archived=root/'authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html'
+   if not archived.exists() or archived.read_bytes()!=data:raise ValueError('Grassland R01 canonical archive differs')
+   catalog[-1].update(sourceFile='PZ_Grassland_Showcase(1).html',sourcePath=archived.relative_to(root).as_posix(),filenameAliases=["PZ_Grassland_Showcase(1).html","PZ_Grassland_Showcase(3).html"],previewEngine='three.js r187',previewLicense='authoring/environment-labs/grassland/source/THREE-LICENSE.txt')
  if len(catalog)!=len(id_to_key) or len({a['key'] for a in catalog})!=len(id_to_key):raise ValueError('incomplete source wave')
  write(root/'game/data/assets/hillview-wave-02-sources.json',json.dumps({'schema':1,'packs':sorted(catalog,key=lambda d:d['key'])},indent=2))

@@ -1,0 +1,15 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8'),hash=b=>createHash('sha256').update(b).digest('hex');
+const manifest=JSON.parse(await read('authoring/environment-labs/manifest.json')),wave=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),registry=JSON.parse(await read('game/data/assets/registry.json'));
+const p=wave.packs.find(x=>x.key==='woodland-r03'),a=manifest.sources.find(x=>x.category==='woodland-r03'),r=registry.hillviewWave2.collections.find(x=>x.key==='woodland-r03');
+assert.equal(p.sourcePath,'authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html');assert.equal(a.path,p.sourcePath);assert.equal(r.sourcePath,p.sourcePath);
+const raw=await readFile(new URL(p.sourcePath,root));assert.equal(raw.length,61929);assert.equal(raw.length,p.bytes);assert.equal(raw.length,a.sourceBytes);assert.equal(raw.length,a.archiveBytes);assert.equal(hash(raw),'739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db');assert.equal(hash(raw),p.sourceSha256);assert.equal(hash(raw),a.sourceSha256);assert.equal(hash(raw),a.archiveSha256);assert.equal(hash(raw),r.sourceSha256);
+assert.deepEqual(p.filenameAliases,a.filenameAliases);assert.deepEqual(p.filenameAliases,r.filenameAliases);assert.ok(p.filenameAliases.includes(p.sourceFile));assert.ok(p.filenameAliases.includes('PZ_Woodland_Assets_R03_Individual_Leaves(3).html'));
+const v1=manifest.sources.find(x=>x.category==='woodland'),legacy=await readFile(new URL(v1.path,root));assert.equal(legacy.length,89994);assert.equal(hash(legacy),'551832c20ccce02587d7fd69f31d4875412cff89d40fdecf3c77773271243479');assert.equal(hash(legacy),v1.archiveSha256);
+const html=raw.toString('utf8');assert.match(html,/<title>Project Z \| Woodland Collection R03<\/title>/);const match=html.match(/<script\s+type="module">([\s\S]*?)<\/script>/);assert.ok(match);const source=match[1].trim().split('const $=id=>document.getElementById(id)')[0];assert.equal(source.length,44186);
+const native=await read(p.module),section=native.slice(native.indexOf('// PZ woodland blueprint'),native.indexOf('\nexport {variants'));
+const patches=JSON.parse(await read('tools/extraction/woodland-r03-runtime-patch.json'));let expected=source.trimEnd();for(const {from,to} of patches){assert.ok(from);assert.equal(expected.split(from).length,2,'Delta must match exactly once: '+from.slice(0,80));expected=expected.replace(from,to);}assert.equal(section.trimEnd(),expected.trimEnd());
+const m=await import(new URL(p.module,root));assert.equal(m.models.length,60);assert.equal(new Set(m.models.map(x=>x.id)).size,60);assert.deepEqual(r.models.map(x=>x.id),m.models.map(x=>x.id));assert.ok(r.models.every(x=>x.registryId==='wave2.woodland-r03.'+x.id.toLowerCase()));
+console.log('Woodland R03 exact archive, native source delta, historical V1 and 60 stable registry IDs verified');

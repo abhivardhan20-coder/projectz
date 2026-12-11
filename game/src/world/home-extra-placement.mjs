@@ -1,6 +1,7 @@
 /* Add optional authored furniture without relocating the original furniture or
  * sacrificing the room's existing reachable approaches. Dimensions are metres. */
 import {collisionShape} from '../player/navigation.mjs';
+import * as T from '../vendor/three.mjs';
 const overlaps=(a,b,pad=0)=>a[0]<b[2]+pad&&a[2]>b[0]-pad&&a[1]<b[3]+pad&&a[3]>b[1]-pad;
 const inside=(x,z,r,pad=0)=>x>=r[0]-pad&&x<=r[2]+pad&&z>=r[1]-pad&&z<=r[3]+pad;
 export function roomObstacles(collisions,floor){
@@ -54,4 +55,35 @@ export function planExtraFurniture(room,dimensions,blocked,used,staticObstacles,
   if(ok)return {...fit,reachableBefore:base.length,reachableAfter:ok.length};
  }
  return null;
+}
+
+export function fitVisual(root,collider,{minimumScale=.85,yaws=[0,Math.PI/2,Math.PI,Math.PI*1.5]}={}){
+ if(!root?.isObject3D||!collider?.size?.every(v=>Number.isFinite(v)&&v>0)||!collider?.center?.every(Number.isFinite))return null;
+ const [w,h,d]=collider.size,[x,y,z]=collider.center;
+ root.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(root,true),size=b.getSize(new T.Vector3()),center=b.getCenter(new T.Vector3());
+ if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0))return null;
+ let best=null;for(const yaw of yaws){
+  const swapped=Math.abs(Math.sin(yaw))>.5,factor=Math.min(1,(w-.002)/(swapped?size.z:size.x),(d-.002)/(swapped?size.x:size.z),(h-.002)/size.y);
+  if(factor>=minimumScale&&(!best||factor>best.factor+1e-6))best={yaw,factor};
+ }
+ if(!best)return null;
+ const anchor=new T.Group();anchor.name='Native visual replacement';anchor.add(root);
+ anchor.rotation.y=best.yaw;anchor.scale.setScalar(best.factor);center.y=b.min.y;center.multiplyScalar(best.factor).applyAxisAngle(new T.Vector3(0,1,0),best.yaw);anchor.position.set(x-center.x,y-h/2-center.y,z-center.z);
+ anchor.updateMatrixWorld(true);const result=new T.Box3().setFromObject(anchor,true);
+ if(result.min.x<x-w/2-.002||result.max.x>x+w/2+.002||result.min.y<y-h/2-.002||result.max.y>y+h/2+.002||result.min.z<z-d/2-.002||result.max.z>z+d/2+.002){root.removeFromParent();return null;}
+ return {root:anchor,bounds:result,scale:best.factor,yaw:best.yaw};
+}
+
+export function findBedroomApproach(room,collider,yaw,floor,obstacles,blocked,{clearance=.72}={}){
+ const grid=reachGrid(room,obstacles),components=grid.components(null),component=components[0]??[];
+ if(!component.length)return null;
+ const free=components.flat(),[x0,x1,z0,z1]=room.bounds;
+ for(const b of blocked.filter(b=>overlaps(b,[x0,z0,x1,z1]))){const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;const nearest=free.reduce((a,k)=>Math.hypot(grid.pts[k][0]-x,grid.pts[k][1]-z)<Math.hypot(grid.pts[a][0]-x,grid.pts[a][1]-z)?k:a,free[0]);if(!component.includes(nearest))return null;}
+ const [x,,z]=collider.center,[w,,d]=collider.size,fx=Math.sin(yaw),fz=Math.cos(yaw),depth=(Math.abs(fx)*w+Math.abs(fz)*d)/2,width=(Math.abs(fz)*w+Math.abs(fx)*d)/2;
+ const candidates=[];
+ for(const k of component){const p=grid.pts[k],dx=p[0]-x,dz=p[1]-z,forward=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);
+  if(forward<depth+clearance-.10||forward>depth+clearance+.40||side>width+.25||blocked.some(b=>inside(...p,b,.03)))continue;
+  candidates.push({p,score:Math.abs(forward-depth-clearance)+side*.65});
+ }
+ candidates.sort((a,b)=>a.score-b.score);return candidates.length?[candidates[0].p[0],floor,candidates[0].p[1]]:null;
 }

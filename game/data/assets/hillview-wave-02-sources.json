@@ -7,7 +7,13 @@
       "sourceSha256": "c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159",
       "bytes": 53808,
       "module": "game/src/assets/environment/vegetation/bamboo-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html",
+      "filenameAliases": [
+        "PZ_Bamboo_Vegetation_R01.html",
+        "PZ_Bamboo_Vegetation_R01(1).html",
+        "PZ_Bamboo_Vegetation_R01(3).html"
+      ]
     },
     {
       "key": "bedroom-foundry-r02",
@@ -15,7 +21,8 @@
       "sourceSha256": "e112733b9201f52c0e879e710b711c4fd150e6f3c5be6c724f7e2f439597686f",
       "bytes": 709059,
       "module": "game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html"
     },
     {
       "key": "bedroom-lab",
@@ -23,7 +30,8 @@
       "sourceSha256": "fa7af2e0f2cead8ac925fb67369bf61679981be5d9da133925a4d31a461a6745",
       "bytes": 74171,
       "module": "game/src/assets/interiors/bedroom/bedroom-lab/index.mjs",
-      "revisionStatus": "historical"
+      "revisionStatus": "historical",
+      "sourcePath": "authoring/hillview-wave-02/bedroom-lab/source/PZ-Bedroom-Asset-Lab(2).html"
     },
     {
       "key": "bedroom-realistic-r02",
@@ -39,7 +47,8 @@
       "sourceSha256": "e187046aa3783faff55190c078ae152df33eb01f579cfaa4fb7139eab32e0095",
       "bytes": 56879,
       "module": "game/src/assets/environment/vegetation/climbing-r01/index.mjs",
-      "revisionStatus": "historical"
+      "revisionStatus": "historical",
+      "sourcePath": "authoring/hillview-wave-02/climbing-r01/source/PZ_Climbing_Vegetation_R01(2).html"
     },
     {
       "key": "climbing-r02",
@@ -47,7 +56,8 @@
       "sourceSha256": "bd676ad68bad4d047a985b08fc4ebe958018f263031e982636fe9dde6dca0651",
       "bytes": 60880,
       "module": "game/src/assets/environment/vegetation/climbing-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/climbing-r02/source/PZ_Climbing_Vegetation_R02(2).html"
     },
     {
       "key": "clothing-r01",
@@ -55,7 +65,8 @@
       "sourceSha256": "d1ab70816c6c8d6bfa1c230024e267a1a5a3d1461791fbae34947947323670ca",
       "bytes": 69679,
       "module": "game/src/assets/characters/clothing/clothing-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/clothing-r01/source/PZ_Civilian_Clothing_R01(2).html"
     },
     {
       "key": "conifer-r02",
@@ -63,7 +74,9 @@
       "sourceSha256": "63d6d50e6b95e21cdde5b373169828efe5dfd026be0205e85278d08dea5f14ba",
       "bytes": 741978,
       "module": "game/src/assets/environment/vegetation/conifer-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html",
+      "sourceRevision": "R03"
     },
     {
       "key": "grassland",
@@ -71,7 +84,14 @@
       "sourceSha256": "179b26550013d241e689e575854bde366d9660f6a9fbe4e93efa337686d74fe5",
       "bytes": 691042,
       "module": "game/src/assets/environment/vegetation/grassland/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html",
+      "filenameAliases": [
+        "PZ_Grassland_Showcase(1).html",
+        "PZ_Grassland_Showcase(3).html"
+      ],
+      "previewEngine": "three.js r187",
+      "previewLicense": "authoring/environment-labs/grassland/source/THREE-LICENSE.txt"
     },
     {
       "key": "ground-clutter",
@@ -79,7 +99,8 @@
       "sourceSha256": "ce7139553b42044a5ba4283f2184ae414ae830f457e07c1fcbb7d22fd55aa65f",
       "bytes": 741451,
       "module": "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html"
     },
     {
       "key": "office-r01",
@@ -87,7 +108,8 @@
       "sourceSha256": "747c3597c7e8dcd74a93578d2b96da91063a526f9f503355798464f3a59b3be7",
       "bytes": 737153,
       "module": "game/src/assets/interiors/office/office-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html"
     },
     {
       "key": "shrubs-r02",
@@ -95,7 +117,8 @@
       "sourceSha256": "730f6e3fad56a2b21b7b40d2988b6e6ea37cc5e81c0e97ed5d192eafed2c1b2e",
       "bytes": 742832,
       "module": "game/src/assets/environment/vegetation/shrubs-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html"
     },
     {
       "key": "woodland-r03",
@@ -103,7 +126,13 @@
       "sourceSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
       "bytes": 61929,
       "module": "game/src/assets/environment/vegetation/woodland-r03/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html",
+      "filenameAliases": [
+        "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(2).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(3).html"
+      ]
     }
   ]
 }
