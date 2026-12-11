@@ -97,3 +97,14 @@ test('failed workshop mechanics do not allocate a record or mutate existing equi
  s.player.health=0;assert.equal(equipWorkshop(s,'tool_drill'),false);
  assert.equal(setWorkshopControl(s,'E01:toolbox','lid',50).ok,false);assert.equal(s.world.workshopControls,undefined);
 });
+
+test('unapproved unlocks and repeated action previews never grant progression or resources',async()=>{
+ const {craftAvailability,craft}=await import('../game/src/gameplay/survival-state.mjs');
+ const s=newGame([64.5,6.43,78.83]),original=structuredClone(s);
+ for(let n=0;n<12;n++){
+  assert.equal(craftAvailability(s,'cooking-unlock').reason,'unknown-recipe');
+  assert.equal(craft(s,'cooking-unlock'),false);
+  assert.equal(craftAvailability(s,'bandage').reason,'missing-ingredients');
+ }
+ assert.deepEqual(s,original);assert.deepEqual(validateSave(s),original);
+});
