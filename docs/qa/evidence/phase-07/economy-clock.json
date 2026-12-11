@@ -1,0 +1,84 @@
+{
+  "method": "60 Hz authoritative ticks on v1 New Game; constant controlled activity; no consumption/loot; QA 20/80 crossings are not tuned game thresholds",
+  "recipes": {
+    "bandage": {
+      "inputs": {
+        "cloth": 2
+      },
+      "outputs": {
+        "bandage": 1
+      }
+    },
+    "tool": {
+      "inputs": {
+        "scrap": 3,
+        "wood": 1
+      },
+      "outputs": {
+        "tool": 1
+      }
+    }
+  },
+  "report": [
+    {
+      "mode": "idle",
+      "atOneDay": {
+        "health": 100,
+        "hunger": 73,
+        "thirst": 55,
+        "stamina": 100,
+        "fatigue": 27
+      },
+      "qaThresholdsReachedAtSimulationSeconds": {
+        "thirst": 3200.017,
+        "health": 4200.017,
+        "death": 4250.017
+      }
+    },
+    {
+      "mode": "walk",
+      "atOneDay": {
+        "health": 100,
+        "hunger": 73,
+        "thirst": 55,
+        "stamina": 100,
+        "fatigue": 27
+      },
+      "qaThresholdsReachedAtSimulationSeconds": {
+        "thirst": 3200.017,
+        "health": 4200.017,
+        "death": 4250.017
+      }
+    },
+    {
+      "mode": "rest",
+      "atOneDay": {
+        "health": 100,
+        "hunger": 73,
+        "thirst": 55,
+        "stamina": 100,
+        "fatigue": 0
+      },
+      "qaThresholdsReachedAtSimulationSeconds": {
+        "thirst": 3200.017,
+        "health": 4200.017,
+        "death": 4250.017
+      }
+    },
+    {
+      "mode": "sprint-when-eligible",
+      "atOneDay": {
+        "health": 100,
+        "hunger": 60.178,
+        "thirst": 13.327,
+        "stamina": 1.017,
+        "fatigue": 55.85
+      },
+      "qaThresholdsReachedAtSimulationSeconds": {
+        "thirst": 1660.817,
+        "health": 2278,
+        "death": 2328
+      }
+    }
+  ]
+}
