@@ -71,3 +71,12 @@ test('audio stays dormant without approved media and owns a bounded disposable W
  await bus.suspend();assert.equal(await bus.play('fixture'),false);
  await bus.close();await bus.close();assert.equal(stopped,1);assert.equal(disconnected,2);assert.equal(context.state,'closed');assert.equal(bus.stats().voices,0);
 });
+
+test('footstep sound candidates use resolved travel and omit unknown dry materials',async()=>{
+ const {projectFootstepSurface}=await import('../game/src/host/audio-event-contract.mjs');
+ const before=[63,5,75],after=[63,5,75.1];
+ const asphalt=projectFootstepSurface({before,after,surface:'asphalt'});assert.equal(asphalt.surface,'asphalt');assert.notEqual(asphalt.position,after);
+ assert.equal(projectFootstepSurface({before,after:before,surface:'asphalt'}),null);
+ assert.equal(projectFootstepSurface({before,after,surface:'invalid'}),null);
+ assert.equal(projectFootstepSurface({before,after,wet:true}).surface,'water');
+});

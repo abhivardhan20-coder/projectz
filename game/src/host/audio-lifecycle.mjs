@@ -15,13 +15,13 @@ export function createAudioLifecycle({assets={},makeContext,fetchAsset=fetch,max
   if(buffers.has(id))return buffers.get(id);
   if(pending.has(id))return pending.get(id);
   if(pending.size>=cacheLimit)return null;
-  const task=(async()=>{
+  const task=Promise.resolve().then(async()=>{
    try{const reply=await fetchAsset(clips.get(id).path,{signal:cancel.signal});if(!reply.ok||closed)return null;
     const bytes=await reply.arrayBuffer();if(closed||bytes.byteLength>8*1024*1024)return null;
     const result=await context.decodeAudioData(bytes);if(closed)return null;
     if(buffers.size>=cacheLimit)buffers.delete(buffers.keys().next().value);buffers.set(id,result);return result;
    }catch{return null;}finally{pending.delete(id);}
-  })();pending.set(id,task);return task;
+  });pending.set(id,task);return task;
  }
  function retire(voice){if(!voices.delete(voice))return;voice.source.onended=null;voice.source.disconnect();voice.gain.disconnect();}
  async function play(id,{gain=1}={}){
