@@ -1,0 +1,3 @@
+# Environmental detail assets (P04-009)
+
+[Ground clutter](../../game/src/assets/environment/natural-clutter/ground-clutter), [street clutter](../../game/src/assets/environment/clutter.mjs) and [material evidence](forge-materials.md) preserve current dirt, stone, twig, leaf, litter and weathered variants. Native placement uses existing support surfaces and seeded reservations; share layers where noninteractive. The existing [abandoned vehicle authoring](forge-f31.md) is a standalone production source, not authorization to place vehicles or implement driving. [Water effects](VISUAL_EFFECTS_ASSET_CONTRACT.md) reuse the real simulation and resource lifetime. Don't invent fire/smoke, damage states or rubble placement absent approved gameplay/source requirements.
