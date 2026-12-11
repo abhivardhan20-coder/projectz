@@ -221,3 +221,7 @@ P02-004: [input](../engine/INPUT_SYSTEM.md) and [camera](../engine/PLAYER_CAMERA
 ## Phase 02 review (2026-12-11)
 
 See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TEST_EVIDENCE.md), and [measured optimization](../performance/PHASE_02_PERFORMANCE_SUMMARY.md). Native software graphics and state fixtures passed in the scope identified. Full hosted district coverage/physical hardware/soak, Phase 01 approval and scope decisions remain open. No production release; no gate weakening.
+
+## Phase 03 world foundation review (2026-12-11)
+
+**BLOCKED.** [Acceptance](PHASE_03_ACCEPTANCE_REPORT.md), [test evidence](PHASE_03_TEST_EVIDENCE.md), [performance](../performance/PHASE_03_PERFORMANCE_SUMMARY.md). No source geography changed. Map registration decisions, actual matched roof-off/top-down imagery, continuous traversal, physical GPU verification and earlier unresolved release gates remain open. No deployment or Phase 04 implementation.

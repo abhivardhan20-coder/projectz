@@ -1,0 +1,5 @@
+# Phase 03 performance summary
+
+**Structural and software evidence only.** The [engine baseline](PHASE_02_PERFORMANCE_SUMMARY.md) and [world benchmark](HILLVIEW_WORLD_BENCHMARKS.md) measure different workloads. Public build byte content matches P02. No Phase 03 renderer or optimization change was made.
+
+The [district browser ledger](../qa/evidence/phase-03/district-browser.csv) records fixed 1920×1080 native output in every sampled view. The measured scene range is **29–655 draw calls** and **71,384–645,904 triangles**, with native scene resources spanning **30–696 geometries** and **26–275 textures**, under differing view content. The largest observed draws and triangles are B01's checkpoint; these numbers cannot establish another district's independent budget as passed or failed. This did not exercise infected load, full traversal or matched camera workloads. No temperature, physical GPU FPS, VRAM or memory soak evidence was available. Run the same real-hardware workload after source confirmation without changing field of view, approved quality, rendering scale, lighting or scenario seed.

@@ -27,3 +27,5 @@ The numbered engineering phases are not release labels. Slice V1.0 is a playable
 Phase 01 is [ready for owner review](PHASE_01_ACCEPTANCE_REPORT.md), not approved. Resolve source interpretation, measured hardware tiers and the P0 garment/route decisions. The [Phase 02 backlog](PHASE_02_IMPLEMENTATION_BACKLOG.md) is prepared only; no implementation starts automatically.
 
 Phase 02 [engine review](../qa/PHASE_02_ACCEPTANCE_REPORT.md) is **blocked for acceptance**, notwithstanding bounded engine improvements. Review its [Phase 03 prerequisites](PHASE_03_IMPLEMENTATION_BACKLOG.md) before geographical changes.
+
+Phase 03 [world acceptance](../qa/PHASE_03_ACCEPTANCE_REPORT.md) is **blocked**. The [technical world snapshot](../world/HILLVIEW_WORLD_FOUNDATION_BASELINE.md) locks current geometry against drift, not against an approved calibrated survey. The [Phase 04 backlog](PHASE_04_IMPLEMENTATION_BACKLOG.md) is handoff only.
