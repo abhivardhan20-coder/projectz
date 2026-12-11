@@ -97,3 +97,14 @@ test('daylight colour and intensity stay finite even if weather is temporarily u
   assert.ok(Number.isFinite(cloudy.direct)&&Number.isFinite(cloudy.ambient));assert.ok(cloudy.direct<clear.direct);
  }
 });
+
+test('closing audio while media is pending prevents stale decoded playback',async()=>{
+ const {createAudioLifecycle}=await import('../game/src/host/audio-lifecycle.mjs');
+ let release,spawn=0;
+ const context={state:'suspended',async resume(){this.state='running';},async close(){this.state='closed';},async decodeAudioData(){return {};},createBufferSource(){spawn++;throw Error('must not mount');}};
+ const bus=createAudioLifecycle({assets:{test:{rights:'cleared',path:'assets/audio/test.ogg'}},makeContext:()=>context,fetchAsset:()=>new Promise(r=>{release=r;})});
+ assert.equal(await bus.unlock(),true);
+ const pending=bus.play('test');await Promise.resolve();assert.ok(release);
+ await bus.close();release({ok:true,arrayBuffer:async()=>new ArrayBuffer(4)});
+ assert.equal(await pending,false);assert.equal(spawn,0);assert.equal(bus.stats().decoded,0);
+});
