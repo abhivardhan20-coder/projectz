@@ -1,0 +1,3 @@
+# Phase 04 performance summary
+
+[Asset measurements](ASSET_PERFORMANCE_BENCHMARKS.md) and [optimization review](ASSET_OPTIMIZATION_REPORT.md) contain available structural counts. New code is authoring-only; public gameplay output remains byte-identical to the same registered-map runtime. Gallery software draws: A01 25, faucet last variant 8, chicken last variant 1, before guide overlays. A04/A06/A01 actual room clearance and a dense game scene cannot be inferred from isolated camera draws. No native gameplay FPS gain, VRAM trend or physical GPU certification measured for this phase. Keep actual 1920×1080 buffer, matched cameras/density and source fidelity for future measurements.

@@ -225,3 +225,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 03 world foundation review (2026-12-11)
 
 **BLOCKED.** [Acceptance](PHASE_03_ACCEPTANCE_REPORT.md), [test evidence](PHASE_03_TEST_EVIDENCE.md), [performance](../performance/PHASE_03_PERFORMANCE_SUMMARY.md). No source geography changed. Map registration decisions, actual matched roof-off/top-down imagery, continuous traversal, physical GPU verification and earlier unresolved release gates remain open. No deployment or Phase 04 implementation.
+
+## Phase 04 asset review (2026-12-11)
+
+**BLOCKED** for asset-library signoff. [Acceptance](PHASE_04_ACCEPTANCE_REPORT.md), [evidence](PHASE_04_TEST_EVIDENCE.md), [63-category matrix](MASTER_ASSET_ACCEPTANCE_MATRIX.md). Exact public payload is unchanged from the map-correction commit. Full per-asset evidence, rights gaps, matched game performance and exact-map placement remain open. No production deploy or unapproved construction.

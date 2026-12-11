@@ -29,3 +29,5 @@ Phase 01 is [ready for owner review](PHASE_01_ACCEPTANCE_REPORT.md), not approve
 Phase 02 [engine review](../qa/PHASE_02_ACCEPTANCE_REPORT.md) is **blocked for acceptance**, notwithstanding bounded engine improvements. Review its [Phase 03 prerequisites](PHASE_03_IMPLEMENTATION_BACKLOG.md) before geographical changes.
 
 Phase 03 [world acceptance](../qa/PHASE_03_ACCEPTANCE_REPORT.md) is **blocked**. The [technical world snapshot](../world/HILLVIEW_WORLD_FOUNDATION_BASELINE.md) locks current geometry against drift, not against an approved calibrated survey. The [Phase 04 backlog](PHASE_04_IMPLEMENTATION_BACKLOG.md) is handoff only.
+
+Phase 04 [asset acceptance](../qa/PHASE_04_ACCEPTANCE_REPORT.md) is **blocked**, despite audited registry, native representative QA and shared authoring tools. See the [Phase 05 prerequisites and backlog](PHASE_05_IMPLEMENTATION_BACKLOG.md). The 15-phase sequence is unchanged.
