@@ -7,7 +7,7 @@ const src=await read('game/data/assets/hillview-wave-02-sources.json'),registry=
 const strategies={
  'bedroom-lab':'historical', 'bedroom-realistic-r02':'alternative','climbing-r01':'historical',
  'clothing-r01':'inspection-rig-only',
- 'office-r01':'selected interactive assets in authored study rooms','bedroom-foundry-r02':'selected assets in A01 front bedroom',
+ 'office-r01':'selected interactive assets in authored study rooms','bedroom-foundry-r02':'preferred fit-checked native residential bedroom candidate',
 };
 registry.hillviewWave2={schema:1,collections:[]};
 for(const a of src.packs){
