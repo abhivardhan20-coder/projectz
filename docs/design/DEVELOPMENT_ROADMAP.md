@@ -45,3 +45,5 @@ Phase 11 [presentation acceptance](../qa/PHASE_11_ACCEPTANCE_REPORT.md) remains 
 Phase 12 [persistence acceptance](../qa/PHASE_12_ACCEPTANCE_REPORT.md) remains **blocked**. Supported transactions, exact native recovery input, and sampled save state are verified. Unsupported gameplay/cross-browser and hardware gates remain open.
 
 Phase 13 [performance acceptance](../qa/PHASE_13_ACCEPTANCE_REPORT.md) remains **blocked**. Matched software output and scoped operation counts are not physical certification. The primary renderer and release budgets are unchanged.
+
+Phase 14 [release-readiness review](../qa/PHASE_14_ACCEPTANCE_REPORT.md) is **blocked**, with the original twenty technical/approval gates still enforced. [Phase 15](PHASE_15_RELEASE_REQUIREMENTS.md) does not authorize a release on its own.

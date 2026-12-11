@@ -265,3 +265,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 13 optimization review (2026-12-11)
 
 **BLOCKED.** [Acceptance](PHASE_13_ACCEPTANCE_REPORT.md) · [evidence](PHASE_13_TEST_EVIDENCE.md). Native 1080p retained; reference physical hardware, full district workloads, render budgets and owner review remain open.
+
+## Phase 14 production QA review (2026-12-11)
+
+**BLOCKED.** [Acceptance](PHASE_14_ACCEPTANCE_REPORT.md) · [twenty-gate matrix](FINAL_RELEASE_ACCEPTANCE_MATRIX.md). Exact audited package and pinned raster are verified; incomplete gameplay, audio, supported hardware and owner authorization prevent production promotion.

@@ -1,0 +1,26 @@
+{
+  "nativeStartup": [
+    "initial retry reached native output then movement timeout",
+    "repeat reached native output then close-door prompt timeout"
+  ],
+  "package": {
+    "files": 429,
+    "bytes": 31291969,
+    "ceiling": 31292043,
+    "repeatEqual": true,
+    "manifest": "778a83a04f34dd49b5e9ce54ee9dc2b5646d179cd33a25af0909164af8b73141"
+  },
+  "world": {
+    "rasterSHA256": "608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea",
+    "deterministicSurveys": 10,
+    "difference": "one source digest only"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}
