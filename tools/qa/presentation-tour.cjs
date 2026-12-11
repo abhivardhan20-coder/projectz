@@ -1,6 +1,7 @@
 /* Matched authored camera checkpoints on the actual public runtime.
  * The fixture seeds only disposable local IndexedDB; no game teleport API. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright'),{scenarios}=require('./district-tour.cjs');
+const {captureSignature}=require('./capture-signature.cjs');
 const root=path.resolve(process.env.PZ_DIST??'dist'),out=path.resolve(process.env.PZ_PRESENTATION_OUT??'qa-artifacts/presentation'),timeout=90000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
 const server=createServer(require('./public-http.cjs').servePublic(root));
@@ -37,7 +38,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
      const x=Math.floor(c.width/5),y=Math.floor(c.height/5),pixels=g.getImageData(x,y,Math.floor(c.width*4/5)-x,Math.floor(c.height*4/5)-y).data;let sum=0,squares=0;
      for(let i=0;i<pixels.length;i+=4){const v=Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]);sum+=v;squares+=v*v;}
      const n=pixels.length/4,mean=sum/n;return {width:c.width,height:c.height,mean,deviation:Math.sqrt(Math.max(0,squares/n-mean*mean))};
-    },image);row.capture.bytes=imageBytes.length;
+    },image);row.capture.bytes=imageBytes.length;row.capture.signature=await page.evaluate(captureSignature,image);
     assert.ok(row.capture.mean>2&&row.capture.deviation>.75,'Blank or unreadable eye-camera capture');
     const captured=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.renderer=captured.renderer;row.camera=captured.cameraPosition;
     await page.locator('#close').click({timeout});
