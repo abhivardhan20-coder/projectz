@@ -13,3 +13,9 @@ test('presented public UI art keeps exact provenance beside source-only referenc
   assert.ok(r.source&&r.runtime);
  }
 });
+
+test('panel focus never restores to disabled, hidden, inert or retired controls',async()=>{
+ const {isAvailableFocusTarget}=await import('../game/src/host/presentation-ui.mjs');
+ assert.ok(isAvailableFocusTarget({isConnected:true,closest:()=>null}));
+ for(const n of [null,{isConnected:false},{isConnected:true,disabled:true},{isConnected:true,closest:()=>({hidden:true})},{isConnected:true,closest:()=>({inert:true})}])assert.equal(isAvailableFocusTarget(n),false);
+});

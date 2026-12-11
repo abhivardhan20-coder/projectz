@@ -25,16 +25,19 @@ export function renderSettings(content,preferences,{update,reset}){
  const list=el('dl',undefined,'controls-list');for(const [key,action] of [['Shift','Sprint'],['C','Crouch'],['Mouse','Look · click world to capture'],['E','Interact'],['R','Search / hold to rest away from loot'],['Q','Melee'],['F / L','Flashlight / portable lighting'],['I / B','Inventory / wearable storage'],['H / T','Medical / tool mechanics'],['P / K','Power / kitchen control where available'],['M / Esc','Map / pause'],['↑ ↓ / ← →','Additional movement / turn']]){list.append(el('dt',key),el('dd',action));}controls.append(list);
  content.append(el('p','Desktop keyboard and mouse required for gameplay. Touch controls are not implemented.','field-device-note'));
 }
+export function isAvailableFocusTarget(node){
+ return !!(node?.isConnected&&!node.disabled&&!node.closest('[hidden],[inert]'));
+}
 export function createPanelNavigation({overlay,menu,hud,heading,content}){
  let lastKey=null,returnFocus=null,revision=0;
- const controls=()=>[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[href],[tabindex="0"]')].filter(n=>!n.hidden&&n.getClientRects().length&&(n.type!=='radio'||n.checked));
+ const controls=()=>[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[href],[tabindex="0"]')].filter(n=>isAvailableFocusTarget(n)&&n.getClientRects().length&&(n.type!=='radio'||n.checked));
  function begin(key){
   const active=document.activeElement,same=!overlay.hidden&&key===lastKey,prior=controls(),index=same?prior.indexOf(active):-1,focusKey=same&&(active?.dataset?.focusKey??active?.id),scroll=same?content.scrollTop:0;
   if(overlay.hidden)returnFocus=active;
   lastKey=key;overlay.dataset.panel=key.split(':')[0];overlay.dataset.origin=key.startsWith('settings:')?key.slice(9):'game';const id=++revision;overlay.hidden=false;menu.inert=true;hud.inert=true;
   queueMicrotask(()=>{if(id!==revision||overlay.hidden)return;content.scrollTop=scroll;const next=controls();(focusKey&&next.find(n=>(n.dataset.focusKey??n.id)===focusKey)|| (index>=0?next[Math.min(index,next.length-1)]??heading:heading)).focus({preventScroll:true});});
  }
- function end({restore=true}={}){++revision;overlay.hidden=true;delete overlay.dataset.panel;delete overlay.dataset.origin;menu.inert=false;hud.inert=false;lastKey=null;if(restore&&returnFocus?.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus({preventScroll:true});returnFocus=null;}
+ function end({restore=true}={}){++revision;overlay.hidden=true;delete overlay.dataset.panel;delete overlay.dataset.origin;menu.inert=false;hud.inert=false;lastKey=null;if(restore&&isAvailableFocusTarget(returnFocus))returnFocus.focus({preventScroll:true});returnFocus=null;}
  function trap(event){
   if(overlay.hidden||event.key!=='Tab'||overlay.inert)return;
   const all=controls();if(!all.length){event.preventDefault();heading.focus();return;}
