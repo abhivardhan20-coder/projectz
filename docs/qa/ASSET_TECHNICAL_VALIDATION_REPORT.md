@@ -1,0 +1,5 @@
+# Asset technical validation
+
+The [manifest audit](NATIVE_ASSET_COMPLIANCE_REPORT.md) checks exact descriptor bytes, IDs, paths and invalid inputs. The [coverage matrix](MASTER_ASSET_ACCEPTANCE_MATRIX.md) and family reports document which metric, collision, LOD, material, animation, state and lifecycle tests actually ran; they are scoped fixtures. Registered descriptors are not proof of gameplay activation. Existing [asset acceptance checklist](../assets/ASSET_ACCEPTANCE_CHECKLIST.md) is retained.
+
+New issues found: production metadata counts were stale (scope refreshed), and the existing gallery labelled perspective views as directional views without a true orthographic option. P04-002 adds independent orthographic camera, environment controls and real-model measures in authoring only. No production geometry/render-quality was lowered. Still pending: every item’s measured collision/pivot/UV slot fit, comprehensive source rights, matched scenes, graphics-resource soak and hardware certification.

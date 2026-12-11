@@ -1,0 +1,5 @@
+# Asset visual regression evidence
+
+[Gallery contact sheet](evidence/phase-04/native-gallery-samples.jpg) and [raw gallery measurements](evidence/phase-04/gallery-inspection.jsonl) were captured from native draw calls in Chromium 131 / SwiftShader. Tested A01 house factory, converted faucet variants and R08 chicken variants; front, rear, side and top orthographic plus perspective, variant and clip selection, grid, bounds and available house collision boxes.
+
+The gallery does not prove in-game lighting, eye-distance behavior or reference fidelity at every angle. The dark metallic faucet at low-overcast settings is visible in silhouette, not enough to approve its finish. Run a matched same-model studio close-up and real mounted comparison. Existing [district browser views](DISTRICT_VISUAL_VERIFICATION.md) are historical evidence, not regenerated for every asset in this phase. Full matched reference contact sheets, LOD transitions for every required asset, and coherent world composition remain open.
