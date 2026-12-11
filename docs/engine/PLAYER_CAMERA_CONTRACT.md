@@ -1,0 +1,7 @@
+# First-person camera contract
+
+[Existing presentation](../../game/src/host/smooth-presentation.mjs), [navigation](../../game/src/player/navigation.mjs) and [host](../../game/src/host/game.mjs). Keep one perspective camera, native 16:9 default buffer, aspect-containment on resize and existing FOV/near/far. Pose is derived from authoritative feet and the accepted stance; vertical-only damping and bounded interpolation render the pose without feeding back into positioning. Reduced motion bypasses cosmetic damping. Pointer look respects current capture and settings; do not introduce orbit, zoom, extra camera shake or teleport. Normalize diagonal intent before metres/second; preserve walk/sprint/crouch speeds and authoritative collision rules. Pausing, save/retry and entering interiors do not create a separate player controller.
+
+Select existing interaction actions through authored loaded geometry and tested reach/occlusion where implemented, not the nearest arbitrary mesh. This change does not claim universal camera occlusion for every building. Covered navigation/loot/camera tests pass; representative close corners, held-input reset and browser behavior beyond the recorded smoke remain future independent checks.
+
+Native software Chromium smoke passed New/Continue at 1920×1080, walking through the A01 door interaction, saving and reloading without browser or asset errors. This was not a dedicated camera obstruction or physical GPU run.

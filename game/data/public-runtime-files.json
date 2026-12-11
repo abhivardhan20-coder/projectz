@@ -138,6 +138,7 @@
     "game/src/persistence/save-store.mjs",
     "game/src/player/loot-interaction.mjs",
     "game/src/player/navigation.mjs",
+    "game/src/player/player-input.mjs",
     "game/src/player/water-locomotion.mjs",
     "game/src/systems/environment/weather.mjs",
     "game/src/systems/vegetation/bamboo-leaves.mjs",
