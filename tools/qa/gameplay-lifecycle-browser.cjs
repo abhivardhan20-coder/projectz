@@ -1,3 +1,4 @@
+const {waitForManualSave}=require('./save-feedback.cjs');
 /* Disposable playable-build tests. Seed state only through the actual save
  * store; movement, inventory, restart and persistence use real controls.
  * Default: compatibility 2D for deterministic input/state coverage. Set
@@ -37,7 +38,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    const close=()=>page.locator('#close').click({timeout});
    const save=async()=>{
     if(await page.locator('#overlay').isHidden())await page.keyboard.press('Escape');await panel('Paused');
-    await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});return read();
+    await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await waitForManualSave(page,{timeout});return read();
    };
    const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
    try{

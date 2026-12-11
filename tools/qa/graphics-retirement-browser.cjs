@@ -1,3 +1,5 @@
+const {verifySaveFeedback}=require('./save-feedback-fixture.cjs');
+const {waitForManualSave}=require('./save-feedback.cjs');
 /* Real context loss, isolated disposable save origin, no production writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {createServer}=require('node:http'),{chromium}=require('playwright');
@@ -8,6 +10,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const report=[];
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  await verifySaveFeedback(browser);
   for(const mode of ['menu','inventory','gameplay']){
    const context=await browser.newContext({viewport:{width:800,height:560}}),page=await context.newPage(),row={mode,errors:[],failed:[]};report.push(row);
    page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
@@ -16,7 +19,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
    const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
    const pause=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});};
    const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
-   const save=async()=>{await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});return read();};
+   const save=async()=>{await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await waitForManualSave(page,{timeout});return read();};
    try{
     await page.goto(url,{waitUntil:'domcontentloaded',timeout});await start('#new');assert.equal((await diag()).renderMode,'webgl2');
     await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'),null,{timeout});await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout});

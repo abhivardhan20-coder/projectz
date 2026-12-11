@@ -1,3 +1,4 @@
+const {waitForManualSave}=require('./save-feedback.cjs');
 /* Isolated authored district checkpoints. Exercises real movement and save
  * controls, not continuous traversal or complete 3D interaction certification. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
@@ -30,7 +31,7 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
     }
     assert.ok(row.movementKey,'No reachable movement direction');const after=await diag();row.movedMetres=dist(before.position,after.position);assert.ok(row.movedMetres>.12);
     assert.ok(after.health>0);await page.keyboard.press('KeyI');await panel('Inventory');await page.locator('#close').click({timeout});
-    await page.keyboard.press('Escape');await panel('Paused');await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});
+    await page.keyboard.press('Escape');await panel('Paused');await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await waitForManualSave(page,{timeout});
     const saved=await read();row.saved=saved.player.position;assert.ok(dist(row.saved,before.position)>.12);
     await page.reload({waitUntil:'domcontentloaded',timeout});await start();const reloaded=await diag();assert.ok(dist(reloaded.position,row.saved)<.1,'Reload position mismatch');assert.ok(Math.abs(reloaded.position[1]-row.saved[1])<.1,'Reload height mismatch');
     row.reload=reloaded.position;row.health=reloaded.health;assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);row.pass=true;

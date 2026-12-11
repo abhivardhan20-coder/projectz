@@ -1,3 +1,4 @@
+const {waitForManualSave}=require('./save-feedback.cjs');
 /* Continuous authored central-road route with a save/reload at each end. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {createServer}=require('node:http'),{chromium}=require('playwright');
@@ -19,7 +20,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
   const start=async()=>{await page.locator('#continue').click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());};
-  const save=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});return read();};
+  const save=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await waitForManualSave(page,{timeout});return read();};
   await page.goto(url,{waitUntil:'domcontentloaded',timeout});await page.evaluate(async s=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(s);}finally{await store.close();}},seed);await start();
   await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='A03'),null,{timeout});
   for(const [key,sign,target] of [['KeyW',1,south],['KeyS',-1,north]]){

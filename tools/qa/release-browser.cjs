@@ -1,3 +1,4 @@
+const {waitForManualSave}=require('./save-feedback.cjs');
 /* Real-browser production and same-origin upgrade check. Each invocation uses
  * a new browser profile and writes only its disposable IndexedDB. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
@@ -48,7 +49,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
   });
   const save=async()=>{
    await p.keyboard.press('Escape');await p.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await p.getByRole('button',{name:'Save game',exact:true}).click();
-   await p.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});
+   await waitForManualSave(p,{timeout});
    return read();
   };
   const start=async(name,compatibility=false)=>{

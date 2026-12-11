@@ -1,3 +1,4 @@
+const {waitForManualSave}=require('./save-feedback.cjs');
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
@@ -12,7 +13,7 @@ try{
  const context=await browser.newContext({viewport:{width:960,height:540}}),page=await context.newPage();page.setDefaultTimeout(90000);const errs=[];
  page.on('pageerror',e=>errs.push(String(e)));page.on('console',m=>{if(m.type()==='error')errs.push(m.text())}); const failed=[];page.on('response',r=>{if(!r.ok())failed.push([r.status(),r.url()])});const url='https://projectz-release.invalid';await context.route(url+'/**',route=>routePublic(root,route));
  const readSave=()=>page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('projectz-hillview-alpha-v1',1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result;const x=db.transaction('saves').objectStore('saves').get('current');x.onerror=()=>reject(x.error);x.onsuccess=()=>{db.close();resolve(x.result);};};}));
- const save=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor();await page.getByRole('button',{name:'Save game',exact:true}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();return readSave();};
+ const save=async()=>{await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor();await page.getByRole('button',{name:'Save game',exact:true}).click();await waitForManualSave(page);return readSave();};
  const start=Date.now(); await page.goto(url+'/?envDiagnostics=1&infected=off&environment=off&dressing=off&quality=low');assert.equal(await page.evaluate(()=>typeof window.hillviewEnvironmentDiagnostics),'undefined');assert.equal(await page.evaluate(()=>typeof window.hillviewWildlifeCapture),'undefined');await page.getByRole('button',{name:'New game'}).click();await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});const msg=await page.locator('#status').textContent();console.log('START',Date.now()-start,msg);assert.equal(msg,'Playable development scene initialized');
  const renderer=await page.evaluate(()=>{const gl=document.getElementById('view').getContext('webgl2');return gl?.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER)});console.log('RENDERER',renderer);assert.ok(renderer);
  const first=await save();console.log('SPAWN',first.player.position,first.player.yaw);
