@@ -1,0 +1,70 @@
+{
+  "method": "60 Hz canonical New Game; only starter inventory; use existing servings at 50; saves isolated; no environmental threats, loot or replenishment",
+  "targetDays": 7,
+  "rows": [
+    {
+      "mode": "idle",
+      "steps": 322201,
+      "days": 2.9833,
+      "health": 0,
+      "used": [
+        {
+          "item": "water",
+          "day": 1.1111
+        },
+        {
+          "item": "beans",
+          "day": 1.8519
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 1,
+          "health": 100,
+          "items": {
+            "bandage": 1
+          }
+        },
+        {
+          "day": 2,
+          "health": 100,
+          "items": {
+            "bandage": 1
+          }
+        }
+      ]
+    },
+    {
+      "mode": "rest",
+      "steps": 322201,
+      "days": 2.9833,
+      "health": 0,
+      "used": [
+        {
+          "item": "water",
+          "day": 1.1111
+        },
+        {
+          "item": "beans",
+          "day": 1.8519
+        }
+      ],
+      "snapshots": [
+        {
+          "day": 1,
+          "health": 100,
+          "items": {
+            "bandage": 1
+          }
+        },
+        {
+          "day": 2,
+          "health": 100,
+          "items": {
+            "bandage": 1
+          }
+        }
+      ]
+    }
+  ]
+}
