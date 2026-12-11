@@ -34,3 +34,7 @@ The new rendering contract removes the explicit and automatic 2D gameplay pathwa
 ## Phase 01 release scope
 
 The [public alpha scope](design/PUBLIC_ALPHA_SCOPE.md) and [Vertical Slice V1.0 acceptance](qa/VERTICAL_SLICE_ACCEPTANCE_PLAN.md) now describe intended gates, not an accepted release. The [exact P01-001 audit](design/PROJECT_BASELINE.md) supersedes old test counts and saved-state assumptions only for its inspected revision. Public source builds, authority for individual visual assets, completed browser acceptance and manual deployment approval are independent.
+
+## Current Phase 15 gate
+
+The older existing public deployment is not evidence that the new candidate is accepted for public alpha. The current programme remains blocked by [release readiness](qa/PHASE_14_ACCEPTANCE_REPORT.md). No promotion, public tag, announcement or invitation was issued in this review.
