@@ -1,0 +1,18 @@
+{
+  "target": "https://projectz-nine.vercel.app/",
+  "httpStatus": 200,
+  "vercelState": "READY",
+  "deploymentId": "dpl_E8D54PCGW7AJmzD7cMdhK38ceVja",
+  "gitCommit": "cfb7f6bc74fbdf9c04b036d2625f60d605fbcd14",
+  "gameModuleSHA256": "396b2cb9c052468057e2e356f8aeba1f4e127757fc7a4e3a9f1644fabf047ead",
+  "matchesGitObject": true,
+  "observedPublicHeaders": {
+    "content-security-policy": null,
+    "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+    "x-content-type-options": null,
+    "x-frame-options": null,
+    "referrer-policy": null,
+    "permissions-policy": null
+  },
+  "productionChanges": false
+}

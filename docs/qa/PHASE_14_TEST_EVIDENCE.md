@@ -2,7 +2,7 @@
 
 | Check | Result |
 |---|---|
-| Complete local Node run | The exact executable passed 668 tests in Phase 13. The Phase 14 repeat was still running at this review; targeted Phase 14 tests passed separately. |
+| Complete local Node run | The Phase 14 repeat finished during Phase 15 preflight: 668 passed, no failures or skips. |
 | Exact world survey | Pinned original 1536×1024 PNG, SHA-256 608eb9799158e6d369e1f32a21096244d4e4a47fbaae4f9309b14f4fdb39b7ea; 10 artifacts, 14 sites, 20 decks, 20 scale specimens, 87 public envelopes. Survey content identical except farm source digest. |
 | Deterministic package | Two identical audits, 429 files / 31,291,969 B / manifest 778a83a04f34dd49b5e9ce54ee9dc2b5646d179cd33a25af0909164af8b73141; unchanged limit 31,292,043 B. |
 | Provenance and dependency scan | 28/28 source checks; current `npm audit --audit-level=high` completed with zero reported advisories. |

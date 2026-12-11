@@ -269,3 +269,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 14 production QA review (2026-12-11)
 
 **BLOCKED.** [Acceptance](PHASE_14_ACCEPTANCE_REPORT.md) · [twenty-gate matrix](FINAL_RELEASE_ACCEPTANCE_MATRIX.md). Exact audited package and pinned raster are verified; incomplete gameplay, audio, supported hardware and owner authorization prevent production promotion.
+
+## Phase 15 controlled-release review (2026-12-11)
+
+**NO-GO.** [Final decision](../release/FINAL_PRODUCTION_ACCEPTANCE_REPORT.md) · [evidence index](../release/FINAL_RELEASE_EVIDENCE_INDEX.md). Existing production was identified without change. Mandatory release gates and explicit authorization are still outstanding.

@@ -1,0 +1,30 @@
+{
+  "result": "BLOCKED",
+  "issues": [
+    "repository, branch, or version",
+    "immutable source/artifact identity",
+    "unresolved blockers",
+    "native-start",
+    "no-2d",
+    "native-1080p-hardware",
+    "blueprint",
+    "building-access",
+    "approved-assets",
+    "collision-navigation",
+    "terrain-integrity",
+    "inventory-conservation",
+    "crafting-conservation",
+    "infected-wildlife",
+    "world-persistence",
+    "stream-identity",
+    "graphics-recovery",
+    "extended-memory",
+    "complete-ui",
+    "balanced-audio",
+    "supported-browsers",
+    "automated-suite",
+    "asset-rights",
+    "staged production identity",
+    "explicit approval tied to exact artifact/deployment"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "repository": "abhivardhan20-coder/projectz",
+  "branch": "main",
+  "version": "0.0.3",
+  "sourceCommit": null,
+  "artifactManifestSHA256": "778a83a04f34dd49b5e9ce54ee9dc2b5646d179cd33a25af0909164af8b73141",
+  "blockers": [
+    "mandatory game/content and accessibility gaps",
+    "physical GPU/browser matrix",
+    "complete startup and software-profile gate",
+    "exact staged candidate and explicit owner approval"
+  ],
+  "gates": {
+    "native-start": {
+      "status": "not-certified"
+    },
+    "no-2d": {
+      "status": "not-certified"
+    },
+    "native-1080p-hardware": {
+      "status": "not-certified"
+    },
+    "blueprint": {
+      "status": "not-certified"
+    },
+    "building-access": {
+      "status": "not-certified"
+    },
+    "approved-assets": {
+      "status": "not-certified"
+    },
+    "collision-navigation": {
+      "status": "not-certified"
+    },
+    "terrain-integrity": {
+      "status": "not-certified"
+    },
+    "inventory-conservation": {
+      "status": "not-certified"
+    },
+    "crafting-conservation": {
+      "status": "not-certified"
+    },
+    "infected-wildlife": {
+      "status": "not-certified"
+    },
+    "world-persistence": {
+      "status": "not-certified"
+    },
+    "stream-identity": {
+      "status": "not-certified"
+    },
+    "graphics-recovery": {
+      "status": "not-certified"
+    },
+    "extended-memory": {
+      "status": "not-certified"
+    },
+    "complete-ui": {
+      "status": "not-certified"
+    },
+    "balanced-audio": {
+      "status": "not-certified"
+    },
+    "supported-browsers": {
+      "status": "not-certified"
+    },
+    "automated-suite": {
+      "status": "not-certified"
+    },
+    "asset-rights": {
+      "status": "not-certified"
+    }
+  },
+  "deployment": null,
+  "ownerApproval": null
+}
