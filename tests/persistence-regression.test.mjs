@@ -13,3 +13,14 @@ test('save schema rejects a world clock above safe time precision and accepts fr
  state.world.time=36000.375;assert.equal(validateSave(state).world.time,36000.375);
  state.world.time=Number.MAX_SAFE_INTEGER*2;assert.throws(()=>validateSave(state),/Invalid world state/);
 });
+
+test('player and portable equipment state round trip without a duplicate carried item',async()=>{
+ const {seedLight,takeLight,mountLight}=await import('../game/src/gameplay/portable-light-state.mjs');
+ const state=newGame([63,6.5,75]),id='light:A02:pocket';
+ state.player.yaw=.75;state.player.stamina=49;state.player.bleeding=3;
+ seedLight(state,id);assert.ok(takeLight(state,id,0));assert.ok(mountLight(state,id,'hand'));
+ const restored=validateSave(JSON.parse(JSON.stringify(state)));
+ assert.deepEqual(restored,state);assert.equal(restored.player.inventory.flashlight,undefined);
+ assert.equal(restored.world.portableLights[id].mount,'hand');
+ assert.equal(restored.world.portableLights[id].visual.charge,55);
+});
