@@ -34,6 +34,9 @@ export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite
  function canEnterCell(id){return activeTerrain.has(id)&&terrain.has(id)&&queryCell(id).every(s=>supported.has(s.id)&&activeSites.has(s.id)&&buildings.has(s.id));}
  function snapshot(){const missing=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>!supported.has(id));return {requested:[...requested],terrain:[...activeTerrain],sites:[...activeSites],ready:requested.filter(canEnterCell),unsupported:missing};}
  function update(x,z){if(closing)return Promise.reject(Error('World stream closed'));const task=queue.then(async()=>{
+  // close() can win while this operation is still waiting in the queue.
+  // Keep already-entered work draining, but never allocate for a retired session.
+  if(closing)throw Error('World stream closed');
   requested=nearbyCells(x,z,radius);
   try{await terrainStream.update(requested);
    const wanted=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>supported.has(id));

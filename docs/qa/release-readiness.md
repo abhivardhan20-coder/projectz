@@ -207,3 +207,7 @@ P01-001 documents inspected main 39511432ff630f783436d19b02f0c662f37f6954 in the
 ## Phase 01 documentation acceptance (2026-12-11)
 
 [Design index](../design/PHASE_01_DELIVERABLES_INDEX.md) and [acceptance report](../design/PHASE_01_ACCEPTANCE_REPORT.md) are ready for owner review. This documentation series does not alter executable runtime, source assets, workloads, CI or release policy. Owner review, physical hardware/browser/soak, exact map parity, asset acceptance and uninterrupted native slice with durable state remain distinct gates. Nothing was deployed; Phase 02 is not started.
+
+## P02-001 core engine audit (2026-12-11)
+
+[Baseline](../engine/CORE_ENGINE_BASELINE.md) and [issue register](../engine/PHASE_02_ENGINE_ISSUES.md) record two independently bounded architectural fixes: closed worlds reject queued loads before allocating, and infected/estuary damage shares a pure leaf rather than importing survival back through its validator cycle. 507 local Node tests passed and software Chromium New/Continue, motion, A01 door and saves ran at verified 1920×1080. Public package remains under the existing ceiling; physical device, later engine acceptance and Phase 01 decisions remain open. No deployment.

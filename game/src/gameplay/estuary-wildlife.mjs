@@ -2,7 +2,7 @@
  * R04 crocodiles occupy the eastern estuary only. State is saved in world.actors.
  * The attack has an explicit warning phase and one hit window per attempt. */
 import {shorelineAt,heightAt,surfaceAt} from '../world/civil-mesh.mjs';
-import {damage} from './survival-state.mjs';
+import {damage} from './player-vitals.mjs';
 export const habitats=Object.freeze([64,150,244].map((z,i)=>Object.freeze({id:'I:crocodile:'+i,z})));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const validNumber=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;

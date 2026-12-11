@@ -58,3 +58,34 @@ test('failed capture during eviction cannot silently replace persistent state wi
  await assert.rejects(f.world.saveSnapshot(),/last good save preserved/);failing=false;await f.world.update(64,74);assert.equal(f.buildings.has('A01'),false);assert.equal(f.world.canEnterCell('2:2'),false);
  }finally{await f.world.close();}
 });
+
+test('closing a world cancels a queued update before it allocates any terrain or sites',async()=>{
+ let terrainLoads=0,siteLoads=0;
+ const world=createWorldStream({radius:0,
+  loadTerrain:async(id)=>{terrainLoads++;return {id};},unloadTerrain:()=>{},
+  loadSite:async(id)=>{siteLoads++;return {id};},unloadSite:()=>{}
+ });
+ const queued=world.update(64,74),result=Promise.allSettled([queued,world.close()]);
+ const [update,close]=await result;
+ assert.equal(update.status,'rejected','closing must reject unpublished queued work');
+ assert.match(update.reason.message,/World stream closed/);
+ assert.equal(close.status,'fulfilled');
+ assert.deepEqual([terrainLoads,siteLoads],[0,0]);
+ assert.deepEqual(world.snapshot(),{requested:[],terrain:[],sites:[],ready:[],unsupported:[]});
+});
+
+test('closing drains an active stream operation but does not start the next queued update',async()=>{
+ let begin,release;const started=new Promise(r=>begin=r),gate=new Promise(r=>release=r),loaded=[],retired=[];
+ const world=createWorldStream({radius:0,
+  loadTerrain:async(id)=>{loaded.push(id);begin();await gate;return {id};},unloadTerrain:id=>retired.push(id),
+  loadSite:async(id)=>({id}),unloadSite:()=>{}
+ });
+ const active=world.update(1,1);await started;
+ const queued=world.update(64,74),closing=world.close(),result=Promise.allSettled([active,queued,closing]);
+ release();
+ const [first,next,closed]=await result;
+ assert.equal(first.status,'fulfilled');
+ assert.equal(next.status,'rejected');assert.match(next.reason.message,/World stream closed/);
+ assert.equal(closed.status,'fulfilled');
+ assert.deepEqual(loaded,['0:0']);assert.deepEqual(retired,['0:0']);
+});

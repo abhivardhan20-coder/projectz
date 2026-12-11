@@ -4,7 +4,7 @@ import {hasRepairTool} from './workshop-state.mjs';
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
 import {canOccupy,movePlayer,collisionShape} from '../player/navigation.mjs';
 import {cellAt,scale,roads} from '../world/layout.mjs';
-import {damage} from './survival-state.mjs';
+import {damage} from './player-vitals.mjs';
 // Existing eight IDs and positions stay unchanged for old saves. The added
 // population occupies real streets in each town district, not arbitrary lawns.
 export const infectedSites=Object.freeze([[154,125],[34.5,182],[154,216],[262.5,111],[262.5,220],[154,268],[100,27],[210,27],

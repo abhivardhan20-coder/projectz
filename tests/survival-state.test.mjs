@@ -2,3 +2,16 @@ import test from 'node:test';import assert from 'node:assert/strict';import {new
 test('persistent loot containers cannot regenerate after revisiting a site',()=>{const s=newGame([64,6,74]);registerContainer(s,'A01:pantry',{beans:2});assert.ok(transfer(s,'A01:pantry','beans',2));assert.deepEqual(registerContainer(s,'A01:pantry',{beans:2}),{});const v=validateSave(JSON.parse(JSON.stringify(s)));assert.equal(v.player.inventory.beans,3);assert.equal(transfer(v,'A01:pantry','beans',1),false);assert.equal(registerContainer(v,'A01:pantry',{beans:2}).beans,undefined);});
 test('inventory capacity, consuming, crafting and wounds have real effects',()=>{const s=newGame([64,6,74]);s.player.hunger=20;s.player.thirst=10;assert.ok(consume(s,'water'));assert.ok(consume(s,'beans'));assert.equal(s.player.thirst,38);assert.equal(s.player.hunger,46);damage(s,30,40);assert.equal(s.player.health,70);assert.ok(consume(s,'bandage'));assert.equal(s.player.health,88);assert.equal(s.player.bleeding,10);registerContainer(s,'E01:tools',{cloth:2,scrap:100});assert.equal(transfer(s,'E01:tools','scrap',100),false);assert.ok(transfer(s,'E01:tools','cloth',2));assert.ok(craft(s,'bandage'));assert.equal(s.player.inventory.bandage,1);assert.ok(inventoryWeight(s.player.inventory)<=s.player.capacity);assert.equal(craft(s,'tool'),false);});
 test('simulation enforces bounded stats and save validation',()=>{const s=newGame([64,6,74]);for(let i=0;i<30;i++)tickSurvival(s,1,{moving:true,sprinting:true});assert.equal(s.player.stamina,0);assert.ok(s.player.thirst<100);tickSurvival(s,1,{resting:true});assert.equal(s.player.stamina,13);assert.throws(()=>tickSurvival(s,NaN));assert.throws(()=>validateSave({...s,version:99}));assert.throws(()=>validateSave({...s,player:{...s.player,health:101}}));assert.notEqual(validateSave(s),s);});
+
+test('host and actors share one bounded damage operation without importing the survival coordinator',async()=>{
+ const {damage:actorDamage}=await import('../game/src/gameplay/player-vitals.mjs');
+ const {readFile}=await import('node:fs/promises');
+ assert.equal(damage,actorDamage);
+ for(const file of ['infected-state.mjs','estuary-wildlife.mjs']){
+  const source=await readFile(new URL('../game/src/gameplay/'+file,import.meta.url),'utf8');
+  assert.match(source,/import \{damage\} from '\.\/player-vitals\.mjs'/);
+  assert.doesNotMatch(source,/from '\.\/survival-state\.mjs'/);
+ }
+ const s=newGame([64,6,74]);actorDamage(s,150,150);assert.deepEqual([s.player.health,s.player.bleeding],[0,100]);
+ const before=structuredClone(s);assert.throws(()=>actorDamage(s,1,-1),/Invalid damage/);assert.deepEqual(s,before);
+});
