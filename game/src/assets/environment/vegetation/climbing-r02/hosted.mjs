@@ -95,5 +95,5 @@ export function createHostedClimbingPool(T,{maxIdle=24}={}){
  }
  function advance(dt,environment={}){u.uTime.value+=Math.max(0,Math.min(.1,dt||0));const angle=Number.isFinite(environment.windAngle)?environment.windAngle:0.51;const speed=Number.isFinite(environment.windSpeed)?environment.windSpeed:Number.isFinite(environment.wind)?environment.wind:.35;u.uWind.value.set(Math.cos(angle),0,Math.sin(angle));u.uStrength.value=Math.max(0,Math.min(.55,speed));u.uGust.value=Math.max(0,Math.min(.10,environment.gust||0));}
  function dispose(){if(disposed)return;disposed=true;for(const h of [...live])h.dispose();for(const e of geometryCache.values())for(const p of e.parts)p.geo.dispose();for(const m of materials.values()){m.mat.dispose();m.depth.dispose();m.texture.dispose();}geometryCache.clear();materials.clear();}
- return {create,advance,dispose,stats:()=>({live:live.size,geometries:geometryCache.size,materials:materials.size,refs:[...geometryCache.values()].reduce((n,e)=>n+e.refs,0)})};
+ return {create,fit:fitClimbingGraph,advance,dispose,stats:()=>({live:live.size,geometries:geometryCache.size,materials:materials.size,refs:[...geometryCache.values()].reduce((n,e)=>n+e.refs,0)})};
 }

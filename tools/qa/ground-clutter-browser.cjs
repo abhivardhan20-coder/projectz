@@ -30,6 +30,10 @@ const observe=p=>{p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>
     let stats;
     if(batched){const h=createGroundClutterChunk(T,pool,rows,{lod,limit:rows.length});scene.add(h.group);disposers.push(()=>h.dispose());stats=h.stats();}
     else{let draws=0,triangles=0;for(const row of rows){const h=pool.create(row.asset,lod,{condition:row.condition});h.group.position.set(row.x,row.y,row.z);h.group.quaternion.fromArray(row.quaternion);h.group.scale.setScalar(row.scale);scene.add(h.group);draws+=h.stats.drawCalls;triangles+=h.stats.triangles;disposers.push(()=>h.dispose());}stats={draws,triangles,instances:rows.length};}
+    // Equal-workload comparison: individually culled meshes and chunk-level
+    // culling are deliberately disabled in this isolated measurement only.
+    // The playable host benchmark retains normal production frustum culling.
+    scene.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});
     pool.setMoisture(.35);document.querySelector('#label').textContent=cell.name+' · Hillview '+cell.id+' · '+quality+' · '+(batched?'chunk instancing':'individual native meshes');
     const metrics=measure();if(!metrics.calls||!metrics.triangles||!Number.isFinite(metrics.medianCompletedRenderMs))throw Error('Invalid renderer metrics');
     return {cell:cell.id,quality,batched,lod,stats,metrics,target:target?.asset};
