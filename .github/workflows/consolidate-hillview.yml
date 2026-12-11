@@ -1,0 +1,235 @@
+name: Consolidate existing Hillview branches
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/consolidate-hillview.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hillview-one-time-consolidation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, '[run-hillview-consolidation-20261211]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      parent: ${{ steps.merge.outputs.parent }}
+      candidate: ${{ steps.merge.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - name: Reconcile exact branch heads and canonical checksum
+        id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=$(git rev-parse HEAD)
+          asset=fe411d8785739b28588d269fc8b0c7f40157da3c
+          veg=9faa841555a025a577455dd815bdbd7cf11fd0f9
+          test "$(git rev-parse origin/integration/hillview-asset-expansion)" = "$asset"
+          test "$(git rev-parse origin/integration/hillview-vegetation-parity)" = "$veg"
+          git merge-base --is-ancestor "$asset" "$veg"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --detach "$parent"
+          if ! git merge --no-ff --no-commit "$veg"; then
+            test "$(git rev-parse MERGE_HEAD)" = "$veg"
+          fi
+          python3 - <<'PY'
+          import difflib, hashlib, json, pathlib, subprocess
+          def git(*args):
+              return subprocess.check_output(['git',*args])
+          def stage(n,p):
+              return git('show',f':{n}:{p}').decode()
+          def put(p,s):
+              pathlib.Path(p).write_text(s,encoding='utf-8')
+              git('add','--',p)
+          def merge_disjoint(base,ours,theirs):
+              # Only reconcile exact, nonoverlapping edits. No union of arbitrary code.
+              def edits(s):
+                  return [(i,j,s[k:l]) for tag,i,j,k,l in difflib.SequenceMatcher(None,base,s,autojunk=False).get_opcodes() if tag!='equal']
+              a,b=edits(ours),edits(theirs)
+              result=list(a)
+              for x in b:
+                  if x in result: continue
+                  i,j,_=x
+                  for k,l,_ in result:
+                      if (max(i,k)<min(j,l) or (i==j and k<=i<=l) or (k==l and i<=k<=j)):
+                          raise RuntimeError('Overlapping source edits require review')
+                  result.append(x)
+              for i,j,s in sorted(result, key=lambda x:(x[0],x[1]), reverse=True):
+                  base=base[:i]+s+base[j:]
+              return base
+          conflicts=git('diff','--name-only','--diff-filter=U','-z').decode().strip('\0').split('\0')
+          for p in filter(None,conflicts):
+              if p=='game/data/public-runtime-files.json':
+                  base,ours,theirs=[json.loads(stage(n,p)) for n in (1,2,3)]
+                  assert base['version']==ours['version']==theirs['version']
+                  assert set(base['files'])<=set(ours['files']) and set(base['files'])<=set(theirs['files'])
+                  ours['files']=sorted(set(ours['files'])|set(theirs['files']))
+                  put(p,json.dumps(ours,indent=2)+'\n')
+              elif p in ('game/src/host/game.mjs','game/src/gameplay/survival-state.mjs'):
+                  base,ours,theirs=[stage(n,p) for n in (1,2,3)]
+                  # Use exact line edits first; fall back to character edits for
+                  # independent changes to one long source line.
+                  try:
+                      merged=''.join(merge_disjoint(base.splitlines(True),ours.splitlines(True),theirs.splitlines(True)))
+                  except RuntimeError:
+                      merged=merge_disjoint(base,ours,theirs)
+                  put(p,merged)
+              else:
+                  raise RuntimeError('Unexpected conflict: '+p)
+          assert not git('diff','--name-only','--diff-filter=U').strip()
+          registry='game/data/public-native-registry.json'
+          before=git('show','HEAD:'+registry)
+          after=pathlib.Path(registry).read_bytes()
+          assert json.loads(before)==json.loads(after),'Native registry contents changed'
+          p='authoring/blueprints/forge/world/M68-hillview-world.json'
+          s=pathlib.Path(p).read_text(encoding='utf-8')
+          old=hashlib.sha256(before).hexdigest()
+          new=hashlib.sha256(after).hexdigest()
+          assert json.loads(s)['sourceSHA256'][registry]==old and s.count(old)==1
+          put(p,s.replace(old,new))
+          for p,branch in [
+              ('.github/workflows/office-integration.yml','integration/hillview-asset-expansion'),
+              ('.github/workflows/bamboo-vegetation-parity.yml','integration/hillview-vegetation-parity')]:
+              s=pathlib.Path(p).read_text(encoding='utf-8')
+              anchor='  push:\n    branches: ['+branch+']\n'
+              assert s.count(anchor)==1
+              put(p,s.replace(anchor,'').replace('refs/heads/'+branch,'refs/heads/main'))
+          print('Native registry value equality and exact canonical digest:',new)
+          PY
+          git diff --check --cached
+          git commit -m "Merge all Hillview asset and vegetation integrations into main"
+          candidate=$(git rev-parse HEAD)
+          test "$(git rev-parse HEAD^1)" = "$parent"
+          test "$(git rev-parse HEAD^2)" = "$veg"
+          git merge-base --is-ancestor "$asset" "$candidate"
+          git merge-base --is-ancestor "$veg" "$candidate"
+          echo "parent=$parent" >> "$GITHUB_OUTPUT"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          echo "Validated candidate to test: $candidate"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Complete validation and deterministic build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-artifacts
+          npm audit --audit-level=high --json > qa-artifacts/npm-audit.json
+          npm run validate:assets | tee qa-artifacts/asset-catalog.log
+          npm run validate:provenance | tee qa-artifacts/provenance.log
+          node tools/validation/forge-world.mjs --check | tee qa-artifacts/world.log
+          npm test | tee qa-artifacts/node-tests.log
+          npm run build:public
+          npm run audit:public
+          npm run build:public
+          PZ_BUILD_MANIFEST=qa-artifacts/build-manifest-repeat.json npm run audit:public
+          cmp qa-artifacts/build-manifest.json qa-artifacts/build-manifest-repeat.json
+          node tools/validation/check-public-budget.mjs
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Package tested merge commit without creating a branch
+        env:
+          PARENT: ${{ steps.merge.outputs.parent }}
+          CANDIDATE: ${{ steps.merge.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p "$RUNNER_TEMP/hillview-merge"
+          git bundle create "$RUNNER_TEMP/hillview-merge/candidate.bundle" HEAD "^$PARENT" "^9faa841555a025a577455dd815bdbd7cf11fd0f9"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-merge
+          path: ${{ runner.temp }}/hillview-merge/candidate.bundle
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: consolidated-public-build
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: consolidation-validation
+          path: qa-artifacts/
+          if-no-files-found: warn
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-merge
+          path: ${{ runner.temp }}/hillview-merge
+      - name: Atomically fast-forward main and remove only the merged branches
+        shell: bash
+        env:
+          PARENT: ${{ needs.prepare.outputs.parent }}
+          CANDIDATE: ${{ needs.prepare.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          asset=fe411d8785739b28588d269fc8b0c7f40157da3c
+          veg=9faa841555a025a577455dd815bdbd7cf11fd0f9
+          a=refs/heads/integration/hillview-asset-expansion
+          b=refs/heads/integration/hillview-vegetation-parity
+          [[ "$PARENT" =~ ^[0-9a-f]{40}$ && "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$PARENT"
+          test "$(git ls-remote origin "$a" | cut -f1)" = "$asset"
+          test "$(git ls-remote origin "$b" | cut -f1)" = "$veg"
+          git bundle verify "$RUNNER_TEMP/hillview-merge/candidate.bundle"
+          git fetch "$RUNNER_TEMP/hillview-merge/candidate.bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^1")" = "$PARENT"
+          test "$(git rev-parse "$CANDIDATE^2")" = "$veg"
+          git merge-base --is-ancestor "$asset" "$CANDIDATE"
+          git merge-base --is-ancestor "$veg" "$CANDIDATE"
+          # Only deletion refs use leases. Main must fast-forward.
+          git push --atomic --force-with-lease="$a:$asset" --force-with-lease="$b:$veg" origin "$CANDIDATE:refs/heads/main" ":$a" ":$b"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$CANDIDATE"
+          test -z "$(git ls-remote origin "$a" "$b")"
+          echo "Consolidated main: $CANDIDATE"
+  browser:
+    needs: [prepare, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [startup, districts, recovery, persistence, gameplay, presentation, performance]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.prepare.outputs.candidate }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: consolidated-public-build
+          path: dist
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Run existing native browser gate
+        env:
+          PZ_GATE: ${{ matrix.gate }}
+        run: node tools/qa/run-release-gates.mjs "$PZ_GATE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: consolidation-browser-${{ matrix.gate }}
+          path: qa-artifacts/
+          if-no-files-found: warn
