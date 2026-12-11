@@ -76,6 +76,11 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
  }
  return {
   inspect,
+  async assertUnchanged(){
+   const expected=observed;
+   if(!expected)throw Error('Save must be inspected before starting a new session');
+   await transaction('readonly',(_store,raw)=>{check(raw,expected);});
+  },
   async load(){const result=await inspect();if(result.exists&&!result.state)throw Error('No valid saved game or recovery snapshot; existing records preserved');return result.state;},
   get recovered(){return recovered;},
   async save(state){

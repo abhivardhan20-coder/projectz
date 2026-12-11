@@ -50,12 +50,16 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    finally{await context.close();console.log(JSON.stringify(row));if(process.env.PZ_GAMEPLAY_REPORT)await fs.writeFile(process.env.PZ_GAMEPLAY_REPORT,JSON.stringify(report,null,2)+'\n');}
   }
   const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=0;
-  await run('death',dead,async({page,panel,diag,save})=>{
+  await run('death',dead,async({page,panel,diag,save,read})=>{
    await panel('You died');for(const key of ['KeyI','KeyM','Escape','KeyE','KeyB','KeyQ']){await page.keyboard.press(key);await panel('You died');}
    assert.ok(await page.locator('#close').isHidden());assert.equal(await page.getByRole('button',{name:'Save game',exact:true}).count(),0);
-   assert.equal((await diag()).health,0);await page.locator('#overlay-content').getByRole('button',{name:'New game',exact:true}).click({timeout});
+   assert.equal((await diag()).health,0);const savedBefore=await read(),newButton=page.locator('#overlay-content').getByRole('button',{name:'New game',exact:true});
+   await newButton.click({timeout});await page.locator('#new-game-confirmation').waitFor({state:'visible',timeout});
+   await page.keyboard.press('Escape');await page.locator('#new-game-confirmation').waitFor({state:'hidden',timeout});await panel('You died');assert.equal((await diag()).health,0);assert.deepEqual(await read(),savedBefore);
+   await page.waitForFunction(()=>document.activeElement?.textContent==='New game',null,{timeout});
+   await newButton.click({timeout});await page.locator('#new-game-confirmation').waitFor({state:'visible',timeout});await page.locator('#confirm-new-game').click({timeout});
    await page.waitForFunction(()=>document.querySelector('#menu').hidden&&document.querySelector('#overlay').hidden&&window.hillviewEnvironmentDiagnostics().health===100,null,{timeout});
-   const s=await save();assert.equal(s.player.health,100);assert.deepEqual(s.player.inventory,{water:1,beans:1,bandage:1});return {deathLocked:true,restartHealth:s.player.health,inventory:s.player.inventory};
+   assert.deepEqual(await read(),savedBefore);const s=await save();assert.equal(s.player.health,100);assert.deepEqual(s.player.inventory,{water:1,beans:1,bandage:1});return {deathLocked:true,restartHealth:s.player.health,inventory:s.player.inventory};
   });
   await run('unsupported',newGame([154,999,125]),async({read})=>{const s=await read();assert.deepEqual(s.player.position,[154,999,125]);return {savePreserved:true};},{expectedError:true});
   const resting=newGame(street);resting.player.stamina=20;resting.player.fatigue=50;

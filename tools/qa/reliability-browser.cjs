@@ -35,16 +35,16 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   report.storage.quotaRollback=true;report.storage.recoveredWithoutRewrite=true;
   await a.evaluate(()=>qaStore.close());await b.evaluate(()=>qaStore.close());await b.close();await a.bringToFront();
   const diag=()=>a.evaluate(()=>window.hillviewEnvironmentDiagnostics());
-  const start=async(selector)=>{await a.locator(selector).click({timeout});await a.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await a.locator('#menu').isHidden(),await a.locator('#status').textContent());};
+  const start=async(selector)=>{await a.locator(selector).click({timeout});if(selector==='#new'){await a.locator('#new-game-confirmation').waitFor({state:'visible',timeout});await a.locator('#confirm-new-game').click({timeout});}await a.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await a.locator('#menu').isHidden(),await a.locator('#status').textContent());};
   const pause=async()=>{await a.keyboard.press('Escape');await a.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});};
   const menu=async(save)=>{if(!save)a.once('dialog',d=>d.accept());await a.getByRole('button',{name:save?'Save and return to main menu':'Return to main menu',exact:true}).click({timeout});await a.waitForFunction(()=>!document.querySelector('#menu').hidden&&!document.querySelector('#new').disabled,null,{timeout});const d=await diag();assert.equal(d.sessionActive,false);assert.equal(d.nativeLibrary,null);assert.deepEqual(d.activeSites,[]);return d.renderer;};
   await start('#continue');let d=await diag();assert.equal(d.persistence.autosave,false);assert.match(d.persistence.notice,/Recovered previous/);
   await pause();const retired=await menu(true);assert.ok((await raw(a,'current')).player.health>99);assert.equal(await raw(a,'revision'),2);
   report.storage.manualRecovery=true;
   // Cancel a destructive new-game request; it must neither start nor write.
-  a.once('dialog',d=>d.dismiss());await a.locator('#new').click({timeout});await a.waitForFunction(()=>!document.querySelector('#new').disabled,null,{timeout});assert.equal(await a.locator('#menu').isHidden(),false);assert.equal(await raw(a,'revision'),2);report.storage.cancelPreservesSave=true;
+  const preserved=await Promise.all(['current','previous','revision'].map(key=>raw(a,key)));await a.locator('#new').click({timeout});await a.locator('#new-game-confirmation').waitFor({state:'visible',timeout});await a.locator('#cancel-new-game').click({timeout});await a.waitForFunction(()=>!document.querySelector('#new').disabled,null,{timeout});assert.equal(await a.locator('#menu').isHidden(),false);assert.equal(await raw(a,'revision'),2);assert.deepEqual(await Promise.all(['current','previous','revision'].map(key=>raw(a,key))),preserved);report.storage.cancelPreservesSave=true;
   for(let i=0;i<3;i++){
-   a.once('dialog',d=>d.accept());await start('#new');d=await diag();assert.equal(d.persistence.autosave,false);assert.equal(await raw(a,'revision'),2);
+   await start('#new');d=await diag();assert.equal(d.persistence.autosave,false);assert.equal(await raw(a,'revision'),2);assert.deepEqual(await Promise.all(['current','previous','revision'].map(key=>raw(a,key))),preserved);
    await a.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.length>0,null,{timeout});
    const before=(await diag()).renderer;
    await pause();const after=await menu(false);assert.equal(await raw(a,'revision'),2);report.cycles.push({before,after});

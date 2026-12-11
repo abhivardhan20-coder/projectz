@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-003",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied the locked PZ-UI-003 reference and requested its preservation and integration on 2026-12-11. Owner authorization, not independent rights review.",
+  "source": {
+    "filename": "PZ-UI-003 · New game confirmation(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 3340423,
+    "sha256": "42b486891847421ca307d52a34cbf4d9798000ddfe026cb439bca225314ec0bd",
+    "parts": [
+      {
+        "path": "authoring/ui/new-game-confirmation/PZ-UI-003.png.part-00",
+        "bytes": 1671168,
+        "sha256": "8f31632e87fb931a33a9610431388ac31859e6e4a134f0864c26d4df5ec17789"
+      },
+      {
+        "path": "authoring/ui/new-game-confirmation/PZ-UI-003.png.part-01",
+        "bytes": 1669255,
+        "sha256": "455aa505080da3414ac4b50dd8fea8d32477ff531728004bc21715b0820ba9c4"
+      }
+    ]
+  },
+  "runtime": {
+    "reuseManifest": "game/data/assets/public-menu-ui.json",
+    "background": "public/assets/ui/main-menu-background.webp",
+    "wordmark": "public/assets/ui/project-z-wordmark.webp"
+  },
+  "method": "Reuse the existing approved clean plate and transparent brand; CSS darkens the scene; all warning text, dividers and actions are semantic HTML/CSS. No additional runtime raster."
+}

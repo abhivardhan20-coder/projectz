@@ -60,3 +60,21 @@ test('malformed only save remains available for explicit inspection; failed save
  const next=structuredClone(first);next.player.health=55;await store.save(next);
  f.abortNextWrite();await assert.rejects(store.save(first),/commit failure/);assert.deepEqual(f.raw('current'),next);assert.deepEqual(f.raw('previous'),first);assert.equal(f.raw('revision'),2);
 });
+
+test('new session recheck preserves the original observation and rejects an intervening tab write',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),first=newGame([30,0,30]);
+ f.seed('current',first);f.seed('revision',2);
+ const inspected=store.inspect();f.succeed(f.requests[0]);assert.equal((await inspected).exists,true);
+ await store.assertUnchanged();assert.equal(f.raw('revision'),2);assert.deepEqual(f.raw('current'),first);
+ const other=structuredClone(first);other.player.health=80;f.seed('current',other);f.seed('revision',3);
+ await assert.rejects(store.assertUnchanged(),{name:'SaveConflictError'});
+ await assert.rejects(store.save(first),{name:'SaveConflictError'});
+ assert.deepEqual(f.raw('current'),other);assert.equal(f.raw('revision'),3);
+});
+test('uninspected session and newly inserted legacy records fail closed',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),first=newGame([30,0,30]);
+ await assert.rejects(store.assertUnchanged(),/Save must be inspected/);
+ const inspected=store.inspect();f.succeed(f.requests[0]);assert.equal((await inspected).exists,false);
+ await store.assertUnchanged();
+ f.seed('current',first);await assert.rejects(store.assertUnchanged(),{name:'SaveConflictError'});assert.deepEqual(f.raw('current'),first);
+});

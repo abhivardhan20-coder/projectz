@@ -24,5 +24,15 @@
 </main>
 <section id="hud" hidden aria-label="Survival status" aria-live="off"><div id="stats"></div><div id="place"></div><div id="render-mode" hidden></div><button id="pause" class="small" aria-label="Pause">Pause <span aria-hidden="true">Esc</span></button><div id="crosshair" aria-hidden="true">+</div><div id="prompt"></div></section>
 <section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><span class="eyebrow">PROJECT Z / FIELD INTERFACE</span><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
+<dialog id="new-game-confirmation" aria-labelledby="new-survival-heading" aria-describedby="new-survival-warning">
+ <div class="survival-confirmation-content">
+  <div class="confirmation-brand" aria-label="Project Z — Hillview"><img id="confirmation-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async"><span id="confirmation-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>
+  <div class="confirmation-divider confirmation-divider-upper" aria-hidden="true"></div>
+  <h2 id="new-survival-heading">Start a new survival</h2>
+  <div id="new-survival-warning"><p>Your existing save remains intact until you save the new game.</p><p>Saving the new session will replace the current save.</p></div>
+  <div class="confirmation-divider confirmation-divider-lower" aria-hidden="true"></div>
+  <div class="confirmation-actions"><button type="button" id="confirm-new-game">Start new game</button><span aria-hidden="true" class="confirmation-separator"></span><button type="button" id="cancel-new-game" autofocus>Cancel</button></div>
+ </div>
+</dialog>
 <script type="module" src="game/src/host/title-intro.mjs"></script>
 <script type="module" src="game/src/host/game.mjs"></script></body></html>
