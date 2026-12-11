@@ -209,3 +209,24 @@ jobs:
           name: climbing-r01-r02-native
           path: qa-artifacts/climbing-revisions/
           if-no-files-found: error
+      - name: Build public runtime for paired climbing comparison
+        id: climbing_public
+        if: always()
+        run: npm run build:public
+      - name: Audit paired climbing public runtime
+        if: always() && steps.climbing_public.conclusion == 'success'
+        run: npm run audit:public
+      - name: Install Chromium for paired climbing captures
+        id: climbing_chromium
+        if: always() && steps.climbing_public.conclusion == 'success'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Paired R01 and R02 visual and software-renderer comparison
+        if: always() && steps.climbing_public.conclusion == 'success' && steps.climbing_chromium.conclusion == 'success'
+        run: node tools/qa/climbing-revision-browser.cjs
+      - name: Archive climbing revision browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r01-r02-browser
+          path: qa-artifacts/climbing-revision-browser/
+          if-no-files-found: warn
