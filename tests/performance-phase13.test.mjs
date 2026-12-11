@@ -21,3 +21,11 @@ test('market detail fails closed on invalid distance without changing nearby geo
  assert.deepEqual(marketProductBudget(5,true,'high'),{visible:true,lod:0});
  assert.deepEqual(marketProductBudget(17,false,'high'),{visible:false,lod:2});
 });
+
+test('public daylight samples stay independent while the internal renderer may reuse scratch storage',async()=>{
+ const {daylightAt}=await import('../game/src/host/world-lighting.mjs');
+ const noon=daylightAt(12),copy=noon.sunDirection.toArray(),night=daylightAt(0);
+ assert.notEqual(noon.sunDirection,night.sunDirection);
+ assert.deepEqual(noon.sunDirection.toArray(),copy);
+ assert.ok(noon.direct>night.direct);
+});
