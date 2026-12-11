@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {publicFileMap,auditFileMap} from './public-policy.mjs';
+import {promotePublicBuild} from './promote-public-build.mjs';
 const oakQA=process.argv.includes('--oak-qa'),root=fileURLToPath(new URL('../../',import.meta.url)),dst=path.join(root,oakQA?'dist-oak-qa':'dist');
 if(process.argv.slice(2).some(x=>x!=='--oak-qa'))throw Error('Unknown public build option');
 // Validate every byte before changing the last successful build. Stage and
@@ -13,6 +14,6 @@ try{
   const out=path.join(stage,name);await fs.mkdir(path.dirname(out),{recursive:true});await fs.writeFile(out,bytes,{flag:'wx'});
  }
  await auditFileMap(stage,files);
- await fs.rm(dst,{recursive:true,force:true});await fs.rename(stage,dst);
+ await promotePublicBuild(stage,dst);
 }finally{await fs.rm(stage,{recursive:true,force:true});}
 console.log(oakQA?'Isolated Oak QA build (not for deployment):':'Public-source alpha build ready:',entries.size,'cleared converted assets;',[...files.keys()].filter(x=>x.startsWith('assets/native/')).length,'native payloads');

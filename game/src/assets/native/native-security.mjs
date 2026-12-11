@@ -2,7 +2,7 @@
  * payloads, but below unbounded typed array, bitmap and scene allocations. */
 import {assertPlainData} from '../../core/plain-data.mjs';
 const MiB=1024*1024;
-export const nativeLimits=Object.freeze({registryBytes:2*MiB,descriptorBytes:2*MiB,geometryBytes:16*MiB,imageBytes:4*MiB,totalPayloadBytes:32*MiB,imagePixels:4096*4096,totalImagePixels:64*1024*1024});
+export const nativeLimits=Object.freeze({registryBytes:2*MiB,descriptorBytes:2*MiB,geometryBytes:16*MiB,validationScalars:32*MiB,imageBytes:4*MiB,totalPayloadBytes:32*MiB,imagePixels:4096*4096,totalImagePixels:64*1024*1024});
 const fail=(ok,why)=>{if(!ok)throw Error('Invalid native '+why);};
 const own=(o,k)=>Object.hasOwn(o,k);
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -65,19 +65,26 @@ export function validateNativeDescriptor(m){
  return m;
 }
 export function validateNativeBuffer(meta,bytes){
- const buffer=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
- fail(buffer.byteLength<=nativeLimits.geometryBytes,'geometry byte limit');
- const views=meta.arrays.map(a=>{
-  fail(nativeAccessorEnd(a)<=buffer.byteLength,'accessor outside binary');
-  const C={Int8Array,Uint8Array,Int16Array,Uint16Array,Uint32Array,Float32Array}[a.type],view=new C(buffer,a.offset,a.count*a.size);
-  if(a.type==='Float32Array')fail(view.every(Number.isFinite),'nonfinite binary accessor');
-  return view;
- });
- const checked=new Set();
- for(const g of meta.geometries)if(g.index!=null){
-  const count=meta.arrays[g.attributes.POSITION].count,key=g.index+':'+count;
-  if(!checked.has(key)){fail(views[g.index].every(i=>i<count),'vertex index outside geometry');checked.add(key);}
+ // Reject oversized views before copying, and charge each distinct scalar
+ // range before scanning any bytes. Equal ranges share one typed-array view.
+ fail(bytes.byteLength<=nativeLimits.geometryBytes,'geometry byte limit');
+ const ranges=new Map(),keys=[],indices=new Map(),floatRanges=new Set();let work=0;
+ const charge=n=>{work+=n;fail(work<=nativeLimits.validationScalars,'aggregate binary validation work limit');};
+ for(const a of meta.arrays){
+  fail(nativeAccessorEnd(a)<=bytes.byteLength,'accessor outside binary');
+  const key=a.type+':'+a.offset+':'+a.count*a.size;keys.push(key);
+  if(!ranges.has(key))ranges.set(key,a);
+  if(a.type==='Float32Array'&&!floatRanges.has(key)){floatRanges.add(key);charge(a.count*a.size);}
  }
+ for(const g of meta.geometries)if(g.index!=null){
+  const key=keys[g.index],count=meta.arrays[g.attributes.POSITION].count;
+  if(!indices.has(key)){charge(meta.arrays[g.index].count);indices.set(key,count);}
+  else indices.set(key,Math.min(indices.get(key),count));
+ }
+ const buffer=bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+ const view=key=>{const a=ranges.get(key),C={Int8Array,Uint8Array,Int16Array,Uint16Array,Uint32Array,Float32Array}[a.type];return new C(buffer,a.offset,a.count*a.size);};
+ for(const key of floatRanges)fail(view(key).every(Number.isFinite),'nonfinite binary accessor');
+ for(const [key,count] of indices)fail(view(key).every(i=>i<count),'vertex index outside geometry');
  return bytes;
 }
 export async function readBoundedBytes(response,limit,onBytes=()=>{}){

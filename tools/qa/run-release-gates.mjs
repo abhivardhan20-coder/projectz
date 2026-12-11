@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';import {createWriteStream} from 'node:fs';
-import path from 'node:path';import {spawn} from 'node:child_process';
+import path from 'node:path';import {runGateProcess} from './run-gate-process.mjs';
 import {fileURLToPath} from 'node:url';import {finished} from 'node:stream/promises';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out=path.join(root,'qa-artifacts');
 const reports=Object.fromEntries(['release','graphics-recovery','reliability','gameplay','district-gameplay','stream','ui','profile'].map(n=>[n,path.join(out,n+'.json')]));
@@ -20,15 +20,9 @@ const rows=[];
 for(const [i,job] of gates[group].entries()){
  const log=path.join(out,group+'-'+i+'-'+job.name+'.log'),stream=createWriteStream(log),started=Date.now();
  console.log('START',job.name,job.args.slice(1).join(' '));
- const result=await new Promise(resolve=>{
-  const child=spawn(process.execPath,job.args,{cwd:root,env:{...process.env,...job.env},stdio:['ignore','pipe','pipe']});
-  let timedOut=false;const timer=setTimeout(()=>{timedOut=true;child.kill('SIGTERM');},25*60*1000);
-  for(const pipe of [child.stdout,child.stderr])pipe.on('data',chunk=>{stream.write(chunk);process.stdout.write(chunk);});
-  child.once('error',error=>{clearTimeout(timer);resolve({exitCode:null,error:error.message,timedOut});});
-  child.once('close',(code,signal)=>{clearTimeout(timer);resolve({exitCode:code,signal,timedOut});});
- });
+ const result=await runGateProcess(process.execPath,job.args,{cwd:root,env:{...process.env,...job.env},onOutput:chunk=>{stream.write(chunk);process.stdout.write(chunk);}});
  stream.end();await finished(stream);
- const row={name:job.name,args:job.args,elapsedMs:Date.now()-started,...result,passed:result.exitCode===0&&!result.timedOut};
+ const row={name:job.name,args:job.args,elapsedMs:Date.now()-started,...result,passed:result.exitCode===0&&!result.timedOut&&!result.error&&result.terminationErrors.length===0};
  rows.push(row);console.log(row.passed?'PASS':'FAIL',job.name);
  await fs.writeFile(path.join(out,group+'-gates.json'),JSON.stringify({group,rows},null,2)+'\n');
 }

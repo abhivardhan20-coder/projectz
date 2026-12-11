@@ -1,12 +1,13 @@
 /* Run every read-only source verifier. A missing donor is a real failure,
  * not a reason to mark extraction verified or suppress the other checks. */
 import fs from 'node:fs/promises';import path from 'node:path';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+import {sourceVerifierSpecs} from './source-verifier-specs.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),folder=path.join(root,'tools/extraction');
-const checks=(await fs.readdir(folder)).filter(n=>/^check-.*\.mjs$/.test(n)).sort().map(n=>[process.execPath,['tools/extraction/'+n]]);
-checks.push([process.execPath,['tools/extraction/extract-terrain-foundry.mjs','--check']],[process.execPath,['tools/extraction/extract-oak-kitchen.mjs','--check']],[process.env.PZ_PYTHON??'python3',['tools/extraction/check-wildlife-source.py']]);
+let names=[];try{names=await fs.readdir(folder);}catch(error){if(error.code!=='ENOENT')throw error;}
+const checks=sourceVerifierSpecs(names);
 const results=[];
-for(const [command,args] of checks){
- const run=spawnSync(command,args,{cwd:root,encoding:'utf8',timeout:120000,maxBuffer:1024*1024});
+for(const {command,args,missing} of checks){
+ const run=missing?{status:null,error:Error('Mandatory source verifier is missing: '+args[0])}:spawnSync(command,args,{cwd:root,killSignal:'SIGKILL',encoding:'utf8',timeout:120000,maxBuffer:1024*1024});
  const row={check:args.join(' '),passed:run.status===0&&!run.error,exitCode:run.status,stdout:run.stdout??'',stderr:run.stderr??'',error:run.error?.message??null};
  results.push(row);console.log(row.passed?'PASS':'FAIL',row.check);if(row.stdout)console.log(row.stdout.trimEnd());if(row.stderr)console.error(row.stderr.trimEnd());
 }

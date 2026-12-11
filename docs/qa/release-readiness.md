@@ -40,7 +40,7 @@ Local candidate validation used Node 22.24.0 and pinned Playwright/Chromium with
 
 The first main workflow, 48735741834 at `064522ae`, failed provenance on eight absent original donors while its build, recovery and gameplay jobs passed. The eight missing donor families (clutter R01, dumpster R05, food viewer R03, medical R04, resource assets R01, traffic R03, wearable storage R05, workshop R03) have now been restored under `authoring/<family>/source/`, including the exact pre-subtraction wearable native module. Every restored source matches the original pinned SHA-256; independent local re-extraction reproduced all eight runtime factories, including all 19 food sections, with exact SHA-256 and Git blob identity against `064522ae`. The food and wearable checkers now default to those repository-relative archives; every existing hash and assertion is unchanged. Checkout preserves original donor bytes. No runtime file or public allowlist changed. Original source archives remain excluded from `dist`.
 
-The full hosted provenance job must verify this restoration on the new revision. The complete hosted browser matrix, actual deployment header verification and physical hardware performance/visual acceptance are still required before manual release. Temporary Vercel sandbox quota was exhausted during recovery; independent byte verification used local Node, not a fresh full sandbox run.
+Hosted [run 48736986533](https://github.com/abhivardhan20-coder/projectz/actions/runs/48736986533) on `38c25947c67fb2dcbbb316dce9440e2b3a54c581` passed all nine jobs, including 16/16 provenance checks, 409/409 Node tests and the complete existing browser matrix. Actual deployment headers, exact blueprint alignment, complete asset placement, supported-browser coverage, physical GPU performance and long-session soak acceptance remain open. The hosted result applies only to that revision.
 
 ## Reproduce
 
@@ -58,3 +58,16 @@ node tools/qa/run-release-gates.mjs startup
 ```
 
 Repeat the last command for districts, recovery, persistence, gameplay, presentation and performance. On Linux use the Playwright system dependencies appropriate to that distribution. Source verification is intentionally nonzero with missing donors. Never deploy dist-oak-qa or a private build.
+
+## Core hardening follow-up (2026-12-11)
+
+Reference parent: `38c25947c67fb2dcbbb316dce9440e2b3a54c581`. This change is submitted directly to main with the existing push-triggered release evaluation as the full-checkout gate. Local source snapshot blob hashes were verified against the reference. The new focused suite passed 10/10 tests on Node 22.16.0; all 87 approved native descriptor/binary pairs from the reference public artifact passed the revised validator. This is not a fresh full-checkout or hardware certification.
+
+| Finding | Correction | Evidence |
+| --- | --- | --- |
+| QA-004 | Deduplicate exact binary accessor ranges and cap aggregate scalar validation work; use the strictest shared index bound. | Overlap, duplicate-range, nonfinite, index-bound and oversize regression cases; all 87 approved pairs accepted. |
+| QA-005 | Promote audited builds with a sibling lock and recoverable previous artifact. | Success, injected promotion failure, rollback failure and lock contention tests. |
+| QA-007 | Bounded TERM/KILL escalation for QA process groups, retaining output and failure reports. | Normal failure, TERM-resistant child and spawn error tests. |
+| QA-008 | Require all 16 baseline provenance verifiers; still discover additional checks. | Missing mandatory verifier and additional verifier tests. |
+
+Full hosted CI for this follow-up is required before these findings are closed. No old assertions, asset clearances, public allowlists, or production deployment settings were changed. Performance and visual baseline calibration, credential scanning, browser trace collection, physical GPU certification and actual deployment header verification remain open. If a build promotion lock survives an interrupted operation, inspect the destination and the `previous` directory within the lock before operator recovery; never blindly delete the retained backup.
