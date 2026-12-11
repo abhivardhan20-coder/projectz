@@ -23,7 +23,7 @@ function bufferStats(b,label){
  }
  return {triangles,draws,vertices};
 }
-export function allocationStats(module,graph,lod,expected){
+export function allocationStats(module,graph,lod,expected,warmTextures=null){
  const t=performance.now(),h=module.createClimbingAsset(T,{structure:graph,lod,season:'summer'}),allocationMs=performance.now()-t;
  let triangles=0,draws=0,vertices=0,geometryBytes=0;const textures=new Set();
  try{
@@ -33,14 +33,32 @@ export function allocationStats(module,graph,lod,expected){
    assert.ok(o.customDepthMaterial instanceof T.MeshDepthMaterial);
    const g=o.geometry;draws++;triangles+=g.index.count/3;vertices+=g.attributes.position.count;
    geometryBytes+=g.index.array.byteLength+Object.values(g.attributes).reduce((n,a)=>n+a.array.byteLength,0);
-   if(o.material.map)textures.add(o.material.map);if(o.material.bumpMap)textures.add(o.material.bumpMap);
+   if(o.material.map){textures.add(o.material.map);if(warmTextures)assert.equal(o.material.map,warmTextures.get(o.name),'Expected shared warm texture '+o.name);}if(o.material.bumpMap)textures.add(o.material.bumpMap);
   });
   assert.deepEqual({triangles,draws,vertices},expected);
   const textureBytes=[...textures].reduce((n,t)=>n+(t.image?.data?.byteLength??0),0);
   return {allocationMs,geometryBytes,textureBytes,textures:textures.size};
  }finally{h.dispose();h.dispose();assert.equal(h.group.children.length,0);}
 }
+// Pin one low-detail native lease for each distinct material key during
+// measurement. This uses the existing donor texture pools, not a synthetic
+// cache; avoid regenerating the same expensive procedural alpha atlas for
+// every one of 640 short-lived benchmark handles. Cold startup is separate.
+function warmRevision(m,leases){
+ const textures=new Map(),start=performance.now();
+ for(const d of m.models){
+  const g=m.createClimbingStructure(d.id),b=m.buildClimbingBuffers(g,3,{season:'summer'});
+  const keys=Object.entries(b.parts).filter(([,p])=>p.index.length).map(([k])=>k);
+  if(keys.every(k=>textures.has(k)))continue;
+  const h=m.createClimbingAsset(T,{structure:g,lod:3,season:'summer'});leases.push(h);
+  for(const mesh of h.group.children)textures.set(mesh.name,mesh.material.map);
+ }
+ return {textures,startupMs:performance.now()-start};
+}
 export function auditClimbingRevisions({allocate=false}={}){
+ const leases=[];
+ try{
+ const warm=allocate?revisions.map(m=>warmRevision(m,leases)):[];
  assert.equal(R01.models.length,80);assert.deepEqual(R01.models,R02.models);
  const rows=[],totals=revisions.map(()=>lods.map(()=>({triangles:0,draws:0,vertices:0,bufferMs:0,geometryBytes:0,textureBytes:0,allocationMs:0}))),cases=[0,0],pruned=[0,0],cheaper=[0,0,0,0],higher=[0,0,0,0],same=[0,0,0,0];let supportEqual=0,leafEqual=0,geometryEqual=0;
  for(const [index,d] of R01.models.entries()){
@@ -58,7 +76,7 @@ export function auditClimbingRevisions({allocate=false}={}){
    for(const season of seasons)for(const lod of lods){
     const t=performance.now(),b=m.buildClimbingBuffers(g,lod,{season}),bufferMs=performance.now()-t,stats=bufferStats(b,d.id+':R0'+(v+1)+':'+season+':'+lod);cases[v]++;
     if(season==='summer'){
-     const actual=allocate?allocationStats(m,g,lod,stats):null;
+     const actual=allocate?allocationStats(m,g,lod,stats,warm[v].textures):null;
      const measured={...stats,bufferMs,...(actual??{})};row.lods[lod][v]=measured;
      for(const [key,value] of Object.entries(measured))if(Object.hasOwn(totals[v][lod],key))totals[v][lod][key]+=value;
     }
@@ -68,7 +86,8 @@ export function auditClimbingRevisions({allocate=false}={}){
   for(const lod of lods){const [a,b]=row.lods[lod];if(a.triangles<b.triangles)cheaper[lod]++;else if(a.triangles>b.triangles)higher[lod]++;else same[lod]++;}
   rows.push(row);
  }
- return {threeRevision:T.REVISION,method:'All 80 matching default recipes, 4 seasons, 4 LODs each; summer per-ID geometry and draw submissions; alternating native allocation order; no GPU claim',cases,pruned,supportEqual,leafEqual,geometryEqual,cheaper,higher,same,totals,allocate,rows};
+ return {threeRevision:T.REVISION,method:'All 80 matching default recipes, 4 seasons, 4 LODs each; summer per-ID geometry and draw submissions; alternating native allocation order with donor textures held warm; no GPU claim',warmup:warm.map(w=>({textureKeys:w.textures.size,coldWarmupMs:w.startupMs})),cases,pruned,supportEqual,leafEqual,geometryEqual,cheaper,higher,same,totals,allocate,rows};
+ }finally{for(const h of leases)h.dispose();}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const result=auditClimbingRevisions({allocate:true}),out='qa-artifacts/climbing-revisions';

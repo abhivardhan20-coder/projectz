@@ -199,6 +199,13 @@ jobs:
           set -o pipefail
           node tools/extraction/check-climbing-r01-source.mjs
           node --test tests/climbing-r01-integration.test.mjs tests/climbing-r02-integration.test.mjs tests/hillview-clutter-r01.test.mjs tests/shrubs-r02-integration.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-wave.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/climbing-revisions/regression.txt
+      - name: Archive climbing regression before longer comparisons
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: climbing-r01-r02-regression
+          path: qa-artifacts/climbing-revisions/regression.txt
+          if-no-files-found: error
       - name: All 80 paired native climbing allocations and geometry
         if: always()
         run: node tools/qa/climbing-revision-comparison.mjs

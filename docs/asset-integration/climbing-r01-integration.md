@@ -27,7 +27,7 @@ At default seed/host/stage, 31/80 support graphs match exactly (CV-02-11, all CV
 | Structural stems | 10 | 10 | Same triangle totals; no measured benefit from replacing R02. |
 | Leaf clusters | 12 | 12 | R01 lower complexity in near LODs; R02 foliage remains preferred. |
 
-All per-ID LOD metrics, support equivalence, actual native geometry allocations and decisions are emitted by `node tools/qa/climbing-revision-comparison.mjs` as comparison.json and comparison.csv. Native allocation times include donor texture/geometry/material construction; buffer bytes are actual typed-array payloads, not process memory or VRAM.
+All per-ID LOD metrics, support equivalence, actual native geometry allocations and decisions are emitted by `node tools/qa/climbing-revision-comparison.mjs` as comparison.json and comparison.csv. Native allocation times measure real geometry/material construction with donor texture leases held warm, alternating the revision order. Cold texture warm-up is recorded separately. Buffer bytes are actual typed-array payloads, not process memory or VRAM.
 
 ## Historical state import
 The original viewer serializes version 1 with variantId, seed, host, stage, state, coverage, anchor and removed node IDs. R02's original viewer serialization is version 2. The authoritative Hillview world separately stores `world.climbingR02` with support signatures and side-stem cuts; no historical R01 world ledger or chart-to-Hillview ownership mapping was established in the current branch. Do not create one or reinterpret the donor's removed node IDs as R02 stem IDs.
