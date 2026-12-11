@@ -65,3 +65,14 @@ test('storage preflight agrees with the transactional capacity rules without cha
  const restored=validateSave(s);
  assert.equal(restored.world.containers['E01:SHELF_1'].wood,2);assert.equal(restored.player.inventory.wood,2);
 });
+
+test('existing powered bench charging stops when the survivor is no longer viable',async()=>{
+ const {seedLight,takeLight,chargeLight,tickPortableLights}=await import('../game/src/gameplay/portable-light-state.mjs');
+ const {canUsePoweredBench,chargedPercent}=await import('../game/src/gameplay/charging-policy.mjs');
+ const state=newGame([64.5,6.43,78.83]),id='light:E01:work';seedLight(state,id);assert.equal(takeLight(state,id,0),true);
+ assert.equal(chargeLight(state,id,true),true);tickPortableLights(state,2,true);
+ assert.equal(state.world.portableLights[id].visual.charge,52);
+ state.player.health=0;assert.equal(canUsePoweredBench(state,true),false);tickPortableLights(state,2,true);
+ assert.equal(state.world.portableLights[id].visual.charge,52);assert.equal(state.world.portableLights[id].visual.charging,false);
+ assert.equal(chargedPercent(99,2),100);assert.equal(chargedPercent(52,-1),52);
+});

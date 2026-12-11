@@ -1,3 +1,4 @@
+import {canUsePoweredBench,chargedPercent} from '../gameplay/charging-policy.mjs';
 /* Stream-owned native workshop equipment. The inventory ledger is the sole
  * authority for pickup/return/drop; native controls supply visual mechanics.
  * Stored parts are batched by their original materials; only one equipped
@@ -178,15 +179,15 @@ export function createWorkshopWorld({parent,onError=()=>{}}={}){
   if(!drops.size&&dropKit){dropKit.dispose();dropKit=null;}
  }
  function beginCharge(world){
-  if(!state||!state.world.power||!state.player.inventory.tool_drill||!nearFixture('charger',world)||Object.values(state.world.portableLights??{}).some(r=>r.visual.charging))return false;
+  if(!state||!state.player.inventory.tool_drill||!canUsePoweredBench(state,nearFixture('charger',world))||Object.values(state.world.portableLights??{}).some(r=>r.visual.charging))return false;
   const d=controlsFor(state,'tool_drill');if(d.charge>=100)return false;d.trigger=0;d.battery=0;state.world.workshopCharging=true;sync();syncHeld();return true;
  }
  function stopCharge(){if(state){stopWorkshopCharge(state);sync();syncHeld();}}
  function tick(dt,camera,environment,sites,world){
   if(closed||!state)return;activeSites=sites;const actor=state.player.position;
   if(state.world.workshopCharging){
-   if(!state.world.power||!state.player.inventory.tool_drill||!nearFixture('charger',world)){stopCharge();}
-   else {const d=controlsFor(state,'tool_drill');d.charge=Math.min(100,d.charge+dt*2);if(d.charge>=100)stopCharge();}
+   if(!state.player.inventory.tool_drill||!canUsePoweredBench(state,nearFixture('charger',world))){stopCharge();}
+   else {const d=controlsFor(state,'tool_drill');d.charge=chargedPercent(d.charge,dt);if(d.charge>=100)stopCharge();}
   }
   syncHeld(camera);
   if(held&&held.item===state.player.equippedTool){

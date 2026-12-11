@@ -1,3 +1,4 @@
+import {canUsePoweredBench,chargedPercent} from './charging-policy.mjs';
 /* HVR10 host-owned unique equipment ledger. No donor preview advancement. */
 import {MODEL,STATE} from '../assets/equipment/portable-lighting.mjs';
 export const LIGHT_DEFS=MODEL.CATALOG;
@@ -81,13 +82,13 @@ export function replaceLightCells(s,id){
  const ok=mutate(s,id,n=>{n.visual.cells.forEach(c=>{c.charge=100;c.installed=true;});n.visual=STATE.restoreState(n.visual,n.visual);return !!n.visual;});
  if(ok){inv[item]-=d.count;if(!inv[item])delete inv[item];}return ok;
 }
-export function chargeLight(s,id,allowed){if(!allowed||!s.world.power||s.world.workshopCharging)return false;
+export function chargeLight(s,id,allowed){if(!canUsePoweredBench(s,allowed)||s.world.workshopCharging)return false;
  return mutate(s,id,r=>{if(r.location!=='carried'||r.mount!=='stored'||lightRecords(s).some(([k,v])=>k!==id&&v.visual.charging))return false;return command(r,{type:'startCharging'});});}
 export function stopLightCharge(s,id){return mutate(s,id,r=>command(r,{type:'stopCharging'}));}
 export function tickPortableLights(s,dt,chargeAllowed=false,activePlaced=()=>false){
  if(!Number.isFinite(dt)||dt<=0)return;
  for(const [id,r] of lightRecords(s)){
-  const v=r.visual;if(v.charging){if(!s.world.power||!chargeAllowed||s.world.workshopCharging){command(r,{type:'stopCharging'});continue;}v.cells.forEach(c=>c.charge=clamp(c.charge+dt*2,0,100));}
+  const v=r.visual;if(v.charging){if(!canUsePoweredBench(s,chargeAllowed)||s.world.workshopCharging){command(r,{type:'stopCharging'});continue;}v.cells.forEach(c=>c.charge=chargedPercent(c.charge,dt));}
   else if(STATE.powerActive(v)){if(r.location!=='carried'&&!activePlaced(id)){command(r,{type:'setMode',mode:'off'});continue;}const drain=v.mode==='high'?.14:.045;v.cells.forEach(c=>c.charge=clamp(c.charge-dt*drain,0,100));}
   else continue;
   if(STATE.powerCharge(v)<=0)v.mode='off';if(STATE.powerCharge(v)>=100)v.charging=false;r.visual=STATE.restoreState(v,v);if(!r.visual)throw Error('Portable state advance invalid');
