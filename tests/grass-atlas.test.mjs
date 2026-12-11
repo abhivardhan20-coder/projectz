@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {originalGrassRGBA,PINNED_GRASS_RGBA_SHA256} from '../tools/build/original-grass-rgba.mjs';
 import * as T from '../game/src/vendor/three.mjs';
 import {ATLAS_64_RGBA_SHA256} from '../game/src/assets/environment/vegetation/grassland/atlas-64-data.mjs';
 import {buildRuntimeGrassAtlas,decodeRuntimeGrassAtlas} from '../game/src/assets/environment/vegetation/grassland/atlas-64.mjs';
@@ -8,6 +9,7 @@ import {createWaveLibrary} from '../game/src/assets/native/hillview-wave-library
 
 test('packed grass atlas decodes to the exact fixed-size authored RGBA bytes',()=>{
  const rgba=decodeRuntimeGrassAtlas();assert.equal(rgba.length,256*128*4);
+ assert.equal(ATLAS_64_RGBA_SHA256,PINNED_GRASS_RGBA_SHA256);assert.deepEqual(Buffer.from(rgba),originalGrassRGBA());
  assert.equal(createHash('sha256').update(rgba).digest('hex'),ATLAS_64_RGBA_SHA256);
  assert.ok(rgba.some((v,i)=>i%4===3&&v===0)&&rgba.some((v,i)=>i%4===3&&v===255));
  rgba.fill(0);assert.equal(createHash('sha256').update(decodeRuntimeGrassAtlas()).digest('hex'),ATLAS_64_RGBA_SHA256);

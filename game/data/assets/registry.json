@@ -1579,8 +1579,8 @@
           "path": "game/src/assets/infrastructure/traffic.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
-          "chosenSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
-          "checkpointComparison": "same-bytes"
+          "chosenSha256": "17f8231f76bc707b983caea7bd1c61b25a31886d402ea1fbb4c3f473865e9108",
+          "checkpointComparison": "reviewed-runtime-delta"
         }
       ],
       "status": "catalogued"

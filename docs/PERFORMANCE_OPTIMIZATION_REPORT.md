@@ -12,5 +12,14 @@ Local Node 22.16.0: 21/21 focused graphics tests passed. Test doubles demonstrat
 
 Local Chromium could not create WebGL in the isolated probe. No screenshots or physical-device performance are claimed. Hosted browser harnesses have been updated to check actual Full HD buffers, legacy URL handling, presets, resize, movement, saves and native context restoration. Future offline cinematic captures use the real 1920 x 1080 buffer; the earlier verified 2048 x 1152 source capture remains pinned to its capture revision.
 
+
+## Phase 2: traffic material CPU allocation reduction
+
+The earlier CPU profile identified procedural traffic textures among the costs. The hot pixel writer now writes directly to Uint8ClampedArray channels instead of allocating a temporary RGB array, mapped array and spread array per pixel. It preserves the existing texture dimensions, material calculations, clamping, alpha, cache, geometry and donor provenance.
+
+Local Node 22.16.0 CPU microbenchmark: 32 distinct 256 x 256 textures (eight material slots, color/height/roughness/metalness, wear stage 2), 2,097,152 pixels and 8,388,608 RGBA bytes. Fresh module cache per trial, alternating before/after order, seven trials per version, discard the first trial, median of six. Original 995.284 ms; candidate 759.813 ms; 23.66% lower elapsed time. All fourteen outputs had SHA-256 c1e6d8296bf8f4aa10f809fe2b83b67cb88f2432661a1ed2520d5d81bd7cdec7. The new Node regression verifies that exact golden digest and cache reuse. Timing includes procedural generation using a typed-array Canvas test double, not native Canvas readback, GPU upload or frame rendering. This is not a gameplay FPS claim.
+
+Phase 1 hosted build 48813750948: 502/502 Node tests passed, zero failures; provenance and two identical deterministic public audits passed (413 files, 31,281,710 bytes, unchanged ceiling 31,292,043). Browser jobs remain in progress at this checkpoint. The next commit must independently pass CI; no release deployment or relaxed gates.
+
 ## Outstanding
 Matched Full HD benchmarks, CPU/GPU attribution, measured chunk/vegetation/interior/lighting/water optimizations, independent higher-resolution choices and Medium/Ultra, full browser gates, physical-device testing, long-session memory/streaming and prior workload defects. No 30/60 FPS guarantees. Release remains NO-GO until relevant gates pass. No deployment.

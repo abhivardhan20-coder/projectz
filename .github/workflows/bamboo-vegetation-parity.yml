@@ -170,7 +170,7 @@ jobs:
       - run: npm run build:public
       - run: npm run audit:public
       - run: npx --no-install playwright install --with-deps chromium
-      - name: Exact native atlas bake comparison
+      - name: Exact pinned atlas repack, canvas upload and procedural repeatability
         run: node tools/build/bake-grass-atlas.cjs --check
       - name: Grassland species, source stress fixture and combined Hillview captures
         run: node tools/qa/grassland-r01-browser.cjs
@@ -178,5 +178,7 @@ jobs:
         if: always()
         with:
           name: grassland-r01-browser
-          path: qa-artifacts/grassland-r01-browser/
+          path: |
+            qa-artifacts/grassland-r01-browser/
+            qa-artifacts/grass-atlas-comparison.json
           if-no-files-found: warn
