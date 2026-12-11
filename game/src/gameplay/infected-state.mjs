@@ -127,6 +127,7 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
  if(!Number.isFinite(dt)||dt<=0||dt>.25)return null;
  const a=ensureInfected(state,site),p=state.player.position;
  if(infectedDefeated(a)){mode(a,'dead');delete a.memory;return a;}
+ const previousElapsed=a.elapsed;
  a.elapsed+=dt;a.phase=(a.phase+dt)%10000;a.cooldown=Math.max(0,a.cooldown-dt);
  if(a.memory){a.memory.remaining-=dt;if(a.memory.remaining<=1e-9)delete a.memory;}
  const d=distance(a.position,p),perception=state.player.health>0?perceiveInfected(world,a,site,p,noise):null,seen=perception?.seen;
@@ -134,7 +135,12 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
   const kind=seen?'sight':'noise';a.memory={kind,position:perception.position,remaining:memoryTime[kind]};
  }
  if(a.mode==='strike'){
-  if(!a.hit&&a.elapsed>=INFECTED_STRIKE_TIMING.impact){a.hit=true;if(d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);}
+  if(!a.hit&&a.elapsed>=INFECTED_STRIKE_TIMING.impact){
+   a.hit=true;
+   // A saved action already past its active edge may finish recovery but cannot
+   // land a late hit. Ordinary ticks commit only on the authoritative crossing.
+   if(previousElapsed<INFECTED_STRIKE_TIMING.impact&&d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);
+  }
   if(a.elapsed>=INFECTED_STRIKE_TIMING.end){a.cooldown=INFECTED_STRIKE_TIMING.recovery;mode(a,'idle');}
  }else if(a.mode==='stagger'){if(a.elapsed>=.55)mode(a,'idle');}
  else if(seen){

@@ -124,3 +124,14 @@ test('player input batches combat once for a fixed step and can cancel before co
  assert.equal(actions.take(),true);assert.equal(actions.take(),false);
  actions.request();actions.clear();assert.equal(actions.take(),false);
 });
+
+test('restored strikes commit only at the impact crossing, never from a stale overdue record',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),state=newGame([site.x,y,site.z+1.1]),a=ensureInfected(state,site);
+ Object.assign(a,{mode:'strike',elapsed:.56,hit:false});
+ const pending=validateSave(state);stepInfected(pending,empty,site,.1);assert.equal(pending.player.health,88);assert.equal(pending.world.actors[site.id].hit,true);
+ const committed=validateSave(pending);
+ for(let i=0;i<5;i++)stepInfected(committed,empty,site,.1);
+ assert.equal(committed.player.health,88);assert.equal(committed.player.bleeding,8);
+ a.elapsed=.9;const stale=validateSave(state);stepInfected(stale,empty,site,.1);
+ assert.equal(stale.player.health,100);assert.equal(stale.world.actors[site.id].hit,true);
+});
