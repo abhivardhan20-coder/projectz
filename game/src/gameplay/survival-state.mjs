@@ -14,7 +14,8 @@ import {materialItems,RESOURCE_CAPS} from './resource-stock.mjs';
 import {TOOL_ITEMS,isWorkshopItem,validToolContainer,dropId,validateWorkshopState,equipWorkshop,stopWorkshopCharge} from './workshop-state.mjs';
 const immutableDefinitions=definitions=>Object.freeze(Object.fromEntries(Object.entries(definitions).map(([id,definition])=>[id,Object.freeze({...definition})])));
 export const items=immutableDefinitions({...materialItems,...TOOL_ITEMS,cleaner:{name:'Household cleaner',weight:.55},detergent:{name:'Laundry detergent',weight:.8},medical_supplies:{name:'Medical supplies',weight:.12},shipping_case:{name:'Sealed shipping case',weight:4},rice_sack:{name:'Rice sack',weight:10},dry_goods_case:{name:'Dry goods case',weight:4},produce_crate:{name:'Produce crate',weight:3},flour_sack:{name:'Flour sack',weight:5},paper_goods:{name:'Paper goods',weight:.18},crackers:{name:'Crackers',weight:.13,food:10},juice:{name:'Apple drink',weight:.25,drink:16},soda:{name:'Soft drink',weight:.33,drink:14},yogurt:{name:'Yogurt',weight:.15,food:8},meal:{name:'Packaged meal',weight:.3,food:20},chips:{name:'Chips',weight:.09,food:8},chocolate:{name:'Chocolate bar',weight:.08,food:8},mints:{name:'Mints',weight:.05,food:2},lentils:{name:'Lentils',weight:.35,food:18},coffee:{name:'Cold brew',weight:.24,drink:12},cheese:{name:'Cheese',weight:.2,food:14},pickles:{name:'Pickles',weight:.35,food:8},toffee:{name:'Toffee',weight:.05,food:4},rice:{name:'Rice',weight:.4,food:18},lemon:{name:'Lemon',weight:.08,food:4},pear:{name:'Pear',weight:.15,food:9},tomato:{name:'Tomato',weight:.1,food:6},cucumber:{name:'Cucumber',weight:.16,food:6},pepper:{name:'Pepper',weight:.12,food:5},cabbage:{name:'Cabbage',weight:.25,food:7},broccoli:{name:'Broccoli',weight:.2,food:8},avocado:{name:'Avocado',weight:.17,food:12},cereal:{name:'Cereal box',weight:.35,food:21},milk:{name:'Milk carton',weight:.5,food:10,drink:15},jam:{name:'Fruit spread',weight:.32,food:18},pasta:{name:'Pasta or rice packet',weight:.42,food:20},bread:{name:'Bread',weight:.28,food:18},apple:{name:'Apple',weight:.14,food:9},orange:{name:'Orange',weight:.15,food:9,drink:4},banana:{name:'Banana',weight:.13,food:10},potato:{name:'Potato',weight:.15,food:8},onion:{name:'Onion',weight:.12,food:5},carrot:{name:'Carrot',weight:.1,food:7},lettuce:{name:'Lettuce',weight:.22,food:6},water:{name:'Water bottle',weight:.52,drink:28},beans:{name:'Canned beans',weight:.42,food:26},soup:{name:'Canned soup',weight:.42,food:22},tomatoes:{name:'Canned tomatoes',weight:.42,food:16},vegetables:{name:'Canned vegetables',weight:.4,food:18},fruit:{name:'Canned fruit',weight:.42,food:20},tuna:{name:'Canned tuna',weight:.14,food:19},meat:{name:'Canned meat',weight:.29,food:28},bandage:{name:'Bandage',weight:.06,heal:18},scrap:{name:'Metal scrap',weight:.35},wood:{name:'Wood',weight:.5},cloth:{name:'Cloth',weight:.08},tool:{name:'Workshop tool',weight:.8},egg:{name:'Egg',weight:.06,food:8},flashlight:{name:'Handheld flashlight',weight:.16},battery:{name:'AA battery',weight:.024},battery_aaa:{name:'AAA battery',weight:.012},battery_d:{name:'D battery',weight:.14}});
-export const recipes=Object.freeze({bandage:{inputs:{cloth:2},outputs:{bandage:1}},tool:{inputs:{scrap:3,wood:1},outputs:{tool:1}}});
+const recipe=(inputs,outputs)=>Object.freeze({inputs:Object.freeze(inputs),outputs:Object.freeze(outputs)});
+export const recipes=Object.freeze({bandage:recipe({cloth:2},{bandage:1}),tool:recipe({scrap:3,wood:1},{tool:1})});
 const safeId=s=>typeof s==='string'&&/^[A-Za-z0-9_.:-]{1,100}$/.test(s)&&!['__proto__','constructor','prototype'].includes(s);
 const copy=v=>structuredClone(v);
 const record=o=>!!o&&typeof o==='object'&&(Object.getPrototypeOf(o)===Object.prototype||Object.getPrototypeOf(o)===null);
@@ -25,7 +26,29 @@ export const carriedWeight=(state,inv=state.player.inventory)=>inventoryWeight(i
 export function transfer(state,containerId,item,count,direction='take'){if(state.player.health<=0||!safeId(containerId)||!Object.hasOwn(items,item)||!Number.isSafeInteger(count)||count<=0||!['take','put'].includes(direction))return false;const c=state.world.containers[containerId];if(!Object.hasOwn(state.world.containers,containerId)||!record(c)||isHenEgg(containerId)&&(direction!=='take'||item!=='egg'||count!==1))return false;const p=state.player.inventory,[from,to]=direction==='take'?[c,p]:[p,c];if((from[item]??0)<count||(to[item]??0)+count>10000)return false;if(isWorkshopItem(item)&&(!validToolContainer(item,containerId)||count!==1||(to[item]??0)!==0||containerId===dropId(item)&&!state.world.workshopDrops?.[item]))return false;if(direction==='put'&&item==='duct_tape'&&containerId==='E01:BENCH_STORAGE'&&(to[item]??0)+count>1)return false;if(direction==='put'&&RESOURCE_CAPS[containerId]?.[item]!==undefined&&(to[item]??0)+count>RESOURCE_CAPS[containerId][item])return false;if(direction==='take'&&carriedWeight(state)+count*items[item].weight>state.player.capacity+1e-8)return false;from[item]-=count;if(!from[item])delete from[item];to[item]=(to[item]??0)+count;if(isWorkshopItem(item)){if(direction==='put'){if(item==='tool_drill')stopWorkshopCharge(state);if(state.player.equippedTool===item)equipWorkshop(state,null);}else if(containerId===dropId(item))delete state.world.workshopDrops[item];}return true;}
 export function registerContainer(state,id,initial){if(!safeId(id))throw Error('Invalid container ID');if(Object.hasOwn(state.world.containers,id))return state.world.containers[id];if(!record(initial))throw Error('Invalid loot');for(const [k,n] of Object.entries(initial))if(!Object.hasOwn(items,k)||!Number.isSafeInteger(n)||n<0||n>10000)throw Error('Invalid loot');return state.world.containers[id]=copy(initial);}
 export function consume(state,id){const p=state.player,item=items[id];if(!Object.hasOwn(items,id)||!(p.inventory[id]>0)||(!item.food&&!item.drink&&!item.heal)||p.health<=0)return false;if(item.food)p.hunger=clamp(p.hunger+item.food);if(item.drink)p.thirst=clamp(p.thirst+item.drink);if(item.heal){p.health=clamp(p.health+item.heal);p.bleeding=clamp(p.bleeding-30);}if(--p.inventory[id]===0)delete p.inventory[id];return true;}
-export function craft(state,id){if(state.player.health<=0||!Object.hasOwn(recipes,id))return false;const r=recipes[id],p=state.player,inv={...p.inventory};for(const [k,n] of Object.entries(r.inputs)){if((inv[k]??0)<n)return false;inv[k]-=n;if(!inv[k])delete inv[k];}for(const [k,n] of Object.entries(r.outputs)){if((inv[k]??0)+n>10000)return false;inv[k]=(inv[k]??0)+n;}if(carriedWeight(state,inv)>p.capacity+1e-8)return false;p.inventory=inv;return true;}
+function planCraft(state,id){
+ const p=state.player;if(p.health<=0)return {ok:false,reason:'player-unavailable'};
+ if(!Object.hasOwn(recipes,id))return {ok:false,reason:'unknown-recipe'};
+ const r=recipes[id],inv={...p.inventory};
+ for(const [k,n] of Object.entries(r.inputs)){
+  const available=inv[k]??0;
+  if(available<n)return {ok:false,reason:'missing-ingredients',item:k,required:n,available};
+  inv[k]-=n;if(!inv[k])delete inv[k];
+ }
+ for(const [k,n] of Object.entries(r.outputs)){
+  if((inv[k]??0)+n>10000)return {ok:false,reason:'output-stack-limit',item:k};
+  inv[k]=(inv[k]??0)+n;
+ }
+ if(carriedWeight(state,inv)>p.capacity+1e-8)return {ok:false,reason:'carrying-limit'};
+ return {ok:true,inv};
+}
+export function craftAvailability(state,id){
+ const plan=planCraft(state,id);return plan.ok?{ok:true}:plan;
+}
+export function craft(state,id){
+ const plan=planCraft(state,id);if(!plan.ok)return false;
+ state.player.inventory=plan.inv;return true;
+}
 export function tickSurvival(state,dt,{moving=false,sprinting=false,resting=false,swimming=false}={}){
  if(!Number.isFinite(dt)||dt<0||dt>1)throw Error('Invalid simulation step');
  const p=state.player;if(p.health<=0)return;
