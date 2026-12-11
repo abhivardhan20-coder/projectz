@@ -24,3 +24,13 @@ test('player and portable equipment state round trip without a duplicate carried
  assert.equal(restored.world.portableLights[id].mount,'hand');
  assert.equal(restored.world.portableLights[id].visual.charge,55);
 });
+
+test('depleted site containers stay empty through repeated snapshots and re-registration',async()=>{
+ const {registerContainer,transfer}=await import('../game/src/gameplay/survival-state.mjs');
+ let state=newGame([63,6,75]);const id='D01:stock:AISLE_01_ENDCAP_FRONT';
+ registerContainer(state,id,{soda:1});assert.ok(transfer(state,id,'soda',1));
+ for(let i=0;i<5;i++){
+  registerContainer(state,id,{soda:1});state=validateSave(JSON.parse(JSON.stringify(state)));
+  assert.deepEqual(state.world.containers[id],{});assert.equal(state.player.inventory.soda,1);
+ }
+});
