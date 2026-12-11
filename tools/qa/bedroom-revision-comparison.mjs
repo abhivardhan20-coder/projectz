@@ -28,4 +28,6 @@ await writeFile(out+'/comparison.json',JSON.stringify({schema:1,threeRevision:T.
 const heading='| ID | Variant | LOD0 triangles L/R/F | LOD1 triangles L/R/F | LOD2 triangles L/R/F | LOD2 meshes L/R/F | Lab/R2 state | Decision |\n|---|---|---:|---:|---:|---:|---|---|\n';
 const val=(row,lod,key)=>['lab','r2','foundry'].map(k=>row.lods.find(x=>x.lod===lod)[k][key]).join(' / ');
 await writeFile(out+'/comparison.md','# Bedroom revision comparison\n\nL = historical Lab; R = Realistic R2; F = Foundry R02. Full descriptors, material profiles and bounds in comparison.json. Counts are visible native meshes, not GPU draw calls.\n\n'+heading+rows.map(row=>'| '+[row.id,row.variant,val(row,0,'triangles'),val(row,1,'triangles'),val(row,2,'triangles'),val(row,2,'visibleMeshes'),'descriptor-compatible','retain historical'].join(' | ')+' |').join('\n')+'\n');
-console.log(JSON.stringify({threeRevision:T.REVISION,assets:rows.length,totals},null,2));
+const families=[...new Set(rows.map(r=>r.family))].map(family=>({family,lods:[0,1,2].map(lod=>({lod,...Object.fromEntries(['lab','r2','foundry'].map(k=>[k,{triangles:rows.filter(r=>r.family===family).reduce((n,r)=>n+r.lods.find(x=>x.lod===lod)[k].triangles,0),visibleMeshes:rows.filter(r=>r.family===family).reduce((n,r)=>n+r.lods.find(x=>x.lod===lod)[k].visibleMeshes,0)}]))}))}));
+await writeFile(out+'/family-totals.json',JSON.stringify(families,null,2)+'\n');
+console.log(JSON.stringify({threeRevision:T.REVISION,assets:rows.length,totals,families},null,2));

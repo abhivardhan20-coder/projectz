@@ -68,7 +68,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   const tasks=[],index=sites.findIndex(s=>s.id===site.id),house=site.group.userData.houseModel;
   if(house)for(const f of site.furnishings??[]){
    if(nativeIds[f.asset]&&nativeLibrary?.entries.has(nativeIds[f.asset]))tasks.push({type:'replace',f,id:nativeIds[f.asset]});
-   else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:bedroomVisualPackForSiteIndex(index)});
+   else if(bedroomIds[f.asset]&&!f.bedroomFitReviewed)tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:bedroomVisualPackForSiteIndex(index)});
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
    // A few deliberately placed personal belongings. Only clear, flat authored

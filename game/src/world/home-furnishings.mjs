@@ -106,19 +106,19 @@ const waveAsset=(pack,id,options)=>(wave??=createWaveLibrary()).create(pack,id,o
  const h=box.max.y-box.min.y,collider={id:logicalId,center:[fit.x,floor+h/2,fit.z],size:[fit.rect[2]-fit.rect[0],h,fit.rect[3]-fit.rect[1]],group:room.id};
  if(useWave&&kind==='BEDROOM'&&!bedroomHandle&&bedroomOptions(id,room).length){
   const replacement=await acquireBedroomReplacement(id,room,site,collider,fit.yaw,(variant,opts)=>waveAsset(bedroomPack,variant,opts),scope,logicalId);
-  if(replacement){release();root=replacement.fit.root;scope.own(root,()=>{});asset=replacement.variant;bedroomHandle=replacement.donor.handle;bedroomLamp=replacement.lamp?.lease.handle;}
+  if(replacement){release();root=replacement.fit.root;replacement.donor.group.name=logicalId+':native';scope.own(root,()=>{});asset=replacement.variant;bedroomHandle=replacement.donor.handle;bedroomLamp=replacement.lamp?.lease.handle;}
  }
  root.name=logicalId;site.group.add(root);root.updateMatrixWorld(true);current.push(fit.rect);
  if(bedroomHandle)bedroomPlacements.push({id:logicalId,handle:bedroomHandle,lamp:bedroomLamp,collider,yaw:fit.yaw,name});
  if(oakHandle){oak.add(oakHandle,[fit.front[0],floor,fit.front[1]]);requiredApproaches.push(fit.front);}
  let officeDesktop,officeStorage=false;if(type==='office'&&donor){const approach=[fit.front[0],floor,fit.front[1]];if(name==='study-desk'){office??=createOfficeSiteControls(site);const desktop=await mountOfficeDesktop(donor.handle,(id,opts)=>waveAsset('office-r01',id,opts),scope,root.name,site.id==='A05'?'worn':'used');officeDesktop=desktop.mounted;office.addDevice(root.name+':workstation',desktop.powered,approach);requiredApproaches.push(fit.front);}else if(name==='study-file'){office??=createOfficeSiteControls(site);officeStorage=office.addFurniture(root.name,donor.handle,approach,room.bounds);requiredApproaches.push(fit.front);}}
- placed.push({id:root.name,asset,room:room.id,localPosition:[fit.x,floor,fit.z],loot:name==='coffee-table'&&site.id!=='A01'?{}:initialHomeStock(site.id,name,loot),collider,...(type==='extra'||type==='office'||oakHandle?{extra:type==='extra',approach:[fit.front[0],floor,fit.front[1]],circulation:{before:fit.reachableBefore,after:fit.reachableAfter}}:{}),...(oakHandle?{oak:true}:{}),...(officeDesktop?{officeDesktop}:{}),...(officeStorage?{officeStorage:true}:{}),...(bedroomHandle?{bedroomPack,bedroomLamp:!!bedroomLamp}:{})});}
+ placed.push({id:root.name,asset,room:room.id,localPosition:[fit.x,floor,fit.z],loot:name==='coffee-table'&&site.id!=='A01'?{}:initialHomeStock(site.id,name,loot),collider,...(type==='extra'||type==='office'||oakHandle?{extra:type==='extra',approach:[fit.front[0],floor,fit.front[1]],circulation:{before:fit.reachableBefore,after:fit.reachableAfter}}:{}),...(oakHandle?{oak:true}:{}),...(officeDesktop?{officeDesktop}:{}),...(officeStorage?{officeStorage:true}:{}),...(bedroomHandle?{bedroomPack,bedroomLamp:!!bedroomLamp}:{}) ,...(useWave&&kind==='BEDROOM'&&id==='FUR08'?{bedroomFitReviewed:true}:{})});}
  if(bedroomPlacements.length){
   const obstacles=[...roomObstacles(baseCollision,floor),...current];
   for(const b of bedroomPlacements){
    if(!b.handle.moving.size&&!b.lamp)continue;
    const approach=findBedroomApproach(room,b.collider,b.yaw,floor,obstacles,blocked,{clearance:b.name==='wardrobe'?.97:.72});
-   if(!approach)continue;bedroom??=createOfficeSiteControls(site);
+   if(!approach)continue;bedroom??=createOfficeSiteControls(site);const row=placed.find(x=>x.id===b.id);row.bedroomApproach=approach;
    if(b.handle.moving.size)bedroom.addFurniture(b.id,b.handle,approach,room.bounds);
    if(b.lamp)bedroom.addDevice(b.id+':lamp',[b.lamp],approach,{label:'bedside lamp'});
   }

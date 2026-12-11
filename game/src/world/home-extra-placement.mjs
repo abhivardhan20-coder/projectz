@@ -75,7 +75,10 @@ export function fitVisual(root,collider,{minimumScale=.85,yaws=[0,Math.PI/2,Math
 }
 
 export function findBedroomApproach(room,collider,yaw,floor,obstacles,blocked,{clearance=.72}={}){
- const grid=reachGrid(room,obstacles),component=grid.components(null)[0]??[];
+ const grid=reachGrid(room,obstacles),components=grid.components(null),component=components[0]??[];
+ if(!component.length)return null;
+ const free=components.flat(),[x0,x1,z0,z1]=room.bounds;
+ for(const b of blocked.filter(b=>overlaps(b,[x0,z0,x1,z1]))){const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;const nearest=free.reduce((a,k)=>Math.hypot(grid.pts[k][0]-x,grid.pts[k][1]-z)<Math.hypot(grid.pts[a][0]-x,grid.pts[a][1]-z)?k:a,free[0]);if(!component.includes(nearest))return null;}
  const [x,,z]=collider.center,[w,,d]=collider.size,fx=Math.sin(yaw),fz=Math.cos(yaw),depth=(Math.abs(fx)*w+Math.abs(fz)*d)/2,width=(Math.abs(fz)*w+Math.abs(fx)*d)/2;
  const candidates=[];
  for(const k of component){const p=grid.pts[k],dx=p[0]-x,dz=p[1]-z,forward=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);

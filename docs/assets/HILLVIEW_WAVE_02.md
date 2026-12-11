@@ -13,9 +13,7 @@ or CDN bootstraps.
 - Seeded grass, ground litter, shrubs, woodland trees, conifers, bamboo and
   ground-spreading vegetation dress terrain outside roads and building parcels.
   Tree trunks obstruct walking. These props stream with the active terrain.
-- A01's ground-floor front-right bedroom uses the Foundry bed, wardrobe and
-  bedside table where the existing layout permits. Their persistent IDs and loot
-  remain intact.
+- A01's ground-floor front-right bedroom retains its existing Foundry furnishings. Other authored house bedrooms may use Foundry beds, wardrobes, bedside assemblies and dressers only if the complete candidate fits the original collision envelope and orientation. Persistent IDs, loot and apartment furnishing ownership remain intact. K controls register only at connected, free approaches; unsupported placements retain the existing fixture. The full bedroom integration CI and visual review are release gates.
 - The native desk, chair and filing cabinet remain confined to authored study rooms, including A05's ground-floor study. The office adapter uses reachable placements, native desktop sockets, individual drawer controls (K), gated filing-cabinet loot and town-power-driven workstation controls. Acceptance on the integration branch is pending the full world and public-build checks.
 - The historical Bedroom Lab is catalogued for inspection and regression only. Its former third visual-selection slot now uses the Realistic R2 candidate, subject to the same collision-preserving fit gate. Existing Foundry assignments and persistent furnishing IDs remain intact. The other alternate bedrooms, earlier climbing set and civilian clothing are catalogued. The clothing's inspection rig is not the live player model.
   Harvesting and wall-mounted vegetation are not enabled by this integration.
