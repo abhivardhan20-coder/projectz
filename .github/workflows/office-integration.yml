@@ -33,6 +33,17 @@ jobs:
           name: clothing-r01-catalog
           path: qa-artifacts/clothing-r01/
           if-no-files-found: warn
+      - name: Natural ground clutter regression
+        run: node --test tests/natural-ground-clutter-integration.test.mjs tests/ground-clutter-materials.test.mjs tests/hillview-wave.test.mjs tests/hillview-resources-r01.test.mjs tests/terrain-dressing-lifecycle.test.mjs
+      - name: Ground clutter catalog, map and native batching audit
+        run: node tools/qa/ground-clutter-catalog.mjs
+      - name: Archive natural clutter native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-ground-clutter-native
+          path: qa-artifacts/natural-ground-clutter/
+          if-no-files-found: warn
       - name: Historical bedroom revision comparison
         run: node tools/qa/bedroom-revision-comparison.mjs
       - name: Archive all-variant comparison

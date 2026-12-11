@@ -122,6 +122,9 @@ export function terrainResourcePlan(cell,clutter=[],{natural=null}={}){
     // and random draws are unchanged. Test both host resource LODs.
     const b2=boundsFor(r,2),full={min:b.min.map((v,i)=>Math.min(v,b2.min[i])),max:b.max.map((v,i)=>Math.max(v,b2.max[i]))};
     const radius=Math.hypot(full.max[0]-full.min[0],full.max[2]-full.min[2])*.5;
+    pts.push([full.min[0],full.min[2]],[full.min[0],full.max[2]],[full.max[0],full.min[2]],[full.max[0],full.max[2]]);
+    if(pts.some(([u,v])=>u<i*30+.05||u>(i+1)*30-.05||v<j*30+.05||v>(j+1)*30-.05||roadRects.concat(parcelRects).some(k=>contains(u,v,k,.3))||surfaceAt(u,v)!=='woodland'||terrainTypeAt(u,v)==='dirt'))continue;
+    if(other.some(v=>Math.hypot(v.x-x,v.z-z)<v.pad+radius+.4)||blocked.some(v=>Math.abs(v.x-x)<v.hx+radius+.1&&Math.abs(v.z-z)<v.hz+radius+.1)||used.some(v=>Math.hypot(v.x-x,v.z-z)<v.p+radius+.45))continue;
     if(natural.trees?.some(t=>Math.hypot(t.x-x,t.z-z)<radius+(t.radius??.3)+.55)||natural.reserved?.some(q=>full.min[0]<q[2]+.2&&full.max[0]>q[0]-.2&&full.min[2]<q[3]+.2&&full.max[2]>q[1]-.2))continue;
     if(rows.some(v=>Math.hypot(v.worldApproach[0]-x,v.worldApproach[2]-z)<radius+.65))continue;
    }

@@ -123,7 +123,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   const [x,y,z]=p;
   for(const tile of active)for(const b of byCell.get(tile.id)?.blocks??[])
    if(y+height>b.y&&y+.025<b.y+b.height){
-    const dist=(u,v)=>b.segment&&naturalModule?naturalModule.naturalObstacleDistance(b,u,v):Math.hypot(u-b.x,v-b.z);
+    const dist=(u,v)=>(b.segment||b.shape==='box')&&naturalModule?naturalModule.naturalObstacleDistance(b,u,v):Math.hypot(u-b.x,v-b.z);
     const distance=dist(x,z);
     if(distance>=radius+b.radius)continue;
     // A pre-wave save or streaming player can already overlap a newly loaded

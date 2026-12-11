@@ -6165,7 +6165,7 @@
         "module": "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
         "revisionStatus": "candidate",
         "sourcePath": "authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html",
-        "status": "selected variants in streamed terrain",
+        "status": "habitat-aware chunk instances; fit-checked host resource projections",
         "models": [
           {
             "id": "GC-01-01",

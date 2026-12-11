@@ -12,7 +12,7 @@ import {wasteReserved} from './waste-layout.mjs';
 import {terrainClutterZones,siteClutterZones,populateClutterZones} from './clutter-layout.mjs';
 import {createClutterWorld} from './clutter-world.mjs';
 import {createResourceWorld} from './resource-world.mjs';
-import {terrainResourceCell,terrainResourcePlan} from './resource-layout.mjs';
+import {terrainResourceCell,terrainResourcePlan,resourceBounds} from './resource-layout.mjs';
 const loaders={
  street:async()=>{const m=await import('../assets/infrastructure/street.mjs');return m.createStreetFurnitureKit(T,{lightBudget:0});},
  electrical:async()=>{const m=await import('../assets/infrastructure/electrical.mjs');return m.createUtilityInfrastructureKit(T);},
@@ -142,7 +142,8 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  async function naturalClutterReservations(id){
   const {reserved}=terrainReservations(id);
   if(terrainResourceCell(id))for(const r of await terrainResources(id)){
-   reserved.push([r.bounds.min[0]-.18,r.bounds.min[2]-.18,r.bounds.max[0]+.18,r.bounds.max[2]+.18],[r.worldApproach[0]-.5,r.worldApproach[2]-.5,r.worldApproach[0]+.5,r.worldApproach[2]+.5]);
+   const b=resourceBounds(r,2),co=Math.abs(Math.cos(r.worldYaw)),si=Math.abs(Math.sin(r.worldYaw)),hx=(b.size[0]*co+b.size[2]*si)/2,hz=(b.size[0]*si+b.size[2]*co)/2,[x,,z]=r.worldPosition;
+   reserved.push([Math.min(r.bounds.min[0],x-hx)-.18,Math.min(r.bounds.min[2],z-hz)-.18,Math.max(r.bounds.max[0],x+hx)+.18,Math.max(r.bounds.max[2],z+hz)+.18],[r.worldApproach[0]-.5,r.worldApproach[2]-.5,r.worldApproach[0]+.5,r.worldApproach[2]+.5]);
   }
   return reserved;
  }

@@ -73,10 +73,11 @@ function candidate(d,condition,x,z,yaw,factor){
  // collision stays independent of presentation LOD and density.
  let block=null;
  if(solid&&height>=.22){
-  if(d.kind===5){
-   const axis=new T.Vector3(1,0,0).applyQuaternion(q),mid=(b.min[0]+b.max[0])*factor/2,half=(b.max[0]-b.min[0])*factor/2,radius=Math.max(.08,(b.max[2]-b.min[2])*factor*.5),length=Math.max(0,half-radius);
-   block={x:x+axis.x*mid,y:settled+Math.min(...corners.map(p=>p.y)),z:z+axis.z*mid,radius,height:Math.max(...corners.map(p=>p.y))-Math.min(...corners.map(p=>p.y)),segment:[axis.x*length,axis.z*length]};
-  }else block={x:(x0+x1)/2,y:settled+Math.min(...corners.map(p=>p.y)),z:(z0+z1)/2,radius:Math.max(x1-x0,z1-z0)*.5,height:Math.max(...corners.map(p=>p.y))-Math.min(...corners.map(p=>p.y))};
+  const axis=new T.Vector3(1,0,0).applyQuaternion(q),l=Math.hypot(axis.x,axis.z),u=[axis.x/l,axis.z/l],v=[-u[1],u[0]];
+  const U=corners.map(p=>p.x*u[0]+p.z*u[1]),V=corners.map(p=>p.x*v[0]+p.z*v[1]),lo=[Math.min(...U),Math.min(...V)],hi=[Math.max(...U),Math.max(...V)],mid=lo.map((n,i)=>(n+hi[i])/2),half=hi.map((n,i)=>(n-lo[i])/2);
+  const center=[x+u[0]*mid[0]+v[0]*mid[1],z+u[1]*mid[0]+v[1]*mid[1]],vertical={y:settled+Math.min(...corners.map(p=>p.y)),height:Math.max(...corners.map(p=>p.y))-Math.min(...corners.map(p=>p.y))};
+  if(d.kind===5){const radius=Math.min(half[0],half[1]),length=Math.max(0,half[0]-radius);block={x:center[0],z:center[1],...vertical,radius,segment:[u[0]*length,u[1]*length]};}
+  else block={x:center[0],z:center[1],...vertical,shape:'box',axis:u,half,radius:0};
  }
  return {asset:d.id,kind:d.kind,x,y:settled,z,yaw,scale:factor,quaternion:q.toArray(),footprint,condition,solid:!!block,block,normal};
 }
@@ -120,6 +121,7 @@ export function naturalClutterDetail(rows,cell,actor,quality='auto',previous=nul
  return {lod,limit,quality:q};
 }
 export function naturalObstacleDistance(b,x,z){
+ if(b.shape==='box'){const [u,v]=b.axis,dx=x-b.x,dz=z-b.z,a=Math.abs(dx*u+dz*v)-b.half[0],c=Math.abs(-dx*v+dz*u)-b.half[1];return Math.hypot(Math.max(a,0),Math.max(c,0))+Math.min(Math.max(a,c),0);}
  const [dx,dz]=b.segment??[0,0],den=dx*dx+dz*dz,t=den?Math.max(-1,Math.min(1,((x-b.x)*dx+(z-b.z)*dz)/den)):0;
  return Math.hypot(x-b.x-dx*t,z-b.z-dz*t);
 }
