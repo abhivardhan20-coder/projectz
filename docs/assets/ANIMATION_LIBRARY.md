@@ -1,0 +1,3 @@
+# Animation library
+
+Current reference paths: [infected native presentation](../../game/src/world/infected-view.mjs), [chicken runtime](../../game/src/world/hen-r08-world.mjs), [crocodile native runtime](../../game/src/assets/animals/crocodile-game.mjs). Existing animation/pose and rig tests cover representative creature and infected motion. A complete approved humanoid clip set for doors, equipment, eating, carrying, wounded movement or death is **not certified** by these sources. Record rig/clip, duration, idle transition, attachment and root-motion policy per action; reuse engine authority and never fake a passing clip.

@@ -1,0 +1,3 @@
+# Character and wildlife validation
+
+**25/25 passed** across hillview-infected, hillview-wildlife-native-audit, hillview-estuary-wildlife and clothing-r01-integration. Evidence includes independent infected rigs, authored road spawning and saved actor compatibility after realignment, native wildlife source/runtime parity within fixture scope, and clothing schema/geometry validation. Historical [estuary capture](DISTRICT_VISUAL_VERIFICATION.md) confirms one software browser viewpoint only. Live player rig/gear/body cross-product, full requested animation range, commercial rights per original and physical GPU tests are open.
