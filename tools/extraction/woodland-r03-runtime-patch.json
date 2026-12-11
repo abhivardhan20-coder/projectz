@@ -30,5 +30,57 @@
   {
     "from": "function leaseTexture(T,kind,family,season){let pool=texturePools.get(T);if(!pool){pool=new Map();texturePools.set(T,pool);}const key=[kind,family,season].join(\":\");let e=pool.get(key);if(!e){e={refs:0,tex:makeTexture(T,kind,family,season)};pool.set(key,e);}e.refs++;let done=false;return {texture:e.tex,release(){if(done)return;done=true;if(--e.refs===0){e.tex.dispose();pool.delete(key);}}};}",
     "to": "function leaseTexture(T,kind,family,season){let pool=texturePools.get(T);if(!pool){pool=new Map();texturePools.set(T,pool);}const key=kind===\"cut\"?kind:[kind,family,season].join(\":\");let e=pool.get(key);if(!e){e={refs:0,tex:makeTexture(T,kind,family,season)};pool.set(key,e);}e.refs++;let done=false;return {texture:e.tex,release(){if(done)return;done=true;if(--e.refs===0){e.tex.dispose();pool.delete(key);}}};}"
+  },
+  {
+    "from": " const rng=seeded(graph.seed^0x2f64abc1),R=(a,b)=>mix(a,b,rng());",
+    "to": " // LOD1 still renders real leaves. Retain every selected spray's support\n // chain, including the exact polyline on which the spray was authored.\n const support=new Set(),woodNodeIds=[];\n if(lod===1)for(let i=0;i<graph.anchors.length;i+=3){let n=graph.nodes[graph.anchors[i].branch];while(n&&!support.has(n.id)){support.add(n.id);n=n.parent===null?null:graph.nodes[n.parent];}}\n const rng=seeded(graph.seed^0x2f64abc1),R=(a,b)=>mix(a,b,rng());"
+  },
+  {
+    "from": "  if(n.order>[4,3,2,1][lod])return;\n  if(lod===1&&n.order===3&&n.id%3===0||lod===2&&n.order===2&&n.id%2===0||lod===3&&n.order===1&&n.id%3!==1)return;",
+    "to": "  const required=support.has(n.id);\n  if(!required&&n.order>[4,3,2,1][lod])return;\n  if(!required&&(lod===1&&n.order===3&&n.id%3===0||lod===2&&n.order===2&&n.id%2===0||lod===3&&n.order===1&&n.id%3!==1))return;"
+  },
+  {
+    "from": "  const stride=n.kind==='trunk'?[1,2,4,7][lod]:[1,2,3,4][lod];",
+    "to": "  woodNodeIds.push(n.id);\n  const stride=required?1:n.kind==='trunk'?[1,2,4,7][lod]:[1,2,3,4][lod];"
+  },
+  {
+    "from": "   const rootFlare=n.kind==='trunk'?1+.32*Math.exp(-t*20):1;\n   const base=mix(n.r1,n.r0,Math.pow(1-t,n.kind==='trunk'?.82:1.04))*rootFlare;",
+    "to": "   const original=n.kind==='trunk'?graph.sourceTrunk:null,profileT=original?clamp(pt[1]/original.height,0,1):t;\n   const rootFlare=n.kind==='trunk'?1+.32*Math.exp(-profileT*20):1;\n   const base=mix(original?.r1??n.r1,original?.r0??n.r0,Math.pow(1-profileT,n.kind==='trunk'?.82:1.04))*rootFlare;"
+  },
+  {
+    "from": " return {wood,leaf,cut,...foliageStats,triangles:",
+    "to": " return {wood,leaf,cut,woodNodeIds,...foliageStats,triangles:"
+  },
+  {
+    "from": " const r1=mix(src.r1,src.r0,Math.pow(1-t,.76));",
+    "to": " const r1=mix(src.r1,src.r0,Math.pow(1-t,.82));"
+  },
+  {
+    "from": "return freeze({...graph,id:graph.id+\"-stump\",family:\"stump\",height:cutHeight,width,flex:0,nodes,anchors:[]});",
+    "to": "return freeze({...graph,id:graph.id+\"-stump\",family:\"stump\",height:cutHeight,width,flex:0,sourceTrunk:{height:graph.height,r0:src.r0,r1:src.r1},nodes,anchors:[]});"
+  },
+  {
+    "from": "function createBlueprintWoodlandTree(T,{id=\"T1-01\",seed,dimensions,lod=0,season=\"summer\",structure}={}){",
+    "to": "// Lease immutable canonical geometry while live. Keep per-tree wind and\n// interaction materials independent; caller-supplied graphs/dimensions cannot\n// collide with a canonical recipe merely because they reuse an ID.\nconst woodlandGeometryPools=new WeakMap();\nfunction leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}){\n const canonical=structure==null&&dimensions==null,key=canonical?JSON.stringify([id,seed??variants.find(v=>v.id===id)?.seed,lod,season]):null;\n let pool=woodlandGeometryPools.get(T);if(!pool){pool=new Map();woodlandGeometryPools.set(T,pool);}\n let e=key===null?null:pool.get(key);\n if(!e){\n  const graph=structure??createWoodlandStructure(id,{seed,dimensions}),buffers=buildWoodlandBuffers(graph,lod,season),parts={};\n  try{for(const kind of ['wood','leaf','cut']){const b=buffers[kind];if(!b.index.length)continue;const g=new T.BufferGeometry();parts[kind]=g;\n   for(const [name,a,size] of [[\"position\",b.position,3],[\"uv\",b.uv,2],[\"color\",b.color,3],[\"aFlex\",b.flex,1],[\"aPhase\",b.phase,1]])g.setAttribute(name,new T.Float32BufferAttribute(a,size));\n   g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();const pad=graph.flex*1.2;g.boundingSphere.radius+=pad;g.boundingBox.expandByScalar(pad);\n  }}catch(error){for(const g of Object.values(parts))g.dispose();throw error;}\n  e={graph,parts,stats:{triangles:buffers.triangles,leafCount:buffers.leafCount,shootCount:buffers.shootCount},refs:0};if(key!==null)pool.set(key,e);\n }\n e.refs++;let released=false;\n return {graph:e.graph,parts:e.parts,stats:e.stats,release(){if(released)return;released=true;if(--e.refs===0){if(key!==null)pool.delete(key);for(const g of Object.values(e.parts))g.dispose();}}};\n}\nfunction createBlueprintWoodlandTree(T,{id=\"T1-01\",seed,dimensions,lod=0,season=\"summer\",structure}={}){"
+  },
+  {
+    "from": " const graph=structure??createWoodlandStructure(id,{seed,dimensions}),group=new T.Group();group.name=\"PZ_WOODLAND_BLUEPRINT_\"+graph.id;\n const buffers=buildWoodlandBuffers(graph,lod,season),resources=[],leases=[];",
+    "to": " const geometry=leaseWoodlandGeometry(T,{id,seed,dimensions,lod,season,structure}),graph=geometry.graph,group=new T.Group();group.name=\"PZ_WOODLAND_BLUEPRINT_\"+graph.id;\n const resources=[],leases=[];"
+  },
+  {
+    "from": " function build(b,kind,name){\n  if(!b.index.length)return;\n  const g=new T.BufferGeometry();for(const [key,a,size] of [[\"position\",b.position,3],[\"uv\",b.uv,2],[\"color\",b.color,3],[\"aFlex\",b.flex,1],[\"aPhase\",b.phase,1]])g.setAttribute(key,new T.Float32BufferAttribute(a,size));\n  g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();g.boundingSphere.radius+=graph.flex*1.2;resources.push(g);",
+    "to": " function build(g,kind,name){\n  if(!g)return;"
+  },
+  {
+    "from": " build(buffers.wood,\"bark\",\"VIS_Trunk_Branches\");build(buffers.leaf,\"leaf\",\"VIS_Leaf_Crown\");build(buffers.cut,\"cut\",\"VIS_Cut_Surface\");",
+    "to": " try{build(geometry.parts.wood,\"bark\",\"VIS_Trunk_Branches\");build(geometry.parts.leaf,\"leaf\",\"VIS_Leaf_Crown\");build(geometry.parts.cut,\"cut\",\"VIS_Cut_Surface\");}\n catch(error){group.clear();for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();throw error;}"
+  },
+  {
+    "from": "triangles:buffers.triangles,leafCount:buffers.leafCount,shootCount:buffers.shootCount,drawCalls:group.children.length,lod,season",
+    "to": "...geometry.stats,drawCalls:group.children.length,lod,season"
+  },
+  {
+    "from": "for(const x of resources)x.dispose();for(const l of leases)l.release();}};",
+    "to": "for(const x of resources)x.dispose();for(const l of leases)l.release();geometry.release();}};"
   }
 ]

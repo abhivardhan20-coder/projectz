@@ -43,7 +43,8 @@ export function grassPatchPlan(cell,maxPoints=64){
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
-export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,woodlandSeason='summer',yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
+ if(!['spring','summer','autumn','winter'].includes(woodlandSeason))throw Error('Invalid woodland season');
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
  const byCell=new Map();let current=null,closed=false,closeJob=null;
@@ -68,7 +69,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))break;
     if(c.cancelled||closed)break;
     try{
-     const h=await library.create(p.key,p.id,{lod:p.lod});if(c.cancelled||closed){h.dispose();break;}
+     const h=await library.create(p.key,p.id,{lod:p.lod,...(p.key==='woodland-r03'?{season:woodlandSeason}:{})});if(c.cancelled||closed){h.dispose();break;}
      h.group.position.set(p.x,p.y,p.z);h.group.rotation.y=p.yaw;h.group.updateWorldMatrix(true,true);
      const bounds=new T.Box3().setFromObject(h.group,true);
      if(bounds.isEmpty()||bounds.min.x<0||bounds.min.z<0||bounds.max.x>300||bounds.max.z>300||
