@@ -6,7 +6,7 @@ const {waitForManualSave}=require('./save-feedback.cjs');
  const server=createServer(require('./public-http.cjs').servePublic(root));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
-  browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const url='http://127.0.0.1:'+server.address().port;
   for(const mode of ['retry','denied','legacy-2d-url']){
    const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];
