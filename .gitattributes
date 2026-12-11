@@ -5,3 +5,7 @@ public/assets/native/*.jpg binary
 public/assets/native/*.jpeg binary
 # Preserve the migrated upstream source exactly, including one existing blank line.
 game/src/assets/retail/checkout.mjs whitespace=-blank-at-eol
+
+# Preserve the exact donor byte streams even with core.autocrlf enabled.
+authoring/*/source/*.html -text
+authoring/wearable-r05/source/wearable.original.mjs -text

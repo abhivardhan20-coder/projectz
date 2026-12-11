@@ -38,9 +38,9 @@ Local candidate validation used Node 22.24.0 and pinned Playwright/Chromium with
 
 ## Open release blockers
 
-Eight of 16 source checks currently fail because original donor input is missing. Eight pass: apartment, market v5, retail r02, shelving, utility r02, terrain foundry, Oak and wildlife. The runtime factories matching their existing catalog hashes do not establish reproducible extraction.
+The first main workflow, 48735741834 at `064522ae`, failed provenance on eight absent original donors while its build, recovery and gameplay jobs passed. The eight missing donor families (clutter R01, dumpster R05, food viewer R03, medical R04, resource assets R01, traffic R03, wearable storage R05, workshop R03) have now been restored under `authoring/<family>/source/`, including the exact pre-subtraction wearable native module. Every restored source matches the original pinned SHA-256; independent local re-extraction reproduced all eight runtime factories, including all 19 food sections, with exact SHA-256 and Git blob identity against `064522ae`. The food and wearable checkers now default to those repository-relative archives; every existing hash and assertion is unchanged. Checkout preserves original donor bytes. No runtime file or public allowlist changed. Original source archives remain excluded from `dist`.
 
-Missing input families: clutter r01, dumpster r05, food viewer r03, medical r04, resource assets, traffic r03, wearable storage r05, workshop r03. Restore the exact original donor files expected by the extraction scripts, and verify original SHA-256 and ownership; do not substitute lookalike files or weaken checks. The provenance job intentionally remains failing until that is resolved. The full hosted browser matrix and physical hardware performance/visual acceptance must also be reviewed before a manual release.
+The full hosted provenance job must verify this restoration on the new revision. The complete hosted browser matrix, actual deployment header verification and physical hardware performance/visual acceptance are still required before manual release. Temporary Vercel sandbox quota was exhausted during recovery; independent byte verification used local Node, not a fresh full sandbox run.
 
 ## Reproduce
 

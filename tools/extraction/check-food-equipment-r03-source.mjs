@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 const root=new URL('../../',import.meta.url);
 const p=JSON.parse(fs.readFileSync(new URL('authoring/food-equipment-r03/provenance.json',root),'utf8'));
-const raw=fs.readFileSync(process.argv[2]??p.uploadedName);
+const raw=fs.readFileSync(process.argv[2]??new URL('authoring/food-equipment-r03/source/'+p.uploadedName,root));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 assert.equal(raw.length,p.rawBytes);assert.equal(sha(raw),p.rawSha256);
 const source=raw.subarray(...p.sourceRange);
