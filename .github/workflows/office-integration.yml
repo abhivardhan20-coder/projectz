@@ -237,3 +237,42 @@ jobs:
           name: climbing-r01-r02-browser
           path: qa-artifacts/climbing-revision-browser/
           if-no-files-found: warn
+
+  conifer-r03:
+    if: github.ref == 'refs/heads/integration/hillview-asset-expansion'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Conifer exact source and native catalog regression
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts/conifer-r03
+          set -o pipefail
+          node tools/extraction/check-conifer-r03-source.mjs
+          node --test tests/conifer-r03-integration.test.mjs tests/hillview-wave.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs 2>&1 | tee qa-artifacts/conifer-r03/regression.txt
+      - name: Archive conifer native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conifer-r03-native
+          path: qa-artifacts/conifer-r03/
+          if-no-files-found: error
+      - run: npm run build:public
+      - run: npm run audit:public
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Dense conifer software-renderer comparison
+        run: node tools/qa/conifer-r03-browser.cjs
+      - name: Archive conifer browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conifer-r03-browser
+          path: qa-artifacts/conifer-r03-browser/
+          if-no-files-found: warn

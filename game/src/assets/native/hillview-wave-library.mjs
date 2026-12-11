@@ -34,8 +34,9 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   if(closed)throw Error('Wave library closed');
   const m=await moduleFor(key);
   if(closed)throw Error('Wave library closed');
-  const {lod=2,...settings}=opts, level=Math.max(0,Math.min(key==='ground-clutter'||key==='climbing-r02'?3:2,lod));
-  if(!m.models.some(x=>x.id===id))throw Error('Unknown model '+key+':'+id);
+  const {lod=2,...settings}=opts, level=Math.max(0,Math.min(key==='ground-clutter'||key==='climbing-r02'||key==='conifer-r02'?3:2,lod));
+  const primary=m.models.find(x=>x.id===id),support=key==='conifer-r02'&&m.Geometry.SUPPORT.some(x=>x.id===id);
+  if(!primary&&!support)throw Error('Unknown model '+key+':'+id);
   let h,tick,blocks=[];
   if(key==='grassland'){
    const lib=grassPool(m),mesh=lib.createAsset(id,{...settings,lod:level});
@@ -49,8 +50,10 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   }else if(key==='conifer-r02'||key==='shrubs-r02'||key==='ground-clutter'){
    const C=m.Runtime.ConiferLibrary??m.Runtime.PlantLibrary??m.Runtime.ClutterLibrary;
    const lib=getPool(key,()=>new C(T));h=lib.create(id,level,settings);
-   if(key==='conifer-r02'){
-    const g=m.models.find(x=>x.id===id);blocks=[{base:[0,0,0],radius:g.diameter/2,height:Math.min(g.height,2.2)}];
+   // Support modules and catalog-only fallen trunks must not acquire an
+   // upright trunk collider. No world loot or collision is implied by inspection.
+   if(key==='conifer-r02'&&primary&&primary.family!=='C6'&&!h.graph?.fallen){
+    blocks=[{base:[0,0,0],radius:primary.diameter/2,height:Math.min(primary.height,2.2)}];
    }
   }else if(key==='bedroom-foundry-r02'){
    const pool=getPool(key,()=>m.Materials.createMaterialLibrary(T));

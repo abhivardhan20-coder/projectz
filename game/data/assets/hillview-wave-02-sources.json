@@ -68,7 +68,9 @@
       "sourceSha256": "63d6d50e6b95e21cdde5b373169828efe5dfd026be0205e85278d08dea5f14ba",
       "bytes": 741978,
       "module": "game/src/assets/environment/vegetation/conifer-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html",
+      "sourceRevision": "R03"
     },
     {
       "key": "grassland",
