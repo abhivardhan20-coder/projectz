@@ -1,0 +1,5 @@
+# Building accessibility report
+
+A01 actual entrance and ground support have fixture and native-browser evidence on the baseline runtime. B01/B02 actual model stair and room/access probes are real local sweeps, not a complete browser route from each external court. Clinic opening and eviction restore are checked; site-survey [entry coordinates](../world/BUILDING_PLACEMENT_MANIFEST.md) identify the remaining test entry points. No complete entrance or spawn coverage claim is made.
+
+`node --test tests/navigation.test.mjs tests/hillview-traversal-foundation.test.mjs tests/hillview-apartments.test.mjs tests/hillview-district-extensions.test.mjs` describes the focused coverage (same suites run in the P03 fixture batches and MID in isolation). Hand-fitted links between exterior and interiors still need measured approach clearance, door-swing overlap, lighting/visibility and actual travel from street to threshold in a single session. See the [route matrix](WORLD_TRAVERSAL_TEST_MATRIX.md). No verified critical traversal defect was changed at this checkpoint.
