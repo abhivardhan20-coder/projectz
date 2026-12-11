@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-008",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-008 · Standard gameplay HUD(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 3870454,
+    "sha256": "f0fc195710b752381d7d789816050f8dbe55718e266f28547e4cd0be20bc60ee",
+    "parts": [
+      {
+        "path": "authoring/ui/gameplay-hud/PZ-UI-008.png.part-00",
+        "bytes": 1671168,
+        "sha256": "cefb87ad085128b32746c120164c4b2139fc963ff61094d1415509c7156d1924"
+      },
+      {
+        "path": "authoring/ui/gameplay-hud/PZ-UI-008.png.part-01",
+        "bytes": 1671168,
+        "sha256": "83713487523ad9dbdd5b2eb24b8d0367a4af11561d24820e87e0f2fa7f175bcf"
+      },
+      {
+        "path": "authoring/ui/gameplay-hud/PZ-UI-008.png.part-02",
+        "bytes": 528118,
+        "sha256": "644fdcc5fac55304509076c261fa9c3696866d4269d254e5da00edd81c7f4847"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

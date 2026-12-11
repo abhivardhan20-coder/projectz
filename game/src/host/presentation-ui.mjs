@@ -1,3 +1,4 @@
+import {sites,districts,scale} from '../world/layout.mjs';
 import {bindMovement,keyLabel,movementChoices,movementDefaults,normalizePreferences} from './presentation-settings.mjs';
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
 export const sectionTitle=text=>el('h3',text,'section-title');
@@ -41,7 +42,26 @@ export function createPanelNavigation({overlay,menu,hud,heading,content}){
 }
 export function createVitals(root){
  const stats=[['health','Health'],['hunger','Hunger'],['thirst','Thirst'],['stamina','Stamina'],['fatigue','Fatigue'],['bleeding','Bleeding']];
- const rows=stats.map(([key,label])=>{const row=el('div',undefined,'vital'),name=el('span',label+' ','vital-name'),value=el('span','100','vital-value'),track=el('span',undefined,'vital-track'),fill=el('span',undefined,'vital-fill');track.setAttribute('aria-hidden','true');track.append(fill);row.append(name,value,track);root.append(row);return {key,row,value,fill,last:-1};});
+ const rows=stats.map(([key,label])=>{const row=el('div',undefined,'vital'),name=el('span',label+' ','vital-name'),value=el('span','—','vital-value'),track=el('span',undefined,'vital-track'),fill=el('span',undefined,'vital-fill');track.setAttribute('aria-hidden','true');track.append(fill);row.append(name,value,track);root.append(row);return {key,row,value,fill,last:-1};});
  const notes=el('div','','hud-notes');root.append(notes);
- return (player,message='')=>{for(const r of rows){const n=Math.round(player[r.key]);if(n===r.last)continue;r.last=n;r.value.textContent=n;r.fill.style.width=n+'%';r.row.dataset.alert=String(r.key==='bleeding'?n>0:r.key==='fatigue'?n>=75:n<=25);}if(notes.textContent!==message)notes.textContent=message;};
+ return (player,message='')=>{for(const r of rows){const n=Math.round(player[r.key]);if(n===r.last)continue;r.last=n;r.value.textContent=String(n).padStart(3,'0');r.fill.style.width=n+'%';r.row.dataset.alert=String(r.key==='bleeding'?n>0:r.key==='fatigue'?n>=75:n<=25);}if(notes.textContent!==message)notes.textContent=message;};
+}
+
+// Resolve labels from the canonical logical map, not the decorative UI art.
+export function fieldLocation(position){
+ const valid=Array.isArray(position)&&position.length===3&&position.every(Number.isFinite);
+ if(!valid)return {id:'',name:'Hillview'};
+ const x=position[0]/scale,z=position[2]/scale,contains=b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
+ const district=districts.find(d=>contains(d.bounds));
+ if(!district)return {id:'',name:'Hillview'};
+ const site=sites.find(s=>s.district===district.id&&contains(s.bounds));
+ return {id:site?.id??district.id,name:district.name};
+}
+export function createFieldLocation(root){
+ const doc=root.ownerDocument,code=doc.createElement('span'),name=doc.createElement('span'),time=doc.createElement('small');
+ code.className='place-id';time.className='place-time';root.replaceChildren(code,name,time);
+ return (position,worldTime)=>{
+  const p=fieldLocation(position),id=p.id?p.id+' / ':'',clock=String(Math.floor(worldTime/3600)%24).padStart(2,'0')+':'+String(Math.floor(worldTime/60)%60).padStart(2,'0');
+  if(code.textContent!==id)code.textContent=id;if(name.textContent!==p.name)name.textContent=p.name;if(time.textContent!==clock)time.textContent=clock;
+ };
 }

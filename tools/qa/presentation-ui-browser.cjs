@@ -39,6 +39,12 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   report.confirmation=await captureConfirmation(page);
   report.loadingFailure=await verifyLoadingFailure(browser,url,seed);
   report.loadingContinue=await captureLoadingContinue(page);assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());
+  // The real HUD uses authoritative live values and hides the 3D reticle in 2D.
+  await page.waitForFunction(()=>document.querySelector('#place .place-time')?.textContent&&document.querySelectorAll('#stats .vital-value').length===6,null,{timeout});
+  assert.ok(await page.locator('#crosshair').isHidden());assert.ok(await page.locator('#render-mode').isVisible());
+  assert.equal(await page.locator('#stats .vital-value').count(),6);assert.ok(await page.locator('#stats .vital-value').evaluateAll(nodes=>nodes.every(n=>/^\d{3}$/.test(n.textContent))));
+  assert.ok(await page.locator('#place').innerText());
+  assert.equal(await page.getByRole('button',{name:'Pause',exact:true}).count(),1);
   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());const first=(await diag()).position;await page.keyboard.down('KeyW');await page.waitForTimeout(600);await page.keyboard.up('KeyW');assert.deepEqual((await diag()).position,first);
   await page.keyboard.down('KeyZ');try{await page.waitForFunction(p=>{const q=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(q[0]-p[0],q[2]-p[2])>.2;},first,{timeout});}finally{await page.keyboard.up('KeyZ');}
   await page.keyboard.press('KeyI');await page.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});assert.ok(await page.getByRole('heading',{name:'Crafting',exact:true}).isVisible());assert.ok(await page.getByRole('progressbar',{name:'Carried inventory weight'}).isVisible());
