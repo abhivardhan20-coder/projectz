@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance,createMeleeIntent} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -116,4 +116,11 @@ test('an obstacle closing after observation stops investigation in place and the
  assert.deepEqual(a.position,position);assert.equal(a.mode,'search');assert.equal(s.player.health,100);
  for(let i=0;i<32;i++)stepInfected(s,blocked,site,.1);
  assert.deepEqual(a.position,position);assert.equal(a.memory,undefined);
+});
+
+test('player input batches combat once for a fixed step and can cancel before commit',()=>{
+ const actions=createMeleeIntent();
+ assert.equal(actions.take(),false);assert.equal(actions.request(),true);assert.equal(actions.request(),false);
+ assert.equal(actions.take(),true);assert.equal(actions.take(),false);
+ actions.request();actions.clear();assert.equal(actions.take(),false);
 });

@@ -153,6 +153,15 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
  }
  return a;
 }
+// Single transient input slot. The host owns cancellation and consumption.
+export function createMeleeIntent(){
+ let pending=false;
+ return {
+  request(){if(pending)return false;pending=true;return true;},
+  take(){const accepted=pending;pending=false;return accepted;},
+  clear(){pending=false;}
+ };
+}
 export function melee(state,world,actors){
  const p=state.player;if(p.health<=0||p.stamina<9||(p.meleeCooldown??0)>0)return {hit:false,reason:'Not ready'};
  const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=hasRepairTool(p.inventory),reach=tool?1.95:1.55;
