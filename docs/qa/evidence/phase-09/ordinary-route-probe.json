@@ -1,0 +1,17 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "infected-new-game",
+      "errors": [],
+      "failed": [],
+      "error": "page.waitForFunction: Timeout 55000ms exceeded.",
+      "status": "Playable development scene initialized",
+      "lastPosition": [
+        64.5,
+        6.338778905853356,
+        95.70500019073451
+      ]
+    }
+  ]
+}

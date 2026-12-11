@@ -241,3 +241,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 08 living-world review (2026-12-11)
 
 **BLOCKED.** [Review](PHASE_08_ACCEPTANCE_REPORT.md) and [native evidence](PHASE_08_TEST_EVIDENCE.md). Global autonomous growth/behavior, approved shelter/sensory scope, prior map/player/survival gates and physical hardware are not certified. No production deployment or Phase 09 implementation.
+
+## Phase 09 threat review (2026-12-11)
+
+**BLOCKED.** [Acceptance](PHASE_09_ACCEPTANCE_REPORT.md) and [test evidence](PHASE_09_TEST_EVIDENCE.md). Existing roster and map preserved; local AI, combat, persistence and native road check verified. No final production art/balance, full encounter milestone or physical GPU certification. No production deployment.

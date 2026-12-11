@@ -46,7 +46,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
     row.result=await work({page,read,seed,start,panel,close,save,diag});assert.deepEqual(row.failed,[]);
     if(expectedError){assert.ok(row.errors.length>0);assert.ok(row.errors.every(e=>/unsupported/.test(e)));}else assert.deepEqual(row.errors,[]);
     row.pass=true;
-   }catch(e){row.error=e.stack??String(e);row.ui=await page.evaluate(()=>({title:document.querySelector('#overlay-title')?.textContent,hidden:document.querySelector('#overlay')?.hidden,menu:document.querySelector('#menu')?.hidden,content:document.querySelector('#overlay-content')?.innerText,styles:[...document.querySelectorAll('#overlay,#overlay .panel,#overlay-content,#overlay-content p')].map(e=>({tag:e.tagName,id:e.id,hidden:e.hidden,css:[getComputedStyle(e).display,getComputedStyle(e).visibility,getComputedStyle(e).height,getComputedStyle(e).overflow],rect:e.getBoundingClientRect().toJSON()})),status:document.querySelector('#status')?.textContent,player:window.hillviewEnvironmentDiagnostics?.()?.player})).catch(()=>null);process.exitCode=1;}
+   }catch(e){row.error=e.stack??String(e);row.ui=await page.evaluate(()=>({title:document.querySelector('#overlay-title')?.textContent,hidden:document.querySelector('#overlay')?.hidden,menu:document.querySelector('#menu')?.hidden,content:document.querySelector('#overlay-content')?.innerText,styles:[...document.querySelectorAll('#overlay,#overlay .panel,#overlay-content,#overlay-content p')].map(e=>({tag:e.tagName,id:e.id,hidden:e.hidden,css:[getComputedStyle(e).display,getComputedStyle(e).visibility,getComputedStyle(e).height,getComputedStyle(e).overflow],rect:e.getBoundingClientRect().toJSON()})),status:document.querySelector('#status')?.textContent,position:window.hillviewEnvironmentDiagnostics?.()?.position,player:window.hillviewEnvironmentDiagnostics?.()?.player})).catch(()=>null);process.exitCode=1;}
    finally{await context.close();console.log(JSON.stringify(row));if(process.env.PZ_GAMEPLAY_REPORT)await fs.writeFile(process.env.PZ_GAMEPLAY_REPORT,JSON.stringify(report,null,2)+'\n');}
   }
   const patrol=infectedSites[0],spawn=newGame([patrol.x,heightAt(patrol.x,patrol.z+1.1),patrol.z+1.1]);
@@ -76,9 +76,8 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    };
    pathPoints.push((await diag()).position);
    await page.keyboard.press('KeyE');
-   await moveUntil('KeyW',2,83.3,'above');
-   await moveUntil('KeyD',0,36.5,'below',true);
-   await moveUntil('KeyS',2,78.2,'below');
+   await moveUntil('KeyW',2,99.2,'above',true);
+   await moveUntil('KeyA',0,84.0,'above',true);
    await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(a=>['investigate','search','chase','strike'].includes(a.mode)),null,{timeout});
    const encounter=await diag(),actor=encounter.infected.actors.find(a=>['investigate','search','chase','strike'].includes(a.mode));assert.ok(actor);
    if(process.env.PZ_INFECTED_NEW_SCREENSHOT)await page.screenshot({path:process.env.PZ_INFECTED_NEW_SCREENSHOT,timeout});
