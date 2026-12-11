@@ -1,0 +1,3 @@
+# Current item lifecycle and boundaries
+
+Existing authorities: initialize eligible stock once, transfer between named owners, update an equipped/dropped instance in its authoritative channel, consume one real counted unit, or atomically transform declared recipe inputs into outputs. Valid transfer has no change to totals; depletion/removal is a result, not a visual action. Appearance variants, animation ticks, reload and scenery may not create a gameplay item. Long actions with reservations, instance stack split/merge, disposal of all item categories and spoilage remain future policy absent approved current semantics.
