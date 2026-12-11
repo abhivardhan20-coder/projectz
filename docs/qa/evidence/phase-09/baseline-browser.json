@@ -1,0 +1,36 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "infected-street",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "warning": "strike",
+        "damageObserved": true,
+        "actor": {
+          "id": "infected:0",
+          "x": 148.8,
+          "z": 125,
+          "yaw": 0,
+          "health": 74,
+          "mode": "stagger"
+        },
+        "restoredHealth": 74,
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "render": {
+          "geometries": 73,
+          "textures": 51,
+          "programs": 13,
+          "calls": 79,
+          "triangles": 27926
+        }
+      },
+      "pass": true
+    }
+  ]
+}

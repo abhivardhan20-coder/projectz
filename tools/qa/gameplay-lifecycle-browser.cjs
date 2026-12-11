@@ -18,14 +18,14 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off';
  const names=(process.env.PZ_GAMEPLAY_CASES??'death,death-continue,unsupported,rest,market,swim').split(',');
- assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim','daylight-noon','daylight-night','infected-street'].includes(n)),'Unknown gameplay case');
+ assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim','daylight-noon','daylight-night','infected-street','infected-new-game'].includes(n)),'Unknown gameplay case');
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  async function run(name,state,work,{environment=false,expectedError=false,infected=false}={}){
+  async function run(name,state,work,{environment=false,expectedError=false,infected=false,dressing=false}={}){
    if(!names.includes(name))return;
    const context=await browser.newContext({viewport:{width:800,height:560},deviceScaleFactor:1}),page=await context.newPage(),row={name,errors:[],failed:[]};report.cases.push(row);
    page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
-   const url=base+(environment?'':'&environment=off')+(infected?'':'&infected=off');
+   const url=(dressing?base.replace('&dressing=off',''):base)+(environment?'':'&environment=off')+(infected?'':'&infected=off');
    const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
    const seed=s=>page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(state);}finally{await store.close();}},s);
    const start=async(selector='#continue',error=false)=>{
@@ -42,7 +42,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    };
    const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
    try{
-    await page.goto(url,{waitUntil:'domcontentloaded',timeout});await seed(state);await start('#continue',expectedError);
+    await page.goto(url,{waitUntil:'domcontentloaded',timeout});if(state)await seed(state);await start(state?'#continue':'#new',expectedError);
     row.result=await work({page,read,seed,start,panel,close,save,diag});assert.deepEqual(row.failed,[]);
     if(expectedError){assert.ok(row.errors.length>0);assert.ok(row.errors.every(e=>/unsupported/.test(e)));}else assert.deepEqual(row.errors,[]);
     row.pass=true;
@@ -59,11 +59,34 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    await page.keyboard.press('KeyQ');
    await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(actor=>actor.id===id&&actor.health===74),patrol.id,{timeout});
    const actor=await readMarker(),d=await diag();
+   if(process.env.PZ_INFECTED_SCREENSHOT)await page.screenshot({path:process.env.PZ_INFECTED_SCREENSHOT,timeout});
    const saved=await save();assert.equal(saved.world.actors[patrol.id].health,74);
    await page.reload({waitUntil:'domcontentloaded',timeout});await start();
    await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(actor=>actor.id===id&&actor.health===74),patrol.id,{timeout});
-   return {warning,damageObserved:before<100,actor,restoredHealth:(await readMarker()).health,framebuffer:d.framebuffer,render:d.renderer,performance:d.performance};
+   return {warning,damageObserved:before<100,actor,restoredHealth:(await readMarker()).health,framebuffer:d.framebuffer,render:d.renderer,performance:d.renderBudget};
   },{infected:true});
+  await run('infected-new-game',null,async({page,diag,save,start})=>{
+   const pathPoints=[];
+   const moveUntil=async(key,axis,limit,operator,sprint=false)=>{
+    if(sprint)await page.keyboard.down('ShiftLeft');
+    await page.keyboard.down(key);
+    try{await page.waitForFunction(({axis,limit,operator})=>{const p=window.hillviewEnvironmentDiagnostics().position;return operator==='below'?p[axis]<limit:p[axis]>limit;},{axis,limit,operator},{timeout});}
+    finally{await page.keyboard.up(key);if(sprint)await page.keyboard.up('ShiftLeft');}
+    pathPoints.push((await diag()).position);
+   };
+   pathPoints.push((await diag()).position);
+   await page.keyboard.press('KeyE');
+   await moveUntil('KeyW',2,83.3,'above');
+   await moveUntil('KeyD',0,36.5,'below',true);
+   await moveUntil('KeyS',2,78.2,'below');
+   await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(a=>['investigate','search','chase','strike'].includes(a.mode)),null,{timeout});
+   const encounter=await diag(),actor=encounter.infected.actors.find(a=>['investigate','search','chase','strike'].includes(a.mode));assert.ok(actor);
+   if(process.env.PZ_INFECTED_NEW_SCREENSHOT)await page.screenshot({path:process.env.PZ_INFECTED_NEW_SCREENSHOT,timeout});
+   const snapshot=await save();assert.ok(snapshot.world.actors[actor.id]);
+   await page.reload({waitUntil:'domcontentloaded',timeout});await start();
+   await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(a=>a.id===id),actor.id,{timeout});
+   return {pathPoints,actor,framebuffer:encounter.framebuffer,render:encounter.renderer,restored:true};
+  },{environment:true,infected:true,dressing:true});
   const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=.01;dead.player.bleeding=100;
   await run('death',dead,async({page,panel,diag,save,read})=>{
    await panel('You died');for(const key of ['KeyI','KeyM','Escape','KeyE','KeyB','KeyQ']){await page.keyboard.press(key);await panel('You died');}

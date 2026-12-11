@@ -155,7 +155,7 @@ export function stepInfected(state,world,site,dt,{noise=0,canStrike=true}={}){
    a.hit=true;
    // A saved action already past its active edge may finish recovery but cannot
    // land a late hit. Ordinary ticks commit only on the authoritative crossing.
-   if(canStrike&&previousElapsed<INFECTED_STRIKE_TIMING.impact&&d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);
+   if(canStrike&&previousElapsed<INFECTED_STRIKE_TIMING.impact&&d<1.65&&Math.abs(p[1]-a.position[1])<.9&&(perception?.seen||clearSight(world,a.position,p))&&state.player.health>0)damage(state,12,8);
   }
   if(a.elapsed>=INFECTED_STRIKE_TIMING.end){a.cooldown=INFECTED_STRIKE_TIMING.recovery;mode(a,'idle');}
  }else if(a.mode==='stagger'){if(a.elapsed>=.55)mode(a,'idle');}

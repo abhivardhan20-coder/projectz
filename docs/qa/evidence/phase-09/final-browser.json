@@ -1,0 +1,48 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "infected-street",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "warning": "strike",
+        "damageObserved": true,
+        "actor": {
+          "id": "infected:0",
+          "x": 148.8,
+          "z": 125,
+          "yaw": 0,
+          "health": 74,
+          "mode": "stagger"
+        },
+        "restoredHealth": 74,
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "render": {
+          "geometries": 73,
+          "textures": 51,
+          "programs": 13,
+          "calls": 79,
+          "triangles": 27926
+        },
+        "performance": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 1,
+          "width": 1920,
+          "height": 1080,
+          "letterboxed": true,
+          "averageFrameMs": 66.62339927379472,
+          "p95FrameMs": 316.5999999999999,
+          "p99FrameMs": 916.6000000000001,
+          "sampledFrames": 37
+        }
+      },
+      "pass": true
+    }
+  ]
+}

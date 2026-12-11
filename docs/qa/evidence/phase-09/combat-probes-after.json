@@ -1,0 +1,19 @@
+{
+  "method": "matched deterministic single-impact operation count, not frame timing",
+  "cases": [
+    {
+      "name": "clear",
+      "obstructionProbes": 12,
+      "health": 88,
+      "bleeding": 8,
+      "committed": true
+    },
+    {
+      "name": "closed",
+      "obstructionProbes": 12,
+      "health": 100,
+      "bleeding": 0,
+      "committed": true
+    }
+  ]
+}
