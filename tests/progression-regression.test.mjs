@@ -88,3 +88,12 @@ test('actual Hillview estuary contact and canonical carried water are distinct a
   water.sample(280,75);assert.equal(validateSave(s).player.inventory.water,undefined);
  }finally{water.dispose();}
 });
+
+test('failed workshop mechanics do not allocate a record or mutate existing equipment',async()=>{
+ const {equipWorkshop,setWorkshopControl}=await import('../game/src/gameplay/workshop-state.mjs');
+ const s=newGame([64.5,6.43,78.83]);s.player.inventory.tool_drill=1;const before=structuredClone(s);
+ for(const [key,control,value] of [['tool_drill','trigger',1],['E01:toolbox','unknown',1],['tool_drill','charge',100]])assert.equal(setWorkshopControl(s,key,control,value).ok,false);
+ assert.deepEqual(s,before);
+ s.player.health=0;assert.equal(equipWorkshop(s,'tool_drill'),false);
+ assert.equal(setWorkshopControl(s,'E01:toolbox','lid',50).ok,false);assert.equal(s.world.workshopControls,undefined);
+});

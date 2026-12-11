@@ -55,19 +55,21 @@ export function controlsFor(state,key){
  return m[key]??=(mechanicalDefaults(key));
 }
 export function setWorkshopControl(state,key,control,value){
- const asset=mechanicalAsset(key),current=asset&&controlsFor(state,key);
- if(!current||control==='charge'||(key==='E01:toolbox'&&control==='stock'))return {ok:false,reason:'Host-owned state'};
+ if(state.player.health<=0)return {ok:false,reason:'Player unavailable'};
+ const asset=mechanicalAsset(key);
+ if(!asset||control==='charge'||(key==='E01:toolbox'&&control==='stock'))return {ok:false,reason:'Host-owned state'};
  if(isWorkshopItem(key)&&state.player.equippedTool!==key)return {ok:false,reason:'Equip this tool first'};
  if(key==='tool_drill'&&control==='battery')return {ok:false,reason:'Battery stays with the drill assembly'};
  if(key==='tool_drill'&&state.world.workshopCharging&&['trigger','speed','bit','reverse','torque'].includes(control))return {ok:false,reason:'Stop charging first'};
+ const current=state.world.workshopControls?.[key]??mechanicalDefaults(key);
  // Source command wrapper also enforces the organizer/lid closing interlock.
  if(asset==='TOOL_Toolbox'&&control==='lid'&&value<50&&!current.tray)return {ok:false,reason:'Reinsert the organizer before closing'};
- const result=W.transition(asset,current,control,value);if(result.ok)state.world.workshopControls[key]=result.state;
+ const result=W.transition(asset,current,control,value);if(result.ok)(state.world.workshopControls??={})[key]=result.state;
  return result;
 }
 export function equipWorkshop(state,item){
  if(item===null){const old=state.player.equippedTool;if(old==='tool_drill')controlsFor(state,old).trigger=0;if(old==='tool_ratchet')controlsFor(state,old).spin=0;delete state.player.equippedTool;return true;}
- if(!isWorkshopItem(item)||(state.player.inventory[item]??0)!==1||hasWearableHand(state)||hasPortableHand(state))return false;
+ if(state.player.health<=0||!isWorkshopItem(item)||(state.player.inventory[item]??0)!==1||hasWearableHand(state)||hasPortableHand(state))return false;
  equipWorkshop(state,null);state.player.equippedTool=item;return true;
 }
 export function stopWorkshopCharge(state){
