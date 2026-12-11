@@ -6,3 +6,10 @@ export function projectFootstepSurface({before,after,surface,wet=false}={}){
  const group=wet?'water':Object.hasOwn(dry,surface)?dry[surface]:null;
  return group?{family:'footstep',surface:group,position:after.slice()}:null;
 }
+
+// Bounded render-independent testable parameters, not final mix tuning.
+export function positionalGain(listener,source,near,far){
+ if(!finite(listener)||!finite(source)||!Number.isFinite(near)||!Number.isFinite(far)||near<0||far<=near)return 0;
+ const distance=Math.hypot(...source.map((v,i)=>v-listener[i]));
+ return Math.max(0,Math.min(1,(far-distance)/(far-near)));
+}

@@ -80,3 +80,11 @@ test('footstep sound candidates use resolved travel and omit unknown dry materia
  assert.equal(projectFootstepSurface({before,after,surface:'invalid'}),null);
  assert.equal(projectFootstepSurface({before,after,wet:true}).surface,'water');
 });
+
+test('proposed positional audio gain is bounded and monotonic in full 3D',async()=>{
+ const {positionalGain}=await import('../game/src/host/audio-event-contract.mjs'),p=[0,0,0];
+ assert.equal(positionalGain(p,[1,0,0],2,10),1);
+ assert.equal(positionalGain(p,[0,6,0],2,10),.5);
+ assert.equal(positionalGain(p,[0,0,10],2,10),0);
+ assert.equal(positionalGain(p,[0,0,5],10,2),0);
+});
