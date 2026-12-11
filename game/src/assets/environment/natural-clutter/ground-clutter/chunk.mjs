@@ -38,3 +38,60 @@ export function createGroundClutterChunk(T,library,rows,{lod=2,limit=rows.length
  try{setDetail(lod,limit);}catch(e){try{dispose();}catch(cleanup){throw new AggregateError([e,cleanup],'Natural clutter chunk rollback failed');}throw e;}
  return {group,rows,setDetail,stats:()=>({...last}),dispose};
 }
+
+/* Quantity-backed visual adapter for the existing resource-world ledger.
+ * No new inventory ownership or harvesting rules. All possible remaining
+ * quantities and both host resource LODs must fit the original envelope. */
+export function fitGroundResource(T,library,models,Geometry,spec,originalBounds){
+ const kinds=spec.asset==='RES_Branch'?[6]:['RES_Stone','RES_FlatStone'].includes(spec.asset)?[0,1]:spec.asset==='RES_ShortLog'?[5]:[];
+ if(!kinds.length||spec.quantity<1||spec.quantity>3||spec.decorative||spec.legacy)return null;
+ const targets=new Map();
+ for(let n=1;n<=spec.quantity;n++)for(const lod of [1,2]){const b=originalBounds(lod,n);if(!b.size.every(v=>Number.isFinite(v)&&v>0))return null;targets.set(n+':'+lod,b.size);}
+ const condition='weathered',candidates=[];
+ for(const d of models.filter(d=>kinds.includes(d.kind))){
+  // Surface-specific variants are never turned into pickups. Pebbles that
+  // are too small to plausibly depict an existing stone unit fail the fit.
+  const stats=[1,2].map(l=>Geometry.stats(Geometry.createMesh(d.id,l,{condition})));
+  const min=[0,1,2].map(i=>Math.min(...stats.map(s=>s.min[i]))),max=[0,1,2].map(i=>Math.max(...stats.map(s=>s.max[i]))),dims=max.map((v,i)=>v-min[i]);
+  for(const yaw of [0,Math.PI/2])for(const axis of [0,2]){
+   const swapped=yaw!==0,unit=[swapped?dims[2]:dims[0],dims[1],swapped?dims[0]:dims[2]],gap=.003;
+   let factor=1.15,valid=true;
+   for(let n=1;n<=spec.quantity;n++)for(const lod of [1,2]){
+    const target=targets.get(n+':'+lod),width=unit.map((v,i)=>i===axis?v*n:v);
+    factor=Math.min(factor,...width.map((v,i)=>(target[i]-(i===axis?(n-1)*gap:0)-.001)/v));
+   }
+   if(factor<.82||!Number.isFinite(factor))continue;
+   let error=0;
+   for(let n=1;n<=spec.quantity;n++)for(const lod of [1,2]){
+    const target=targets.get(n+':'+lod),width=unit.map((v,i)=>v*factor*(i===axis?n:1)+(i===axis?(n-1)*gap:0));
+    if(width.some((v,i)=>v>target[i]+1e-7||v<target[i]*.42))valid=false;
+    error+=width.reduce((a,v,i)=>a+(1-v/target[i])**2,0);
+   }
+   if(valid)candidates.push({d,min,max,unit,yaw,axis,factor,gap,error:error+Math.abs(1-factor)*.15});
+  }
+ }
+ candidates.sort((a,b)=>a.error-b.error||a.d.id.localeCompare(b.d.id));const choice=candidates[0];if(!choice)return null;
+ const root=new T.Group();root.name='Native resource projection '+spec.id;let qty=spec.quantity,lod=1,active=null,closed=false,bounds=null;
+ function build(n,l){
+  if(n===0)return {handle:null,bounds:{meshes:0,min:[0,0,0],max:[0,0,0],center:[0,0,0],size:[0,0,0]}};
+  const {d,min,max,unit,yaw,axis,factor,gap}=choice,q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw),center=new T.Vector3((min[0]+max[0])/2,0,(min[2]+max[2])/2).applyQuaternion(q).multiplyScalar(factor),rows=[];
+  for(let i=0;i<n;i++){
+   const p=[-center.x,0,-center.z];p[axis]+=(i-(n-1)/2)*(unit[axis]*factor+gap);
+   rows.push({id:spec.id+':'+i,asset:d.id,condition,x:p[0],y:0,z:p[2],quaternion:q.toArray(),scale:factor,solid:false});
+  }
+  const handle=createGroundClutterChunk(T,library,rows,{lod:l,limit:n});
+  try{
+   const b=new T.Box3().setFromObject(handle.group,true),size=b.getSize(new T.Vector3()).toArray(),target=targets.get(n+':'+l);
+   if(b.isEmpty()||size.some((v,i)=>!Number.isFinite(v)||v>target[i]+.002)||Math.abs(b.min.y)>.002)throw Error('Natural resource escaped original envelope');
+   return {handle,bounds:{meshes:handle.stats().draws,min:b.min.toArray(),max:b.max.toArray(),center:b.getCenter(new T.Vector3()).toArray(),size}};
+  }catch(e){handle.dispose();throw e;}
+ }
+ function change(n,l){
+  if(closed)return {ok:false,reason:'disposed'};
+  if(!Number.isInteger(n)||n<0||n>spec.quantity||![1,2].includes(l))return {ok:false,reason:'invalid quantity or LOD'};
+  if(bounds&&n===qty&&l===lod)return {ok:true};
+  const next=build(n,l),old=active;active=next.handle;bounds=next.bounds;qty=n;lod=l;if(active)root.add(active.group);old?.dispose();return {ok:true};
+ }
+ try{change(qty,lod);}catch(e){active?.dispose();throw e;}
+ return {root,visualAsset:choice.d.id,getBounds:()=>bounds,command(cmd){if(cmd?.type==='setQuantity')return change(cmd.value,lod);if(cmd?.type==='setLOD')return change(qty,cmd.value);return {ok:false,reason:'unsupported projection action'};},dispose(){if(closed)return;closed=true;root.removeFromParent();active?.dispose();root.clear();}};
+}

@@ -104,11 +104,11 @@ export function siteResourcePlan(site,clutter=[]){
 const roadRects=roads.map(physicalRoadBounds),parcelRects=sites.map(s=>s.bounds.map(n=>n*scale));
 const contains=(x,z,b,p=0)=>x>=b[0]-p&&x<=b[2]+p&&z>=b[1]-p&&z<=b[3]+p;
 export function terrainResourceCell(cell){const [i,j]=cell.split(':').map(Number);return i===0&&[1,3,6,8].includes(j)||[8,9].includes(i)&&[1,2,6,7,9].includes(j);}
-export function terrainResourcePlan(cell,clutter=[]){
+export function terrainResourcePlan(cell,clutter=[],{natural=null}={}){
  if(!terrainResourceCell(cell))return [];
  const [i,j]=cell.split(':').map(Number),district=i===0?'H':'I',other=dressingPlan(cell),blocked=clutter.map(s=>clutterFootprint(s)),rows=[],used=[];
  const seedBase=seed(cell),rng=()=>{let a=seedBase;return ()=>((a=(Math.imul(a,1664525)+1013904223)>>>0)/4294967296);},random=rng();
- const choices=district==='H'?[['branch','RES_Branch',2,'bundle'],['stone','RES_Stone',2,'pile']]:[['wrack-branch','RES_Branch',1,'single'],['shore-stone','RES_FlatStone',1,'single']];
+ const choices=district==='H'?[['branch','RES_Branch',2,'bundle'],['stone','RES_Stone',2,'pile'],...(natural?[['deadwood','RES_ShortLog',1,'single']]:[])]:[['wrack-branch','RES_Branch',1,'single'],['shore-stone','RES_FlatStone',1,'single']];
  for(const [key,asset,q,arrangement] of choices){
   for(let attempt=0;attempt<70;attempt++){
    let z=j*30+4+random()*22,x=district==='H'?5+random()*21:shorelineAt(z)-4.4-random()*2.3;
@@ -116,12 +116,22 @@ export function terrainResourcePlan(cell,clutter=[]){
    const r=sourceSpec(district,cell+':'+key,asset,q,[x,0,z],[x,0,z],{arrangement,yaw:random()*Math.PI*2,cosmeticCondition:'weathered'}),b=boundsFor(r),p=Math.max(b.max[0]-x,b.max[2]-z),pts=[[x,z],[b.min[0],b.min[2]],[b.min[0],b.max[2]],[b.max[0],b.min[2]],[b.max[0],b.max[2]]];
    if(pts.some(([u,v])=>u<i*30+.05||u>(i+1)*30-.05||v<j*30+.05||v>(j+1)*30-.05||roadRects.concat(parcelRects).some(k=>contains(u,v,k,.3))||district==='H'&&(surfaceAt(u,v)!=='woodland'||terrainTypeAt(u,v)==='dirt')||district==='I'&&(surfaceAt(u,v)!=='grass'||heightAt(u,v)<.13||u>shorelineAt(v)-3.2)))continue;
    if(other.some(v=>Math.hypot(v.x-x,v.z-z)<v.pad+p+.4)||blocked.some(v=>Math.abs(v.x-x)<v.hx+p+.1&&Math.abs(v.z-z)<v.hz+p+.1)||used.some(v=>Math.hypot(v.x-x,v.z-z)<v.p+p+.45))continue;
+   if(key==='deadwood'){
+    // New wood pickup uses the existing approved short-log resource; full
+    // source fallen logs remain obstacles. Old two resource IDs/positions
+    // and random draws are unchanged. Test both host resource LODs.
+    const b2=boundsFor(r,2),full={min:b.min.map((v,i)=>Math.min(v,b2.min[i])),max:b.max.map((v,i)=>Math.max(v,b2.max[i]))};
+    const radius=Math.hypot(full.max[0]-full.min[0],full.max[2]-full.min[2])*.5;
+    if(natural.trees?.some(t=>Math.hypot(t.x-x,t.z-z)<radius+(t.radius??.3)+.55)||natural.reserved?.some(q=>full.min[0]<q[2]+.2&&full.max[0]>q[0]-.2&&full.min[2]<q[3]+.2&&full.max[2]>q[1]-.2))continue;
+    if(rows.some(v=>Math.hypot(v.worldApproach[0]-x,v.worldApproach[2]-z)<radius+.65))continue;
+   }
    const hs=pts.map(([u,v])=>heightAt(u,v)),y=Math.max(...hs);
    if(y-Math.min(...hs)>.035)continue;
    // Adjacent reachable ground on the same dry surface. The actor need not
    // stand on the pile, and no wet shoreline reach-through is permitted.
    const ax=x+(district==='I'?-.7:.7),a=[ax,heightAt(ax,z),z];
    if(Math.abs(a[1]-y)>.12||district==='I'&&a[1]<.13||other.some(v=>Math.hypot(v.x-a[0],v.z-a[2])<v.pad+.3)||roadRects.concat(parcelRects).some(k=>contains(a[0],a[2],k,.3)))continue;
+   if(key==='deadwood'&&(natural.trees?.some(t=>Math.hypot(t.x-ax,t.z-z)<(t.radius??.3)+.45)||natural.reserved?.some(q=>contains(ax,z,q,.40))||rows.some(v=>Math.hypot(v.worldPosition[0]-ax,v.worldPosition[2]-z)<.65)))continue;
    r.position[1]=y+.0004;r.approach=a;r.worldPosition=[...r.position];r.worldApproach=[...a];r.worldYaw=r.yaw;r.bounds=boundsFor(r);rows.push(r);used.push({x,z,p});break;
   }
  }

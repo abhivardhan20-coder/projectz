@@ -50,14 +50,14 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  const far=richTown?createTiledFarGround(mats,{foundry}):null;if(far)root.add(far.group);
  const modularRoads=richTown&&roadRenderer?createModularRoadSystem({parent:root,renderer:roadRenderer}):null;
  const bExterior=richTown?createBExterior(T,heightAt,makeSurfaceTexture('sidewalk',256)):null;if(bExterior)root.add(bExterior.group);
- const town=richTown?createTownDressing({onError,modularRoads:!!modularRoads,roadSurface:modularRoads?.heightAt}):null;
+ const town=richTown?createTownDressing({onError,modularRoads:!!modularRoads,roadSurface:modularRoads?.heightAt,naturalClutter:dressTerrain,groundTrees:async()=>{if(vista){vista.tick();await vista.whenIdle();}return vista?.placements()??[];}}):null;
  const interiors=richInteriors?createInteriorDetail(nativeAssetLibrary,{onError}):null;
  const workshop=workshopTools?createWorkshopWorld({parent:root,onError}):null;
  const medical=medicalProps?createMedicalWorld({onError}):null;
  const wearables=wearableStorage?createWearableWorld({parent:root,onError,equipmentProvider:interiors?.equipmentKit}):null;
  const vista=woodlandVista?createVista({parent:root,onError}):null;
  const shading=groundShading?createGroundShading(root):null;
- const library=makeSiteLibrary({...siteOptions,serviceWaste:richTown});const waste=richTown?createServiceWaste({parent:root,createEnclosure:library.createWasteEnclosure,onError}):null;const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?288:64,naturalReservations:async id=>{if(vista){vista.tick();await vista.whenIdle();}return {reserved:town?.naturalClutterReservations(id)??[],trees:vista?.placements()??[]};}}):null;
+ const library=makeSiteLibrary({...siteOptions,serviceWaste:richTown});const waste=richTown?createServiceWaste({parent:root,createEnclosure:library.createWasteEnclosure,onError}):null;const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?288:64,naturalReservations:async id=>{if(vista){vista.tick();await vista.whenIdle();}return {reserved:await town?.naturalClutterReservations(id)??[],trees:vista?.placements()??[]};}}):null;
  const unloadTerrain=(id,v)=>cleanupSteps([()=>town?.removeTile(id),()=>dressing?.remove(id),()=>v.group.removeFromParent(),()=>v.group.geometry.dispose()],'Terrain disposal failed: '+id);
  const unloadSite=(id,v)=>cleanupSteps([()=>wearables?.removeSite(id),()=>medical?.removeSite(id),()=>workshop?.removeSite(id),()=>interiors?.remove(id),()=>town?.removeSite(id),()=>waste?.removeSite(id),()=>v.dispose(),()=>v.group.removeFromParent()],'Site disposal failed: '+id);
  const stream=createWorldStream({...streamOptions,supportedSites:districtExtensions?[...nativeSiteIds,...extensionSiteIds]:nativeSiteIds,onError,

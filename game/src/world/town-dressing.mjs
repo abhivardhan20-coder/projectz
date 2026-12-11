@@ -120,7 +120,7 @@ export function compact(group){
  }
  return {root,dispose(){for(const g of owned)g.dispose();root.clear();}};
 }
-export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false,roadSurface=null}={}){
+export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false,roadSurface=null,naturalClutter=false,groundTrees=async()=>[]}={}){
  const wave=createWaveLibrary(),kits=new Map(),owners=new Map(),materials={yellow:new T.MeshBasicMaterial({color:0xc1a052,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),white:new T.MeshBasicMaterial({color:0xc4c2b1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})};
  let current=null,closed=false,seq=0,signalState=null;
  const trafficClock=createTrafficVisualClock(),signals=new Map(),clutter=createClutterWorld({roadSurface,onError}),resources=createResourceWorld({onError});let actor=null;
@@ -128,15 +128,21 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  function register(id,parent,plan,isSite=false){if(!enabled)return;const root=new T.Group();root.name='Town detail:'+id;parent.add(root);parent.updateWorldMatrix(true,false);root.matrix.copy(parent.matrixWorld).invert();root.matrixAutoUpdate=false;owners.set(id,{id,root,parent,plan,index:0,leases:[],blocks:[],ids:[],grass:0,shadows:[],cancelled:false,isSite});}
  // Reserve actual town props, organic litter zones and the existing
  // deterministic resource footprints/approaches before natural decoration.
- function naturalClutterReservations(id){
+ function terrainReservations(id){
   const [i,j]=id.split(':').map(Number),cell=[i*30,j*30,(i+1)*30,(j+1)*30],near=b=>b[0]<cell[2]+.6&&b[2]>cell[0]-.6&&b[1]<cell[3]+.6&&b[3]>cell[1]-.6;
-  const rect=(x,z,p)=>[x-p,z-p,x+p,z+p];
-  const zones=terrainClutterZones(id,planned,{modular:modularRoads}),reserved=planned.filter(p=>p.pad>0).map(p=>rect(p.x,p.z,p.pad+.15)).filter(near);
-  reserved.push(...zones.map(z=>z.bounds));
-  if(terrainResourceCell(id)){
-   // Reproduce the same source population, independent of scheduler timing.
-   const states=populateClutterZones(zones,'cell:'+id,{roadSurface});
-   for(const r of terrainResourcePlan(id,states)){reserved.push([r.bounds.min[0]-.08,r.bounds.min[2]-.08,r.bounds.max[0]+.08,r.bounds.max[2]+.08],rect(r.worldApproach[0],r.worldApproach[2],.50));}
+  const zones=terrainClutterZones(id,planned,{modular:modularRoads}),reserved=planned.filter(p=>p.pad>0).map(p=>[p.x-p.pad-.15,p.z-p.pad-.15,p.x+p.pad+.15,p.z+p.pad+.15]).filter(near);reserved.push(...zones.map(z=>z.bounds));
+  return {zones,reserved};
+ }
+ function terrainResources(id){
+  const owner=owners.get('cell:'+id);
+  if(owner?.resourcePlan)return owner.resourcePlan;
+  const job=(async()=>{const {zones,reserved}=terrainReservations(id),trees=naturalClutter?await groundTrees():[];const states=populateClutterZones(zones,'cell:'+id,{roadSurface});return terrainResourcePlan(id,states,{natural:naturalClutter?{trees,reserved}:null});})();
+  if(owner)owner.resourcePlan=job;return job;
+ }
+ async function naturalClutterReservations(id){
+  const {reserved}=terrainReservations(id);
+  if(terrainResourceCell(id))for(const r of await terrainResources(id)){
+   reserved.push([r.bounds.min[0]-.18,r.bounds.min[2]-.18,r.bounds.max[0]+.18,r.bounds.max[2]+.18],[r.worldApproach[0]-.5,r.worldApproach[2]-.5,r.worldApproach[0]+.5,r.worldApproach[2]+.5]);
   }
   return reserved;
  }
@@ -158,7 +164,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  async function mount(o,p){
   let h,packed;
   try{
-   if(p.key==='resource-zone'){const r=resources.mount(o.id,o.root,p.site??null,clutter.states(o.id));if(r)for(const s of r.rows)o.ids.push(s.spec.asset);return;}
+   if(p.key==='resource-zone'){let options={};if(!p.site&&naturalClutter){const specs=await terrainResources(o.id.slice(5)),project=await wave.prepareGroundResourceProjection();if(closed||o.cancelled)return;options={specs,project};}const r=resources.mount(o.id,o.root,p.site??null,clutter.states(o.id),options);if(r)for(const s of r.rows)o.ids.push(s.spec.asset);return;}
    if(p.key==='clutter-zone'){const zones=p.site?siteClutterZones(p.site,p.reserved):p.zones;const r=clutter.mount(o.id,o.root,zones,p.site??null,actor);if(r)for(const s of r.states)o.ids.push(s.assetId);return;}
    if(p.key==='grass-batch'){
     h=await wave.grassBatch(p.id,p.points);if(closed||o.cancelled){h.dispose();return;}
@@ -187,7 +193,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  }
  function tick(tiles,activeSites,environment){
   if(closed||!enabled)return;
-  signalState=trafficClock(environment?.worldTime,environment?.power);
+  signalState=trafficClock(environment?.worldTime,environment?.power);wave.setGroundClutterMoisture(environment?.rain??0);
   for(const v of signals.values()){const patch=trafficVisualPatch(v.signal,signalState),key=JSON.stringify(patch);if(v.last!==key){const result=v.h.command({type:'patch',patch});if(result.ok)v.last=key;else onError('traffic signal',v.h.id,new Error(result.reason));}}
   const active=[...tiles.map(t=>'cell:'+t.id),...activeSites.map(s=>'site:'+s.id)];actor=environment?.actorPosition;
   if(current)return;clutter.tick(active,environment);resources.tick(active,environment);

@@ -97,11 +97,14 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   let live=true;const result={group:handle.group,handle,dispose(){if(!live)return;live=false;instances.delete(result);handle.dispose();}};
   instances.add(result);return result;
  }
+ async function prepareGroundResourceProjection(){
+  if(closed)throw Error('Wave library closed');const m=await moduleFor('ground-clutter'),{fitGroundResource}=await moduleFor('ground-clutter:chunk');if(closed)throw Error('Wave library closed');const pool=getPool('ground-clutter',()=>new m.Runtime.ClutterLibrary(T));return (spec,bounds)=>fitGroundResource(T,pool,m.models,m.Geometry,spec,bounds);
+ }
  function setGroundClutterMoisture(value){if(Number.isFinite(value))pools.get('ground-clutter')?.setMoisture(Math.max(0,Math.min(1,value)));}
  function advanceGrass(time,wind,angle,gust){
   const lib=pools.get('grassland');if(!lib)return;
   lib.uniforms.vegTime.value=time;
   lib.setWind(wind,angle,gust);
  }
- return {create,grassBatch,groundClutterBatch,setGroundClutterMoisture,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
+ return {create,grassBatch,groundClutterBatch,prepareGroundResourceProjection,setGroundClutterMoisture,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
 }
