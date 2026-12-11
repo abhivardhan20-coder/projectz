@@ -32,3 +32,7 @@ The [machine-readable catalog](../../game/data/assets/registry.json) is authorit
 | `small_town_supermarket_equipment_v5.html` | retail | 0 | 1 | catalogued |
 | `small_utility_structures_r02.html` | architecture | 0 | 1 | catalogued |
 | `supermarket_interior_asset_pack_checkout_R02_1.html` | retail | 0 | 2 | catalogued |
+
+## Phase 01 production view (2026-12-11)
+
+The [asset production manifest](ASSET_PRODUCTION_MANIFEST.json) is a read-only view pinned to the [inspected main](../design/PROJECT_BASELINE.md). The runtime registry remains authoritative for loading. Snapshot: 1,480 unique design records, including 87 public native representations, 53 catalog families, 1,156 Wave 02 model IDs, 45 Forge deliverables, 45 Oak catalog models, 53 source-factory units, 29 package records, 6 public artwork manifests and 6 logged gap entries. Counts describe different levels; they are **not** unique world placements or total public models when summed by asset meaning. Standalone source references and aliases are retained. See [gaps](ASSET_GAP_ANALYSIS.md), [provenance](ASSET_PROVENANCE_REGISTER.md) and [acceptance](ASSET_ACCEPTANCE_CHECKLIST.md).
