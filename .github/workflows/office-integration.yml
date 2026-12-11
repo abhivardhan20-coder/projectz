@@ -73,6 +73,16 @@ jobs:
         id: chromium
         if: always() && steps.public_build.conclusion == 'success'
         run: npx --no-install playwright install --with-deps chromium
+      - name: Natural clutter renderer and playable woodland/roadside comparison
+        if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
+        run: node tools/qa/ground-clutter-browser.cjs
+      - name: Archive natural clutter browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-ground-clutter-browser
+          path: qa-artifacts/natural-ground-clutter-browser/
+          if-no-files-found: warn
       - name: Clothing native outfit and animation screenshots
         if: always() && steps.chromium.conclusion == 'success' && steps.public_build.conclusion == 'success'
         run: node tools/qa/clothing-r01-browser.cjs

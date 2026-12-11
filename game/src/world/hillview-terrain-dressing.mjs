@@ -46,7 +46,7 @@ export function grassPatchPlan(cell,maxPoints=64){
 export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,naturalClutter=true,naturalReservations=async()=>({reserved:[],trees:[]}),yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
- const byCell=new Map();let current=null,closed=false,closeJob=null,naturalModule=null,elapsed=0,nextDetail=0,wetness=0;
+ const byCell=new Map();let current=null,closed=false,closeJob=null,naturalModule=null,elapsed=0,nextDetail=0,wetness=0,activeCells=new Set();
  function register(tile){if(closed)throw Error('Terrain dressing closed');if(byCell.has(tile.id))throw Error('Duplicate terrain dressing '+tile.id);byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,natural:null,naturalRows:[],naturalDetail:null,loaded:false,cancelled:false,controller:new AbortController()});}
  function remove(id){
   const c=byCell.get(id);if(!c)return;c.cancelled=true;c.controller.abort();byCell.delete(id);
@@ -56,7 +56,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
  }
  function tick(active,dt,environment){
   if(closed)return;
-  const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);
+  const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);activeCells=new Set(cells.map(c=>c.tile.id));
   ecology?.advance(dt,environment,cells,library);
   elapsed+=Math.max(0,Math.min(.25,dt??0));const rain=Number.isFinite(environment?.rain)?Math.max(0,Math.min(1,environment.rain)):0;wetness+=(rain-wetness)*Math.min(1,Math.max(0,dt??0)*.6);library.setGroundClutterMoisture?.(wetness);
   if(current)return;
@@ -134,7 +134,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
    }
   return false;
  }
- return {register,remove,tick,obstructs,naturalStats:()=>{const cells=[...byCell.values()].filter(c=>c.natural),stats=cells.map(c=>c.natural.handle.stats());return {cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+ return {register,remove,tick,obstructs,naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
   close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{
    const errors=[];for(const id of [...byCell.keys()])try{remove(id);}catch(error){errors.push(error);}
    try{await current;}catch(error){errors.push(error);}try{await library.close();}catch(error){errors.push(error);}try{ecology?.close();}catch(error){errors.push(error);}
