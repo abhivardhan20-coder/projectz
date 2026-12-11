@@ -56,3 +56,18 @@ test('recovery presenter rejects a nonfinite survivor without starting or verify
  const result=await requestSavedSession({inspect:async()=>malformed,confirm:async()=>{acted=true;return true;},verify:async()=>{acted=true;},isCurrent:()=>true,start:async()=>{acted=true;}});
  assert.equal(result.started,false);assert.equal(acted,false);assert.match(playableSaveMessage(malformed),/No playable/);
 });
+
+test('audio stays dormant without approved media and owns a bounded disposable Web Audio lease',async()=>{
+ const {createAudioLifecycle}=await import('../game/src/host/audio-lifecycle.mjs');
+ let made=0,stopped=0,disconnected=0;
+ const node=()=>({connect(){},disconnect(){disconnected++;}});
+ const context={state:'suspended',destination:{},async resume(){this.state='running';},async suspend(){this.state='suspended';},async close(){this.state='closed';},async decodeAudioData(){return {};},createBufferSource:()=>({...node(),start(){},stop(){stopped++;}}),createGain:()=>({...node(),gain:{value:0}})};
+ const makeContext=()=>{made++;return context;};
+ const dormant=createAudioLifecycle({assets:{bad:{rights:'pending',path:'assets/audio/bad.ogg'},external:{rights:'cleared',path:'https://example.org/a.ogg'}},makeContext});
+ assert.equal(await dormant.unlock(),false);assert.equal(made,0);
+ const bus=createAudioLifecycle({assets:{fixture:{rights:'cleared',path:'assets/audio/fixture.ogg'}},makeContext,maxVoices:1,fetchAsset:async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(4)})});
+ assert.equal(await bus.play('fixture'),false);assert.equal(await bus.unlock(),true);
+ assert.equal(await bus.play('fixture'),true);assert.equal(await bus.play('fixture'),false);
+ await bus.suspend();assert.equal(await bus.play('fixture'),false);
+ await bus.close();await bus.close();assert.equal(stopped,1);assert.equal(disconnected,2);assert.equal(context.state,'closed');assert.equal(bus.stats().voices,0);
+});
