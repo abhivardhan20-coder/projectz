@@ -17,3 +17,16 @@ test('saved time maps to a continuous repeating day, with exact midnight rollove
  assert.deepEqual(weatherAt(restored.world.time),weatherAt(s.world.time));
  assert.equal(worldTimeAt(-1).seconds,0);
 });
+
+test('weather presets share coherent wind and the auto front varies continuously across saved time',()=>{
+ for(const t of [0,28800,86399,86401,86400*3])for(const mode of ['auto','clear','wind','rain','storm']){
+  const w=weatherAt(t,mode);
+  assert.equal(w.profile,mode);
+  assert.ok(w.rain>=0&&w.rain<=1&&w.wetness>=0&&w.wetness<=1);
+  assert.ok(Math.abs(Math.hypot(...w.wind)-w.windSpeed)<1e-10);
+  assert.equal(w.visualOvercast,w.rain);
+ }
+ assert.equal(weatherAt(28800,'clear').rain,0);assert.equal(weatherAt(28800,'rain').rain,.5);assert.equal(weatherAt(28800,'storm').rain,.9);
+ assert.deepEqual(weatherAt(28800,'__proto__'),weatherAt(28800));
+ for(let t=0;t<86400;t+=11)assert.ok(Math.abs(weatherAt(t).rain-weatherAt(t+1).rain)<.002);
+});
