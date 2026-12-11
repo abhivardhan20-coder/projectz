@@ -14,13 +14,15 @@ export const PORTABLE_BUDGET=3;
 const isVisible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return !!o.parent;};
 const geometryPoseKey=s=>JSON.stringify([s.door,s.tilt,s.stand,s.handle,s.hook,s.flap,s.strap,s.clip,s.cells.map(c=>c.installed)]);
 const poseKey=s=>JSON.stringify([s.mode,s.condition,geometryPoseKey(s)]);
-function toOriented(v,c){const x=v[0]-c.center[0],z=v[2]-c.center[2],co=Math.cos(c.yaw),si=Math.sin(c.yaw);return new T.Vector3(co*x-si*z,v[1]-c.center[1],si*x+co*z);}
-function rayBox(origin,dir,c,limit){
- const a=toOriented(origin,c),co=Math.cos(c.yaw),si=Math.sin(c.yaw),b=new T.Vector3(co*dir[0]-si*dir[2],dir[1],si*dir[0]+co*dir[2]);
+// The origin is already expressed in the collider's local axes. Keep the
+// slab calculation scalar: one orientation per body, no Vector3 per ray.
+function rayBox(ox,oy,oz,dx,dy,dz,hx,hy,hz,limit){
  let lo=0,hi=limit;
- for(let i=0;i<3;i++){const x=a.getComponent(i),d=b.getComponent(i),h=c.half[i];
+ for(let i=0;i<3;i++){
+  const x=i===0?ox:i===1?oy:oz,d=i===0?dx:i===1?dy:dz,h=i===0?hx:i===1?hy:hz;
   if(Math.abs(d)<1e-9){if(Math.abs(x)>h)return limit;continue;}
-  let p=(-h-x)/d,q=(h-x)/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);if(hi<lo)return limit;
+  let p=(-h-x)/d,q=(h-x)/d;if(p>q){const swap=p;p=q;q=swap;}
+  lo=Math.max(lo,p);hi=Math.min(hi,q);if(hi<lo)return limit;
  }
  return lo;
 }
@@ -38,10 +40,14 @@ export function clipPortableRange(world,position,forward,range,angle){
   const local=site.worldToLocal(origin),dirs=rays.map(d=>{const p=site.worldToLocal(position.clone().add(d).toArray());return p.map((n,i)=>n-local[i]);});
   for(const raw of site.collision()){
    if(!raw||raw.blocksMovement===false)continue;const c=collisionShape(raw);if(!c||!c.half.every(n=>Number.isFinite(n)&&n>0))continue;
-   const q=toOriented(local,c),near=Math.hypot(...c.half.map((h,i)=>Math.max(0,Math.abs(q.getComponent(i))-h)));
+   const [cx,cy,cz]=c.center,[hx,hy,hz]=c.half,co=Math.cos(c.yaw),si=Math.sin(c.yaw);
+   const x=local[0]-cx,z=local[2]-cz,ox=co*x-si*z,oy=local[1]-cy,oz=si*x+co*z;
+   const near=Math.hypot(Math.max(0,Math.abs(ox)-hx),Math.max(0,Math.abs(oy)-hy),Math.max(0,Math.abs(oz)-hz));
    if(near>=limit)continue;
    if(!forward){limit=Math.min(limit,near);continue;}
-   for(const d of dirs){const hit=rayBox(local,d,c,limit);if(hit<limit)limit=hit;}
+   for(const [dx,dy,dz] of dirs){
+    const hit=rayBox(ox,oy,oz,co*dx-si*dz,dy,si*dx+co*dz,hx,hy,hz,limit);if(hit<limit)limit=hit;
+   }
   }
  }
  return Math.max(0,limit<range?limit-.015:range);
