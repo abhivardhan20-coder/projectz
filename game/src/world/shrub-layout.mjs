@@ -53,37 +53,62 @@ export function yardShrubAllowed(site,p,reserved=[]){
 // and all other plants/props remain separated. No gap is ever filled in.
 export function yardHedgePlan(site,base=[]){
  const s=sites.find(s=>s.id===site.id);if(!s||s.family!=='house')return [];
- const [x0,z0,x1,z1]=s.bounds.map(n=>n*scale),rear=s.entry==='S'?z0+1.65:z1-1.65,side=s.entry==='S'?1:-1;
- const obstacles=base.filter(p=>p.pad>0).map(p=>shrubRect(p,.05)),out=[],step=1.42;
+ const [x0,z0,x1,z1]=s.bounds.map(n=>n*scale),step=1.42,inward=s.entry==='S'?1:-1;
+ // Existing isolated SW-01-01 hedges may be replaced by this authored
+ // boundary run. All fences, trees, ornamental beds and other props stay
+ // reserved; the caller removes only the actual superseded decorations.
+ const obstacles=base.filter(p=>p.pad>0&&p.id!=='SW-01-01').map(p=>shrubRect(p,.05)),candidates=[];
  const valid=p=>yardShrubAllowed(site,p,obstacles);
  const make=(x,z,id,yaw,key,role='straight',extra={})=>({key:'wave:shrubs-r02',id,x,z,yaw,pad:1.32,identity:'yard:'+site.id+':hedge:'+key,hedge:true,role,...extra});
- let runs=[],run=[];
- for(let k=0,x=x0+1.65;x<=x1-1.65;x+=step,k++){
-  const p=make(x,rear,'SW-01-08',0,'rear-'+k);
-  if(valid(p))run.push(p);else if(run.length){runs.push(run);run=[];}
- }if(run.length)runs.push(run);
- // Only deliberate runs of >=3 modules. Keep a full 2.8m gap between
- // independent runs, even when rejected anchors were only 1.42m apart.
- runs=runs.filter(r=>r.length>=3).sort((a,b)=>b.length-a.length||a[0].x-b[0].x);
- for(const r of runs.slice(0,2)){
-  if(out.length&&Math.min(...r.map(p=>Math.min(...out.map(q=>Math.hypot(p.x-q.x,p.z-q.z)))))<4.15)continue;
-  const rows=r.slice(0,Math.min(r.length,8)).map((p,i,all)=>{
-   const endpoint=i===0||i===all.length-1,tilt=normalAt(p.x,p.z)[1]<.9975;
-   return {...p,id:endpoint?'SW-01-11':tilt?'SW-01-12':'SW-01-08',role:endpoint?'end':tilt?'slope':'connector',yaw:i===0?Math.PI:0};
-  });
-  // The donor's external-corner form is a short L with arms along +X and
-  // +Z. Turn the left end into a right-angle return only where that entire
-  // return and its reserved envelope are clear. Use metric donor dimensions
-  // for the corner; no scaling to fill arbitrary parcel lengths.
-  const first=rows[0],corner={...first,id:'SW-01-09',role:'corner',yaw:side>0?0:Math.PI,pad:1.45,dimensions:{width:1.6,depth:1.6}},leg=make(first.x,rear+side*step,'SW-01-11',side>0?-Math.PI/2:Math.PI/2,first.identity.split(':').at(-1)+'-return','end');
-  if(valid(corner)&&valid(leg)&&rows.slice(2).every(p=>Math.hypot(p.x-leg.x,p.z-leg.z)>2.4)){
-   // For a south-facing return the right-handed rotation would reverse
-   // the rear arm; use a straight run rather than mirror the donor.
-   if(side>0){rows[0]=corner;rows.push(leg);}
-  }
-  const group=rows[0].identity;out.push(...rows.map(p=>({...p,hedgeRun:group})));
+ const yaw=(dx,dz)=>-Math.atan2(dz,dx);
+ const makeArm=(x,z,dx,dz,key,max=5)=>{
+  const rows=[];
+  for(let n=1;n<=max;n++){
+   const p=make(x+dx*n*step,z+dz*n*step,'SW-01-08',yaw(dx,dz),key+'-'+n);
+   if(!valid(p))break;rows.push(p);
+  }return rows;
+ };
+ const finish=(rows,dx,dz,firstEnd=true)=>rows.map((p,i)=>{
+  const endpoint=i===rows.length-1||i===0&&firstEnd,tilt=normalAt(p.x,p.z)[1]<.9975;
+  return {...p,id:endpoint?'SW-01-11':tilt?'SW-01-12':'SW-01-08',role:endpoint?'end':tilt?'slope':'connector',yaw:yaw(dx,dz)+(endpoint&&i===0&&firstEnd?Math.PI:0)};
+ });
+ // Test real right-angle returns at either rear corner and at several
+ // setback distances. Both arms must actually fit, or the elbow is declined.
+ for(const offset of [1.65,2.35,3.05])for(const sx of [1,-1]){
+  const x=sx>0?x0+offset:x1-offset,z=inward>0?z0+offset:z1-offset,key='elbow-'+offset+'-'+sx,
+   rotation=sx>0?(inward>0?0:Math.PI/2):(inward>0?-Math.PI/2:Math.PI),
+   corner=make(x,z,'SW-01-09',rotation,key,'corner',{pad:1.56,dimensions:{width:1.6,depth:1.6}});
+  if(!valid(corner))continue;
+  const a=makeArm(x,z,sx,0,key+'-rear',5),b=makeArm(x,z,0,inward,key+'-side',4);
+  if(!a.length||!b.length)continue;
+  const rows=[corner,...finish(a,sx,0,false),...finish(b,0,inward,false)];candidates.push({rows,corner:true});
  }
- return out;
+ // Side and rear straight runs provide a safe alternative where a tree,
+ // existing fence or exterior exit occupies a corner. Never fill a break.
+ for(const offset of [1.65,2.35,3.05]){
+  const rear=inward>0?z0+offset:z1-offset;
+  const lines=[
+   {x:x0+offset,z:rear,dx:1,dz:0,len:x1-x0-2*offset,key:'rear-'+offset},
+   {x:x0+offset,z:z0+offset,dx:0,dz:1,len:z1-z0-2*offset,key:'left-'+offset},
+   {x:x1-offset,z:z0+offset,dx:0,dz:1,len:z1-z0-2*offset,key:'right-'+offset}
+  ];
+  for(const l of lines){let run=[];const flush=()=>{if(run.length>=3)candidates.push({rows:finish(run.slice(0,8),l.dx,l.dz),corner:false});run=[];};
+   for(let n=0;n*step<=l.len;n++){
+    const p=make(l.x+l.dx*n*step,l.z+l.dz*n*step,'SW-01-08',yaw(l.dx,l.dz),l.key+'-'+n);
+    if(valid(p))run.push(p);else flush();
+   }flush();
+  }
+ }
+ candidates.sort((a,b)=>Number(b.corner)-Number(a.corner)||b.rows.length-a.rows.length||a.rows[0].identity.localeCompare(b.rows[0].identity));
+ const selected=[];
+ for(const candidate of candidates){
+  // Leave an actual gap between independent runs; no crossing paths or
+  // creating a second hedge on an adjacent setback line.
+  if(selected.length>=2)break;
+  if(candidate.rows.some(p=>selected.some(r=>r.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<4.15))))continue;
+  selected.push(candidate.rows);
+ }
+ return selected.flatMap(rows=>rows.map(p=>({...p,hedgeRun:rows[0].identity})));
 }
 export function terrainShrubPlan(cell,base,{reserved=[],trees=[],naturalRows=[]}={}){
  const [i,j]=cell.split(':').map(Number),box=[i*30,j*30,(i+1)*30,(j+1)*30],r=random('shrubs-r02:'+cell),out=[];
