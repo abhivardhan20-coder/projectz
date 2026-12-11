@@ -7,3 +7,7 @@
 5. Record acceptance without starting Phase 09.
 
 [Requirements](PHASE_08_ENVIRONMENTAL_SYSTEM_REQUIREMENTS.md) and [blocked previous gate](../qa/PHASE_07_ACCEPTANCE_REPORT.md) apply. No production work authorized by this document alone.
+
+## Ordered technical Phase 08 pass
+
+[Living world baseline](../environment/ENVIRONMENTAL_SYSTEM_BASELINE.md) is a verified subset, not a phase gate. First fix the observed initial-frame projection; next document/project shared weather and validate existing plants, fauna, water and persistence without re-implementing their labs. Separate remaining hardware, map and design gates from safe current fixes. No automatic Phase 09 implementation.

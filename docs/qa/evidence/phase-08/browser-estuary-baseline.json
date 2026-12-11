@@ -1,0 +1,20 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "swim",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "modeAtStart": "swim",
+        "position": [
+          289.83620000000013,
+          -1.04164146301096,
+          150.0423583333336
+        ],
+        "reloadMode": "swim"
+      },
+      "pass": true
+    }
+  ]
+}

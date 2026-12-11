@@ -1,0 +1,7 @@
+# Hillview living world baseline
+
+Inspected main `4abfd75eba907af16d57d5851f2626193e2e573d`, 2026-12-11 UTC. This audit does not approve the earlier map, assets, player or survival phases. The current approved work preserves the technical 100 × 100 cell grid, 3 m per cell, 300 × 300 m world, and runtime IDs.
+
+The [host](../../game/src/host/game.mjs) starts native WebGL2, primes ready world/water, loads state, then advances only via [fixed ticks](../../game/src/core/fixed-timestep.mjs). Saved world seconds drive weather, lights and sky. Streamed furniture and vegetation remain projections of stable world and resource records; water V100 disturbances and deformation are not saved objects. G01 hens and estuary actors reuse existing authoritative ledgers and bounded local mounts. No editor renderer or alternate engine runs in gameplay.
+
+**Observed baseline:** 72 selected Node tests passed across lab provenance, deformation, flora/asset versions, resources, wildlife, water and streaming; the [actual native 1080p software-browser swim check](../qa/evidence/phase-08/browser-estuary-baseline.json) entered the seeded estuary, moved and restored swim through IndexedDB with no case errors. This is not a new broad scenic baseline, complete habitat tour, or physical GPU measurement. See [capabilities](ENVIRONMENTAL_CAPABILITY_MATRIX.md), [lab register](LABORATORY_INTEGRATION_REGISTER.md) and [defects](PHASE_08_DEFECT_REGISTER.md).
