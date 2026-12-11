@@ -82,7 +82,7 @@ function addHeightTriangles(index,p,ids){
   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){const k=x+':'+z;if(!index.has(k))index.set(k,[]);index.get(k).push(t);}
  }
 }
-export function createModularRoadSystem({parent,renderer,materials=null,sectorSize=60}={}){
+export function createModularRoadSystem({parent,renderer,materials=null,sectorSize=75}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';parent?.add(root);
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;

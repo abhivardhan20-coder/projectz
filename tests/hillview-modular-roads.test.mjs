@@ -27,3 +27,31 @@ test('native roads are sector-batched and their rendered curbs walkable',()=>{
   assert.equal(r.heightAt(65,75),null);console.log('Hillview native roads',JSON.stringify(s));
  }finally{r.dispose();r.dispose();for(const m of materials.values())m.dispose();}assert.equal(parent.children.length,0);
 });
+
+test('25-grid-unit road render batches preserve features and road surface heights',()=>{
+ const keys=['asphalt2','asphaltSide','gutter','curb','concrete','joint','concreteSide','yellow2','white2','drainDark','iron','rust','repair','grateTexture','tactile','tactileDome'];
+ const material=new T.MeshBasicMaterial(),materials=new Map(keys.map(k=>[k,material]));
+ const before=createModularRoadSystem({materials,sectorSize:60}),after=createModularRoadSystem({materials});
+ try{
+  const a=before.stats(),b=after.stats();
+  for(const field of ['modules','triangles','plants','features','connected'])assert.deepEqual(b[field],a[field]);
+  assert.ok(b.draws<a.draws&&b.sectors<a.sectors);
+  const camera=new T.PerspectiveCamera(66,16/9,.15,230);
+  camera.position.set(15,heightAt(15,142)+1.62,142);camera.rotation.y=.10598435798959989;camera.updateMatrixWorld();
+  const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  const submissions=r=>{
+   let draws=0,triangles=0;r.root.updateMatrixWorld();r.update({camera,quality:'low'});
+   r.root.traverseVisible(m=>{if(m.isMesh&&frustum.intersectsObject(m)){draws++;triangles+=m.geometry.index.count/3;}});
+   return {draws,triangles};
+  };
+  const oldView=submissions(before),newView=submissions(after);
+  assert.ok(oldView.draws>0&&newView.draws>0&&newView.draws<oldView.draws);
+  assert.ok(newView.triangles<=oldView.triangles);
+  console.log('Woodland checkpoint road work:',oldView,newView);
+
+  for(const road of after.plan)for(const x of [-4,-2,0,2,4])for(const z of [-4,-2,0,2,4]){
+   const [X,,Z]=transformRoadPoint(road,[x,0,z]);
+   assert.equal(after.heightAt(X,Z),before.heightAt(X,Z));
+  }
+ }finally{before.dispose();after.dispose();material.dispose();}
+});
