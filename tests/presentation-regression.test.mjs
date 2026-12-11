@@ -48,3 +48,11 @@ test('north-up Hillview map maps canonical 300 m coordinates without transpositi
  assert.deepEqual(mapPixels([63,2,75]),[126,150]);
  assert.equal(mapPixels([-1,0,75]),null);assert.equal(mapPixels([63,0,Infinity]),null);
 });
+
+test('recovery presenter rejects a nonfinite survivor without starting or verifying a replacement session',async()=>{
+ const {requestSavedSession,playableSaveMessage}=await import('../game/src/host/field-presentation.mjs');
+ const malformed={exists:true,state:{player:{health:Infinity}},recovered:true};
+ let acted=false;
+ const result=await requestSavedSession({inspect:async()=>malformed,confirm:async()=>{acted=true;return true;},verify:async()=>{acted=true;},isCurrent:()=>true,start:async()=>{acted=true;}});
+ assert.equal(result.started,false);assert.equal(acted,false);assert.match(playableSaveMessage(malformed),/No playable/);
+});

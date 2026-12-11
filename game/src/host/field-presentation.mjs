@@ -15,17 +15,21 @@ export function fieldLocation(position){
 export function destinationLabel(position){const p=fieldLocation(position);return p.district?'District: '+p.district+' / '+p.name:'Location: Hillview';}
 // inspect() owns the observed revision; never re-read it after accepting an
 // unseen concurrent write. An invalid/dead snapshot cannot become New Game.
+function playableHealth(snapshot){
+ const health=snapshot?.player?.health;
+ return Number.isFinite(health)&&health>0;
+}
 export async function requestSavedSession({inspect,confirm,verify,isCurrent,start}){
  const result=await inspect();if(!isCurrent())return {started:false,reason:'stale'};
  if(!result.state)return {started:false,reason:result.exists?'invalid':'empty'};
- if(!(result.state.player?.health>0))return {started:false,reason:'dead'};
+ if(!playableHealth(result.state))return {started:false,reason:'dead'};
  if(result.recovered&&!await confirm())return {started:false,reason:'cancelled'};
  if(!isCurrent())return {started:false,reason:'stale'};
  await verify();if(!isCurrent())return {started:false,reason:'stale'};
  await start(result.state);return {started:true,reason:'started'};
 }
 export function playableSaveMessage(result){
- if(result?.state?.player?.health>0)return result.recovered?'A previous valid save is available.':'The last successful save remains available.';
+ if(playableHealth(result?.state))return result.recovered?'A previous valid save is available.':'The last successful save remains available.';
  return result?.exists?'No playable saved game or recovery snapshot.':'No saved game exists';
 }
 
