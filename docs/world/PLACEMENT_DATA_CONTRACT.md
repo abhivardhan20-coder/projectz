@@ -1,0 +1,5 @@
+# Placement data contract
+
+One existing source: [layout](../../game/src/world/layout.mjs), [native site mounting](../../game/src/world/native-sites.mjs) and [survey](../../authoring/blueprints/forge/world/M68-hillview-world.json). Placement ID, bounds [minX,minZ,maxX,maxZ], site/district/anchor references, center, quarter-turn or actual local transform, supported height/deck and validation status are declared or left unknown. Footprints, visual AABB, collision envelopes and parcel bounds are not interchangeable. The [existing placement index](../design/WORLD_PLACEMENT_MANIFEST.md) points to M69 floor/entry coordinates and right-sized shape ownership.
+
+Validate finite input, positive dimensions, actual determinant/orientation, parcel containment, exact road graph and support, range/occupancy and same stored identity. Renderer and navigation consume the same loaded native owner; UI map receives metre positions and maps north-up. Physics, actors, stock and persistence do not become secondary placement registries. Link type/asset version/provenance, note unverified entry and fixture; no guessed coordinates.
