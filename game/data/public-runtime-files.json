@@ -10,6 +10,7 @@
     "game/src/assets/architecture/utility.mjs",
     "game/src/assets/characters/clothing/clothing-r01/index.mjs",
     "game/src/assets/environment/clutter.mjs",
+    "game/src/assets/environment/natural-clutter/ground-clutter/chunk.mjs",
     "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
     "game/src/assets/environment/terrain-foundry-atlas.mjs",
     "game/src/assets/environment/terrain-foundry-core.mjs",
