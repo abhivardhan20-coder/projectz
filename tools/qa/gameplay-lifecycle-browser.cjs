@@ -8,7 +8,7 @@ const {createServer}=require('node:http'),{chromium}=require('playwright');
 const root=path.resolve(process.env.PZ_DIST??'dist'),renderer=process.env.PZ_GAMEPLAY_RENDERER??'2d';
 assert.ok(['2d','webgl2'].includes(renderer));
 const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
-const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error('Outside build');res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 const timeout=Number(process.env.PZ_GAMEPLAY_TIMEOUT??(renderer==='2d'?30000:90000)),report={renderer,cases:[]};
 assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
 (async()=>{

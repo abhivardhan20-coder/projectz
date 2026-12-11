@@ -1,0 +1,8 @@
+Project Z — Hillview development candidate
+Original Project Z asset families: repository-owner-authored or owner-attested
+for public redistribution, as recorded in the release asset catalogue.
+This is not a certification of production readiness or a blanket third-party
+license grant.
+
+Three.js r170: copyright Three.js authors. MIT license:
+game/src/vendor/LICENSE-three.txt

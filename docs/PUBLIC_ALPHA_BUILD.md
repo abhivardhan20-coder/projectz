@@ -1,6 +1,6 @@
 # Public-source alpha candidate
 
-Run `npm test`, then `npm run build:public`. Serve `dist/` over HTTP; do not
+Use the Node version in `.node-version`, run `npm ci --ignore-scripts`, `npm test`, then `npm run build:public && npm run audit:public`. Serve `dist/` over HTTP; do not
 open the HTML through `file://`. This build uses the existing authored Three.js
 factories for A01 furnishings instead of waiting for the local converted payloads.
 It does not fabricate or activate a cleared status for the held assets.
@@ -14,8 +14,10 @@ still generate and use the full private registry using checkpoint 003 and
 
 Vercel Git auto-deployment remains disabled. Publish only to the distinct
 `projectz` project, pin the revision, and distinguish a preview from production.
-The unfinished districts, infected and third-person actors, wildlife, increased
-interior coverage and hardware performance remain separate release gates.
+Main now has nine-district evaluation, authored actor and wildlife coverage and
+interior gameplay checks. Original donor provenance, full hosted CI and physical
+GPU acceptance remain release gates; see [release readiness](qa/release-readiness.md).
+Public mode restricts debug and gameplay override URL switches to loopback.
 
 To repeat the browser smoke test, make Playwright available with its Chromium
 installed, then run `node tools/qa/public-browser-smoke.cjs dist`. It drives

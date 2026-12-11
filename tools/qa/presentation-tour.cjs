@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright'),{scenarios}=require('./district-tour.cjs');
 const root=path.resolve(process.env.PZ_DIST??'dist'),out=path.resolve(process.env.PZ_PRESENTATION_OUT??'qa-artifacts/presentation'),timeout=90000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
-const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error('Outside build');res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 (async()=>{
  await fs.mkdir(out,{recursive:true});const all=await scenarios({includeUtility:true}),cases=[['A','residential-kitchen'],['B','apartment-b01-floor-1'],['C','clinic'],['D','supermarket'],['E','workshop-night'],['F','utility-compound'],['G','farm'],['H','woodland'],['I','estuary-wildlife']];
  const requested=(process.env.PZ_PRESENTATION_CASES??'').split(',').filter(Boolean);const report={viewport:[960,540],quality:'low',renderer:'webgl2',cases:[]};let browser;await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -31,7 +31,14 @@ const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new
     // capture to avoid compositor timeouts under software rendering.
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent==='Paused',null,{timeout});
     const image=await page.evaluate(()=>window.hillviewWildlifeCapture('eye'));assert.ok(image?.startsWith('data:image/jpeg;base64,'),'Expected real eye-camera capture');
-    await fs.writeFile(path.join(out,district+'-'+name+'.jpg'),Buffer.from(image.split(',')[1],'base64'));
+    const imageBytes=Buffer.from(image.split(',')[1],'base64');await fs.writeFile(path.join(out,district+'-'+name+'.jpg'),imageBytes);
+    row.capture=await page.evaluate(async url=>{
+     const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+     const x=Math.floor(c.width/5),y=Math.floor(c.height/5),pixels=g.getImageData(x,y,Math.floor(c.width*4/5)-x,Math.floor(c.height*4/5)-y).data;let sum=0,squares=0;
+     for(let i=0;i<pixels.length;i+=4){const v=Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]);sum+=v;squares+=v*v;}
+     const n=pixels.length/4,mean=sum/n;return {width:c.width,height:c.height,mean,deviation:Math.sqrt(Math.max(0,squares/n-mean*mean))};
+    },image);row.capture.bytes=imageBytes.length;
+    assert.ok(row.capture.mean>2&&row.capture.deviation>.75,'Blank or unreadable eye-camera capture');
     const captured=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.renderer=captured.renderer;row.camera=captured.cameraPosition;
     await page.locator('#close').click({timeout});
     if(district==='A'){await page.keyboard.press('KeyI');await page.locator('#overlay-title').getByText('Inventory',{exact:true}).waitFor({timeout});await page.screenshot({path:path.join(out,'inventory.png'),timeout});}

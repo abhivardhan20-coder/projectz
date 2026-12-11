@@ -2,7 +2,7 @@ const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=re
 const {chromium}=require('playwright');
 (async()=>{
  const root=path.resolve('dist');
- const server=createServer(async(req,res)=>{try{const n=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!n.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',({'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png'})[path.extname(n)]??'application/octet-stream');res.end(await fs.readFile(n));}catch{res.statusCode=404;res.end();}});
+ const server=createServer(require('./public-http.cjs').servePublic(root));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
    // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
    const walkStart=Date.now();await page.keyboard.down('KeyW');try{await page.waitForFunction(before=>{const p=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(p[0]-before[0],p[2]-before[2])>.4;},before,{timeout:12000});}catch(e){console.error('WALK FAIL',mode,JSON.stringify({before,diagnostics:await page.evaluate(()=>window.hillviewEnvironmentDiagnostics()),prompt:await page.locator('#prompt').textContent()}));throw e;}finally{await page.keyboard.up('KeyW');}console.log('WALK',mode,Date.now()-walkStart,'ms');
    const after=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);assert.ok(Math.hypot(after[0]-before[0],after[2]-before[2])>.4,'player moves in '+mode);
-   await page.locator('#pause').click();await page.getByRole('button',{name:/save game/i}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();
+   await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.getByRole('button',{name:/save game/i}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor();
    // Exercise same-document teardown and reconstruction, not only a fresh tab.
    if(mode==='denied'){
     await page.getByRole('button',{name:'Return to main menu',exact:true}).click();
@@ -32,7 +32,7 @@ const {chromium}=require('playwright');
    }
    await page.reload();await page.getByRole('button',{name:'Continue saved game'}).click();await page.waitForFunction(()=>document.querySelector('#menu').hidden,null,{timeout:75000});
    assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
-   assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.screenshot({path:'qa-artifacts/'+mode+'-walk.png'});await page.close();console.log('PASS',mode,'movement, door and save/reload');
+   assert.deepEqual(errors,[]);await fs.mkdir('qa-artifacts',{recursive:true});await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout:75000});await page.screenshot({path:'qa-artifacts/'+mode+'-walk.png',timeout:75000});await page.close();console.log('PASS',mode,'movement, door and save/reload');
   }
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
 const {createServer}=require('node:http'),{chromium}=require('playwright');
 const root=path.resolve(process.env.PZ_DIST??'dist'),base=process.cwd(),timeout=90000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
-const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error('Outside build');res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 (async()=>{
  const {newGame}=await import(base+'/game/src/gameplay/survival-state.mjs'),{heightAt}=await import(base+'/game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import(base+'/game/src/world/native-sites.mjs'),{installCanvasDouble}=await import(base+'/tests/fixtures/canvas-double.mjs');
  const x=153.9,north=48,south=242,seed=newGame([x,heightAt(x,north),north]);seed.player.yaw=Math.PI;

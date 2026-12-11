@@ -1,6 +1,6 @@
 # PROJECT Z — HILLVIEW ALPHA
 
-Repository initialized for the 100 × 100 logical-grid survival game. No production build is accepted yet. Development integration must remain separate until the complete asset, world, gameplay, visual, performance and deployment acceptance gates pass.
+Repository initialized for the 100 × 100 logical-grid survival game. No production build is accepted yet. Development is main-only. Every main push runs release evaluation; passing CI permits evaluation, not automatic production deployment. See the [release engineering audit](docs/qa/release-readiness.md) for current gates and open blockers.
 
 Legacy donor: https://github.com/abhivardhan20-coder/PZ (read-only).
 

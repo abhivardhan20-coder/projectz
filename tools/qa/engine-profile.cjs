@@ -7,7 +7,7 @@
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),os=require('node:os'),{performance}=require('node:perf_hooks'),{chromium}=require('playwright');
 const {scenarios}=require('./district-tour.cjs');
 const root=path.resolve(process.argv[2]??'dist'),types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
-const server=createServer(async(req,res)=>{try{const src=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!src.startsWith(root+path.sep))throw Error('outside build');res.setHeader('Content-Type',types[path.extname(src)]??'application/octet-stream');res.end(await fs.readFile(src));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 const count=(name,fallback,min)=>{const n=Number(process.env[name]??fallback);if(!Number.isSafeInteger(n)||n<min||n>10000)throw Error('Invalid '+name);return n;};
 const metric=(report,k)=>report.metrics.find(x=>x.name===k)?.value??null;
 const duration=(a,b,k)=>{const x=metric(a,k),y=metric(b,k);return x==null||y==null?null:(y-x)*1000;};

@@ -1,0 +1,60 @@
+# Main release evaluation — 2026-12-11
+
+Audit baseline: `20c183bdf15d4cbdcba685cb64ca00d402f4446c`. This is a release-candidate evaluation, not a production approval.
+
+## CI policy
+
+All direct pushes to main (including documentation, data, packaging and metadata) trigger one workflow, Main release evaluation. The asset source workflow is reusable only. Manual dispatch is main-only at the job level. No PR, legacy or integration-branch triggers remain. All Actions dependencies are pinned to full commit IDs, Node to .node-version and Playwright to the lockfile. Checkout does not persist credentials; workflow permissions are contents: read. No deployment step is present. Vercel Git deployments remain disabled.
+
+| Gate | Enforcement |
+| --- | --- |
+| Source provenance | Existing 16 extraction/source verification commands, independently reported, failures fail the job |
+| Dependency, catalog and world | npm ci, npm audit high/critical gate, validate:assets, forge-world --check |
+| Unit/integration | Complete Node suite; collision/navigation, loot conservation, stream lifecycle, save versions and gameplay |
+| Public artifact | Two identical builds and manifests, exact allowlist and SHA-256 verification, byte ceiling |
+| Startup | Existing WebGL2/compatibility startup and public smoke |
+| Districts | Utility and complete district tours |
+| Recovery | Real context loss in menu, inventory and gameplay; native fetch failure/retry |
+| Persistence | WebGL2 save/load/autosave reliability and stream round trip |
+| Gameplay | Gameplay lifecycle and nine-district gameplay |
+| Presentation | UI checks, nine canonical captures, baseline checks |
+| Performance | Nine-scene software WebGL2 profiles, report validity and rendering-work budgets |
+
+Build output is uploaded once and reused by the browser matrix. Independent provenance failure does not suppress the build/browser jobs. Each browser group keeps logs, reports, screenshots and profiles on failure as available; artifacts expire after 14 days (public build after 7). No gate uses continue-on-error.
+
+## Security and artifact policy
+
+Public packaging now explicitly enumerates runtime source files, cleared registry entries, content-addressed payloads, index and attribution. Validate descriptor structure, file types, paths, hashes, binary indices, finite values and image dimensions; reject symlinks and unexpected output. The audit computes a sorted per-file SHA-256 manifest outside dist. Authoring/source archives, private manifests, Oak QA-only source and development tools remain excluded. The existing public registry and source rights decisions are not expanded.
+
+Native loader rejects unsafe relative filenames, cross-resource mismatches, redirects, prototype-related keys, cycles, out-of-bounds accessors/indices and excessive allocations. Byte limits: descriptor/registry 2 MiB, individual geometry 16 MiB, individual image 4 MiB, aggregate payload 32 MiB; image dimensions capped at 4096 per side and 64 Mi aggregate pixels. Save version 1 remains supported; bounded plain-data checks reject malformed graphs and unsafe keys before existing subsystem validation. Public URLs cannot enable development diagnostics or gameplay overrides; quality and renderer choices remain supported. QA-only switches require loopback. The old diagnostic-dependent live production/upgrade harness explicitly refuses unsupported diagnostics; use public-browser-smoke for the public-origin check.
+
+CSP, nosniff, frame denial, no-referrer and restrictive permissions policy are set in vercel.json. Browser harnesses exercise these headers through local HTTP and synthetic public-origin routing. The CSP permits same-origin modules/workers, image data/blob URLs and same-origin fetches; no unsafe-eval or inline-script exception. No deployment has been made. Review actual Vercel response headers separately before production acceptance.
+
+## Recorded baseline and local evidence
+
+The checked-in release-baseline.json names the prior commit and actual presentation evidence. New ceilings: public bytes +5% over the exact old file set, render-work +25% over observed B/D/I counts to allow streaming readiness variation, workshop-night central luminance 6–30 (observed 12.105). Canonical camera poses and all nine views are mandatory. Screenshot checks cover blank/unreadable captures, camera changes and selected render-work regressions, not pixel-perfect image equivalence. Software p50/p95/p99 are recorded and checked for completeness; no cross-runner or physical-GPU FPS claim is made. No previous assertions were relaxed.
+
+Local candidate validation used Node 22.24.0 and pinned Playwright/Chromium with SwiftShader. Complete Node suite: 409 passed, zero failures/skips. All eight new security regression tests passed. Asset catalog: 29 packages, 53 catalog entries, 87 native IDs; 210 native payload files. World verifier passed. Both workflows passed actionlint. npm audit reported zero known npm dependency vulnerabilities at the time checked. The public-origin browser smoke passed native WebGL2 startup, actual movement, door persistence, IndexedDB reload, diagnostic lockout and the real crocodile atlas module worker under the configured header policy. Real WebGL context loss passed in gameplay, menu and inventory, retaining position, door state and inventory. Native fetch failure/retry passed (two hits, one successful response), as did new/continue save verification and presentation UI at three viewports. Final repeated public builds contain 402 files, 29,816,967 bytes, identical manifest SHA-256 3ea35d628ce0e6b1ab85ba42d869f10e017e6fed2b57b9cf4028471408238b50. See hosted run artifacts for the complete matrix result after publication; local verification is not a substitute for hosted CI.
+
+## Open release blockers
+
+Eight of 16 source checks currently fail because original donor input is missing. Eight pass: apartment, market v5, retail r02, shelving, utility r02, terrain foundry, Oak and wildlife. The runtime factories matching their existing catalog hashes do not establish reproducible extraction.
+
+Missing input families: clutter r01, dumpster r05, food viewer r03, medical r04, resource assets, traffic r03, wearable storage r05, workshop r03. Restore the exact original donor files expected by the extraction scripts, and verify original SHA-256 and ownership; do not substitute lookalike files or weaken checks. The provenance job intentionally remains failing until that is resolved. The full hosted browser matrix and physical hardware performance/visual acceptance must also be reviewed before a manual release.
+
+## Reproduce
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run validate:assets
+npm run validate:provenance
+node tools/validation/forge-world.mjs --check
+npm test
+npm run build:public
+npm run audit:public
+node tools/validation/check-public-budget.mjs
+npx --no-install playwright install chromium
+node tools/qa/run-release-gates.mjs startup
+```
+
+Repeat the last command for districts, recovery, persistence, gameplay, presentation and performance. On Linux use the Playwright system dependencies appropriate to that distribution. Source verification is intentionally nonzero with missing donors. Never deploy dist-oak-qa or a private build.

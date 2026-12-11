@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "baselineCommit": "20c183bdf15d4cbdcba685cb64ca00d402f4446c",
+  "basis": "Exact previous public build file set from Git blobs; rendering counters from presentation capture report at authored viewpoints. 5% package headroom; 25% sample-count headroom for the B/D/I streaming readiness variation. Software timings are recorded, not compared to physical GPU targets.",
+  "publicBuild": {
+    "files": 398,
+    "bytes": 29801945,
+    "maxBytes": 31292043
+  },
+  "viewpointBudgets": {
+    "B": {
+      "baselineDrawCalls": 655,
+      "baselineTriangles": 645904,
+      "maxDrawCalls": 819,
+      "maxTriangles": 807380
+    },
+    "D": {
+      "baselineDrawCalls": 420,
+      "baselineTriangles": 540388,
+      "maxDrawCalls": 525,
+      "maxTriangles": 675485
+    },
+    "I": {
+      "baselineDrawCalls": 29,
+      "baselineTriangles": 68830,
+      "maxDrawCalls": 37,
+      "maxTriangles": 86038
+    }
+  },
+  "nightWorkshop": {
+    "baselineMean": 12.104990476190476,
+    "minMean": 6,
+    "maxMean": 30
+  }
+}

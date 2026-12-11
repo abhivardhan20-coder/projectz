@@ -2,7 +2,7 @@
  * valid, authored positions. Does not add a teleport feature to the game. */
 const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve('dist'),types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
-const server=createServer(async(req,res)=>{try{const src=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!src.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',types[path.extname(src)]??'application/octet-stream');res.end(await fs.readFile(src));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 async function scenarios({includeUtility=process.argv.includes('--utility-only')}={}){
  const {heightAt}=await import('../../game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import('../../game/src/world/native-sites.mjs'),{createClinic,createFarm}=await import('../../game/src/world/district-extensions.mjs'),{canOccupy,groundAt}=await import('../../game/src/player/navigation.mjs'),{planMarketStock,marketContainers}=await import('../../game/src/world/interior-detail.mjs'),{preservedFood}=await import('../../game/src/assets/equipment/food-equipment.mjs'),{installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
  const {newGame}=await import('../../game/src/gameplay/survival-state.mjs');let reset=installCanvasDouble();const lib=makeSiteLibrary({textureSize:64}),all=[];

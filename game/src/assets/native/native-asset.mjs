@@ -1,6 +1,7 @@
 /* Project Z custom native scene format. No GLTFLoader or runtime GLB parser. */
 import * as T from '../../vendor/three.mjs';
 import {loadOwnedNativePayload} from './native-payload.mjs';
+import {nativeFilename,nativeAccessorEnd,nativeLimits,validateNativeDescriptor,validateNativeBuffer,readBoundedBytes,readBoundedJSON,imageDimensions} from './native-security.mjs';
 const arrays={Int8Array,Uint8Array,Int16Array,Uint16Array,Uint32Array,Float32Array};
 const attr={POSITION:'position',NORMAL:'normal',TANGENT:'tangent',TEXCOORD_0:'uv',TEXCOORD_1:'uv1',TEXCOORD_2:'uv2',COLOR_0:'color',JOINTS_0:'skinIndex',WEIGHTS_0:'skinWeight'};
 const filter={9728:T.NearestFilter,9729:T.LinearFilter,9984:T.NearestMipmapNearestFilter,9985:T.LinearMipmapNearestFilter,9986:T.NearestMipmapLinearFilter,9987:T.LinearMipmapLinearFilter};
@@ -14,7 +15,7 @@ function retire(resources){
 function rollback(error,resources){try{retire(resources);}catch(cleanup){throw new AggregateError([error,cleanup],'Native construction rollback failed');}throw error;}
 export function createNativeTemplate(meta,bytes,{images=[]}={}){
   require(meta.format==='PZ-native-v1','Unknown native format');
-  const buffer=bufferOf(bytes), a=meta.arrays.map(d=>{const C=arrays[d.type];require(C&&d.offset% C.BYTES_PER_ELEMENT===0&&d.offset+d.count*d.size*C.BYTES_PER_ELEMENT<=buffer.byteLength,'Invalid native accessor');return new C(buffer,d.offset,d.count*d.size)});
+  const buffer=bufferOf(bytes), a=meta.arrays.map(d=>{const end=nativeAccessorEnd(d),C=arrays[d.type];require(end<=buffer.byteLength,'Invalid native accessor');return new C(buffer,d.offset,d.count*d.size)});
   const owned=new Set(),textures=new Map(), texture=(info,srgb=false)=>{
     if(!info)return null;const key=JSON.stringify([info,srgb]);if(textures.has(key))return textures.get(key);
     const def=meta.textures[info.index],sampler=meta.samplers[def.sampler]||{},image=images[def.source];require(image,'Missing texture image '+def.source);
@@ -30,7 +31,7 @@ export function createNativeTemplate(meta,bytes,{images=[]}={}){
     if(tr||vol||ior||cc){Object.assign(opts,{transmission:tr?.transmissionFactor??0,transmissionMap:texture(tr?.transmissionTexture),thickness:vol?.thicknessFactor??0,thicknessMap:texture(vol?.thicknessTexture),attenuationDistance:vol?.attenuationDistance??Infinity,attenuationColor:new T.Color().fromArray(vol?.attenuationColor??[1,1,1]),ior:ior?.ior??1.5,clearcoat:cc?.clearcoatFactor??0,clearcoatMap:texture(cc?.clearcoatTexture),clearcoatRoughness:cc?.clearcoatRoughnessFactor??0,clearcoatRoughnessMap:texture(cc?.clearcoatRoughnessTexture),clearcoatNormalMap:texture(cc?.clearcoatNormalTexture),clearcoatNormalScale:new T.Vector2().setScalar(cc?.clearcoatNormalTexture?.scale??1)});return new T.MeshPhysicalMaterial(opts)}
     return new T.MeshStandardMaterial(opts);
   }
-  const mats=new Map();let geometry;try{geometry=meta.geometries.map(p=>{const g=new T.BufferGeometry();owned.add(g);for(const [name,i] of Object.entries(p.attributes)){require(attr[name],`unsupported attribute ${name}`);const d=meta.arrays[i];g.setAttribute(attr[name],new T.BufferAttribute(a[i],d.size,d.normalized))}if(p.index!=null)g.setIndex(new T.BufferAttribute(a[p.index],1));if(!g.getAttribute('normal'))g.computeVertexNormals();g.morphTargetsRelative=true;for(const target of p.morphs??[])for(const [name,i] of Object.entries(target)){const d=meta.arrays[i],k=attr[name];(g.morphAttributes[k]??=[]).push(new T.BufferAttribute(a[i],d.size,d.normalized));}g.computeBoundingBox();g.computeBoundingSphere();require(g.boundingBox.min.toArray().every(Number.isFinite)&&g.boundingBox.max.toArray().every(Number.isFinite),'Invalid bounds');const key=`${p.material}:${Boolean(g.attributes.color)}`;if(!mats.has(key)){const m=material(meta.materials[p.material],Boolean(g.attributes.color));owned.add(m);mats.set(key,m);}return {g,m:mats.get(key)};});}catch(error){rollback(error,owned);}
+  const mats=new Map();let geometry;try{geometry=meta.geometries.map(p=>{const g=new T.BufferGeometry();owned.add(g);for(const [name,i] of Object.entries(p.attributes)){require(attr[name],`unsupported attribute ${name}`);const d=meta.arrays[i];g.setAttribute(attr[name],new T.BufferAttribute(a[i],d.size,d.normalized))}if(p.index!=null)g.setIndex(new T.BufferAttribute(a[p.index],1));if(!g.getAttribute('normal'))g.computeVertexNormals();g.morphTargetsRelative=true;for(const target of p.morphs??[])for(const [name,i] of Object.entries(target)){require(Object.hasOwn(attr,name),'Unsupported morph attribute');const d=meta.arrays[i],k=attr[name];(g.morphAttributes[k]??=[]).push(new T.BufferAttribute(a[i],d.size,d.normalized));}g.computeBoundingBox();g.computeBoundingSphere();require(g.boundingBox.min.toArray().every(Number.isFinite)&&g.boundingBox.max.toArray().every(Number.isFinite),'Invalid bounds');const key=`${p.material}:${Boolean(g.attributes.color)}`;if(!mats.has(key)){const m=material(meta.materials[p.material],Boolean(g.attributes.color));owned.add(m);mats.set(key,m);}return {g,m:mats.get(key)};});}catch(error){rollback(error,owned);}
   let active=0,disposed=false;
   function instantiate(){require(!disposed,'Native template disposed');const joints=new Set(meta.skins.flatMap(s=>s.joints)),root=new T.Group(),nodes=meta.nodes.map((n,i)=>{const o=joints.has(i)?new T.Bone():new T.Group();o.name=n.name;o.userData={...n.extras,sourceNode:i};if(n.matrix)new T.Matrix4().fromArray(n.matrix).decompose(o.position,o.quaternion,o.scale);else{o.position.fromArray(n.position);o.quaternion.fromArray(n.quaternion);o.scale.fromArray(n.scale)}return o;});
     meta.nodes.forEach((n,i)=>n.children.forEach(c=>nodes[i].add(nodes[c])));meta.roots.forEach(i=>root.add(nodes[i]));const bind=[],instanceOwned=new Set();try{
@@ -46,21 +47,38 @@ const temporaryStatus=new Set([502,503,504]);
 async function getAssetResponse(url,fetcher,signal){
  for(let attempt=0;;attempt++){
   let response;
-  try{signal?.throwIfAborted();response=await fetcher(url,{signal});signal?.throwIfAborted();}
+  try{signal?.throwIfAborted();response=await fetcher(url,{signal,redirect:'error'});signal?.throwIfAborted();}
   catch(error){
    // Fetch rejects with TypeError for a transient transport failure. Intentional
    // aborts and application errors are not retried, and a second failure surfaces.
    if(signal?.aborted||attempt||!(error instanceof TypeError))throw error;
    await new Promise(resolve=>setTimeout(resolve,120));continue;
   }
-  if(response?.ok)return response;
+  if(response?.ok&&!response.redirected)return response;
   if(!response||attempt||!temporaryStatus.has(response.status))throw Error(`Asset request failed ${response?.status??'without a response'} ${url.pathname}`);
   await new Promise(resolve=>setTimeout(resolve,120));
  }
 }
-export async function loadNativeTemplate(url,{fetcher=fetch,signal,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
+export async function loadNativeTemplate(url,{fetcher=fetch,signal,expected,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
  const base=new URL(url,globalThis.location?.href??'http://localhost/');
- const get=file=>getAssetResponse(new URL(file,base),fetcher,signal);
- const meta=await (await get(base.href)).json();
+ require(['http:','https:'].includes(base.protocol)&&nativeFilename(base.pathname.split('/').at(-1),'manifest')&&!base.username&&!base.password&&!base.search&&!base.hash,'Invalid native manifest URL');
+ const response=await getAssetResponse(base,fetcher,signal);
+ // Support the existing injected JSON-only transport fixture. Actual HTTP
+ // responses are streamed and bounded before parsing.
+ const meta=validateNativeDescriptor(!response.body?.getReader&&response.json&&!response.headers?await response.json():await readBoundedJSON(response,nativeLimits.descriptorBytes));
+ if(expected?.geometryBuffer!==undefined)require(meta.geometryBuffer===expected.geometryBuffer,'Native descriptor geometry differs from registry');
+ if(expected?.images!==undefined)require(JSON.stringify([...new Set(meta.images.map(i=>i.file))].sort())===JSON.stringify([...new Set(expected.images)].sort()),'Native descriptor images differ from registry');
+ let transferred=0,pixels=0;
+ const account=(n)=>{transferred+=n;require(transferred<=nativeLimits.totalPayloadBytes,'Native total payload byte limit');};
+ const get=async file=>{
+  const geometry=file===meta.geometryBuffer;require(nativeFilename(file,geometry?'geometry':'image'),'Invalid native payload filename');
+  const r=await getAssetResponse(new URL(file,base),fetcher,signal);
+  if(geometry)return {arrayBuffer:async()=>{const bytes=await readBoundedBytes(r,nativeLimits.geometryBytes,account);validateNativeBuffer(meta,bytes);return bytes.buffer;}};
+  return {blob:async()=>{
+   // Injectable legacy test transports may return a synthetic bitmap key.
+   if(!r.body?.getReader&&r.blob){const b=await r.blob();if(typeof b==='string')return b;const data=new Uint8Array(await b.arrayBuffer());require(data.byteLength<=nativeLimits.imageBytes,'Native image byte limit');account(data.byteLength);const size=imageDimensions(data);pixels+=size.width*size.height;require(pixels<=nativeLimits.totalImagePixels,'Native image pixel budget');return new Blob([data],{type:size.mime});}
+   const bytes=await readBoundedBytes(r,nativeLimits.imageBytes,account);const size=imageDimensions(bytes);pixels+=size.width*size.height;require(pixels<=nativeLimits.totalImagePixels,'Native image pixel budget');return new Blob([bytes],{type:size.mime});
+  }};
+ };
  return loadOwnedNativePayload(meta,{get,decodeImage,build:(...args)=>{signal?.throwIfAborted();return createNativeTemplate(...args);}});
 }

@@ -12,7 +12,7 @@ function artifact(raw){
  if(!filename.startsWith(root+path.sep))throw Error('Path outside release output');
  return {filename,contentType:types[path.extname(filename)]??'application/octet-stream'};
 }
-const server=createServer(async(req,res)=>{try{const a=artifact(req.url);res.setHeader('Content-Type',a.contentType);res.end(await fs.readFile(a.filename));}catch{res.statusCode=404;res.end();}});
+const server=createServer(require('./public-http.cjs').servePublic(root));
 const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
 (async()=>{
  let browser;await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -24,9 +24,11 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
   if(process.env.PZ_TEST_FAIL_ASSET){
    if(mode!=='candidate')throw Error('Inject synthetic errors only into the local candidate');
    await p.addInitScript(asset=>{
-    const fetchNative=window.fetch;window.__pzQaAsset={hits:0,success:0};
+    const fetchNative=window.fetch;window.__pzQaAsset={hits:0,success:0,file:null};
     window.fetch=async function(input,...args){
-     if(new URL(input?.url??input,location.href).pathname.endsWith('/'+asset)){
+     const pathname=new URL(input?.url??input,location.href).pathname,qa=window.__pzQaAsset;
+     if(asset==='first-native'&&!qa.file&&/\/assets\/native\/[A-Za-z0-9_-]+\.json$/.test(pathname))qa.file=pathname;
+     if(asset==='first-native'?pathname===qa.file:pathname.endsWith('/'+asset)){
       if(++window.__pzQaAsset.hits===1)throw new TypeError('Synthetic transient transport failure');
       const result=await fetchNative.call(this,input,...args);if(result.ok)window.__pzQaAsset.success++;
       return result;
@@ -39,13 +41,13 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
   p.on('response',r=>{if(r.status()>=400&&!/\/favicon\.ico$/.test(new URL(r.url()).pathname))report.failed.push([r.status(),r.url()]);});
   p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText??''))report.failed.push([r.failure()?.errorText,r.url()]);});
   const origin=mode==='candidate'?'http://127.0.0.1:'+server.address().port:live;
-  const url=origin+'/?envDiagnostics=1&weather=clear'+(market?'&quality=low&infected=off':'');
+  const url=origin+'/?envDiagnostics=1&weather=clear'+(market?'&quality=low&infected=off':'')+(process.env.PZ_TEST_FAIL_ASSET?'&nativeFurnishings=on&quality=low':'');
   const read=()=>p.evaluate(async()=>{
    const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');
    const store=createSaveStore();try{return await store.load();}finally{await store.close();}
   });
   const save=async()=>{
-   await p.locator('#pause').click();await p.getByRole('button',{name:'Save game',exact:true}).click();
+   await p.keyboard.press('Escape');await p.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await p.getByRole('button',{name:'Save game',exact:true}).click();
    await p.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});
    return read();
   };
@@ -78,7 +80,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    try{const a=artifact(route.request().url());await route.fulfill({path:a.filename,contentType:a.contentType});}
    catch{await route.fulfill({status:404,body:''});}
   });
-  const boot=await p.goto(url,{waitUntil:'domcontentloaded',timeout});assert.equal(boot.status(),200);
+  const boot=await p.goto(url,{waitUntil:'domcontentloaded',timeout});assert.equal(boot.status(),200);if(mode!=='candidate'&&typeof await p.evaluate(()=>window.hillviewEnvironmentDiagnostics)==='undefined')throw Error('Live release diagnostics are disabled; use the diagnostic-free public smoke gate for the public candidate.');
   if(market){
    // Seed only a position in this disposable profile. All stock transfers
    // and saves below go through the shipped player's ordinary controls.

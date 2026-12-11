@@ -9,6 +9,14 @@
     "registry": "node tools/validation/build-native-registry.mjs",
     "build:dev": "node tools/build/build-dev.mjs",
     "build:public": "node tools/build/build-public.mjs",
-    "validate:assets": "node tools/validation/check-asset-catalog.mjs"
+    "validate:assets": "node tools/validation/check-asset-catalog.mjs",
+    "validate:provenance": "node tools/validation/check-provenance.mjs",
+    "audit:public": "node tools/validation/audit-public-build.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
