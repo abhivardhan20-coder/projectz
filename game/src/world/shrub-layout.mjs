@@ -95,13 +95,13 @@ export function terrainShrubPlan(cell,base,{reserved=[],trees=[],naturalRows=[]}
   out.push({...p,key:'wave:shrubs-r02'});return true;
  };
  for(const [k,p] of base.entries())if(p.key==='shrubs-r02')take({...p,identity:'terrain:'+cell+':base-'+k,zone:i===0?'woodland':'meadow'});
- const woodland=i===0,nearRoad=(x,z)=>roadsAndParcels.some(([a,b,c,d])=>x>=a-4&&x<=c+4&&z>=b-4&&z<=d+4);
+ const woodland=i===0,nearRoad=(x,z)=>roads.map(physicalRoadBounds).some(([a,b,c,d])=>x>=a-4&&x<=c+4&&z>=b-4&&z<=d+4);
  const choices=woodland?[['SW-05-03',1.0],['SW-09-05',.85],['SW-05-07',.9],['SW-08-08',1.35],['SW-04-07',1.6],['SW-05-03',1.0]]:[['SW-06-04',.95],['SW-06-02',.9],['SW-07-06',.85],['SW-09-01',.75]];
  for(let k=0;k<(woodland?8:4);k++)for(let attempt=0;attempt<36;attempt++){
-  const x=box[0]+1.7+r()*26.6,z=box[1]+1.7+r()*26.6,shade=trees.some(t=>Math.hypot(x-t.x,z-t.z)<Math.min(t.pad??4,6)+1.0),[id,pad]=choices[k%choices.length];
+  const x=box[0]+1.7+r()*26.6,z=box[1]+1.7+r()*26.6,shade=trees.some(t=>Math.hypot(x-t.x,z-t.z)<Math.min(t.pad??4,6)+1.0),neglected=terrainRegions.some(t=>t.type==='vacant'&&t.variant==='overgrown'&&x>t.bounds[0]+1.8&&x<t.bounds[2]-1.8&&z>t.bounds[1]+1.8&&z<t.bounds[3]-1.8),[id,pad]=neglected&&!woodland&&k%2===0?['SW-02-02',1.8]:choices[k%choices.length];
   if(woodland&&(!shade||surfaceAt(x,z)!=='woodland'))continue;
   if(id.startsWith('SW-07')&&!nearRoad(x,z))continue;
-  if(take({id,x,z,pad,yaw:r()*Math.PI*2,identity:'terrain:'+cell+':habitat-'+k,zone:woodland?'woodland':id.startsWith('SW-07')?'verge':'meadow'}))break;
+  if(take({id,x,z,pad,yaw:r()*Math.PI*2,identity:'terrain:'+cell+':habitat-'+k,zone:woodland?'woodland':neglected?'neglected-vacant':id.startsWith('SW-07')?'verge':'meadow'}))break;
  }
  return out;
 }

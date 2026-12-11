@@ -124,7 +124,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     if(climbTrees.length&&c.tile.id.startsWith('0:'))climbing.tree(c.tile,climbTrees[0],'tree');
    }
    if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
-    const {points:all,id,x,z}=grassPatchPlan(c.tile.id,grassDensity),points=excludePlantGrass(all,[...shrubRows,...base.filter(p=>p.key==='climbing-r02'||!shrubs&&p.key==='shrubs-r02')]).filter(p=>!c.naturalRows.some(r=>r.solid&&p.x>=r.footprint[0]-.12&&p.x<=r.footprint[2]+.12&&p.z>=r.footprint[1]-.12&&p.z<=r.footprint[3]+.12));
+    const {points:all,id,x,z}=grassPatchPlan(c.tile.id,grassDensity),points=excludePlantGrass(all,[...shrubRows,...base.filter(p=>p.key==='climbing-r02'||!shrubs&&p.key==='shrubs-r02')]).filter(p=>!reserved.some(([a,b,d,e])=>p.x>=a-.35&&p.x<=d+.35&&p.z>=b-.35&&p.z<=e+.35)).filter(p=>!c.naturalRows.some(r=>r.solid&&p.x>=r.footprint[0]-.12&&p.x<=r.footprint[2]+.12&&p.z>=r.footprint[1]-.12&&p.z<=r.footprint[3]+.12));
     if(points.length){
      const h=await library.grassBatch(id,points);
      if(c.cancelled||closed){h.dispose();return;}
