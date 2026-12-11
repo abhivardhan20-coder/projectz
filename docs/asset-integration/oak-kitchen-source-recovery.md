@@ -12,3 +12,7 @@ The 79,038-byte native core and generated module were verified byte-for-byte aga
 The earlier candidate passed isolated donor tests and historical r170 compatibility checks. The new test exercises actual checkout Three.js, donor geometry, all LODs, materials, textures, articulation restoration, storage and genuine worktop apertures; await the actual workflow result before certifying it.
 
 **Release gate remains open.** This commit restores source and native factory only. No world placements, collider/interaction ownership, loot IDs, apartment kitchens or road/roof geometry are changed. The public build excludes the pending Oak directory; only after native room placement, navigation, collision, stable save IDs, rights clearance and browser/performance acceptance should it be included. Existing fixtures remain unchanged to avoid double ownership or broken saves. Source archive is authoring-only. This is not release approval.
+
+## 2026-12-11 update
+
+Owner authorship/rights attested; native residential integration candidate, exact catalog and acceptance evidence are tracked in [Native asset readiness](../qa/native-asset-integration.md). The ordinary public build still excludes Oak.

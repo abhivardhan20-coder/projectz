@@ -26,7 +26,7 @@ async function cleanupSteps(steps,label){const errors=[];for(const step of steps
 async function rollback(error,release,label){try{await release();}catch(e){throw new AggregateError([error,e],label);}throw error;}
 function capture(id,a){
  const g=a.group,h=g.userData.houseModel;
- if(h)return {version:1,kind:'house',power:h.power,components:g.serialize().interactions};
+ if(h)return {version:1,kind:'house',power:h.power,components:g.serialize().interactions,...(a.oakKitchen?{oakKitchen:a.oakKitchen.capture()}: {})};
  if(g.model?.components)return {version:1,kind:'building',components:g.model.components.filter(c=>['door','window'].includes(c.kind)||g.marketStats&&c.kind==='equipment').map(({id,kind,state})=>({id,kind,state})),fixtures:g.model.fixtures?.map(({id,state})=>({id,state}))??[],power:g.power??null,...(g.captureApartmentState?{apartment:g.captureApartmentState()}: {}),...(g.marketStats?{marketRevision:g.marketStats().revision,retail:g.captureMarketRetail?.(),shelfDamage:g.captureMarketShelves?.()}: {})};
  if(g.serialize&&g.restoreState)return {version:1,kind:'utility',state:g.serialize()};
  return {version:1,kind:'static'};
@@ -34,7 +34,7 @@ function capture(id,a){
 function restore(id,a,save){
  if(save.version!==1)throw Error('Unsupported site state revision: '+id);
  const g=a.group,h=g.userData.houseModel;
- if(save.kind==='house'&&h){g.setPowerState(save.power);for(const c of save.components){const i=h.interactions.get(c.id);if(!i)throw Error('Unknown saved component '+id+':'+c.id);const fn=i.type.startsWith('W')?g.setWindowState:g.setDoorState;fn(c.id,{locked:false,barricaded:false,damage:c.state.damage,target:c.state.target});}g.update(5);for(const c of save.components){const i=h.interactions.get(c.id),fn=i.type.startsWith('W')?g.setWindowState:g.setDoorState;fn(c.id,{locked:c.state.locked,barricaded:c.state.barricaded});}return;}
+ if(save.kind==='house'&&h){g.setPowerState(save.power);for(const c of save.components){const i=h.interactions.get(c.id);if(!i)throw Error('Unknown saved component '+id+':'+c.id);const fn=i.type.startsWith('W')?g.setWindowState:g.setDoorState;fn(c.id,{locked:false,barricaded:false,damage:c.state.damage,target:c.state.target});}g.update(5);for(const c of save.components){const i=h.interactions.get(c.id),fn=i.type.startsWith('W')?g.setWindowState:g.setDoorState;fn(c.id,{locked:c.state.locked,barricaded:c.state.barricaded});}a.oakKitchen?.restore(save.oakKitchen);return;}
  if(save.kind==='building'&&g.restoreApartmentComponents){g.restoreApartmentComponents(save.components);if(save.apartment)g.restoreApartmentState(save.apartment);return;}
  if(save.kind==='building'&&g.restoreMarketState){g.restoreMarketState(save);return;}
  if(save.kind==='building'&&g.model?.components){for(const c of save.components){const fn=c.kind==='door'?g.setDoorState:g.setWindowState;if(!fn.call(g,c.id,c.state))throw Error('Invalid saved component '+id+':'+c.id);}for(const f of save.fixtures??[]){if(g.getFixture?.(f.id)?.state!==f.state&&!g.setFixtureState?.(f.id,f.state))throw Error('Invalid saved fixture '+f.id);}if(save.power!=null)g.setPowerState?.(save.power);g.animate?.(10);return;}

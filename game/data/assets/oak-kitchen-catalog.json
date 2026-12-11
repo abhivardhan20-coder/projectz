@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "sourceSHA256": "3e7a649a3e658f457ef4e2c95c36292ee77458d5de9d8aa230384f2f0e9dd04e",
+  "generatedModuleSHA256": "95dc8551ec7fa2d016dd7f22abd13540acc3a79877f0243664e0e53cf9c2e63a",
+  "rights": "owner-attested 2026-12-11; public gameplay acceptance pending",
+  "status": "isolated host QA candidate; public build excluded",
+  "models": [
+    {
+      "id": "base-0.3",
+      "type": "base",
+      "options": {
+        "width": 0.3,
+        "variant": "drawers"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "base-0.6",
+      "type": "base",
+      "options": {
+        "width": 0.6,
+        "variant": "single"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "base-0.9",
+      "type": "base",
+      "options": {
+        "width": 0.9,
+        "variant": "double"
+      },
+      "hostRole": "pantry",
+      "status": "candidate-host-replacement"
+    },
+    {
+      "id": "upper-0.3",
+      "type": "upper",
+      "options": {
+        "width": 0.3
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "upper-0.6",
+      "type": "upper",
+      "options": {
+        "width": 0.6
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "upper-0.9",
+      "type": "upper",
+      "options": {
+        "width": 0.9
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "corner",
+      "type": "corner",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "sink",
+      "type": "sink",
+      "options": {},
+      "hostRole": "sink",
+      "status": "candidate-host-replacement"
+    },
+    {
+      "id": "top-0.3",
+      "type": "countertop",
+      "options": {
+        "width": 0.3
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "top-0.6",
+      "type": "countertop",
+      "options": {
+        "width": 0.6
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "top-0.9",
+      "type": "countertop",
+      "options": {
+        "width": 0.9
+      },
+      "hostRole": "pantry worktop",
+      "status": "candidate-host-replacement"
+    },
+    {
+      "id": "top-sink",
+      "type": "countertop",
+      "options": {
+        "width": 0.9,
+        "variant": "sink"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "top-corner",
+      "type": "countertop",
+      "options": {
+        "variant": "corner",
+        "width": 0.9,
+        "depth": 0.9
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "top-cooktop",
+      "type": "countertop",
+      "options": {
+        "width": 0.6,
+        "variant": "cooktop"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "top-end",
+      "type": "countertop",
+      "options": {
+        "width": 0.03,
+        "variant": "endcap"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "filler",
+      "type": "countertop",
+      "options": {
+        "width": 0.05,
+        "variant": "filler"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "backsplash",
+      "type": "backsplash",
+      "options": {
+        "width": 0.9
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "fridge-bay",
+      "type": "fridge-bay",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "fridge",
+      "type": "fridge",
+      "options": {},
+      "hostRole": "fridge",
+      "status": "candidate-host-replacement"
+    },
+    {
+      "id": "stove-bay",
+      "type": "stove-bay",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "cooker",
+      "type": "cooker",
+      "options": {},
+      "hostRole": "range",
+      "status": "candidate-host-replacement"
+    },
+    {
+      "id": "built-in",
+      "type": "built-in",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "pantry",
+      "type": "pantry",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "pantry-bin",
+      "type": "pantry-bin",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "island-storage",
+      "type": "island",
+      "options": {
+        "variant": "storage"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "island-seating",
+      "type": "island",
+      "options": {
+        "variant": "seating"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "table",
+      "type": "table",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "chair",
+      "type": "chair",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "bench",
+      "type": "bench",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "stool",
+      "type": "stool",
+      "options": {},
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-cutting-board",
+      "type": "clutter",
+      "options": {
+        "type": "cutting-board"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-knife",
+      "type": "clutter",
+      "options": {
+        "type": "knife"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-mug",
+      "type": "clutter",
+      "options": {
+        "type": "mug"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-plate",
+      "type": "clutter",
+      "options": {
+        "type": "plate"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-plate-stack",
+      "type": "clutter",
+      "options": {
+        "type": "plate-stack"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-bowl",
+      "type": "clutter",
+      "options": {
+        "type": "bowl"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-kettle",
+      "type": "clutter",
+      "options": {
+        "type": "kettle"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-saucepan",
+      "type": "clutter",
+      "options": {
+        "type": "saucepan"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-utensil-holder",
+      "type": "clutter",
+      "options": {
+        "type": "utensil-holder"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-folded-towel",
+      "type": "clutter",
+      "options": {
+        "type": "folded-towel"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-dish-rack",
+      "type": "clutter",
+      "options": {
+        "type": "dish-rack"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-jar",
+      "type": "clutter",
+      "options": {
+        "type": "jar"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-food-tin",
+      "type": "clutter",
+      "options": {
+        "type": "food-tin"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-jar-tall",
+      "type": "clutter",
+      "options": {
+        "type": "jar",
+        "variant": "tall"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    },
+    {
+      "id": "clutter-tin-tall",
+      "type": "clutter",
+      "options": {
+        "type": "food-tin",
+        "variant": "tall"
+      },
+      "hostRole": null,
+      "status": "extracted-source-catalog-only"
+    }
+  ]
+}

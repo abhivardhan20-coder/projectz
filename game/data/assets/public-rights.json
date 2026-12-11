@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "basis": "Repository owner confirmed that these original meshes, textures, animations and embedded factory resources are cleared for public redistribution on 2026-12-09. No separate legal determination was made.",
+  "basis": "Repository owner confirmed that these original meshes, textures, animations and embedded factory resources are cleared for public redistribution on 2026-12-09. No separate legal determination was made. On 2026-12-11 the repository owner explicitly confirmed authorship and rights to the supplied native assets, including Oak. This is owner attestation, not independent legal review or gameplay release certification.",
   "nativeDescriptors": {
     "BA_BasinFaucet_LOD0": "d6f8b29c2d794ce6b1f82889351a1b7d5c2379db5fbc6847aaf8b0a9a4784679",
     "BA_BasinFaucet_LOD1": "2a9a78f6cfdea0cb5fd132e46efe53466e4f447d1734c6d30d1b592ed9e91e63",
@@ -92,6 +92,9 @@
   },
   "embeddedFactories": {
     "game/src/assets/equipment/food-equipment.mjs": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
-    "game/src/assets/equipment/medical.mjs": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2"
+    "game/src/assets/equipment/medical.mjs": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
+    "game/src/assets/interiors/oak-kitchen/index.mjs": "dc0ecbceae683f067be1ea8a734b0017e0404cd2f44d08a4688463e257e06bca",
+    "game/src/assets/interiors/oak-kitchen/source.generated.mjs": "95dc8551ec7fa2d016dd7f22abd13540acc3a79877f0243664e0e53cf9c2e63a",
+    "game/src/assets/interiors/oak-kitchen/provenance.json": "9cbec546fea701680937765f0f75505c10edc1afaf5a98a0035ebd3f15f786a7"
   }
 }

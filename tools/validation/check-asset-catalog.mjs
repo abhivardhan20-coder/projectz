@@ -15,6 +15,18 @@ export async function validateCatalog(){
  const [catalog,aliases,graph,rights,pub]=await Promise.all([
   readJSON(prefix+'registry.json'),readJSON(prefix+'aliases.json'),readJSON(prefix+'dependencies.json'),
   readJSON(prefix+'public-rights.json'),readJSON('game/data/public-native-registry.json')]);
+ // All owner-attested embedded files must match their pinned bytes, including
+ // recovered donor sources that are deliberately excluded from public gameplay.
+ for(const [p,digest] of Object.entries(rights.embeddedFactories??{})){
+  assert.ok(safe(p)&&/^[a-f0-9]{64}$/.test(digest),p);
+  assert.equal(hash(await file(p)),digest,p+' embedded factory integrity');
+ }
+ const oakPackage=catalog.packages.find(p=>p.name==='oak-kitchen-showcase.html');
+ const oak=await readJSON(oakPackage.nativeCatalogPath);
+ assert.equal(oak.models.length,oakPackage.nativeCatalogCount);
+ assert.equal(new Set(oak.models.map(x=>x.id)).size,oak.models.length);
+ assert.equal(oak.sourceSHA256,oakPackage.sha256);
+ assert.equal(oak.generatedModuleSHA256,rights.embeddedFactories['game/src/assets/interiors/oak-kitchen/source.generated.mjs']);
  const packages=new Set(catalog.packages.map(p=>p.name));
  assert.equal(packages.size,catalog.packages.length,'duplicate package');
  const entries=new Map(), publicById=new Map(pub.assets.map(x=>[x.id,x]));

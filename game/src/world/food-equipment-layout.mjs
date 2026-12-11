@@ -15,11 +15,11 @@ export function houseFoodSupports(site){
  for(const f of site.furnishings??[]){
   const root=site.group.getObjectByName(f.id);if(!root||!f.collider)continue;
   if(f.id.endsWith(':pantry')){
-   const supply=stock(f),w=.95,d=.64;
+   const supply=stock(f),w=f.oak ? .9 : .95,d=f.oak ? .62 : .64,top=f.oak ? .9 : .9175;
    if(site.id==='A01')supply.push(decor('PRES_SauceBottle'));
    if(site.id==='G01-HOUSE')supply.push(decor('PRES_PreserveContainer'));
-   rows.push({id:f.id,room:f.room,root,parent:site.group,floor:f.localPosition[1],top:.9175,
-    points:grid(w,d,[-.38,-.22,-.06,.10,.26,.38],[.34,-.30,.15]).map(([x,z])=>pose(site,root,[x,.9175,z],root.rotation.y)),supply});
+   rows.push({id:f.id,room:f.room,root,parent:site.group,floor:f.localPosition[1],top,
+    points:grid(w,d,[-.38,-.22,-.06,.10,.26,.38],[.34,-.30,.15]).map(([x,z])=>pose(site,root,[x+(f.oak?w/2:0),top,z+(f.oak?d/2:0)],root.rotation.y)),supply});
   }
   if(f.id.endsWith(':dining-table')&&(site.id==='G01-HOUSE'||site.id==='A03'||site.id==='A05')){
    const items=site.id==='G01-HOUSE'?[decor('SURV_CampingCup'),decor('SURV_CampingPot')]:site.id==='A03'?[decor('PRES_SardinesTin',{empty:true})]:[decor('SURV_Matchbox')];

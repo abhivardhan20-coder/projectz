@@ -1307,7 +1307,9 @@
       "nativeConversions": 0,
       "noticePaths": [],
       "sources": [],
-      "status": "native-source-recovered-host-integration-pending"
+      "status": "native-source-recovered-owner-rights-confirmed-qa-host-candidate",
+      "nativeCatalogPath": "game/data/assets/oak-kitchen-catalog.json",
+      "nativeCatalogCount": 45
     },
     {
       "name": "project-z-groceries-source.zip",

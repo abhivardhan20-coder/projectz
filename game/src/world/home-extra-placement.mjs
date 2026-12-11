@@ -21,7 +21,7 @@ function reachGrid(room,obstacles){
  }
  return {pts,components};
 }
-export function planExtraFurniture(room,dimensions,blocked,used,staticObstacles,{center=false,frontClearance=.55}={}){
+export function planExtraFurniture(room,dimensions,blocked,used,staticObstacles,{center=false,frontClearance=.55,requiredApproaches=[]}={}){
  const [x0,x1,z0,z1]=room.bounds,[w,h,d]=dimensions;
  if(![w,h,d].every(v=>Number.isFinite(v)&&v>0)||w>4||d>4)return null;
  const walls=staticObstacles.filter(b=>overlaps(b,[x0,z0,x1,z1])),obstacles=[...walls,...used];
@@ -29,14 +29,14 @@ export function planExtraFurniture(room,dimensions,blocked,used,staticObstacles,
  // Preserve the original accessible points nearest each door, rather than
  // accepting a new object merely because its bounding box fits the room.
  const doors=blocked.filter(b=>overlaps(b,[x0,z0,x1,z1])).map(b=>[(b[0]+b[2])/2,(b[1]+b[3])/2]);
- const anchors=doors.map(([x,z])=>base.reduce((best,k)=>Math.hypot(grid.pts[k][0]-x,grid.pts[k][1]-z)<Math.hypot(grid.pts[best][0]-x,grid.pts[best][1]-z)?k:best,base[0]));
+ const anchors=[...doors,...requiredApproaches].map(([x,z])=>base.reduce((best,k)=>Math.hypot(grid.pts[k][0]-x,grid.pts[k][1]-z)<Math.hypot(grid.pts[best][0]-x,grid.pts[best][1]-z)?k:best,base[0]));
  const proposals=[];
  for(const q of [0,1,2,3]){
   const hx=(q%2?d:w)/2,hz=(q%2?w:d)/2,xa=x0+hx+.19,xb=x1-hx-.19,za=z0+hz+.19,zb=z1-hz-.19;if(xa>xb||za>zb)continue;
   const yaw=q*Math.PI/2,fx=Math.sin(yaw),fz=Math.cos(yaw);
   const add=(x,z)=>{
    const rect=[x-hx,z-hz,x+hx,z+hz];
-   if([...obstacles,...blocked].some(b=>overlaps(rect,b,.06)))return;
+   if([...obstacles,...blocked].some(b=>overlaps(rect,b,.06))||requiredApproaches.some(p=>inside(...p,rect,.27)))return;
    const f=[x+fx*(d/2+frontClearance),z+fz*(d/2+frontClearance)];
    if(!inside(f[0],f[1],[x0+.25,z0+.25,x1-.25,z1-.25])||obstacles.some(b=>inside(...f,b,.25)))return;
    const c=[(x0+x1)/2,(z0+z1)/2],score=center?Math.hypot(x-c[0],z-c[1]):Math.min(x-xa,xb-x,z-za,zb-z);
