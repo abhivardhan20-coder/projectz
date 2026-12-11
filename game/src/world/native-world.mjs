@@ -57,7 +57,7 @@ export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={
  const wearables=wearableStorage?createWearableWorld({parent:root,onError,equipmentProvider:interiors?.equipmentKit}):null;
  const vista=woodlandVista?createVista({parent:root,onError}):null;
  const shading=groundShading?createGroundShading(root):null;
- const library=makeSiteLibrary({...siteOptions,serviceWaste:richTown});const waste=richTown?createServiceWaste({parent:root,createEnclosure:library.createWasteEnclosure,onError}):null;const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?288:64}):null;
+ const library=makeSiteLibrary({...siteOptions,serviceWaste:richTown});const waste=richTown?createServiceWaste({parent:root,createEnclosure:library.createWasteEnclosure,onError}):null;const dressing=dressTerrain?createTerrainDressing({onError,interactive:interactiveVegetation,grassDensity:richTown?288:64,naturalReservations:async id=>{if(vista){vista.tick();await vista.whenIdle();}return {reserved:town?.naturalClutterReservations(id)??[],trees:vista?.placements()??[]};}}):null;
  const unloadTerrain=(id,v)=>cleanupSteps([()=>town?.removeTile(id),()=>dressing?.remove(id),()=>v.group.removeFromParent(),()=>v.group.geometry.dispose()],'Terrain disposal failed: '+id);
  const unloadSite=(id,v)=>cleanupSteps([()=>wearables?.removeSite(id),()=>medical?.removeSite(id),()=>workshop?.removeSite(id),()=>interiors?.remove(id),()=>town?.removeSite(id),()=>waste?.removeSite(id),()=>v.dispose(),()=>v.group.removeFromParent()],'Site disposal failed: '+id);
  const stream=createWorldStream({...streamOptions,supportedSites:districtExtensions?[...nativeSiteIds,...extensionSiteIds]:nativeSiteIds,onError,

@@ -9,10 +9,10 @@ import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
-import {terrainClutterZones,siteClutterZones} from './clutter-layout.mjs';
+import {terrainClutterZones,siteClutterZones,populateClutterZones} from './clutter-layout.mjs';
 import {createClutterWorld} from './clutter-world.mjs';
 import {createResourceWorld} from './resource-world.mjs';
-import {terrainResourceCell} from './resource-layout.mjs';
+import {terrainResourceCell,terrainResourcePlan} from './resource-layout.mjs';
 const loaders={
  street:async()=>{const m=await import('../assets/infrastructure/street.mjs');return m.createStreetFurnitureKit(T,{lightBudget:0});},
  electrical:async()=>{const m=await import('../assets/infrastructure/electrical.mjs');return m.createUtilityInfrastructureKit(T);},
@@ -126,6 +126,20 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  const trafficClock=createTrafficVisualClock(),signals=new Map(),clutter=createClutterWorld({roadSurface,onError}),resources=createResourceWorld({onError});let actor=null;
  const walkwayMaterial=new T.MeshStandardMaterial({color:0xffffff,map:makeSurfaceTexture('sidewalk',256),roughness:.98,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
  function register(id,parent,plan,isSite=false){if(!enabled)return;const root=new T.Group();root.name='Town detail:'+id;parent.add(root);parent.updateWorldMatrix(true,false);root.matrix.copy(parent.matrixWorld).invert();root.matrixAutoUpdate=false;owners.set(id,{id,root,parent,plan,index:0,leases:[],blocks:[],ids:[],grass:0,shadows:[],cancelled:false,isSite});}
+ // Reserve actual town props, organic litter zones and the existing
+ // deterministic resource footprints/approaches before natural decoration.
+ function naturalClutterReservations(id){
+  const [i,j]=id.split(':').map(Number),cell=[i*30,j*30,(i+1)*30,(j+1)*30],near=b=>b[0]<cell[2]+.6&&b[2]>cell[0]-.6&&b[1]<cell[3]+.6&&b[3]>cell[1]-.6;
+  const rect=(x,z,p)=>[x-p,z-p,x+p,z+p];
+  const zones=terrainClutterZones(id,planned,{modular:modularRoads}),reserved=planned.filter(p=>p.pad>0).map(p=>rect(p.x,p.z,p.pad+.15)).filter(near);
+  reserved.push(...zones.map(z=>z.bounds));
+  if(terrainResourceCell(id)){
+   // Reproduce the same source population, independent of scheduler timing.
+   const states=populateClutterZones(zones,'cell:'+id,{roadSurface});
+   for(const r of terrainResourcePlan(id,states)){reserved.push([r.bounds.min[0]-.08,r.bounds.min[2]-.08,r.bounds.max[0]+.08,r.bounds.max[2]+.08],rect(r.worldApproach[0],r.worldApproach[2],.50));}
+  }
+  return reserved;
+ }
  function registerTile(tile){if(!enabled)return;const plan=townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage').sort((a,b)=>Number(!!b.signal)-Number(!!a.signal)),zones=terrainClutterZones(tile.id,planned,{modular:modularRoads});const [i,j]=tile.id.split(':').map(Number);if(zones.length)plan.splice(Math.min(plan.length,Math.max(1,plan.filter(p=>p.signal).length)),0,{key:'clutter-zone',id:'R01:'+tile.id,x:(i+.5)*30,z:(j+.5)*30,zones});if(terrainResourceCell(tile.id))plan.push({key:'resource-zone',id:'R01:resource:'+tile.id,x:(i+.5)*30,z:(j+.5)*30});register('cell:'+tile.id,tile.group,plan);if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
  function registerSite(site){
   const id='site:'+site.id,plan=yardPlan(site),grass=yardGrassPlan(site),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...plan],true);
@@ -189,5 +203,5 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    if(from&&d>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;return true;
   }return false;
  }
- return {clutter,resources,registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({clutter:clutter.stats(),resources:resources.stats(),traffic:{mounted:signals.size,phase:signalState?.phase??'unpowered',power:signalState?.powered??false,ns:signalState?.ns??'off',ew:signalState?.ew??'off',pedestrian:signalState?.pedestrian??'off'},yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;clutter.close();resources.close();await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
+ return {clutter,resources,naturalClutterReservations,registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({clutter:clutter.stats(),resources:resources.stats(),traffic:{mounted:signals.size,phase:signalState?.phase??'unpowered',power:signalState?.powered??false,ns:signalState?.ns??'off',ew:signalState?.ew??'off',pedestrian:signalState?.pedestrian??'off'},yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;clutter.close();resources.close();await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
 }
