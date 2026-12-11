@@ -108,3 +108,24 @@ test('unapproved unlocks and repeated action previews never grant progression or
  }
  assert.deepEqual(s,original);assert.deepEqual(validateSave(s),original);
 });
+
+test('v1 snapshots conserve workshop stock, food, and device charge together across varied operations',async()=>{
+ const {tickSurvival}=await import('../game/src/gameplay/survival-state.mjs');
+ const {seedLight,takeLight,chargeLight,tickPortableLights}=await import('../game/src/gameplay/portable-light-state.mjs');
+ let s=newGame([64.5,6.43,78.83]),seed=281;
+ const stock='E01:SHELF_1',id='light:E01:work';registerContainer(s,stock,{wood:3});
+ seedLight(s,id);assert.equal(takeLight(s,id,0),true);assert.equal(chargeLight(s,id,true),true);tickPortableLights(s,2,true);assert.equal(s.world.portableLights[id].visual.charge,52);
+ assert.equal(consume(s,'water'),true);s.world.power=false;tickPortableLights(s,10,true);
+ for(let i=0;i<90;i++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const n=seed%2+1,direction=(seed&8)?'put':'take';
+  const allowed=canTransfer(s,stock,'wood',n,direction);
+  assert.equal(transfer(s,stock,'wood',n,direction),allowed);
+  assert.equal((s.player.inventory.wood??0)+(s.world.containers[stock].wood??0),3);
+  tickSurvival(s,1/60,{resting:true});
+  if(i%5===0)s=validateSave(JSON.parse(JSON.stringify(s)));
+ }
+ assert.equal(s.world.portableLights[id].visual.charge,52);
+ assert.equal(s.world.portableLights[id].visual.charging,false);
+ assert.equal(s.player.inventory.water,undefined);assert.equal(s.world.power,false);
+});
