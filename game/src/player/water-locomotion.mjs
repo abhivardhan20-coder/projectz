@@ -40,5 +40,5 @@ export function createWaterLocomotion(){
   lastSample=after;
   return {position:next,mode,moving:distance>1e-5};
  }
- return {advance,get mode(){return mode;},get sample(){return lastSample;}};
+ return {advance,reset(sample=null){mode=waterMode('dry',sample);lastSample=sample;floorVelocity=0;},get mode(){return mode;},get sample(){return lastSample;}};
 }

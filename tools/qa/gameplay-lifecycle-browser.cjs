@@ -1,0 +1,94 @@
+/* Disposable playable-build tests. Seed state only through the actual save
+ * store; movement, inventory, restart and persistence use real controls.
+ * Default: compatibility 2D for deterministic input/state coverage. Set
+ * PZ_GAMEPLAY_RENDERER=webgl2 for the same checks using the 3D renderer.
+ */
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+const {createServer}=require('node:http'),{chromium}=require('playwright');
+const root=path.resolve(process.env.PZ_DIST??'dist'),renderer=process.env.PZ_GAMEPLAY_RENDERER??'2d';
+assert.ok(['2d','webgl2'].includes(renderer));
+const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
+const server=createServer(async(req,res)=>{try{const f=path.resolve(root,'.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));if(!f.startsWith(root+path.sep))throw Error('Outside build');res.setHeader('Content-Type',types[path.extname(f)]??'application/octet-stream');res.end(await fs.readFile(f));}catch{res.statusCode=404;res.end();}});
+const timeout=Number(process.env.PZ_GAMEPLAY_TIMEOUT??(renderer==='2d'?30000:90000)),report={renderer,cases:[]};
+assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
+(async()=>{
+ const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),{heightAt}=await import('../../game/src/world/civil-mesh.mjs');
+ const {createWaterSystem}=await import('../../game/src/systems/water/water-system.mjs');
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+ const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off'+(renderer==='2d'?'&renderer=2d':'');
+ const names=(process.env.PZ_GAMEPLAY_CASES??'death,unsupported,rest,market,swim').split(',');
+ assert.ok(names.length&&names.every(n=>['death','unsupported','rest','market','swim'].includes(n)),'Unknown gameplay case');
+ try{
+  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  async function run(name,state,work,{environment=false,expectedError=false}={}){
+   if(!names.includes(name))return;
+   const context=await browser.newContext({viewport:{width:800,height:560},deviceScaleFactor:1}),page=await context.newPage(),row={name,errors:[],failed:[]};report.cases.push(row);
+   page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
+   const url=base+(environment?'':'&environment=off');
+   const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
+   const seed=s=>page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(state);}finally{await store.close();}},s);
+   const start=async(selector='#continue',error=false)=>{
+    await page.locator(selector).click({timeout});
+    await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});
+    if(error){assert.equal(await page.locator('#menu').isHidden(),false);assert.match(await page.locator('#status').textContent(),/unsupported/);}
+    else {assert.equal(await page.locator('#menu').isHidden(),true,await page.locator('#status').textContent());assert.equal(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().renderMode),renderer==='2d'?'compatibility-2d':'webgl2');}
+   };
+   const panel=async(title)=>{await page.waitForFunction(title=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent===title,title,{timeout});};
+   const close=()=>page.locator('#close').click({timeout});
+   const save=async()=>{
+    if(await page.locator('#overlay').isHidden())await page.keyboard.press('Escape');await panel('Paused');
+    await page.getByRole('button',{name:'Save game',exact:true}).click({timeout});await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});return read();
+   };
+   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
+   try{
+    await page.goto(url,{waitUntil:'domcontentloaded',timeout});await seed(state);await start('#continue',expectedError);
+    row.result=await work({page,read,seed,start,panel,close,save,diag});assert.deepEqual(row.failed,[]);
+    if(expectedError){assert.ok(row.errors.length>0);assert.ok(row.errors.every(e=>/unsupported/.test(e)));}else assert.deepEqual(row.errors,[]);
+    row.pass=true;
+   }catch(e){row.error=e.stack??String(e);row.ui=await page.evaluate(()=>({title:document.querySelector('#overlay-title')?.textContent,hidden:document.querySelector('#overlay')?.hidden,menu:document.querySelector('#menu')?.hidden,content:document.querySelector('#overlay-content')?.innerText,styles:[...document.querySelectorAll('#overlay,#overlay .panel,#overlay-content,#overlay-content p')].map(e=>({tag:e.tagName,id:e.id,hidden:e.hidden,css:[getComputedStyle(e).display,getComputedStyle(e).visibility,getComputedStyle(e).height,getComputedStyle(e).overflow],rect:e.getBoundingClientRect().toJSON()})),status:document.querySelector('#status')?.textContent,player:window.hillviewEnvironmentDiagnostics?.()?.player})).catch(()=>null);process.exitCode=1;}
+   finally{await context.close();console.log(JSON.stringify(row));if(process.env.PZ_GAMEPLAY_REPORT)await fs.writeFile(process.env.PZ_GAMEPLAY_REPORT,JSON.stringify(report,null,2)+'\n');}
+  }
+  const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=0;
+  await run('death',dead,async({page,panel,diag,save})=>{
+   await panel('You died');for(const key of ['KeyI','KeyM','Escape','KeyE','KeyB','KeyQ']){await page.keyboard.press(key);await panel('You died');}
+   assert.ok(await page.locator('#close').isHidden());assert.equal(await page.getByRole('button',{name:'Save game',exact:true}).count(),0);
+   assert.equal((await diag()).health,0);await page.locator('#overlay-content').getByRole('button',{name:'New game',exact:true}).click({timeout});
+   await page.waitForFunction(()=>document.querySelector('#menu').hidden&&document.querySelector('#overlay').hidden&&window.hillviewEnvironmentDiagnostics().health===100,null,{timeout});
+   const s=await save();assert.equal(s.player.health,100);assert.deepEqual(s.player.inventory,{water:1,beans:1,bandage:1});return {deathLocked:true,restartHealth:s.player.health,inventory:s.player.inventory};
+  });
+  await run('unsupported',newGame([154,999,125]),async({read})=>{const s=await read();assert.deepEqual(s.player.position,[154,999,125]);return {savePreserved:true};},{expectedError:true});
+  const resting=newGame(street);resting.player.stamina=20;resting.player.fatigue=50;
+  await run('rest',resting,async({page,diag,panel,close,save})=>{
+   const before=(await diag()).player;
+   await page.keyboard.down('KeyR');try{await page.waitForFunction(before=>window.hillviewEnvironmentDiagnostics().player.fatigue<before.fatigue-.10,before,{timeout:15000});}finally{await page.keyboard.up('KeyR');}
+   const after=(await diag()).player;assert.ok(after.stamina>before.stamina);assert.ok(await page.locator('#overlay').isHidden());
+   await page.keyboard.press('KeyI');await panel('Inventory');await page.getByRole('button',{name:'Craft',exact:true}).first().click({timeout});await page.getByText('Cannot craft: missing materials or carrying limit reached.',{exact:true}).waitFor({timeout:5000});
+   await close();const s=await save();assert.equal(s.player.inventory.cloth,undefined);assert.equal(s.player.inventory.bandage,1);return {fatigueBefore:before.fatigue,fatigueAfter:after.fatigue,staminaBefore:before.stamina,staminaAfter:after.stamina,craftRejection:true};
+  });
+  const market=newGame([93.9,5.6797391304347835,216.48999980926513]);market.world.time=12*3600;market.player.health=70;market.player.bleeding=40;market.player.thirst=20;market.player.inventory.cloth=2;
+  await run('market',market,async({page,panel,close,save,start})=>{
+   const id='D01:stock:AISLE_01_ENDCAP_FRONT';
+   const open=async()=>{await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Search AISLE_01_ENDCAP_FRONT'),null,{timeout});await page.keyboard.press('KeyR');await panel('Search container');};
+   await open();
+   for(const label of ['Soft drink × 1','Pickles × 2','Pickles × 1'])await page.getByText(label,{exact:true}).locator('..').getByRole('button',{name:'Take',exact:true}).click({timeout});
+   await page.getByText('Empty',{exact:true}).waitFor({timeout});
+   await page.getByText('Soft drink × 1',{exact:true}).locator('..').getByRole('button',{name:'Use',exact:true}).click({timeout});
+   await page.getByText('Bandage × 1',{exact:true}).locator('..').getByRole('button',{name:'Use',exact:true}).click({timeout});
+   await close();await page.keyboard.press('KeyI');await panel('Inventory');
+   await page.getByText(/^Craft Bandage/).locator('..').getByRole('button',{name:'Craft',exact:true}).click({timeout});
+   await close();const s=await save();assert.deepEqual(s.world.containers[id],{});assert.equal(s.player.inventory.pickles,2);assert.equal(s.player.inventory.soda,undefined);assert.equal(s.player.inventory.cloth,undefined);assert.equal(s.player.inventory.bandage,1);assert.ok(s.player.health>70&&s.player.bleeding<=10&&s.player.thirst>20);
+   await page.reload({waitUntil:'domcontentloaded',timeout});await start();await open();await page.getByText('Empty',{exact:true}).waitFor({timeout});assert.equal(await page.getByRole('button',{name:'Take',exact:true}).count(),0);
+   return {shelfDepleted:true,inventory:s.player.inventory,health:s.player.health,bleeding:s.player.bleeding,thirst:s.player.thirst,reloadDepletion:true};
+  });
+  if(names.includes('swim')){
+   const water=createWaterSystem({quality:'low'}),x=290,z=150,q=water.sample(x,z);water.dispose();
+   const swimming=newGame([x,Math.max(q.ground,q.meanSurface-1.08),z]);swimming.player.yaw=Math.PI/2;
+   await run('swim',swimming,async({page,diag,save,start})=>{
+    const first=await diag();assert.equal(first.mode,'swim');assert.ok(first.water);
+    await page.keyboard.down('KeyW');try{await page.waitForFunction(x=>window.hillviewEnvironmentDiagnostics().position[0]<x-.15,x,{timeout:30000});}finally{await page.keyboard.up('KeyW');}
+    const s=await save();assert.ok(s.player.position[0]<x-.15);assert.equal(s.world.environment?.version,1);assert.ok(s.world.environment.water);
+    await page.reload({waitUntil:'domcontentloaded',timeout});await start();assert.equal((await diag()).mode,'swim');return {modeAtStart:first.mode,position:s.player.position,reloadMode:(await diag()).mode};
+   },{environment:true});
+  }
+ }finally{await browser?.close();await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});

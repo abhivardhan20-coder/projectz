@@ -17,9 +17,18 @@ export function patrolTarget(site,phase){
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),angle=(a)=>Math.atan2(Math.sin(a),Math.cos(a));
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
+export function validInfected(a,site){return !!(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&distance(a.position,[site.x,0,site.z])<=25&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode));}
+export function validateInfectedLedger(state){
+ for(const [id,a] of Object.entries(state.world.actors)){
+  if(!id.startsWith('infected:'))continue;
+  const site=infectedSites.find(s=>s.id===id);
+  if(!site||!validInfected(a,site))throw Error('Invalid infected actor '+id);
+ }
+}
 export function ensureInfected(state,site){
  const a=state.world.actors[site.id];
- if(a?.version===1&&Array.isArray(a.position)&&a.position.length===3&&a.position.every(Number.isFinite)&&distance(a.position,[site.x,0,site.z])<=25&&Number.isFinite(a.health)&&a.health>=0&&a.health<=100&&Number.isFinite(a.yaw)&&Number.isFinite(a.elapsed)&&a.elapsed>=0&&Number.isFinite(a.phase)&&Number.isFinite(a.cooldown)&&a.cooldown>=0&&typeof a.hit==='boolean'&&['idle','walk','chase','strike','stagger','dead'].includes(a.mode))return a;
+ if(validInfected(a,site))return a;
+ if(Object.hasOwn(state.world.actors,site.id))throw Error('Invalid infected actor '+site.id);
  return state.world.actors[site.id]={version:1,position:[site.x,heightAt(site.x,site.z),site.z],yaw:0,health:100,mode:'idle',elapsed:0,phase:site.variant*.41,cooldown:0,hit:false};
 }
 // Segment against an authored oriented box in the site's local space.
