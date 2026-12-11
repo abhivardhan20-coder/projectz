@@ -1,0 +1,16 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8'),hash=b=>createHash('sha256').update(b).digest('hex');
+const manifest=JSON.parse(await read('authoring/environment-labs/manifest.json')),wave=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),registry=JSON.parse(await read('game/data/assets/registry.json'));
+const p=wave.packs.find(x=>x.key==='bamboo-r01'),a=manifest.sources.find(x=>x.category==='bamboo-r01'),r=registry.hillviewWave2.collections.find(x=>x.key==='bamboo-r01');
+assert.equal(p.sourcePath,'authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html');assert.equal(a.path,p.sourcePath);assert.equal(r.sourcePath,p.sourcePath);
+const raw=await readFile(new URL(p.sourcePath,root));assert.equal(raw.length,53808);assert.equal(raw.length,p.bytes);assert.equal(raw.length,a.archiveBytes);assert.equal(raw.length,a.sourceBytes);assert.equal(hash(raw),'c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159');assert.equal(hash(raw),p.sourceSha256);assert.equal(hash(raw),a.sourceSha256);assert.equal(hash(raw),a.archiveSha256);assert.equal(hash(raw),r.sourceSha256);
+assert.deepEqual(p.filenameAliases,a.filenameAliases);assert.deepEqual(p.filenameAliases,r.filenameAliases);assert.ok(p.filenameAliases.includes(p.sourceFile));assert.ok(p.filenameAliases.includes('PZ_Bamboo_Vegetation_R01(3).html'));
+const v1=manifest.sources.find(x=>x.category==='bamboo');const legacy=await readFile(new URL(v1.path,root));assert.equal(legacy.length,119236);assert.equal(hash(legacy),'0ded8863b1193b1909f8b6c4289ef8c6cf841b86145fe1e5605b03a0bcea2e84');assert.equal(hash(legacy),v1.archiveSha256);
+const html=raw.toString('utf8');assert.match(html,/<title>PZ \| Bamboo Vegetation R01<\/title>/);
+const match=html.match(/<script\s+type="module">([\s\S]*?)<\/script>/);assert.ok(match);const source=match[1].trim().split('const $=id=>document.getElementById(id)')[0];
+assert.equal(source.length,32467);
+const native=await read(p.module);const section=native.slice(native.indexOf('// PZ Bamboo Blueprint'),native.indexOf('\nexport {variants'));assert.equal(section.trimEnd(),source.trimEnd());
+const m=await import(new URL(p.module,root));assert.equal(m.models.length,90);assert.equal(new Set(m.models.map(x=>x.id)).size,90);assert.deepEqual(r.models.map(x=>x.id),m.models.map(x=>x.id));assert.ok(r.models.every(x=>x.registryId==='wave2.bamboo-r01.'+x.id.toLowerCase()));
+console.log('Bamboo R01 exact archive, historical V1 and 90 stable registry IDs verified');

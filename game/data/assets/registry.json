@@ -1790,6 +1790,12 @@
         "bytes": 53808,
         "module": "game/src/assets/environment/vegetation/bamboo-r01/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html",
+        "filenameAliases": [
+          "PZ_Bamboo_Vegetation_R01.html",
+          "PZ_Bamboo_Vegetation_R01(1).html",
+          "PZ_Bamboo_Vegetation_R01(3).html"
+        ],
         "status": "selected variants in streamed terrain",
         "models": [
           {

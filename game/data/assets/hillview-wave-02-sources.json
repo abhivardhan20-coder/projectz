@@ -7,7 +7,13 @@
       "sourceSha256": "c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159",
       "bytes": 53808,
       "module": "game/src/assets/environment/vegetation/bamboo-r01/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html",
+      "filenameAliases": [
+        "PZ_Bamboo_Vegetation_R01.html",
+        "PZ_Bamboo_Vegetation_R01(1).html",
+        "PZ_Bamboo_Vegetation_R01(3).html"
+      ]
     },
     {
       "key": "bedroom-foundry-r02",
