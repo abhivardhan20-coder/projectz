@@ -210,7 +210,7 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
   for(const d of saved.hydraulics)forFlood(d.id).restore(d);
   phase=ctx.time=debt=0;fields.clear();
  }
- if(state)restore(state);
+ if(state)try{restore(state);}catch(error){fields.clear();domains.clear();splash?.dispose();render?.dispose();throw error;}
  return {sample,tick,impulse,serialize,restore,setQuality,configure,floodDomain:forFlood,
   diagnostics:()=>({frames,waveFields:fields.size,floodZones:domains.size,waveMs,hydraulicMs,renderMs}),
   dispose(){if(disposed)return;disposed=true;fields.clear();domains.clear();splash?.dispose();render?.dispose();}};

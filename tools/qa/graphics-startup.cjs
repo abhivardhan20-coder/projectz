@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
   const url='http://127.0.0.1:'+server.address().port;
   for(const mode of ['retry','denied']){
    const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];
-   page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+   page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    await page.addInitScript(mode=>{const get=HTMLCanvasElement.prototype.getContext;let calls=0;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl2'&&(mode==='denied'||calls++===0))return null;return get.call(this,type,...args);};},mode);
    await page.goto(url+'/?envDiagnostics=1');await page.getByRole('button',{name:'New game'}).click();
    await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});

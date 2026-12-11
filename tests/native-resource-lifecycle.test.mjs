@@ -45,3 +45,19 @@ test('native assets never retry permanent missing files or aborts and surface a 
  calls=0;const transport=new TypeError('network unreachable');
  await assert.rejects(loadNativeTemplate(url,{fetcher:async()=>{calls++;throw transport;}}),e=>e===transport);assert.equal(calls,2);
 });
+test('invalid descriptor retires every previously allocated native geometry and texture',()=>{
+ const meta=descriptor(true),bitmap={width:1,height:1},seen={geometry:0,material:0,texture:0};
+ meta.geometries.push({attributes:{UNSUPPORTED:0},material:0});
+ const types=[[T.BufferGeometry.prototype,'geometry'],[T.Material.prototype,'material'],[T.Texture.prototype,'texture']],original=types.map(([p])=>p.dispose);
+ try{types.forEach(([p,k],i)=>p.dispose=function(){seen[k]++;return original[i].call(this);});
+  assert.throws(()=>createNativeTemplate(meta,bytes,{images:[bitmap]}),/unsupported attribute/);
+  assert.deepEqual(seen,{geometry:2,material:1,texture:1});
+ }finally{types.forEach(([p],i)=>p.dispose=original[i]);}
+});
+test('native partial instantiation retires buffers allocated before a later invalid model',()=>{
+ const meta=descriptor();meta.nodes.push({...meta.nodes[0],model:99});meta.roots.push(1);
+ const template=createNativeTemplate(meta,bytes);const dispose=T.InstancedMesh.prototype.dispose;let retired=0;
+ try{T.InstancedMesh.prototype.dispose=function(){retired++;return dispose.call(this);};
+ assert.throws(()=>template.instantiate());assert.equal(template.active,0);assert.equal(retired,1);assert.equal(template.dispose(),true);
+ }finally{T.InstancedMesh.prototype.dispose=dispose;}
+});

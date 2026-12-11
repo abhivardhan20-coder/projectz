@@ -9,7 +9,7 @@ export function createNativeLibrary(registry,{baseURL='/assets/native/',load=loa
  const entries=validateNativeRegistry(registry),cache=new Map(),acquiring=new Set();let serial=0,closed=false;
  const resolve=async id=>{if(closed)throw Error('Native library closed');const spec=entries.get(id);if(!spec)throw Error('Unknown native asset '+id);if(!allow(spec))throw Error('Asset not cleared for this build: '+id);
  let e=cache.get(id);if(e?.retiring)throw Error('Native template retirement incomplete: '+id);
- if(!e){e={id,pending:true,refs:0,stamp:++serial};cache.set(id,e);e.promise=Promise.resolve().then(()=>load(baseURL+spec.manifest)).then(t=>{e.template=t;e.pending=false;return t;}).catch(err=>{if(cache.get(id)===e)cache.delete(id);throw err;});}e.refs++;e.stamp=++serial;try{return [e,await e.promise];}catch(err){e.refs--;throw err;}};
+ if(!e){e={id,pending:true,refs:0,stamp:++serial,controller:new AbortController()};cache.set(id,e);e.promise=Promise.resolve().then(()=>load(baseURL+spec.manifest,{signal:e.controller.signal})).then(t=>{e.template=t;e.pending=false;return t;}).catch(err=>{if(cache.get(id)===e)cache.delete(id);throw err;});}e.refs++;e.stamp=++serial;try{return [e,await e.promise];}catch(err){e.refs--;throw err;}};
  function trim(limit=cacheLimit){
   if(!Number.isSafeInteger(limit)||limit<0)throw Error('Invalid native template cache limit');
   if(closed)limit=0;
@@ -31,7 +31,7 @@ export function createNativeLibrary(registry,{baseURL='/assets/native/',load=loa
  function acquire(id){const task=acquireOne(id);acquiring.add(task);const finish=()=>acquiring.delete(task);task.then(finish,finish);return task;}
  function choose(family,lod=0,variant='default'){const matches=[...entries.values()].filter(a=>a.family===family&&a.variant===variant&&allow(a)).sort((a,b)=>Math.abs(a.lod-lod)-Math.abs(b.lod-lod)||a.lod-b.lod);return matches[0]?.id??null;}
  async function close(){
-  closed=true;
+  closed=true;for(const e of cache.values())if(e.pending)e.controller.abort();
   // Wait for whole acquire operations, not merely their shared download.
   // Only already-issued leases may remain after this barrier.
   await Promise.allSettled([...acquiring]);trim(0);return [...cache.values()].reduce((n,e)=>n+e.refs,0);

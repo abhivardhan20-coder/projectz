@@ -35,7 +35,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
     };
    },process.env.PZ_TEST_FAIL_ASSET);
   }
-  p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
+  p.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
   p.on('response',r=>{if(r.status()>=400&&!/\/favicon\.ico$/.test(new URL(r.url()).pathname))report.failed.push([r.status(),r.url()]);});
   p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText??''))report.failed.push([r.failure()?.errorText,r.url()]);});
   const origin=mode==='candidate'?'http://127.0.0.1:'+server.address().port:live;

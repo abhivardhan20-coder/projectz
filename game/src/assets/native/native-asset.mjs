@@ -7,13 +7,18 @@ const filter={9728:T.NearestFilter,9729:T.LinearFilter,9984:T.NearestMipmapNeare
 const wrap={33071:T.ClampToEdgeWrapping,33648:T.MirroredRepeatWrapping,10497:T.RepeatWrapping};
 const require=(ok,msg)=>{if(!ok)throw new Error(msg)};
 const bufferOf=b=>b instanceof ArrayBuffer?b:b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+function retire(resources){
+ const errors=[];for(const resource of resources){try{resource.dispose();resources.delete(resource);}catch(error){errors.push(error);}}
+ if(errors.length)throw new AggregateError(errors,'Native resource disposal failed');
+}
+function rollback(error,resources){try{retire(resources);}catch(cleanup){throw new AggregateError([error,cleanup],'Native construction rollback failed');}throw error;}
 export function createNativeTemplate(meta,bytes,{images=[]}={}){
   require(meta.format==='PZ-native-v1','Unknown native format');
   const buffer=bufferOf(bytes), a=meta.arrays.map(d=>{const C=arrays[d.type];require(C&&d.offset% C.BYTES_PER_ELEMENT===0&&d.offset+d.count*d.size*C.BYTES_PER_ELEMENT<=buffer.byteLength,'Invalid native accessor');return new C(buffer,d.offset,d.count*d.size)});
-  const textures=new Map(), texture=(info,srgb=false)=>{
+  const owned=new Set(),textures=new Map(), texture=(info,srgb=false)=>{
     if(!info)return null;const key=JSON.stringify([info,srgb]);if(textures.has(key))return textures.get(key);
     const def=meta.textures[info.index],sampler=meta.samplers[def.sampler]||{},image=images[def.source];require(image,'Missing texture image '+def.source);
-    const t=image.isTexture?image.clone():new T.Texture(image);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=wrap[sampler.wrapS]??T.RepeatWrapping;t.wrapT=wrap[sampler.wrapT]??T.RepeatWrapping;t.magFilter=filter[sampler.magFilter]??T.LinearFilter;t.minFilter=filter[sampler.minFilter]??T.LinearMipmapLinearFilter;t.channel=info.texCoord??0;
+    const t=image.isTexture?image.clone():new T.Texture(image);owned.add(t);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=wrap[sampler.wrapS]??T.RepeatWrapping;t.wrapT=wrap[sampler.wrapT]??T.RepeatWrapping;t.magFilter=filter[sampler.magFilter]??T.LinearFilter;t.minFilter=filter[sampler.minFilter]??T.LinearMipmapLinearFilter;t.channel=info.texCoord??0;
     const tr=info.extensions?.KHR_texture_transform;if(tr){t.offset.fromArray(tr.offset??[0,0]);t.repeat.fromArray(tr.scale??[1,1]);t.rotation=tr.rotation??0;t.channel=tr.texCoord??t.channel;}t.needsUpdate=true;textures.set(key,t);return t;
   };
   function material(d,vertexColors=false){const p=d?.pbrMetallicRoughness??{},ex=d?.extensions??{},bc=p.baseColorFactor??[1,1,1,1];const opts={name:d?.name??'native',color:new T.Color().fromArray(bc),opacity:bc[3],transparent:d?.alphaMode==='BLEND',alphaTest:d?.alphaMode==='MASK'?(d.alphaCutoff??.5):0,side:d?.doubleSided?T.DoubleSide:T.FrontSide,vertexColors,map:texture(p.baseColorTexture,true),depthWrite:d?.alphaMode!=='BLEND'};
@@ -25,27 +30,27 @@ export function createNativeTemplate(meta,bytes,{images=[]}={}){
     if(tr||vol||ior||cc){Object.assign(opts,{transmission:tr?.transmissionFactor??0,transmissionMap:texture(tr?.transmissionTexture),thickness:vol?.thicknessFactor??0,thicknessMap:texture(vol?.thicknessTexture),attenuationDistance:vol?.attenuationDistance??Infinity,attenuationColor:new T.Color().fromArray(vol?.attenuationColor??[1,1,1]),ior:ior?.ior??1.5,clearcoat:cc?.clearcoatFactor??0,clearcoatMap:texture(cc?.clearcoatTexture),clearcoatRoughness:cc?.clearcoatRoughnessFactor??0,clearcoatRoughnessMap:texture(cc?.clearcoatRoughnessTexture),clearcoatNormalMap:texture(cc?.clearcoatNormalTexture),clearcoatNormalScale:new T.Vector2().setScalar(cc?.clearcoatNormalTexture?.scale??1)});return new T.MeshPhysicalMaterial(opts)}
     return new T.MeshStandardMaterial(opts);
   }
-  const mats=new Map();const geometry=meta.geometries.map(p=>{const g=new T.BufferGeometry();for(const [name,i] of Object.entries(p.attributes)){require(attr[name],`unsupported attribute ${name}`);const d=meta.arrays[i];g.setAttribute(attr[name],new T.BufferAttribute(a[i],d.size,d.normalized))}if(p.index!=null)g.setIndex(new T.BufferAttribute(a[p.index],1));if(!g.getAttribute('normal'))g.computeVertexNormals();g.morphTargetsRelative=true;for(const target of p.morphs??[])for(const [name,i] of Object.entries(target)){const d=meta.arrays[i],k=attr[name];(g.morphAttributes[k]??=[]).push(new T.BufferAttribute(a[i],d.size,d.normalized));}g.computeBoundingBox();g.computeBoundingSphere();require(g.boundingBox.min.toArray().every(Number.isFinite)&&g.boundingBox.max.toArray().every(Number.isFinite),'Invalid bounds');const key=`${p.material}:${Boolean(g.attributes.color)}`;if(!mats.has(key))mats.set(key,material(meta.materials[p.material],Boolean(g.attributes.color)));return {g,m:mats.get(key)};});
+  const mats=new Map();let geometry;try{geometry=meta.geometries.map(p=>{const g=new T.BufferGeometry();owned.add(g);for(const [name,i] of Object.entries(p.attributes)){require(attr[name],`unsupported attribute ${name}`);const d=meta.arrays[i];g.setAttribute(attr[name],new T.BufferAttribute(a[i],d.size,d.normalized))}if(p.index!=null)g.setIndex(new T.BufferAttribute(a[p.index],1));if(!g.getAttribute('normal'))g.computeVertexNormals();g.morphTargetsRelative=true;for(const target of p.morphs??[])for(const [name,i] of Object.entries(target)){const d=meta.arrays[i],k=attr[name];(g.morphAttributes[k]??=[]).push(new T.BufferAttribute(a[i],d.size,d.normalized));}g.computeBoundingBox();g.computeBoundingSphere();require(g.boundingBox.min.toArray().every(Number.isFinite)&&g.boundingBox.max.toArray().every(Number.isFinite),'Invalid bounds');const key=`${p.material}:${Boolean(g.attributes.color)}`;if(!mats.has(key)){const m=material(meta.materials[p.material],Boolean(g.attributes.color));owned.add(m);mats.set(key,m);}return {g,m:mats.get(key)};});}catch(error){rollback(error,owned);}
   let active=0,disposed=false;
   function instantiate(){require(!disposed,'Native template disposed');const joints=new Set(meta.skins.flatMap(s=>s.joints)),root=new T.Group(),nodes=meta.nodes.map((n,i)=>{const o=joints.has(i)?new T.Bone():new T.Group();o.name=n.name;o.userData={...n.extras,sourceNode:i};if(n.matrix)new T.Matrix4().fromArray(n.matrix).decompose(o.position,o.quaternion,o.scale);else{o.position.fromArray(n.position);o.quaternion.fromArray(n.quaternion);o.scale.fromArray(n.scale)}return o;});
-    meta.nodes.forEach((n,i)=>n.children.forEach(c=>nodes[i].add(nodes[c])));meta.roots.forEach(i=>root.add(nodes[i]));const bind=[],instanceMeshes=[];
-    meta.nodes.forEach((n,i)=>{if(n.model==null)return;const model=meta.models[n.model];for(const p of model.parts){const {g,m}=geometry[p];let mesh;if(n.instances){require(n.skin==null,'skinned instancing unsupported');const entries=n.instances, count=meta.arrays[Object.values(entries)[0]].count;mesh=new T.InstancedMesh(g,m,count);instanceMeshes.push(mesh);const temp=new T.Object3D();for(let j=0;j<count;j++){temp.position.set(0,0,0);temp.quaternion.identity();temp.scale.set(1,1,1);if(entries.TRANSLATION!=null)temp.position.fromArray(a[entries.TRANSLATION],j*3);if(entries.ROTATION!=null)temp.quaternion.fromArray(a[entries.ROTATION],j*4);if(entries.SCALE!=null)temp.scale.fromArray(a[entries.SCALE],j*3);temp.updateMatrix();mesh.setMatrixAt(j,temp.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();}else if(n.skin!=null){mesh=new T.SkinnedMesh(g,m);bind.push([mesh,n.skin]);}else mesh=new T.Mesh(g,m);
+    meta.nodes.forEach((n,i)=>n.children.forEach(c=>nodes[i].add(nodes[c])));meta.roots.forEach(i=>root.add(nodes[i]));const bind=[],instanceOwned=new Set();try{
+    meta.nodes.forEach((n,i)=>{if(n.model==null)return;const model=meta.models[n.model];for(const p of model.parts){const {g,m}=geometry[p];let mesh;if(n.instances){require(n.skin==null,'skinned instancing unsupported');const entries=n.instances, count=meta.arrays[Object.values(entries)[0]].count;mesh=new T.InstancedMesh(g,m,count);instanceOwned.add(mesh);const temp=new T.Object3D();for(let j=0;j<count;j++){temp.position.set(0,0,0);temp.quaternion.identity();temp.scale.set(1,1,1);if(entries.TRANSLATION!=null)temp.position.fromArray(a[entries.TRANSLATION],j*3);if(entries.ROTATION!=null)temp.quaternion.fromArray(a[entries.ROTATION],j*4);if(entries.SCALE!=null)temp.scale.fromArray(a[entries.SCALE],j*3);temp.updateMatrix();mesh.setMatrixAt(j,temp.matrix)}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();}else if(n.skin!=null){mesh=new T.SkinnedMesh(g,m);bind.push([mesh,n.skin]);}else mesh=new T.Mesh(g,m);
       mesh.name=model.name||n.name;mesh.castShadow=true;mesh.receiveShadow=true;if(mesh.morphTargetInfluences){(n.weights??model.weights??[]).forEach((x,j)=>mesh.morphTargetInfluences[j]=x)}nodes[i].add(mesh);}});
-    root.updateMatrixWorld(true);const skeletons=meta.skins.map(s=>new T.Skeleton(s.joints.map(j=>nodes[j]),s.inverseBindMatrices==null?undefined:s.joints.map((_,i)=>new T.Matrix4().fromArray(a[s.inverseBindMatrices],i*16))));for(const [mesh,index] of bind){mesh.bind(skeletons[index],mesh.matrixWorld.clone());mesh.computeBoundingBox();mesh.computeBoundingSphere();}
+    root.updateMatrixWorld(true);const skeletons=meta.skins.map(s=>{const skeleton=new T.Skeleton(s.joints.map(j=>nodes[j]),s.inverseBindMatrices==null?undefined:s.joints.map((_,i)=>new T.Matrix4().fromArray(a[s.inverseBindMatrices],i*16)));instanceOwned.add(skeleton);return skeleton;});for(const [mesh,index] of bind){mesh.bind(skeletons[index],mesh.matrixWorld.clone());mesh.computeBoundingBox();mesh.computeBoundingSphere();}
     const clips=meta.clips.map(c=>new T.AnimationClip(c.name,-1,c.tracks.map(t=>{const Track=t.property==='quaternion'?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;return new Track(nodes[t.node].uuid+'.'+t.property,a[t.times],a[t.values],t.interpolation==='STEP'?T.InterpolateDiscrete:T.InterpolateLinear)})));root.animations=clips;active++;let done=false;
-    return {root,nodes,clips,skeletons,dispose(){if(done)return;done=true;root.removeFromParent();instanceMeshes.forEach(m=>m.dispose());skeletons.forEach(s=>s.dispose());active--;}};
+    return {root,nodes,clips,skeletons,dispose(){if(done)return;done=true;root.removeFromParent();try{retire(instanceOwned);}finally{active--;}}};}catch(error){root.removeFromParent();rollback(error,instanceOwned);}
   }
-  return {meta,instantiate,get active(){return active},dispose(){if(disposed)return true;if(active)return false;disposed=true;geometry.forEach(({g})=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());return true;}};
+  return {meta,instantiate,get active(){return active},dispose(){if(active)return false;disposed=true;retire(owned);return true;}};
 }
 const temporaryStatus=new Set([502,503,504]);
-async function getAssetResponse(url,fetcher){
+async function getAssetResponse(url,fetcher,signal){
  for(let attempt=0;;attempt++){
   let response;
-  try{response=await fetcher(url);}
+  try{signal?.throwIfAborted();response=await fetcher(url,{signal});signal?.throwIfAborted();}
   catch(error){
    // Fetch rejects with TypeError for a transient transport failure. Intentional
    // aborts and application errors are not retried, and a second failure surfaces.
-   if(attempt||!(error instanceof TypeError))throw error;
+   if(signal?.aborted||attempt||!(error instanceof TypeError))throw error;
    await new Promise(resolve=>setTimeout(resolve,120));continue;
   }
   if(response?.ok)return response;
@@ -53,9 +58,9 @@ async function getAssetResponse(url,fetcher){
   await new Promise(resolve=>setTimeout(resolve,120));
  }
 }
-export async function loadNativeTemplate(url,{fetcher=fetch,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
+export async function loadNativeTemplate(url,{fetcher=fetch,signal,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
  const base=new URL(url,globalThis.location?.href??'http://localhost/');
- const get=file=>getAssetResponse(new URL(file,base),fetcher);
+ const get=file=>getAssetResponse(new URL(file,base),fetcher,signal);
  const meta=await (await get(base.href)).json();
- return loadOwnedNativePayload(meta,{get,decodeImage,build:createNativeTemplate});
+ return loadOwnedNativePayload(meta,{get,decodeImage,build:(...args)=>{signal?.throwIfAborted();return createNativeTemplate(...args);}});
 }

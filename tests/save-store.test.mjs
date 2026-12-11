@@ -2,16 +2,25 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {createSaveStore} from '../game/src/persistence/save-store.mjs';
 import {newGame} from '../game/src/gameplay/survival-state.mjs';
 function fakeIndexedDB(){
- const requests=[],databases=[];let saved,failOpen=null,failWrite=false;
+ const requests=[],databases=[];let saved=new Map(),failOpen=null,failWrite=false,queue=Promise.resolve();
  const indexedDB={open(){if(failOpen){const e=failOpen;failOpen=null;throw e;}const request={};requests.push(request);return request;}};
  function succeed(request){
-  const db={closed:0,transactions:0,objectStoreNames:{contains:()=>true},close(){this.closed++;},transaction(_name,mode){assert.equal(this.closed,0);this.transactions++;const tx={error:null,abort(){queueMicrotask(()=>this.onabort?.());}};
-   const issue=(operation,value)=>{const req={};queueMicrotask(()=>{if(mode==='readwrite'&&failWrite){failWrite=false;tx.error=Error('injected commit failure');tx.onabort?.();return;}
-    if(operation==='put')saved=structuredClone(value);else if(operation==='delete')saved=undefined;else req.result=structuredClone(saved);req.onsuccess?.();tx.oncomplete?.();});return req;};
-   tx.objectStore=()=>({put:v=>issue('put',v),get:()=>issue('get'),delete:()=>issue('delete')});return tx;}};
+  const db={closed:0,transactions:0,objectStoreNames:{contains:()=>true},close(){this.closed++;},transaction(_name,mode){
+   assert.equal(this.closed,0);this.transactions++;
+   let staged,active=false,ended=false,pending=0,finish;const tasks=[];
+   const done=new Promise(r=>finish=r),tx={error:null,abort(){if(ended)return;ended=true;queueMicrotask(()=>{tx.onabort?.();finish();});}};
+   function complete(){if(!ended&&active&&!pending){ended=true;if(mode==='readwrite')saved=staged;tx.oncomplete?.();finish();}}
+   function execute(fn){if(ended)return;pending++;queueMicrotask(()=>{if(ended)return;fn();pending--;complete();});}
+   function issue(op,key,value){const req={};const run=()=>execute(()=>{
+    if(op==='put'&&failWrite){failWrite=false;tx.error=Error('injected commit failure');tx.abort();return;}
+    if(op==='put')staged.set(key,structuredClone(value));else if(op==='delete')staged.delete(key);else req.result=structuredClone(staged.get(key));req.onsuccess?.();
+   });if(active)run();else tasks.push(run);return req;}
+   tx.objectStore=()=>({put:(v,k)=>issue('put',k,v),get:k=>issue('get',k),delete:k=>issue('delete',k)});
+   queue=queue.then(()=>{staged=new Map(saved);active=true;tasks.forEach(fn=>fn());complete();return done;});return tx;
+  }};
   databases.push(db);request.result=db;request.onsuccess();return db;
  }
- return {indexedDB,requests,databases,succeed,throwNextOpen(error){failOpen=error;},abortNextWrite(){failWrite=true;}};
+ return {indexedDB,requests,databases,succeed,throwNextOpen(error){failOpen=error;},abortNextWrite(){failWrite=true;},seed(key,v){saved.set(key,structuredClone(v));},raw(key){return structuredClone(saved.get(key));}};
 }
 test('blocked IndexedDB opens reject and late successful connections are closed without disturbing retry',async()=>{
  const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB});const first=store.load(),request=f.requests[0];request.onblocked();await assert.rejects(first,/blocked/);
@@ -29,4 +38,25 @@ test('closing during database open rejects that operation and disposes late conn
 test('save resolves only on transaction commit; failed writes preserve last good save',async()=>{
  const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),original=newGame([30,0,30]);const write=store.save(original);f.succeed(f.requests[0]);assert.equal(await write,true);
  const edited=structuredClone(original);edited.player.health=42;f.abortNextWrite();await assert.rejects(store.save(edited),/injected commit failure/);assert.deepEqual(await store.load(),original);await store.save(edited);assert.deepEqual(await store.load(),edited);await store.clear();assert.equal(await store.load(),null);await store.close();
+});
+
+test('legacy current migrates without changing v1 shape; corrupt current restores last known good without rewriting it',async()=>{
+ const f=fakeIndexedDB(),first=newGame([30,0,30]);f.seed('current',first);const store=createSaveStore({indexedDB:f.indexedDB}),load=store.load();f.succeed(f.requests[0]);assert.deepEqual(await load,first);
+ const next=structuredClone(first);next.player.health=75;await store.save(next);assert.deepEqual(f.raw('current'),next);assert.deepEqual(f.raw('previous'),first);assert.equal(f.raw('revision'),1);
+ f.seed('current',{version:1,player:{}});assert.deepEqual(await store.load(),first);assert.equal(store.recovered,true);assert.deepEqual(f.raw('current'),{version:1,player:{}});
+ await store.save(first);assert.deepEqual(f.raw('previous'),first);assert.equal(store.recovered,false);
+});
+test('concurrent tabs, legacy writes and unobserved replacement fail closed',async()=>{
+ const f=fakeIndexedDB(),a=createSaveStore({indexedDB:f.indexedDB}),b=createSaveStore({indexedDB:f.indexedDB}),first=newGame([30,0,30]);
+ const initial=a.save(first);f.succeed(f.requests[0]);await initial;
+ const unread=b.save(first);f.succeed(f.requests[1]);await assert.rejects(unread,{name:'SaveConflictError'});
+ await b.load();const next=structuredClone(first);next.player.health=80;await a.save(next);await assert.rejects(b.save(first),{name:'SaveConflictError'});assert.deepEqual(f.raw('current'),next);
+ await b.load();f.seed('current',first);await assert.rejects(b.save(next),{name:'SaveConflictError'});assert.deepEqual(f.raw('current'),first);
+});
+test('malformed only save remains available for explicit inspection; failed save keeps both snapshots',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),first=newGame([30,0,30]);f.seed('current',{version:99});
+ const load=store.load();f.succeed(f.requests[0]);await assert.rejects(load,/No valid/);assert.deepEqual(f.raw('current'),{version:99});
+ assert.equal((await store.inspect()).exists,true);await store.save(first);
+ const next=structuredClone(first);next.player.health=55;await store.save(next);
+ f.abortNextWrite();await assert.rejects(store.save(first),/commit failure/);assert.deepEqual(f.raw('current'),next);assert.deepEqual(f.raw('previous'),first);assert.equal(f.raw('revision'),2);
 });

@@ -43,3 +43,18 @@ test('active views stop exposing evicted objects before asynchronous disposal co
   release();await change;
  }finally{release();await f.world.close();}
 });
+
+test('snapshot capture serializes against later streaming and retirement',async()=>{
+ let release,entered,blocking=false;const gate=new Promise(r=>release=r),started=new Promise(r=>entered=r);
+ const f=fixture({supportedSites:['A01'],captureState:async(_id,v)=>{if(blocking){entered();await gate;}return v.state;}});
+ try{await f.world.update(64,74);f.buildings.get('A01').state.open=true;blocking=true;
+ const snapshot=f.world.saveSnapshot();await started;const update=f.world.update(1,1);assert.ok(f.buildings.has('A01'));release();
+ assert.equal((await snapshot).A01.open,true);await update;assert.equal(f.buildings.size,0);
+ }finally{release();await f.world.close();}
+});
+test('failed capture during eviction cannot silently replace persistent state with defaults or save partial world',async()=>{
+ let failing=false;const f=fixture({supportedSites:['A01'],captureState:(_id,v)=>{if(failing)throw Error('capture failed');return v.state;}});
+ try{await f.world.update(64,74);f.buildings.get('A01').state.open=true;failing=true;await assert.rejects(f.world.update(1,1),AggregateError);
+ await assert.rejects(f.world.saveSnapshot(),/last good save preserved/);failing=false;await f.world.update(64,74);assert.equal(f.buildings.has('A01'),false);assert.equal(f.world.canEnterCell('2:2'),false);
+ }finally{await f.world.close();}
+});

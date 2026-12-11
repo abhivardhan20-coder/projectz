@@ -23,7 +23,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
   async function run(name,state,work,{environment=false,expectedError=false}={}){
    if(!names.includes(name))return;
    const context=await browser.newContext({viewport:{width:800,height:560},deviceScaleFactor:1}),page=await context.newPage(),row={name,errors:[],failed:[]};report.cases.push(row);
-   page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
+   page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
    const url=base+(environment?'':'&environment=off');
    const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
    const seed=s=>page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(state);}finally{await store.close();}},s);

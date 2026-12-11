@@ -28,15 +28,71 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   }catch(error){fail(error);}
   return slot.promise;
  }
+ // The current key intentionally retains the original version-one payload.
+ // A separate revision and previous known-good payload are committed in the
+ // same transaction; no database upgrade or destructive migration is needed.
+ let observed=null,recovered=false;
+ const keys=['current','previous','revision'];
+ const valid=value=>{try{return value==null?null:validateSave(value);}catch{return null;}};
+ // IndexedDB clones these JSON-shaped records. Compare raw values as well
+ // as revision to detect older clients that write only the current key.
+ function equal(a,b,seen=new Map()){
+  if(Object.is(a,b))return true;
+  if(!a||!b||typeof a!=='object'||typeof b!=='object'||Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;
+  if(seen.has(a))return seen.get(a)===b;seen.set(a,b);
+  if(!Array.isArray(a)&&Object.getPrototypeOf(a)!==Object.prototype&&Object.getPrototypeOf(a)!==null)return false;
+  const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k],seen));
+ }
+ const conflict=()=>Object.assign(Error('Save changed in another tab or session. Continue the latest save before writing again.'),{name:'SaveConflictError'});
+ function revision(raw){if(raw===undefined)return 0;if(!Number.isSafeInteger(raw)||raw<0||raw>=Number.MAX_SAFE_INTEGER)throw Error('Invalid save revision; existing records preserved');return raw;}
  async function transaction(mode,work){
   const db=await open();return new Promise((resolve,reject)=>{
-   const tx=db.transaction('saves',mode);let value;
+   const tx=db.transaction('saves',mode);let value,failure=null;
    tx.oncomplete=()=>resolve(value);
-   tx.onabort=()=>reject(tx.error??Error('Save transaction aborted'));
-   tx.onerror=()=>reject(tx.error??Error('Save transaction failed'));
-   try{const request=work(tx.objectStore('saves'));if(request)request.onsuccess=()=>{value=request.result;};}
-   catch(error){try{tx.abort();}catch{}reject(error);}
+   tx.onabort=()=>reject(failure??tx.error??Error('Save transaction aborted'));
+   tx.onerror=()=>{failure??=tx.error;};
+   const abort=error=>{failure=error;try{tx.abort();}catch{reject(error);}};
+   try{
+    const store=tx.objectStore('saves'),raw={};let pending=keys.length;
+    for(const key of keys){const request=store.get(key);request.onsuccess=()=>{
+     raw[key]=request.result;if(--pending)return;
+     // All writes are issued synchronously inside the last request callback
+     // while the readwrite transaction still owns the object store lock.
+     try{value=work(store,raw);}catch(error){abort(error);}
+    };}
+   }catch(error){abort(error);}
   });
  }
- return {async save(state){const v=validateSave(state);await transaction('readwrite',s=>s.put(v,'current'));return true;},async load(){const v=await transaction('readonly',s=>s.get('current'));return v==null?null:validateSave(v);},async clear(){await transaction('readwrite',s=>s.delete('current'));},async close(){const slot=connection;if(!slot)return;connection=null;if(slot.db)slot.db.close();else slot.reject(Error('Save store closed during database open'));}};
+ async function inspect(){
+  const raw=await transaction('readonly',(_store,raw)=>raw);
+  observed=raw;
+  const current=valid(raw.current),previous=valid(raw.previous);
+  recovered=!current&&!!previous;
+  return {exists:raw.current!==undefined||raw.previous!==undefined,state:current??previous,recovered,malformed:raw.current!==undefined&&!current};
+ }
+ function check(raw,expected){
+  if(expected?!equal(raw,expected):raw.current!==undefined||raw.previous!==undefined)throw conflict();
+  return revision(raw.revision)+1;
+ }
+ return {
+  inspect,
+  async load(){const result=await inspect();if(result.exists&&!result.state)throw Error('No valid saved game or recovery snapshot; existing records preserved');return result.state;},
+  get recovered(){return recovered;},
+  async save(state){
+   const v=validateSave(state),expected=observed;
+   const next=await transaction('readwrite',(store,raw)=>{
+    const rev=check(raw,expected),backup=valid(raw.current)??valid(raw.previous);
+    if(backup)store.put(backup,'previous');
+    store.put(v,'current');store.put(rev,'revision');
+    return {current:v,previous:backup??raw.previous,revision:rev};
+   });
+   observed=next;recovered=false;return true;
+  },
+  async clear(){
+   const expected=observed;
+   const next=await transaction('readwrite',(store,raw)=>{const rev=check(raw,expected);store.delete('current');store.delete('previous');store.put(rev,'revision');return {current:undefined,previous:undefined,revision:rev};});
+   observed=next;recovered=false;
+  },
+  async close(){const slot=connection;if(!slot)return;connection=null;if(slot.db)slot.db.close();else slot.reject(Error('Save store closed during database open'));}
+ };
 }

@@ -34,3 +34,9 @@ test('idle LRU eviction retains the newest template and validates cache limits',
  const a=await lib.acquire('a'),b=await lib.acquire('b');a.dispose();b.dispose();assert.equal(resources.get('/assets/native/a.json').retirements,1);assert.equal(resources.get('/assets/native/b.json').retirements,0);assert.equal(lib.stats().templates,1);
  assert.throws(()=>lib.trim(-1),/limit/);assert.throws(()=>createNativeLibrary(registry,{cacheLimit:NaN}),/limit/);await lib.close();assert.equal(resources.get('/assets/native/b.json').retirements,1);
 });
+test('closing the library cancels cooperative transport and drains its acquire promise',async()=>{
+ const ready=deferred();let signal;
+ const lib=createNativeLibrary(registry,{load:(_url,options)=>{signal=options.signal;ready.resolve();return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}));}});
+ const acquire=lib.acquire('a'),rejection=assert.rejects(acquire,{name:'AbortError'});await ready.promise;
+ assert.equal(await lib.close(),0);await rejection;assert.equal(signal.aborted,true);assert.deepEqual(lib.stats(),{templates:0,active:0,pending:0});
+});
