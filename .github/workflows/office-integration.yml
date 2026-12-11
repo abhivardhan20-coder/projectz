@@ -44,6 +44,8 @@ jobs:
           name: natural-ground-clutter-native
           path: qa-artifacts/natural-ground-clutter/
           if-no-files-found: warn
+      - name: Climbing R02 native host and revision persistence regression
+        run: node --test tests/climbing-r02-integration.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-wave.test.mjs tests/terrain-dressing-lifecycle.test.mjs tests/save-store.test.mjs
       - name: Historical bedroom revision comparison
         run: node tools/qa/bedroom-revision-comparison.mjs
       - name: Archive all-variant comparison

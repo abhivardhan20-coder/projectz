@@ -15,7 +15,6 @@ const inside=(x,z,b,pad=0)=>x>=b[0]-pad&&x<=b[2]+pad&&z>=b[1]-pad&&z<=b[3]+pad;
 const specFor=id=>sites.find(s=>s.id===id);
 const normalFor=side=>({Front:[0,0,-1],Rear:[0,0,1],Left:[-1,0,0],Right:[1,0,0],front:[0,0,-1],rear:[0,0,1],left:[-1,0,0],right:[1,0,0]})[side];
 function basis(normal){const n=V(normal),u=new T.Vector3().crossVectors(Y,n);return {u,n};}
-function toWorld(parent,p,n){parent.updateWorldMatrix(true,false);return {p:V(p).applyMatrix4(parent.matrixWorld).toArray(),n:V(n).transformDirection(parent.matrixWorld).toArray()};}
 function makeSpec(owner,key,kind,parent,geometry,variantId,host,stage,project,extra={}){
  const id='climb:r02:'+owner+':'+key,signature=digest([geometry,rounded(parent.matrixWorld.elements)]),recipe={variantId,seed:hash(id+':'+variantId),host,stage,state:extra.state??'natural',coverage:extra.coverage??.76,recipe:1,support:signature};
  return {id,owner,kind,signature,recipe,project,hostGeometry:geometry,normal:extra.normal,approach:extra.approach,center:extra.center};
