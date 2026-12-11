@@ -29,3 +29,16 @@ test('public daylight samples stay independent while the internal renderer may r
  assert.deepEqual(noon.sunDirection.toArray(),copy);
  assert.ok(noon.direct>night.direct);
 });
+
+test('cached patrol axes match every authored anchor and a movable noncanonical fixture',async()=>{
+ const {infectedSites,patrolTarget}=await import('../game/src/gameplay/infected-state.mjs');
+ const {roads,scale}=await import('../game/src/world/layout.mjs');
+ const {heightAt}=await import('../game/src/world/civil-mesh.mjs');
+ function old(s,phase){
+  const r=roads.map(v=>{const [x,z]=v.from.map(q=>q*scale),[X,Z]=v.to.map(q=>q*scale),l=Math.hypot(X-x,Z-z),ux=(X-x)/l,uz=(Z-z)/l,t=Math.max(0,Math.min(l,(s.x-x)*ux+(s.z-z)*uz));return{x,z,l,ux,uz,t,d:Math.hypot(s.x-x-t*ux,s.z-z-t*uz)}}).sort((a,b)=>a.d-b.d)[0];
+  const along=Math.max(1,Math.min(r.l-1,r.t+Math.sin(phase*.19+s.variant*.7)*6)),side=Math.cos(phase*.23+s.variant)*.65;
+  const x=r.x+along*r.ux-side*r.uz,z=r.z+along*r.uz+side*r.ux;
+  return [x,heightAt(x,z),z];
+ }
+ for(const site of [...infectedSites,{x:62,z:35,variant:2}])for(let t=0;t<24;t++)assert.deepEqual(patrolTarget(site,t*.37),old(site,t*.37));
+});

@@ -14,9 +14,23 @@ export const infectedSites=Object.freeze(legacyAnchors.map(([lx,lz],i)=>{
  const z=lz===27?roadNodes.NT[1]*scale:lz===159?roadNodes.MID[1]*scale:lz===247.5?roadNodes.ST[1]*scale:lz===100.5?roadNodes.WR[1]*scale:lz;
  return Object.freeze({id:'infected:'+i,x,z,variant:i<8?i%3:i%6});
 }));
+const roadAxes=roads.map(({from,to})=>{
+ const [x,z]=from.map(v=>v*scale),[X,Z]=to.map(v=>v*scale),dx=X-x,dz=Z-z,l=Math.hypot(dx,dz);
+ return {x,z,ux:dx/l,uz:dz/l,l};
+});
+function nearestPatrolRoad(site){
+ let best,min=Infinity;
+ for(const r of roadAxes){
+  const t=Math.max(0,Math.min(r.l,(site.x-r.x)*r.ux+(site.z-r.z)*r.uz));
+  const d=Math.hypot(site.x-r.x-t*r.ux,site.z-r.z-t*r.uz);
+  if(d<min){min=d;best={...r,t};}
+ }
+ return best;
+}
+const canonicalPatrolRoads=new Map(infectedSites.map(site=>[site,nearestPatrolRoad(site)]));
 export function patrolTarget(site,phase){
- const candidates=roads.map(r=>{const [x,z]=r.from.map(v=>v*scale),[X,Z]=r.to.map(v=>v*scale),dx=X-x,dz=Z-z,l=Math.hypot(dx,dz),ux=dx/l,uz=dz/l,t=Math.max(0,Math.min(l,(site.x-x)*ux+(site.z-z)*uz));return {x,z,ux,uz,l,t,d:Math.hypot(site.x-x-t*ux,site.z-z-t*uz)};}).sort((a,b)=>a.d-b.d);
- const r=candidates[0],along=Math.max(1,Math.min(r.l-1,r.t+Math.sin(phase*.19+site.variant*.7)*6)),side=Math.cos(phase*.23+site.variant)*.65;
+ const r=canonicalPatrolRoads.get(site)??nearestPatrolRoad(site);
+ const along=Math.max(1,Math.min(r.l-1,r.t+Math.sin(phase*.19+site.variant*.7)*6)),side=Math.cos(phase*.23+site.variant)*.65;
  const x=r.x+along*r.ux-side*r.uz,z=r.z+along*r.uz+side*r.ux;
  return [x,heightAt(x,z),z];
 }
