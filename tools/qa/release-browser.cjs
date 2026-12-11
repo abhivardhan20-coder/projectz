@@ -3,9 +3,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {createServer}=require('node:http'),{performance}=require('node:perf_hooks'),{chromium}=require('playwright');
 const root=path.resolve(process.env.PZ_DIST??'dist'),live='https://projectz-nine.vercel.app';
-const mode=process.argv[2]??'candidate',loss=process.env.PZ_TEST_CONTEXT_LOSS;
+const mode=process.argv[2]??'candidate',loss=process.env.PZ_TEST_CONTEXT_LOSS,market=process.env.PZ_TEST_MARKET==='1';
 if(!['candidate','production','upgrade'].includes(mode))throw Error('Choose candidate, production or upgrade');
-if(loss&&(!['menu','inventory'].includes(loss)||mode==='upgrade'))throw Error('Choose menu or inventory context loss, separate from upgrade mode');
+if(loss&&(!['menu','inventory'].includes(loss)||mode==='upgrade'||market))throw Error('Choose menu or inventory context loss, separate from upgrade mode');
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon'};
 function artifact(raw){
  const route=new URL(raw,'http://localhost').pathname,filename=path.resolve(root,'.'+(route==='/'?'/index.html':route));
@@ -39,7 +39,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
   p.on('response',r=>{if(r.status()>=400&&!/\/favicon\.ico$/.test(new URL(r.url()).pathname))report.failed.push([r.status(),r.url()]);});
   p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText??''))report.failed.push([r.failure()?.errorText,r.url()]);});
   const origin=mode==='candidate'?'http://127.0.0.1:'+server.address().port:live;
-  const url=origin+'/?envDiagnostics=1&weather=clear';
+  const url=origin+'/?envDiagnostics=1&weather=clear'+(market?'&quality=low&infected=off':'');
   const read=()=>p.evaluate(async()=>{
    const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');
    const store=createSaveStore();try{return await store.load();}finally{await store.close();}
@@ -69,7 +69,57 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
     const d=window.hillviewEnvironmentDiagnostics?.();resolve({frames:s.length,p50ms:q(.5),p95ms:q(.95),maxMs:s.at(-1),buffer:[document.querySelector('#view').width,document.querySelector('#view').height],position:d?.position});}};
    requestAnimationFrame(pump);
   }));
+  const finish=async()=>{
+   assert.deepEqual(report.errors,[]);assert.deepEqual(report.failed,[]);
+   console.log('PASS',JSON.stringify(report));
+   if(process.env.PZ_REPORT)await fs.writeFile(process.env.PZ_REPORT,JSON.stringify(report,null,2)+'\n');
+  };
+  const candidateAtLiveOrigin=()=>ctx.route(live+'/**',async route=>{
+   try{const a=artifact(route.request().url());await route.fulfill({path:a.filename,contentType:a.contentType});}
+   catch{await route.fulfill({status:404,body:''});}
+  });
   const boot=await p.goto(url,{waitUntil:'domcontentloaded',timeout});assert.equal(boot.status(),200);
+  if(market){
+   // Seed only a position in this disposable profile. All stock transfers
+   // and saves below go through the shipped player's ordinary controls.
+   const id='D01:stock:AISLE_01_ENDCAP_FRONT';
+   const initial=await p.evaluate(async()=>{
+    const {newGame}=await import('/game/src/gameplay/survival-state.mjs');
+    const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');
+    const state=newGame([93.9,5.6797391304347835,216.48999980926513]);
+    state.world.time=12*3600;
+    const store=createSaveStore();try{await store.save(state);}finally{await store.close();}
+    return state.player.inventory;
+   });
+   const openShelf=async()=>{
+    await p.waitForFunction(id=>document.querySelector('#prompt').textContent.includes('Search '+id.split(':').at(-1)),id,{timeout});
+    await p.keyboard.press('KeyE');
+    await p.getByRole('heading',{name:'Search container',exact:true}).waitFor({timeout});
+   };
+   const take=p.getByRole('button',{name:'Take',exact:true});
+   await start('Continue saved game');await openShelf();
+   assert.equal(await take.count(),2);assert.ok(await p.getByText('Soft drink × 1',{exact:true}).isVisible());
+   assert.ok(await p.getByText('Pickles × 2',{exact:true}).isVisible());
+   for(let i=0;i<3;i++)await take.first().click();
+   await p.getByText('Empty',{exact:true}).waitFor({timeout});
+   assert.equal(await take.count(),0);
+   await p.locator('#close').click();const depleted=await save();
+   assert.deepEqual(depleted.world.containers[id],{});
+   assert.deepEqual(depleted.player.inventory,{...initial,soda:1,pickles:2});
+   if(mode==='upgrade')await candidateAtLiveOrigin();
+   await p.reload({waitUntil:'domcontentloaded',timeout});await start('Continue saved game');
+   await openShelf();await p.getByText('Empty',{exact:true}).waitFor({timeout});
+   assert.equal(await take.count(),0);
+   await p.locator('#close').click();
+   await p.keyboard.down('KeyS');
+   try{await p.waitForFunction(before=>window.hillviewEnvironmentDiagnostics().position[2]-before[2]>.2,depleted.player.position,{timeout});}
+   finally{await p.keyboard.up('KeyS');}
+   const recovered=await save();
+   assert.deepEqual(recovered.world.containers[id],{});
+   assert.deepEqual(recovered.player.inventory,depleted.player.inventory);
+   report.verified={fixture:id,taken:3,stillEmpty:true,moved:true,sameOriginUpgrade:mode==='upgrade'};
+   return await finish();
+  }
   await start('New game');await p.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'),null,{timeout});
   if(process.env.PZ_TEST_FAIL_ASSET){
    await p.waitForFunction(()=>window.__pzQaAsset?.success>0,null,{timeout});
@@ -134,18 +184,13 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    if(mode==='upgrade'){
     // Keep the public origin and its test save, but serve the local candidate
     // bytes only inside this disposable context. No user data is read or sent.
-    await ctx.route(live+'/**',async route=>{
-     try{const a=artifact(route.request().url());await route.fulfill({path:a.filename,contentType:a.contentType});}
-     catch{await route.fulfill({status:404,body:''});}
-    });
+    await candidateAtLiveOrigin();
    }
    await p.reload({waitUntil:'domcontentloaded',timeout});await start('Continue saved game');
    const third=await save();assert.deepEqual(third.player.position,second.player.position);assert.equal(door(third),1);
    assert.deepEqual(third.player.inventory,second.player.inventory);
    report.verified={door:door(third),position:third.player.position,saveResumed:true,sameOriginUpgrade:mode==='upgrade'};
   }
-  assert.deepEqual(report.errors,[]);assert.deepEqual(report.failed,[]);
-  console.log('PASS',JSON.stringify(report));
-  if(process.env.PZ_REPORT)await fs.writeFile(process.env.PZ_REPORT,JSON.stringify(report,null,2)+'\n');
+  await finish();
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error('RELEASE CHECK FAILED',e,JSON.stringify(report));process.exitCode=1;});

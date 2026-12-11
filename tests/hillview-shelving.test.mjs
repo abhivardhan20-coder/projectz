@@ -12,3 +12,40 @@ test('D01 canonical shelf ownership, unchanged row envelopes, host stock, adapti
  const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64});let a;try{a=lib.instantiate('D01');const g=a.group,r=g.retail,ss=r.assets.filter(v=>v.shelving),m=g.model;assert.equal(ss.length,33);assert.equal(ss.filter(v=>v.assetId==='SH06').length,3);assert.equal(ss.filter(v=>v.owner.includes('_SHELF_')).length,14);assert.equal(ss.filter(v=>v.owner.includes('_ENDCAP_')).length,14);assert.equal(m.fixtureSockets.filter(v=>v.owner==='05-shelving').length,30);assert.equal(m.products.length,0);assert.ok(r.rows.every(v=>items[v.item]));assert.deepEqual(m.placementAudit().issues,[]);for(const s of ss.filter(v=>v.owner.includes('_SHELF_'))){assert.equal(s.asset.config.total,4.3);assert.equal(s.asset.config.bays,4);assert.equal(s.asset.config.depth,1);assert.equal(s.asset.rotation.y,Math.PI/2);assert.equal(s.asset.interactionZones.length,8);}for(const s of ss.filter(v=>v.owner.includes('_ENDCAP_'))){assert.equal(s.asset.config.depth,.5);assert.equal(s.asset.rotation.y,s.owner.endsWith('FRONT')?0:Math.PI);}const damage=ss.map(s=>[s.asset.instanceId,s.asset.config.damageState]),state=newGame(a.entry.position);for(const f of a.furnishings)registerContainer(state,f.id,f.loot);const row=r.rows.find(v=>v.record.shelving&&v.record.zone==='Aisles'),id=row.cid,item=row.item,n=state.world.containers[id][item];state.player.capacity=100;assert.ok(transfer(state,id,item,1));g.syncMarketStock(state.world.containers);r.view([30,0,30],'low',1000);assert.equal(row.record.asset.currentLOD,2);r.view(row.record.asset.position.toArray(),'high',2000);assert.equal(row.record.asset.currentLOD,0);assert.equal(r.rows.filter(v=>v.cid===id&&v.item===item&&v.slot.occupied).length,n-1);const authored=g.captureMarketShelves();const loaded=validateSave(state);a.dispose();a=lib.instantiate('D01');a.group.restoreMarketState({marketRevision:5,components:[],fixtures:[],shelfDamage:authored,power:'on'});assert.deepEqual(a.group.captureMarketShelves(),authored);for(const f of a.furnishings)registerContainer(loaded,f.id,f.loot);a.group.syncMarketStock(loaded.world.containers);assert.deepEqual(a.group.retail.assets.filter(v=>v.shelving).map(s=>[s.asset.instanceId,s.asset.config.damageState]),damage);assert.equal(a.group.retail.rows.filter(v=>v.cid===id&&v.item===item&&v.slot.occupied).length,n-1);
  }finally{a?.dispose();lib.dispose();reset();}
 });
+
+test('D01 rebuilds only section-local stock while preserving order, masks, and depletion',()=>{
+ const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64});let a;
+ try{
+  a=lib.instantiate('D01');
+  const r=a.group.retail,id='D01:stock:AISLE_01_ENDCAP_FRONT';
+  const target=r.rows.filter(row=>row.cid===id),section=target[0].record.sec;
+  assert.equal(target.length,3);
+  let indexed=0;
+  for(const s of r.sections.values()){
+   assert.deepEqual(s.stockRows,r.rows.filter(row=>row.record.sec===s));
+   indexed+=s.stockRows.length;
+  }
+  assert.equal(indexed,r.rows.length);
+  const state=newGame(a.entry.position);
+  for(const f of a.furnishings)registerContainer(state,f.id,f.loot);
+  const observed=r.rows[Symbol.iterator];
+  r.rows[Symbol.iterator]=()=>{throw Error('LOD rebuild walked the market-wide row list');};
+  try{
+   r.view([30,0,30],'low',1000);
+   assert.equal(target[0].record.asset.currentLOD,2);
+   for(const [item,count] of Object.entries(state.world.containers[id]))assert.ok(transfer(state,id,item,count));
+   a.group.syncMarketStock(state.world.containers);
+   assert.deepEqual(state.world.containers[id],{});
+   assert.ok(target.every(row=>!row.slot.occupied));
+   r.view(target[0].record.asset.position.toArray(),'high',2000);
+   assert.equal(target[0].record.asset.currentLOD,0);
+   for(const row of target){
+    assert.ok(row.mesh,'near detail preserves the slot-to-mesh binding');
+    const got=row.baseMatrix.clone();row.mesh.getMatrixAt(row.index,got);
+    assert.deepEqual(got.elements,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]);
+   }
+  }finally{delete r.rows[Symbol.iterator];assert.equal(r.rows[Symbol.iterator],observed);}
+  console.log('D01 stock rows scanned per target rebuild',JSON.stringify({previous:r.rows.length,indexed:section.stockRows.length,sections:r.sections.size}));
+  assert.ok(section.stockRows.length<r.rows.length/3);
+ }finally{a?.dispose();lib.dispose();reset();}
+});
