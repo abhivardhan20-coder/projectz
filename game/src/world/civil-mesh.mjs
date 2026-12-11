@@ -8,13 +8,31 @@ const smooth=v=>v*v*(3-2*v);
 const baseGrade=x=>clamp(8*(1-x/(92*scale)),0,8);
 const plots=sites.map(s=>({bounds:s.bounds.map(n=>n*scale),h:baseGrade(s.center[0]*scale)}));
 const sections=roads.map(r=>({vertical:r.from[0]===r.to[0],x0:Math.min(r.from[0],r.to[0])*scale,x1:Math.max(r.from[0],r.to[0])*scale,z0:Math.min(r.from[1],r.to[1])*scale,z1:Math.max(r.from[1],r.to[1])*scale,a:r.asphalt/2,v:r.asphalt/2+r.verge,w:r.total/2}));
+// Keep candidates in authored order: overlapping pads can return early and their blend is order-sensitive.
+const PLOT_FADE=6, BIN_METRES=15, BIN_SIDE=Math.floor(WORLD_METRES/BIN_METRES)+1;
+function indexBounds(items,getBounds){
+  const bins=Array.from({length:BIN_SIDE*BIN_SIDE},()=>[]);
+  for(const item of items){
+    const [x0,z0,x1,z1]=getBounds(item);
+    const c0=Math.max(0,Math.floor(x0/BIN_METRES)),c1=Math.min(BIN_SIDE-1,Math.floor(x1/BIN_METRES));
+    const r0=Math.max(0,Math.floor(z0/BIN_METRES)),r1=Math.min(BIN_SIDE-1,Math.floor(z1/BIN_METRES));
+    for(let row=r0;row<=r1;row++)for(let col=c0;col<=c1;col++)bins[row*BIN_SIDE+col].push(item);
+  }
+  return (x,z)=>x>=0&&x<=WORLD_METRES&&z>=0&&z<=WORLD_METRES
+    ?bins[Math.floor(z/BIN_METRES)*BIN_SIDE+Math.floor(x/BIN_METRES)]:items;
+}
+const plotsNear=indexBounds(plots,({bounds:[x0,z0,x1,z1]})=>
+  [x0-PLOT_FADE,z0-PLOT_FADE,x1+PLOT_FADE,z1+PLOT_FADE]);
+// Bounds only reject impossible sections. The existing classifier still decides edges and intersections.
+const sectionsNear=indexBounds(sections,r=>r.vertical
+  ?[r.x0-r.w,r.z0,r.x0+r.w,r.z1]:[r.x0,r.z0-r.w,r.x1,r.z0+r.w]);
 export const shorelineAt=z=>275.5+2.2*Math.sin(z/25)+1.7*Math.sin(z/10.7+.4);
 function baseHeightAt(x,z){
   const base=baseGrade(x);let sum=base,weights=1;
-  for(const {bounds:[x0,z0,x1,z1],h} of plots){
+  for(const {bounds:[x0,z0,x1,z1],h} of plotsNear(x,z)){
     const d=Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1));
     if(d===0)return h;
-    if(d<6){const q=smooth(1-d/6),w=q/Math.max(1-q,1e-12);sum+=h*w;weights+=w;}
+    if(d<PLOT_FADE){const q=smooth(1-d/PLOT_FADE),w=q/Math.max(1-q,1e-12);sum+=h*w;weights+=w;}
   }
   const land=sum/weights;
   const shore=shorelineAt(z),water=clamp((x-shore)/12,0,1);
@@ -22,7 +40,7 @@ function baseHeightAt(x,z){
 }
 export function surfaceAt(x,z){
   let road=-1;
-  for(const r of sections){
+  for(const r of sectionsNear(x,z)){
     if(r.vertical?(z<r.z0||z>r.z1):(x<r.x0||x>r.x1))continue;
     const d=r.vertical?Math.abs(x-r.x0):Math.abs(z-r.z0);
     const tier=d<r.a?2:d<r.v?3:d<r.w?4:-1;

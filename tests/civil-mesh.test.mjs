@@ -17,3 +17,27 @@ test('all 100 civil chunks cover exactly 90000 m2 with shared boundary vertices 
  for(let k=0;k<c.index.length;k+=3){const a=c.index[k]*3,b=c.index[k+1]*3,d=c.index[k+2]*3,p=c.position,s=((p[b+2]-p[a+2])*(p[d]-p[a])-(p[b]-p[a])*(p[d+2]-p[a+2]))/2;assert.ok(s>0);area+=s;triangles++;}
  }assert.ok(Math.abs(area-90000)<.1);assert.ok(triangles<150000);console.log('Civil triangles:',triangles,'area:',area);assert.throws(()=>makeCivilChunk(10,0),/Invalid/);
 });
+test('indexed road classification matches the exhaustive classifier at all authored edges and across the world',()=>{
+ const reference=(x,z)=>{
+  let tier=Infinity;
+  for(const r of roads){
+   const vertical=r.from[0]===r.to[0],a=vertical?1:0,b=1-a,along=vertical?z:x;
+   if(along<Math.min(r.from[a],r.to[a])*scale||along>Math.max(r.from[a],r.to[a])*scale)continue;
+   const d=Math.abs((vertical?x:z)-r.from[b]*scale);
+   tier=Math.min(tier,d<r.asphalt/2?2:d<r.asphalt/2+r.verge?3:d<r.total/2?4:Infinity);
+  }
+  const shore=shorelineAt(z);
+  return MATERIALS[tier]??(x>=shore?'estuary-bed':x>=shore-3?'shore':x<10*scale?'woodland':'grass');
+ };
+ const compare=(x,z)=>assert.equal(surfaceAt(x,z),reference(x,z),`${x},${z}`);
+ for(let z=-.25;z<=300.25;z+=.5)for(let x=-.25;x<=300.25;x+=.5)compare(x,z);
+ for(const r of roads){
+  const vertical=r.from[0]===r.to[0],a=vertical?1:0,b=1-a,start=r.from[a]*scale,end=r.to[a]*scale,cross=r.from[b]*scale;
+  for(const t of [start,(start+end)/2,end])for(const width of [r.asphalt/2,r.asphalt/2+r.verge,r.total/2]){
+   for(const sign of [-1,1])for(const epsilon of [-1e-8,0,1e-8])for(const along of [t-1e-8,t,t+1e-8]){
+    const lateral=cross+sign*width+epsilon;
+    if(vertical)compare(lateral,along);else compare(along,lateral);
+   }
+  }
+ }
+});
