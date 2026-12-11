@@ -87,3 +87,12 @@ test('raw legacy mutations with equal sparse keys but different array shape are 
  await assert.rejects(store.assertUnchanged(),{name:'SaveConflictError'});
  assert.equal(f.raw('revision'),2);
 });
+
+test('an exhausted but valid revision stays readable and cannot be overwritten',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),s=newGame([30,0,30]);
+ f.seed('current',s);f.seed('revision',Number.MAX_SAFE_INTEGER);
+ const task=store.inspect();f.succeed(f.requests[0]);assert.deepEqual((await task).state,s);
+ await store.assertUnchanged();
+ await assert.rejects(store.save(s),/revision exhausted/);
+ assert.deepEqual(f.raw('current'),s);assert.equal(f.raw('revision'),Number.MAX_SAFE_INTEGER);
+});

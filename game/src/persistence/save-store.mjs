@@ -45,7 +45,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k],seen));
  }
  const conflict=()=>Object.assign(Error('Save changed in another tab or session. Continue the latest save before writing again.'),{name:'SaveConflictError'});
- function revision(raw){if(raw===undefined)return 0;if(!Number.isSafeInteger(raw)||raw<0||raw>=Number.MAX_SAFE_INTEGER)throw Error('Invalid save revision; existing records preserved');return raw;}
+ function revision(raw){if(raw===undefined)return 0;if(!Number.isSafeInteger(raw)||raw<0||raw>Number.MAX_SAFE_INTEGER)throw Error('Invalid save revision; existing records preserved');return raw;}
  async function transaction(mode,work){
   const db=await open();return new Promise((resolve,reject)=>{
    const tx=db.transaction('saves',mode);let value,failure=null;
@@ -73,7 +73,12 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
  }
  function check(raw,expected){
   if(expected?!equal(raw,expected):raw.current!==undefined||raw.previous!==undefined)throw conflict();
-  return revision(raw.revision)+1;
+  return revision(raw.revision);
+ }
+ function nextRevision(raw,expected){
+  const current=check(raw,expected);
+  if(current===Number.MAX_SAFE_INTEGER)throw Error('Save revision exhausted; existing records preserved');
+  return current+1;
  }
  return {
   inspect,
@@ -87,7 +92,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   async save(state){
    const v=validateSave(state),expected=observed;
    const next=await transaction('readwrite',(store,raw)=>{
-    const rev=check(raw,expected),backup=valid(raw.current)??valid(raw.previous);
+    const rev=nextRevision(raw,expected),backup=valid(raw.current)??valid(raw.previous);
     if(backup)store.put(backup,'previous');
     store.put(v,'current');store.put(rev,'revision');
     return {current:v,previous:backup??raw.previous,revision:rev};
@@ -96,7 +101,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   },
   async clear(){
    const expected=observed;
-   const next=await transaction('readwrite',(store,raw)=>{const rev=check(raw,expected);store.delete('current');store.delete('previous');store.put(rev,'revision');return {current:undefined,previous:undefined,revision:rev};});
+   const next=await transaction('readwrite',(store,raw)=>{const rev=nextRevision(raw,expected);store.delete('current');store.delete('previous');store.put(rev,'revision');return {current:undefined,previous:undefined,revision:rev};});
    observed=next;recovered=false;
   },
   async close(){const slot=connection;if(!slot)return;connection=null;if(slot.db)slot.db.close();else slot.reject(Error('Save store closed during database open'));}
