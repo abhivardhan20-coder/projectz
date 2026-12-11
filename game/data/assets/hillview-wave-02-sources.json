@@ -15,7 +15,8 @@
       "sourceSha256": "e112733b9201f52c0e879e710b711c4fd150e6f3c5be6c724f7e2f439597686f",
       "bytes": 709059,
       "module": "game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html"
     },
     {
       "key": "bedroom-lab",
