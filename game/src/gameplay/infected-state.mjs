@@ -64,6 +64,7 @@ export function clearSight(world,from,to){
  for(let i=0;i<=steps;i++){const t=i/steps,p=a.map((v,j)=>v+(b[j]-v)*t),id=cellAt(p[0]/scale,p[2]/scale);if(!id||!world.stream.canEnterCell(id))return false;if(world.obstructs?.(p,{radius:.06,height:.12,from:null}))return false;}
  return true;
 }
+export const INFECTED_STRIKE_TIMING=Object.freeze({impact:.62,end:1.15,recovery:1.25});
 function mode(a,next){if(a.mode!==next){a.mode=next;a.elapsed=0;a.hit=false;}}
 function walk(world,a,site,target,speed,dt){
  const p=a.position,dx=target[0]-p[0],dz=target[2]-p[2],d=Math.hypot(dx,dz);
@@ -80,8 +81,8 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
  a.elapsed+=dt;a.phase=(a.phase+dt)%10000;a.cooldown=Math.max(0,a.cooldown-dt);
  const d=distance(a.position,p),seen=d<(noise>1?16:noise>.1?11:7)&&Math.abs(p[1]-a.position[1])<1.1&&distance(p,[site.x,0,site.z])<24&&clearSight(world,a.position,p);
  if(a.mode==='strike'){
-  if(!a.hit&&a.elapsed>=.62){a.hit=true;if(d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);}
-  if(a.elapsed>=1.15){a.cooldown=1.25;mode(a,'idle');}
+  if(!a.hit&&a.elapsed>=INFECTED_STRIKE_TIMING.impact){a.hit=true;if(d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);}
+  if(a.elapsed>=INFECTED_STRIKE_TIMING.end){a.cooldown=INFECTED_STRIKE_TIMING.recovery;mode(a,'idle');}
  }else if(a.mode==='stagger'){if(a.elapsed>=.55)mode(a,'idle');}
  else if(seen&&state.player.health>0){
   const targetYaw=Math.atan2(p[0]-a.position[0],p[2]-a.position[2]);a.yaw=angle(a.yaw+clamp(angle(targetYaw-a.yaw),-4*dt,4*dt));

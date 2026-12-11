@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
-import {makeInfectedModel,createInfectedSystem} from '../game/src/world/infected-view.mjs';
-import {createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
+import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
+import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
 import {heightAt,surfaceAt} from '../game/src/world/civil-mesh.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
@@ -11,7 +11,7 @@ const empty={stream:{activeBuildings:()=>[],canEnterCell:()=>true}};
 test('infected patrols start on authored roads and save persistent individual state',()=>{const s=newGame([154,heightAt(154,125),125]);for(const site of infectedSites){const a=ensureInfected(s,site);assert.equal(surfaceAt(a.position[0],a.position[2]),'asphalt');assert.equal(a.health,100);}assert.deepEqual(validateSave(s),s);});
 test('infected warn with a timed strike, cannot attack through walls, and recover after cooldown',()=>{const site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z+1.1),site.z+1.1]),a=ensureInfected(s,site);for(let i=0;i<5;i++)stepInfected(s,empty,site,.1);assert.equal(a.mode,'strike');assert.equal(s.player.health,100);for(let i=0;i<7;i++)stepInfected(s,empty,site,.1);assert.equal(s.player.health,88);assert.equal(s.player.bleeding,8);const barrier={...empty,obstructs:p=>Math.abs(p[2]-(site.z+.55))<.18};assert.equal(clearSight(barrier,a.position,s.player.position),false);const hp=s.player.health;for(let i=0;i<15;i++)stepInfected(s,barrier,site,.1);assert.equal(s.player.health,hp);});
 test('melee requires direction, range, clear path, stamina and cooldown; deaths persist',()=>{const site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z+1.1),site.z+1.1]),a=ensureInfected(s,site);s.player.inventory.tool=1;s.player.yaw=0;assert.equal(melee(s,empty,[a]).hit,true);assert.equal(a.health,54);assert.equal(melee(s,empty,[a]).hit,false);tickMelee(s,1);assert.equal(melee(s,empty,[a]).hit,true);tickMelee(s,1);assert.equal(melee(s,empty,[a]).hit,true);assert.equal(a.mode,'dead');assert.equal(ensureInfected(validateSave(s),site).health,0);});
-test('three original native outfit variants are skinned and animate with independent rigs',()=>{const pool=createMaterialPool(T),models=[];try{for(let i=0;i<3;i++){const m=makeInfectedModel(i,pool);models.push(m);const a=ensureInfected(newGame([154,4,125]),infectedSites[i]);a.mode='chase';a.phase=.42;m.pose(a);assert.ok(m.triangles>1000);assert.equal(m.rig.bones.length,19);assert.ok(m.rig.bones[11].rotation.x!==0);let meshes=0;m.root.traverse(o=>{if(o.isSkinnedMesh){meshes++;assert.equal(o.skeleton,m.rig.skeleton);}});assert.ok(meshes>=4);}assert.notEqual(models[0].rig.skeleton,models[1].rig.skeleton);}finally{for(const m of models)m.dispose();pool.dispose();}});
+test('all six native outfit variants are skinned and animate with independent rigs',()=>{const pool=createMaterialPool(T),models=[];try{for(let i=0;i<6;i++){const m=makeInfectedModel(i,pool);models.push(m);const a=ensureInfected(newGame([154,4,125]),infectedSites[i]);a.mode='chase';a.phase=.42;m.pose(a);assert.ok(m.triangles>1000);assert.equal(m.rig.bones.length,19);assertLegacyRig(T,m.rig);assert.ok(m.rig.bones[11].rotation.x!==0);let meshes=0;m.root.traverse(o=>{if(o.isSkinnedMesh){meshes++;assert.equal(o.skeleton,m.rig.skeleton);}});assert.ok(meshes>=4);}assert.notEqual(models[0].rig.skeleton,models[1].rig.skeleton);}finally{for(const m of models)m.dispose();pool.dispose();}});
 test('infected load locally and remove model resources when the player leaves',()=>{const root=new T.Group(),site=infectedSites[0],s=newGame([site.x,heightAt(site.x,site.z-12),site.z-12]),errors=[],system=createInfectedSystem({parent:root,onError:(...e)=>errors.push(e)});try{system.tick(s,empty,.1,0);system.render();assert.deepEqual(errors,[]);assert.equal(system.stats().active,1);s.player.position=[70,6,70];system.tick(s,empty,.1,0);assert.equal(system.stats().active,0);assert.ok(s.world.actors[site.id]);}finally{system.close();}assert.equal(root.children.length,0);});
 test('actual apartment fixtures provide deterministic floor-aware persistent loot',()=>{const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64});let a;try{a=lib.instantiate('B01');assert.ok(a.furnishings.length>=12);assert.ok(new Set(a.furnishings.map(f=>f.id)).size===a.furnishings.length);assert.ok(new Set(a.furnishings.map(f=>f.localPosition[1])).size>=3);const s=newGame([200,5,75]),f=a.furnishings[0],item=Object.keys(f.loot)[0];registerContainer(s,f.id,f.loot);assert.equal(transfer(s,f.id,item,1),true);a.dispose();a=lib.instantiate('B01');const again=a.furnishings.find(v=>v.id===f.id);assert.deepEqual(registerContainer(validateSave(s),again.id,again.loot),s.world.containers[f.id]);console.log('Apartment searchable fixtures',a.furnishings.length);}finally{a?.dispose();lib.dispose();reset();}});
 
@@ -39,4 +39,17 @@ test('wearable hookup failure rolls back the partial infected mount',()=>{
   assert.equal(system.stats().active,0);
   assert.equal(state.world.actors[site.id].health,100);
  }finally{system.close();}
+});
+
+test('native strike cue peaks at the authoritative impact and recovers without applying effects',()=>{
+ const {impact,end}=INFECTED_STRIKE_TIMING;
+ assert.equal(infectedStrikePose(0),0);assert.equal(infectedStrikePose(impact),1);assert.equal(infectedStrikePose(end),0);
+ for(const t of [impact*.3,impact*.9,(impact+end)/2])assert.ok(infectedStrikePose(t)>0&&infectedStrikePose(t)<1);
+ const pool=createMaterialPool(T),m=makeInfectedModel(0,pool);
+ try{
+  const actor=Object.freeze({mode:'strike',position:Object.freeze([0,0,0]),yaw:0,phase:0,health:50,elapsed:impact});
+  m.pose(actor);const extended=m.rig.bones[5].rotation.x;
+  m.pose({...actor,elapsed:end});assert.ok(extended<m.rig.bones[5].rotation.x);
+  assert.equal(actor.health,50);assert.throws(()=>makeInfectedModel(6,pool),RangeError);
+ }finally{m.dispose();pool.dispose();}
 });

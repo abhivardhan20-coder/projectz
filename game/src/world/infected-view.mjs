@@ -3,11 +3,17 @@
 import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
-import {infectedSites,ensureInfected,stepInfected,melee} from '../gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,melee,INFECTED_STRIKE_TIMING} from '../gameplay/infected-state.mjs';
 import {mixAngle} from '../host/smooth-presentation.mjs';
 const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05'],['DJ-03','JN-03','BT-01'],['RJ-02','TR-05','BT-04'],['TF-03','SH-02','SN-02']];
+export function infectedStrikePose(elapsed){
+ const t=Math.max(0,Math.min(INFECTED_STRIKE_TIMING.end,elapsed));
+ const blend=v=>v*v*(3-2*v);
+ return t<=INFECTED_STRIKE_TIMING.impact?blend(t/INFECTED_STRIKE_TIMING.impact):blend((INFECTED_STRIKE_TIMING.end-t)/(INFECTED_STRIKE_TIMING.end-INFECTED_STRIKE_TIMING.impact));
+}
 export function makeInfectedModel(variant,pool){
- const outfit=buildOutfit(outfits[variant%outfits.length],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
+ if(!Number.isInteger(variant)||!outfits[variant])throw new RangeError('Unknown infected outfit');
+ const outfit=buildOutfit(outfits[variant],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
  // Muted, mottled skin on the supplied anatomical form. No claims of a final face sculpt.
  for(const part of Object.values(body.parts))for(let i=0;i<part.color.length;i+=3){const y=part.position[i+1],v=.86+.12*Math.sin(i*1.23+y*13);part.color[i]=.39*v;part.color[i+1]=.43*v;part.color[i+2]=.35*v;}
  const leases=[];
@@ -21,7 +27,7 @@ export function makeInfectedModel(variant,pool){
   b[0].position.set(0,.87+(walk?.018*Math.abs(s):.004*Math.sin(t)),0);
   b[1].rotation.x=.12;b[2].rotation.z=.035*Math.sin(t*.57);b[4].rotation.z=.07;
   for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){b[u].rotation.x=walk?sign*s*stride:0;b[u+1].rotation.x=walk?Math.max(0,-sign*s)*.5:0;b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.6;b[k].rotation.x=-(running?.72:.38)+(walk?sign*s*.10:0);b[k].rotation.z=sign*.09;b[k+1].rotation.x=-.22;}
-  if(a.mode==='strike'){const swing=Math.sin(Math.PI*Math.min(1,a.elapsed/1.15));b[5].rotation.x=-.65-swing*.9;b[8].rotation.x=-.72-swing*.8;b[1].rotation.x=.12+swing*.23;}
+  if(a.mode==='strike'){const swing=infectedStrikePose(a.elapsed);b[5].rotation.x=-.65-swing*.9;b[8].rotation.x=-.72-swing*.8;b[1].rotation.x=.12+swing*.23;}
   if(a.mode==='stagger')b[1].rotation.x=-.18*Math.sin(Math.PI*Math.min(1,a.elapsed/.55));
   root.position.fromArray(a.position);root.rotation.set(0,a.yaw,0);
   if(a.mode==='dead'){root.rotation.x=-Math.PI/2;root.position.y+=.19;}
