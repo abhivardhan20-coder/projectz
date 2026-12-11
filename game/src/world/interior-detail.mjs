@@ -3,6 +3,7 @@
  * The first playable frame never waits for this visual layer.
  */
 import * as T from '../vendor/three.mjs';
+import {fitVisual} from './home-extra-placement.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {sites} from './layout.mjs';
 import {decorateWorkshop} from './workshop-detail.mjs';
@@ -25,22 +26,7 @@ export function reduceLabelResolution(root,maxEdge=512){
  const textures=new Set();root.traverse(m=>{if(m.isMesh)for(const mat of Array.isArray(m.material)?m.material:[m.material])if(mat?.map?.isCanvasTexture)textures.add(mat.map);});
  for(const texture of textures){const source=texture.image;if(!source||Math.max(source.width,source.height)<=maxEdge||typeof document==='undefined')continue;const factor=maxEdge/Math.max(source.width,source.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(source.width*factor));c.height=Math.max(1,Math.round(source.height*factor));const ctx=c.getContext('2d');if(!ctx)continue;ctx.drawImage(source,0,0,c.width,c.height);texture.image=c;texture.anisotropy=Math.min(4,texture.anisotropy);texture.needsUpdate=true;}
 }
-export function fitVisual(root,collider,{minimumScale=.85}={}){
- if(!root?.isObject3D||!collider?.size?.every(v=>Number.isFinite(v)&&v>0)||!collider?.center?.every(Number.isFinite))return null;
- const [w,h,d]=collider.size,[x,y,z]=collider.center;
- root.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(root,true),size=b.getSize(new T.Vector3()),center=b.getCenter(new T.Vector3());
- if(![size.x,size.y,size.z].every(v=>Number.isFinite(v)&&v>0))return null;
- let best=null;for(const yaw of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
-  const swapped=Math.abs(Math.sin(yaw))>.5,factor=Math.min(1,(w-.002)/(swapped?size.z:size.x),(d-.002)/(swapped?size.x:size.z),(h-.002)/size.y);
-  if(factor>=minimumScale&&(!best||factor>best.factor+1e-6))best={yaw,factor};
- }
- if(!best)return null;
- const anchor=new T.Group();anchor.name='Native visual replacement';anchor.add(root);
- anchor.rotation.y=best.yaw;anchor.scale.setScalar(best.factor);center.y=b.min.y;center.multiplyScalar(best.factor).applyAxisAngle(new T.Vector3(0,1,0),best.yaw);anchor.position.set(x-center.x,y-h/2-center.y,z-center.z);
- anchor.updateMatrixWorld(true);const result=new T.Box3().setFromObject(anchor,true);
- if(result.min.x<x-w/2-.002||result.max.x>x+w/2+.002||result.min.y<y-h/2-.002||result.max.y>y+h/2+.002||result.min.z<z-d/2-.002||result.max.z>z+d/2+.002){root.removeFromParent();return null;}
- return {root:anchor,bounds:result,scale:best.factor};
-}
+export {fitVisual} from './home-extra-placement.mjs';
 // Reserve actual, already-authored merchandise slots. There is no second object on top of an existing can.
 export function planMarketStock(group,definitions,limit=48){
  const eligible=definitions.filter(d=>Object.hasOwn(foodKinds,d.id)),byFixture=new Map();
