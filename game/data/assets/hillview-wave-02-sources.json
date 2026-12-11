@@ -41,7 +41,8 @@
       "sourceSha256": "e187046aa3783faff55190c078ae152df33eb01f579cfaa4fb7139eab32e0095",
       "bytes": 56879,
       "module": "game/src/assets/environment/vegetation/climbing-r01/index.mjs",
-      "revisionStatus": "historical"
+      "revisionStatus": "historical",
+      "sourcePath": "authoring/hillview-wave-02/climbing-r01/source/PZ_Climbing_Vegetation_R01(2).html"
     },
     {
       "key": "climbing-r02",

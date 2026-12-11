@@ -1,0 +1,12 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8');
+const m=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),rows=m.packs.filter(x=>x.key==='climbing-r01');assert.equal(rows.length,1);const p=rows[0];
+assert.equal(p.sourcePath,'authoring/hillview-wave-02/climbing-r01/source/PZ_Climbing_Vegetation_R01(2).html');
+const raw=await readFile(new URL(p.sourcePath,root));assert.equal(raw.length,56879);assert.equal(raw.length,p.bytes);const sha=createHash('sha256').update(raw).digest('hex');assert.equal(sha,'e187046aa3783faff55190c078ae152df33eb01f579cfaa4fb7139eab32e0095');assert.equal(p.sourceSha256,sha);
+const section=s=>{const i=s.indexOf('// Project Z / Climbing vegetation R01'),j=s.indexOf('// Standalone inspection viewer.',i);assert.ok(i>=0&&j>i);return s.slice(i,j);};
+assert.equal(section(await read(p.module)),section(raw.toString('utf8')));
+const {models}=await import(new URL(p.module,root));assert.equal(models.length,80);assert.equal(new Set(models.map(x=>x.id)).size,80);assert.equal(new Set(models.map(x=>x.family)).size,7);
+const r=JSON.parse(await read('game/data/assets/registry.json')).hillviewWave2.collections.find(x=>x.key===p.key);assert.equal(r.sourcePath,p.sourcePath);assert.equal(r.sourceSha256,p.sourceSha256);assert.deepEqual(r.models.map(x=>x.id),models.map(x=>x.id));assert.ok(r.models.every(x=>x.registryId.startsWith('wave2.climbing-r01.')));
+console.log('Climbing R01 exact source, native generator and 80 revision-qualified IDs verified');
