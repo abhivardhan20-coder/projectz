@@ -62,8 +62,11 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
    h=m.Office.createOfficeAsset(T,id,{...settings,lod:level,materials:pool});
   }else{
    // Inspection rig only. Never bind garments to an unverified live character.
-   const pool=getPool(key,()=>m.createMaterialPool(T));
-   h=m.createInspectionOutfit(T,[{id,color:settings.color,condition:settings.condition,fit:settings.fit,hood:settings.hood,closure:settings.closure}],{pool,lod:level,showBody:false});
+   const pool=getPool(key,()=>m.createMaterialPool(T)),rig=m.createRig(T);
+   let skin;try{skin=m.createSkinnedAsset(T,m.generateGarment(id,{...settings,lod:level}),rig,pool);}
+   catch(e){rig.skeleton.dispose();rig.group.clear();throw e;}
+   // Keep the existing single-garment options, including custom belt/fit offsets.
+   h={group:rig.group,rig,dispose(){try{skin.dispose();}finally{try{rig.skeleton.dispose();}finally{rig.group.clear();}}}};
   }
   const group=h.group??h.root;if(!group?.isObject3D){h.dispose?.();throw Error('No native Three.js root: '+key+':'+id);}
   group.userData.hillviewAsset={key,id};

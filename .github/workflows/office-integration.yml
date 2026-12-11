@@ -22,6 +22,17 @@ jobs:
         run: node --test tests/office-r01-integration.test.mjs
       - name: Foundry bedroom and provenance regression
         run: node --test tests/bedroom-foundry-integration.test.mjs tests/release-hardening-core.test.mjs
+      - name: Civilian clothing compatibility regression
+        run: node --test tests/clothing-r01-integration.test.mjs tests/hillview-infected.test.mjs tests/hillview-wearable-r05.test.mjs tests/save-store.test.mjs
+      - name: Clothing catalog and rig contract audit
+        run: node tools/qa/clothing-r01-catalog.mjs
+      - name: Archive clothing catalog evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clothing-r01-catalog
+          path: qa-artifacts/clothing-r01/
+          if-no-files-found: warn
       - name: Historical bedroom revision comparison
         run: node tools/qa/bedroom-revision-comparison.mjs
       - name: Archive all-variant comparison
