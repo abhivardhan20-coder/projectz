@@ -12,8 +12,8 @@ const validVariant=id=>typeof id==='string'&&/^CV-0[1-7]-\d{2}$/.test(id)&&Numbe
 function sourceState(v){
  if(!plain(v)||Object.keys(v).length!==fields.length||fields.some(k=>!Object.hasOwn(v,k))||![1,2].includes(v.version)||!validVariant(v.variantId)||
  !Number.isSafeInteger(v.seed)||v.seed<0||v.seed>0xffffffff||!hosts.includes(v.host)||!stages.includes(v.stage)||!conditions.includes(v.state)||
- !Number.isFinite(v.coverage)||v.coverage<=0||v.coverage>1.5||!Array.isArray(v.anchor)||v.anchor.length!==3||!v.anchor.every(Number.isFinite)||
- !Array.isArray(v.removed)||v.removed.length>100000||v.removed.some(n=>!Number.isSafeInteger(n)||n<0||n>100000))throw Error('Invalid climbing viewer state');
+ !Number.isFinite(v.coverage)||v.coverage<=0||v.coverage>1.5||!Array.isArray(v.anchor)||v.anchor.length!==3||![...v.anchor].every(Number.isFinite)||
+ !Array.isArray(v.removed)||v.removed.length>100000||[...v.removed].some(n=>!Number.isSafeInteger(n)||n<0||n>100000))throw Error('Invalid climbing viewer state');
  // Keep the original removal array, even duplicate descendants from pruning
  // a parent after a child. Its order is source history, not an R02 cut list.
  return {version:v.version,variantId:v.variantId,seed:v.seed,host:v.host,stage:v.stage,state:v.state,coverage:v.coverage,anchor:[...v.anchor],removed:[...v.removed]};
