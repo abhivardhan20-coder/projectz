@@ -223,7 +223,7 @@
 <circle cx="237.5" cy="859.95" r="1.9" fill="#a24325"/>
 <text x="237.5" y="853.5" class="site" text-anchor="middle">G01-HOUSE</text>
 <rect x="282.5" y="804.5" width="135" height="90" fill="#fff7e3" fill-opacity=".52" stroke="#8f8060" stroke-width=".8" stroke-dasharray="3 2"/>
-<rect x="310.118" y="809.967" width="69.382" height="61.797" fill="#ccaa80" fill-opacity=".83" stroke="#745a45" stroke-width="1.1"/>
+<rect x="310.118" y="809.967" width="69.382" height="61.792" fill="#ccaa80" fill-opacity=".83" stroke="#745a45" stroke-width="1.1"/>
 <line x1="334.5" y1="854.5" x2="323.5" y2="854.5" stroke="#a24325" stroke-width="1.8"/><polygon points="323.5,854.5 328.5,851.7 328.5,857.3" fill="#a24325"/>
 <circle cx="334.5" cy="854.5" r="1.9" fill="#a24325"/>
 <text x="350" y="853.5" class="site" text-anchor="middle">G01</text>

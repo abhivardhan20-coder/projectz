@@ -50,7 +50,9 @@ test('M69 plans cover canonical sites and authored deck levels without claiming 
  assert.deepEqual(b01.floorLevelsLocalM,[.3,3.3,6.3]);assert.deepEqual(b02.floorLevelsLocalM,[.3,3.3,6.3,9.3]);
  assert.ok(records.find(s=>s.id==='A05').surfaceSections.some(s=>s.ramp));
  assert.ok(market.openings.find(x=>x.id==='MAIN_ENTRY')?.w>=3.5);
- assert.equal(records.find(s=>s.id==='C01').openings.filter(o=>o.kind==='door').length,5);
+ const clinicDoors=records.find(s=>s.id==='C01').openings.filter(o=>o.kind==='door');
+ assert.deepEqual(clinicDoors.map(o=>o.id).sort(),['MAIN_ENTRY','ROOM_1','ROOM_2','ROOM_3','ROOM_4','STAFF_ENTRY']);
+ assert.equal(clinicDoors.find(o=>o.id==='STAFF_ENTRY').w,.88);
 });
 test('M70 verifies the registry and rejects invalid and deliberately shifted estimates',async()=>{
  const scaleReference=await read('M70-scale-reference.json');

@@ -25,25 +25,27 @@
 <rect x="-1.615" y="-91.2" width="3.23" height="182.4" fill="#415d63" transform="translate(55.5 307.5) rotate(0)"/>
 <rect x="-1.615" y="-91.2" width="3.23" height="182.4" fill="#415d63" transform="translate(397.5 307.5) rotate(0)"/>
 <rect x="-16.055" y="-1.615" width="32.11" height="3.23" fill="#415d63" transform="translate(71.555 310.35) rotate(0)"/>
-<rect x="-32.11" y="-1.615" width="64.22" height="3.23" fill="#415d63" transform="translate(141 310.35) rotate(0)"/>
+<rect x="-9.737" y="-1.615" width="19.475" height="3.23" fill="#415d63" transform="translate(118.637 310.35) rotate(0)"/>
+<rect x="-14.013" y="-1.615" width="28.025" height="3.23" fill="#415d63" transform="translate(159.107 310.35) rotate(0)"/>
 <rect x="-32.11" y="-1.615" width="64.22" height="3.23" fill="#415d63" transform="translate(226.5 310.35) rotate(0)"/>
 <rect x="-32.11" y="-1.615" width="64.22" height="3.23" fill="#415d63" transform="translate(312 310.35) rotate(0)"/>
 <rect x="-16.055" y="-1.615" width="32.11" height="3.23" fill="#415d63" transform="translate(381.445 310.35) rotate(0)"/>
-<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(141 354.525) rotate(0)"/>
-<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(226.5 354.525) rotate(0)"/>
-<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(312 354.525) rotate(0)"/>
+<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(121.05 354.525) rotate(0)"/>
+<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(152.4 354.525) rotate(0)"/>
+<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(223.65 354.525) rotate(0)"/>
+<rect x="-1.615" y="-44.175" width="3.23" height="88.35" fill="#415d63" transform="translate(298.7 354.525) rotate(0)"/>
 <circle cx="226.5" cy="216.3" r="2" fill="#a95525"/>
 <circle cx="98.25" cy="310.35" r="2" fill="#a95525"/>
 <circle cx="183.75" cy="310.35" r="2" fill="#a95525"/>
 <circle cx="269.25" cy="310.35" r="2" fill="#a95525"/>
 <circle cx="354.75" cy="310.35" r="2" fill="#a95525"/>
-<circle cx="122" cy="334.1" r="1.35" fill="#6751a5"/>
-<circle cx="207.5" cy="334.1" r="1.35" fill="#6751a5"/>
-<circle cx="293" cy="334.1" r="1.35" fill="#6751a5"/>
-<circle cx="340.5" cy="374" r="1.35" fill="#6751a5"/>
-<circle cx="373.75" cy="367.35" r="1.35" fill="#6751a5"/>
-<circle cx="104.9" cy="261.9" r="1.35" fill="#6751a5"/>
-<circle cx="70.7" cy="283.75" r="1.35" fill="#6751a5"/>
+<circle cx="136.725" cy="310.35" r="2" fill="#a95525"/>
+<circle cx="348.1" cy="261.9" r="1.35" fill="#6751a5"/>
+<circle cx="382.3" cy="283.75" r="1.35" fill="#6751a5"/>
+<circle cx="327.77" cy="340.75" r="1.35" fill="#6751a5"/>
+<circle cx="242.27" cy="340.75" r="1.35" fill="#6751a5"/>
+<circle cx="162.85" cy="340.75" r="1.35" fill="#6751a5"/>
+<circle cx="72.22" cy="369.25" r="1.35" fill="#6751a5"/>
 <line x1="226.5" y1="214.4" x2="226.5" y2="204.4" stroke="#a24325" stroke-width="1.8"/><polygon points="226.5,204.4 229.3,209.4 223.7,209.4" fill="#a24325"/>
 <line x1="53" y1="440" x2="110" y2="440" stroke="#133342"/><line x1="53" y1="436" x2="53" y2="444" stroke="#133342"/><line x1="110" y1="436" x2="110" y2="444" stroke="#133342"/><text x="81.5" y="433" class="small" text-anchor="middle">3 m</text>
 <text x="404" y="442" class="small" text-anchor="end">18 × 9.6 m · drawn extent</text>
@@ -262,7 +264,6 @@
 <rect x="-95.18" y="-3.14" width="190.36" height="6.281" fill="#415d63" transform="translate(709.326 644.787) rotate(90.012)"/>
 <circle cx="625.5" cy="546.466" r="1.45" fill="#397c9c"/>
 <circle cx="-456.071" cy="1439.707" r="1.35" fill="#6751a5"/>
-<circle cx="-456.071" cy="1386.561" r="1.35" fill="#6751a5"/>
 <circle cx="625.5" cy="692.618" r="1.35" fill="#6751a5"/>
 <line x1="452" y1="764" x2="596.944" y2="764" stroke="#133342"/><line x1="452" y1="760" x2="452" y2="768" stroke="#133342"/><line x1="596.944" y1="760" x2="596.944" y2="768" stroke="#133342"/><text x="524.472" y="757" class="small" text-anchor="middle">3 m</text>
 <text x="803" y="766" class="small" text-anchor="end">3.3 × 4.45 m · drawn extent</text>
