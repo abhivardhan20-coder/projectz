@@ -88,7 +88,7 @@ export function yardHedgePlan(site,base=[]){
 export function terrainShrubPlan(cell,base,{reserved=[],trees=[],naturalRows=[]}={}){
  const [i,j]=cell.split(':').map(Number),box=[i*30,j*30,(i+1)*30,(j+1)*30],r=random('shrubs-r02:'+cell),out=[];
  if(![i,j].every(n=>Number.isInteger(n)&&n>=0&&n<10))throw Error('Invalid shrub cell');
- const occupied=[...reserved,...naturalRows.filter(x=>x.solid).map(x=>x.footprint),...base.filter(p=>p.key!=='shrubs-r02'&&!['woodland-r03','conifer-r02'].includes(p.key)).map(p=>shrubRect(p,.1)),...trees.map(t=>shrubRect({x:t.x,z:t.z,pad:(t.radius??.35)+.35}))];
+ const occupied=[...reserved,...naturalRows.filter(x=>x.solid).map(x=>x.footprint),...base.filter(p=>p.key!=='shrubs-r02'&&!['woodland-r03','conifer-r02'].includes(p.key)).map(p=>shrubRect(p,.1)),...trees.map(t=>shrubRect({x:t.x,z:t.z,pad:(t.radius??.35)+.55}))];
  const take=p=>{
   const rect=shrubRect(p);if(rect[0]<box[0]+.15||rect[1]<box[1]+.15||rect[2]>box[2]-.15||rect[3]>box[3]-.15||!shrubGroundAllowed(p,{reserved:occupied}))return false;
   if(out.some(q=>shrubOverlap(rect,shrubRect(q),.12)))return false;
