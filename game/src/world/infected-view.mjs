@@ -39,7 +39,15 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
   const wanted=new Set(candidates.slice(0,4).map(v=>v.s.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
   let created=false;for(const {s,a,d} of candidates.slice(0,4)){
    if(!created&&!live.has(s.id)&&d<23&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
-    try{const model=makeInfectedModel(s.variant,pool);group.add(model.root);live.set(s.id,{model,site:s,releaseWearable:world.wearables?.mountActor(s.id,model.rig)});model.pose(a);created=true;}catch(e){failed.add(s.id);onError('infected',s.id,e);}
+    let model,releaseWearable;
+    try{
+     model=makeInfectedModel(s.variant,pool);releaseWearable=world.wearables?.mountActor(s.id,model.rig);
+     model.pose(a);group.add(model.root);live.set(s.id,{model,site:s,releaseWearable});created=true;
+    }catch(error){
+     failed.add(s.id);const errors=[error];
+     for(const undo of [()=>releaseWearable?.(),()=>model?.dispose()])try{undo();}catch(e){errors.push(e);}
+     onError('infected',s.id,errors.length===1?error:new AggregateError(errors,'Infected mount rollback failed'));
+    }
    }
    const o=live.get(s.id);if(o){o.previous={position:a.position.slice(),yaw:a.yaw,phase:a.phase,elapsed:a.elapsed,mode:a.mode};stepInfected(state,world,s,elapsed,{noise});}
   }

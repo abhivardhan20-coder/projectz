@@ -27,3 +27,16 @@ test('previous map infected coordinates still deserialize without rewriting thei
  const result=validateSave(state);
  assert.deepEqual(result.world.actors[site.id],actor);
 });
+
+test('wearable hookup failure rolls back the partial infected mount',()=>{
+ const root=new T.Group(),site=infectedSites[0],state=newGame([site.x,heightAt(site.x,site.z),site.z]),fault=new Error('test wearable failure'),errors=[];
+ const world={...empty,wearables:{mountActor(){throw fault;}}};
+ const system=createInfectedSystem({parent:root,onError:(...args)=>errors.push(args)});
+ try{
+  system.tick(state,world,.1,0);
+  assert.deepEqual(errors,[['infected',site.id,fault]]);
+  assert.equal(root.children[0].children.length,0,'failed mount left a skinned object attached');
+  assert.equal(system.stats().active,0);
+  assert.equal(state.world.actors[site.id].health,100);
+ }finally{system.close();}
+});

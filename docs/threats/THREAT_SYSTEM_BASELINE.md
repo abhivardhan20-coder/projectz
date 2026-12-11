@@ -1,0 +1,7 @@
+# P09-001 — Threat system baseline
+
+Baseline source: `5fd84ebdbea593e62cdb5e962bfa098521db3934`, verified clean and equal to fetched main. See [requirements](../design/PHASE_09_THREAT_SYSTEM_REQUIREMENTS.md), [capabilities](INFECTED_CAPABILITY_MATRIX.md), [ownership](INFECTED_STATE_OWNERSHIP.md), and [defects](PHASE_09_DEFECT_REGISTER.md). The [Phase 08 acceptance](../qa/PHASE_08_ACCEPTANCE_REPORT.md) remains blocked; this audit does not close any earlier gate.
+
+The host owns native WebGL2 startup and the fixed simulation. The infected bridge uses its own local decision accumulator on host steps; it is not an independent timer. The shared navigation module resolves movement. The static roster derives road anchor transforms from canonical layout; save validation retains recognized older anchors. No change to geography, model selections, IDs, map data or damage tuning in this baseline.
+
+Reproduction: `node --test tests/hillview-infected.test.mjs tests/navigation.test.mjs` initially passed 12 tests. An injected wearable-mount exception left one unexpected skinned group under the infected root; added fixture reproduced it against baseline, and registration now happens only after preparation with rollback for acquired resources. The same test command is the local regression gate. The native browser harness adds an opt-in disposable `infected-street` case, not acceptance evidence until a run actually passes.

@@ -13,18 +13,19 @@ const timeout=Number(process.env.PZ_GAMEPLAY_TIMEOUT??90000),report={renderer,ca
 assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
 (async()=>{
  const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),{heightAt}=await import('../../game/src/world/civil-mesh.mjs');
+ const {infectedSites}=await import('../../game/src/gameplay/infected-state.mjs');
  const {createWaterSystem}=await import('../../game/src/systems/water/water-system.mjs');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
- const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off';
+ const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off';
  const names=(process.env.PZ_GAMEPLAY_CASES??'death,death-continue,unsupported,rest,market,swim').split(',');
- assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim','daylight-noon','daylight-night'].includes(n)),'Unknown gameplay case');
+ assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim','daylight-noon','daylight-night','infected-street'].includes(n)),'Unknown gameplay case');
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  async function run(name,state,work,{environment=false,expectedError=false}={}){
+  async function run(name,state,work,{environment=false,expectedError=false,infected=false}={}){
    if(!names.includes(name))return;
    const context=await browser.newContext({viewport:{width:800,height:560},deviceScaleFactor:1}),page=await context.newPage(),row={name,errors:[],failed:[]};report.cases.push(row);
    page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)row.failed.push(r.status()+' '+r.url());});
-   const url=base+(environment?'':'&environment=off');
+   const url=base+(environment?'':'&environment=off')+(infected?'':'&infected=off');
    const read=()=>page.evaluate(async()=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{return await store.load();}finally{await store.close();}});
    const seed=s=>page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(state);}finally{await store.close();}},s);
    const start=async(selector='#continue',error=false)=>{
@@ -48,6 +49,21 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    }catch(e){row.error=e.stack??String(e);row.ui=await page.evaluate(()=>({title:document.querySelector('#overlay-title')?.textContent,hidden:document.querySelector('#overlay')?.hidden,menu:document.querySelector('#menu')?.hidden,content:document.querySelector('#overlay-content')?.innerText,styles:[...document.querySelectorAll('#overlay,#overlay .panel,#overlay-content,#overlay-content p')].map(e=>({tag:e.tagName,id:e.id,hidden:e.hidden,css:[getComputedStyle(e).display,getComputedStyle(e).visibility,getComputedStyle(e).height,getComputedStyle(e).overflow],rect:e.getBoundingClientRect().toJSON()})),status:document.querySelector('#status')?.textContent,player:window.hillviewEnvironmentDiagnostics?.()?.player})).catch(()=>null);process.exitCode=1;}
    finally{await context.close();console.log(JSON.stringify(row));if(process.env.PZ_GAMEPLAY_REPORT)await fs.writeFile(process.env.PZ_GAMEPLAY_REPORT,JSON.stringify(report,null,2)+'\n');}
   }
+  const patrol=infectedSites[0],spawn=newGame([patrol.x,heightAt(patrol.x,patrol.z+1.1),patrol.z+1.1]);
+  await run('infected-street',spawn,async({page,diag,save,start})=>{
+   const readMarker=()=>page.evaluate(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.find(actor=>actor.id===id),patrol.id);
+   await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(actor=>actor.id===id&&actor.mode==='strike'),patrol.id,{timeout});
+   const warning=(await readMarker())?.mode??'transitioned';
+   await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().health<100,null,{timeout});
+   const before=(await diag()).health;
+   await page.keyboard.press('KeyQ');
+   await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(actor=>actor.id===id&&actor.health===74),patrol.id,{timeout});
+   const actor=await readMarker(),d=await diag();
+   const saved=await save();assert.equal(saved.world.actors[patrol.id].health,74);
+   await page.reload({waitUntil:'domcontentloaded',timeout});await start();
+   await page.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().infected?.actors.some(actor=>actor.id===id&&actor.health===74),patrol.id,{timeout});
+   return {warning,damageObserved:before<100,actor,restoredHealth:(await readMarker()).health,framebuffer:d.framebuffer,render:d.renderer,performance:d.performance};
+  },{infected:true});
   const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=.01;dead.player.bleeding=100;
   await run('death',dead,async({page,panel,diag,save,read})=>{
    await panel('You died');for(const key of ['KeyI','KeyM','Escape','KeyE','KeyB','KeyQ']){await page.keyboard.press(key);await panel('You died');}
