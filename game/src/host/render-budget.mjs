@@ -15,9 +15,10 @@ export function gpuFramebufferPlan(gl,width,height,quality){
  if(!viewport||![viewport[0],viewport[1],texture,buffer].every(n=>Number.isFinite(n)&&n>0))throw Error('Unknown WebGL2 framebuffer capabilities');
  return framebufferPlan(width,height,quality,Math.min(4096,texture,buffer,viewport[0]),Math.min(4096,texture,buffer,viewport[1]));
 }
+export const isNativeFrameSize=(w,h)=>Number.isSafeInteger(w)&&Number.isSafeInteger(h)&&w>=MIN_WIDTH&&h>=MIN_HEIGHT&&w*9===h*16;
 export function assertFullHD(renderer){
  const gl=renderer?.getContext(),w=gl?.drawingBufferWidth,h=gl?.drawingBufferHeight;
- if(!gl||gl.isContextLost()||w<MIN_WIDTH||h<MIN_HEIGHT||w*h<MIN_PIXELS||!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||renderer.getRenderTarget()!==null)throw Error('Native 1080p frame unavailable; retry 3D graphics');
+ if(!gl||gl.isContextLost()||!isNativeFrameSize(w,h)||renderer.getRenderTarget()!==null)throw Error('Native 1080p frame unavailable; retry 3D graphics');
  return {width:w,height:h,pixels:w*h,compliant:true};
 }
 // The driver can report loss before the asynchronous context-lost event.

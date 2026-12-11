@@ -26,3 +26,9 @@ test('driver loss before the event enters normal recovery, but invalid live buff
  f.gl.drawingBufferWidth=1920;f.renderer.getRenderTarget=()=>({width:1280,height:720});assert.throws(()=>playableFrameAvailable(f.renderer),/1080p/);
  let checks=0;f.gl.isContextLost=()=>++checks>1;assert.equal(playableFrameAvailable(f.renderer),false);
 });
+
+test('a distorted live framebuffer cannot bypass the native frame guard',()=>{
+ const f=allocationFixture();allocateFullHD(f.renderer,1920,1080,'auto');
+ f.gl.drawingBufferWidth=2560;assert.throws(()=>playableFrameAvailable(f.renderer),/1080p/);
+ f.gl.drawingBufferHeight=1440;assert.equal(playableFrameAvailable(f.renderer),true);
+});

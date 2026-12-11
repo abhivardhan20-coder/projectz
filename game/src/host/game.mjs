@@ -27,7 +27,7 @@ import {createWaterLocomotion} from '../player/water-locomotion.mjs';
 import {weatherAt} from '../systems/environment/weather.mjs';
 import {selectGameRenderer,watchWebGLRecovery} from './renderer-startup.mjs';
 import {createAtmosphere} from './atmosphere.mjs';
-import {createRenderBudget,preferLowMemoryGraphics,allocateFullHD,assertFullHD,playableFrameAvailable} from './render-budget.mjs';
+import {createRenderBudget,preferLowMemoryGraphics,allocateFullHD,assertFullHD,isNativeFrameSize,playableFrameAvailable} from './render-budget.mjs';
 import {createCameraPresentation,createSamplingPolicy} from './smooth-presentation.mjs';
 import {createFramePolicy,worldFrameEnvironment} from './frame-policy.mjs';
 import {createWorldLighting,daylightAt} from './world-lighting.mjs';
@@ -39,7 +39,7 @@ const $=id=>document.getElementById(id), menu=$('menu'),hud=$('hud'),overlay=$('
 let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,previous=0,acc=0,streamAt=0,streaming=null,hudAt=0,runId=0,quality='auto';
 let saveJob=null,readingSave=false,crouched=false,autoSaveArmed=false,autoSaveAt=Infinity,saveNotice='',inputNotice='';
 const AUTOSAVE_WORLD_SECONDS=120*48,CONTEXT_LOSS_MENU='Graphics context lost. Waiting for 3D recovery; saved games are unchanged.';
-let graphicsContextLost=false,graphicsPausePending=false;
+let graphicsContextLost=false,graphicsPausePending=false,unwatchGraphics=null;
 const graphicsDialog=$('graphics-recovery-dialog'),graphicsMessage=$('graphics-recovery-status'),graphicsRetry=$('graphics-retry');
 graphicsDialog.addEventListener('cancel',event=>event.preventDefault());
 graphicsRetry.onclick=()=>void retryGraphics();$('graphics-return').onclick=()=>void returnToMenu();
@@ -102,7 +102,7 @@ function activateInfected(){
 if(params.get('envDiagnostics')==='1')window.hillviewEnvironmentDiagnostics=()=>({
  water:water?.diagnostics?.()??null,wildlife:wildlife?.stats()??null,infected:infected?.stats()??null,health:state?.player.health??null,sessionActive:!!world,nativeLibrary:library?.stats()??null,presentation:{quality,sensitivity:preferences.sensitivity,reducedMotion:preferences.reducedMotion,bindings:{...preferences.bindings}},persistence:{saving:!!saveJob,autosave: autoSaveArmed,notice:saveNotice},player:state?{stamina:state.player.stamina,fatigue:state.player.fatigue,bleeding:state.player.bleeding,hunger:state.player.hunger,thirst:state.player.thirst,crouched}:null,mode:locomotion.mode,position:state?.player.position.slice()??null,
  dressing:world?.dressing?.vegetationStats?.()??null,town:world?.town?.stats?.()??null,waste:world?.waste?.stats?.()??null,interiors:world?.interiors?.stats?.()??null,vista:world?.vista?.stats?.()??null,activeSites:world?.stream.activeBuildings().map(a=>({id:a.id,furnishings:a.furnishings?.length??0,oakKitchen:a.oakKitchen?.stats()??null,extraFurnishings:a.furnishings?.filter(f=>f.extra).map(f=>({id:f.id,asset:f.asset,approach:a.localToWorld(f.approach)}))??[],wildlife:a.group.userData.wildlifeCount??0,hens:a.group.hens?.stats()??null,apartment:a.group.floorStats?.()??null,market:a.group.marketStats?.()??null,utility:a.group.utilityStats?.()??null}))??[],
- renderMode,graphicsContextLost,framebuffer:renderer?{width:renderer.getContext().drawingBufferWidth,height:renderer.getContext().drawingBufferHeight,compliant:!graphicsContextLost&&renderer.getContext().drawingBufferWidth>=1920&&renderer.getContext().drawingBufferHeight>=1080}:null,bExterior:world?.bExterior?.stats()??null,terrain:world?.terrain?.stats()??null,terrainSample:state&&world?world.terrainTraversalAt(state.player.position[0],state.player.position[2],water):null,sampling:sampling?.stats()??null,cameraPosition:camera?.position.toArray()??null,farTerrain:world?.farTerrain?.stats()??null,modularRoads:world?.modularRoads?.stats()??null,lighting:lighting?.stats()??null,shading:world?.shading?.stats()??null,flashlight:flashlightView?.stats()??null,workshop:world?.workshop?.stats()??null,medical:world?.medical?.stats()??null,wearables:world?.wearables?.stats()??null,renderBudget:renderBudget.stats(),renderActivity:framePolicy.stats(),renderer:renderer?{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??0,calls:renderer.info.render?.calls??0,triangles:renderer.info.render?.triangles??0}:null
+ renderMode,graphicsContextLost,framebuffer:renderer?{width:renderer.getContext().drawingBufferWidth,height:renderer.getContext().drawingBufferHeight,compliant:!graphicsContextLost&&isNativeFrameSize(renderer.getContext().drawingBufferWidth,renderer.getContext().drawingBufferHeight)}:null,bExterior:world?.bExterior?.stats()??null,terrain:world?.terrain?.stats()??null,terrainSample:state&&world?world.terrainTraversalAt(state.player.position[0],state.player.position[2],water):null,sampling:sampling?.stats()??null,cameraPosition:camera?.position.toArray()??null,farTerrain:world?.farTerrain?.stats()??null,modularRoads:world?.modularRoads?.stats()??null,lighting:lighting?.stats()??null,shading:world?.shading?.stats()??null,flashlight:flashlightView?.stats()??null,workshop:world?.workshop?.stats()??null,medical:world?.medical?.stats()??null,wearables:world?.wearables?.stats()??null,renderBudget:renderBudget.stats(),renderActivity:framePolicy.stats(),renderer:renderer?{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??0,calls:renderer.info.render?.calls??0,triangles:renderer.info.render?.triangles??0}:null
 });
 // QA-only camera capture: actual playable scene and the native roof/floor/plan
 // visibility controls, never a separate showcase or gameplay teleport.
@@ -150,7 +150,7 @@ function installRenderer(selection){
  graphicsContextLost=false;retryMenuButton.hidden=true;if(graphicsDialog.open)graphicsDialog.close();
  canvas.addEventListener('click',()=>{if(!paused){const id=runId,target=canvas,unavailable=()=>{if(id===runId&&target===canvas&&!paused)inputNotice='Mouse capture unavailable. Use Left / Right arrow keys to turn.';};try{if(!target.requestPointerLock){unavailable();return;}const lock=target.requestPointerLock();lock?.catch?.(unavailable);}catch{unavailable();}}});
  const installedCanvas=canvas;
- watchWebGLRecovery(installedCanvas,{isCurrent:()=>canvas===installedCanvas&&renderer===selection.renderer,onLost:suspendGraphics,onRestored:restoreGraphics});
+ unwatchGraphics=watchWebGLRecovery(installedCanvas,{isCurrent:()=>canvas===installedCanvas&&renderer===selection.renderer,onLost:suspendGraphics,onRestored:restoreGraphics});
  if(selection.attempts.length)console.warn('Hillview graphics context retries',selection.attempts);
 }
 function showGraphicsRecovery(){
@@ -184,10 +184,14 @@ function sizeRenderer(){
  try{const plan=allocateFullHD(renderer,Math.max(1,innerWidth),Math.max(1,innerHeight),quality);renderBudget.setPlan(plan);if(camera){camera.aspect=plan.width/plan.height;camera.updateProjectionMatrix();}}
  catch(error){suspendGraphics();throw error;}
 }
+function retireRenderer(){
+ const old=renderer;renderer=null;unwatchGraphics?.();unwatchGraphics=null;
+ try{old?.dispose();}finally{old?.forceContextLoss();}
+}
 function setupRenderer({retryGraphics=false}={}){
  framePolicy.reset();
  if(!renderer||graphicsContextLost||retryGraphics){
-  const old=renderer;renderer=null;old?.dispose();old?.forceContextLoss();const selection=selectRenderer(graphicsContextLost||retryGraphics||preferLowMemoryGraphics(quality));installRenderer(selection);
+  retireRenderer();const selection=selectRenderer(graphicsContextLost||retryGraphics||preferLowMemoryGraphics(quality));installRenderer(selection);
  }
  // Determine the viewport cap before setting a new quality or allocating.
  renderBudget.setQuality(quality);sizeRenderer();renderer.shadowMap.enabled=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;scene=new T.Scene();scene.background=new T.Color(0xb5c4c9);scene.fog=new T.Fog(0xb5c4c9,90,230);camera=new T.PerspectiveCamera(66,canvas.width/canvas.height,.15,230);camera.rotation.order='YXZ';const hemi=new T.HemisphereLight(0xdbeaff,0x6f6b52,1.45);scene.add(hemi,camera);sun=new T.DirectionalLight(0xfff0ce,2.0);sun.position.set(-45,65,-28);scene.add(sun);lighting=createWorldLighting(scene,renderer,sun,hemi);if(params.get('atmosphere')!=='off')atmosphere=createAtmosphere(scene);}
@@ -317,7 +321,7 @@ async function retryGraphics(){
    // returns to the menu with that save intact, never into a 2D session.
    if(graphicsDialog.open)graphicsDialog.close();await startGame(saved,{retryGraphics:true});
   }else{
-   const old=renderer;renderer=null;old?.dispose();old?.forceContextLoss();const selection=selectRenderer(true);installRenderer(selection);
+   retireRenderer();const selection=selectRenderer(true);installRenderer(selection);
    renderBudget.setQuality(quality);sizeRenderer();status.classList.remove('danger');status.textContent='3D graphics ready. Continue or start a game.';
   }
  }catch(error){fail(error);if(graphicsDialog.open)graphicsMessage.textContent=error.message;}

@@ -30,6 +30,8 @@ export function selectGameRenderer(original,{makeWebGL,lowMemory=false,validate=
 // Three.js owns restoration of its GPU resources on the original canvas.
 // Ignore events from retired canvases; preventDefault permits browser recovery.
 export function watchWebGLRecovery(canvas,{isCurrent,onLost,onRestored}){
- canvas.addEventListener('webglcontextlost',event=>{if(!isCurrent()||event.target!==canvas)return;event.preventDefault();onLost();});
- canvas.addEventListener('webglcontextrestored',event=>{if(isCurrent()&&event.target===canvas)onRestored();});
+ const lost=event=>{if(!isCurrent()||event.target!==canvas)return;event.preventDefault();onLost();};
+ const restored=event=>{if(isCurrent()&&event.target===canvas)onRestored();};
+ canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored);
+ return ()=>{canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored);};
 }

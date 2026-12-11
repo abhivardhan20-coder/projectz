@@ -1,0 +1,5 @@
+# Native 1080p validation
+
+[Resolution policy](../NATIVE_1080P_RENDERING_POLICY.md) is binding; [rollback and recovery](../engine/GRAPHICS_RECOVERY.md) describes lifecycle. The native default framebuffer floor is 1920×1080 and 16:9; current policy allocates exactly that on all mapped quality presets irrespective of CSS viewport/DPR. Offscreen targets do not satisfy the test. Validate viewport, renderbuffer and texture limits before allocating; driver undersize, a distorted ratio, missing depth or incomplete allocation fails closed. CSS contains 16:9 rather than stretching, and high DPI does not create an unbudgeted allocation.
+
+The executed fixtures cover standard/small, high DPI, portrait, ultrawide and resize reuse, allocation failure, context loss and invalid live-mode sizes. Fullscreen/zoom on actual device/browser families remain unqualified; emulated sizes are not native desktop presentation proof. Prefer fixed settings and record actual GL drawing buffer, CSS bounds, DPR, scene and timing separately. Do not trade below native Full HD or adjust camera/view art to hide workload. See [browser report](../qa/RENDERER_REGRESSION_REPORT.md).

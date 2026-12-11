@@ -211,3 +211,5 @@ P01-001 documents inspected main 39511432ff630f783436d19b02f0c662f37f6954 in the
 ## P02-001 core engine audit (2026-12-11)
 
 [Baseline](../engine/CORE_ENGINE_BASELINE.md) and [issue register](../engine/PHASE_02_ENGINE_ISSUES.md) record two independently bounded architectural fixes: closed worlds reject queued loads before allocating, and infected/estuary damage shares a pure leaf rather than importing survival back through its validator cycle. 507 local Node tests passed and software Chromium New/Continue, motion, A01 door and saves ran at verified 1920×1080. Public package remains under the existing ceiling; physical device, later engine acceptance and Phase 01 decisions remain open. No deployment.
+
+P02-002: the [native renderer regression](RENDERER_REGRESSION_REPORT.md) confirms strict aspect checking, idempotent recovery-listener retirement, and actual software Chromium native WebGL loss/recovery with save continuity. 33 focused Node cases pass. No alternate renderer or changed workload/visual budget; no deployment.

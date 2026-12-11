@@ -19,3 +19,12 @@ test('current canvas permits native restoration and dispatches both events in or
 test('retired canvas cannot suspend or restore a newer renderer',()=>{
  let current=true;const canvas=new EventTarget(),events=[];watchWebGLRecovery(canvas,{isCurrent:()=>current,onLost:()=>events.push('lost'),onRestored:()=>events.push('restored')});canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}));current=false;canvas.dispatchEvent(new Event('webglcontextrestored'));const loss=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(loss);assert.equal(loss.defaultPrevented,false);assert.deepEqual(events,['lost']);
 });
+
+test('retiring a renderer removes both host recovery listeners, idempotently',()=>{
+ const canvas=new EventTarget(),events=[];
+ const remove=watchWebGLRecovery(canvas,{isCurrent:()=>true,onLost:()=>events.push('lost'),onRestored:()=>events.push('restored')});
+ for(let i=0;i<2;i++){canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}));canvas.dispatchEvent(new Event('webglcontextrestored'));}
+ remove();remove();
+ const loss=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(loss);canvas.dispatchEvent(new Event('webglcontextrestored'));
+ assert.equal(loss.defaultPrevented,false);assert.deepEqual(events,['lost','restored','lost','restored']);
+});
