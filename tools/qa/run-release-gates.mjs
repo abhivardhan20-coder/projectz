@@ -2,14 +2,14 @@ import fs from 'node:fs/promises';import {createWriteStream} from 'node:fs';
 import path from 'node:path';import {runGateProcess} from './run-gate-process.mjs';
 import {fileURLToPath} from 'node:url';import {finished} from 'node:stream/promises';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out=path.join(root,'qa-artifacts');
-const reports=Object.fromEntries(['release','graphics-recovery','reliability','gameplay','district-gameplay','stream','ui','profile'].map(n=>[n,path.join(out,n+'.json')]));
+const reports=Object.fromEntries(['release','graphics-recovery','reliability','gameplay','district-gameplay','stream','restart','ui','profile'].map(n=>[n,path.join(out,n+'.json')]));
 const entry=(name,args=[],env={})=>({name,args:['tools/qa/'+name+'.cjs',...args],env});
 const gates={
  startup:[entry('graphics-startup'),entry('public-browser-smoke',['dist'],{PZ_SOFTWARE_GL:'1',PZ_SCREENSHOT:path.join(out,'public-smoke.png')})],
  districts:['utility','built','market','environment'].map(s=>entry('district-tour',['--suite='+s])),
  ...Object.fromEntries(['utility','built','market','environment'].map(s=>['district-'+s,[entry('district-tour',['--suite='+s])]])),
  recovery:[entry('graphics-retirement-browser',[],{PZ_GRAPHICS_REPORT:reports['graphics-recovery']}),entry('release-browser',['candidate'],{PZ_TEST_FAIL_ASSET:'first-native',PZ_REPORT:reports.release})],
- persistence:[entry('reliability-browser',[],{PZ_RELIABILITY_RENDERER:'webgl2',PZ_RELIABILITY_AUTOSAVE:'1',PZ_RELIABILITY_REPORT:reports.reliability}),entry('stream-roundtrip-browser',[],{PZ_STREAM_REPORT:reports.stream})],
+ persistence:[entry('reliability-browser',[],{PZ_RELIABILITY_RENDERER:'webgl2',PZ_RELIABILITY_AUTOSAVE:'1',PZ_RELIABILITY_REPORT:reports.reliability}),entry('stream-roundtrip-browser',[],{PZ_STREAM_REPORT:reports.stream}),entry('save-profile-restart',[],{PZ_RESTART_REPORT:reports.restart})],
  gameplay:[entry('gameplay-lifecycle-browser',[],{PZ_GAMEPLAY_REPORT:reports.gameplay}),entry('district-gameplay',[],{PZ_DISTRICT_REPORT:reports['district-gameplay']})],
  presentation:[entry('presentation-ui-browser',[],{PZ_UI_REPORT:reports.ui}),entry('presentation-tour',[],{PZ_PRESENTATION_OUT:path.join(out,'presentation')}),{name:'compare-presentation-baseline',args:['tools/qa/compare-presentation-baseline.mjs'],env:{}}],
  performance:[entry('engine-profile',['dist'],{PZ_PROFILE_OUTPUT:reports.profile,PZ_PROFILE_FRAMES:'12',PZ_PROFILE_WARMUP:'8',PZ_SOFTWARE_GL:'1',PZ_PROFILE_QUALITY:'low'}),{name:'check-profile-report',args:['tools/qa/check-profile-report.mjs',reports.profile],env:{}}]
