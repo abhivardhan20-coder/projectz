@@ -1560,8 +1560,8 @@
           "path": "game/src/assets/equipment/food-equipment.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
-          "chosenSha256": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
-          "checkpointComparison": "same-bytes"
+          "chosenSha256": "b83b255592d1aff39f3fe7e87e9d2e6cbb66aa7a6bbec35068c71d33c2f36c81",
+          "checkpointComparison": "exact indexed-pixel Z85 representation; source recipe and decoded artwork unchanged"
         }
       ],
       "status": "catalogued"
@@ -1579,8 +1579,8 @@
           "path": "game/src/assets/infrastructure/traffic.mjs",
           "role": "procedural-factory",
           "checkpointSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
-          "chosenSha256": "17f8231f76bc707b983caea7bd1c61b25a31886d402ea1fbb4c3f473865e9108",
-          "checkpointComparison": "reviewed-runtime-delta"
+          "chosenSha256": "098a60e90bf95f01c05e90ffe5b5387414b26b976f01b338a358970c4a7c4b3b",
+          "checkpointComparison": "same-bytes"
         }
       ],
       "status": "catalogued"

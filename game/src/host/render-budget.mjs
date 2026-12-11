@@ -20,6 +20,11 @@ export function assertFullHD(renderer){
  if(!gl||gl.isContextLost()||w<MIN_WIDTH||h<MIN_HEIGHT||w*h<MIN_PIXELS||!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||renderer.getRenderTarget()!==null)throw Error('Native 1080p frame unavailable; retry 3D graphics');
  return {width:w,height:h,pixels:w*h,compliant:true};
 }
+// The driver can report loss before the asynchronous context-lost event.
+export function playableFrameAvailable(renderer){
+ try{assertFullHD(renderer);return true;}
+ catch(error){if(renderer?.getContext()?.isContextLost())return false;throw error;}
+}
 export function allocateFullHD(renderer,width,height,quality){
  const gl=renderer.getContext(),plan=gpuFramebufferPlan(gl,width,height,quality);
  if(renderer.domElement.width!==plan.width||renderer.domElement.height!==plan.height||gl.drawingBufferWidth!==plan.width||gl.drawingBufferHeight!==plan.height)renderer.setDrawingBufferSize(plan.width,plan.height,1);

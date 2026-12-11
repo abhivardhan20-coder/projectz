@@ -91,7 +91,7 @@
     "LU_Washer_FrontLoad_LOD0": "0ce79df10f88309eeda4e02f12ac53d816de2a69eb37959066bc17086d1d442b"
   },
   "embeddedFactories": {
-    "game/src/assets/equipment/food-equipment.mjs": "88fd75f5b6c9f425a1da42741bcb976e6ddc6d0d10cb9a21f2917fa1af2cf5df",
+    "game/src/assets/equipment/food-equipment.mjs": "b83b255592d1aff39f3fe7e87e9d2e6cbb66aa7a6bbec35068c71d33c2f36c81",
     "game/src/assets/equipment/medical.mjs": "606e476e1997be24bd69f7f320e92827aeadfea103cc3fb2b62bf555a8161bd2",
     "game/src/assets/interiors/oak-kitchen/index.mjs": "dc0ecbceae683f067be1ea8a734b0017e0404cd2f44d08a4688463e257e06bca",
     "game/src/assets/interiors/oak-kitchen/source.generated.mjs": "95dc8551ec7fa2d016dd7f22abd13540acc3a79877f0243664e0e53cf9c2e63a",

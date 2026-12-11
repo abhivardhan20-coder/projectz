@@ -1,22 +1,21 @@
 const {waitForManualSave}=require('./save-feedback.cjs');
 /* Disposable playable-build tests. Seed state only through the actual save
  * store; movement, inventory, restart and persistence use real controls.
- * Default: compatibility 2D for deterministic input/state coverage. Set
- * PZ_GAMEPLAY_RENDERER=webgl2 for the same checks using the 3D renderer.
+ * All gameplay cases must exercise the real Full HD WebGL2 renderer.
  */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {createServer}=require('node:http'),{chromium}=require('playwright');
-const root=path.resolve(process.env.PZ_DIST??'dist'),renderer=process.env.PZ_GAMEPLAY_RENDERER??'2d';
-assert.ok(['2d','webgl2'].includes(renderer));
+const root=path.resolve(process.env.PZ_DIST??'dist'),renderer='webgl2';
+assert.ok(!process.env.PZ_GAMEPLAY_RENDERER||process.env.PZ_GAMEPLAY_RENDERER===renderer,'Only native WebGL2 gameplay is supported');
 const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
 const server=createServer(require('./public-http.cjs').servePublic(root));
-const timeout=Number(process.env.PZ_GAMEPLAY_TIMEOUT??(renderer==='2d'?30000:90000)),report={renderer,cases:[]};
+const timeout=Number(process.env.PZ_GAMEPLAY_TIMEOUT??90000),report={renderer,cases:[]};
 assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
 (async()=>{
  const {newGame}=await import('../../game/src/gameplay/survival-state.mjs'),{heightAt}=await import('../../game/src/world/civil-mesh.mjs');
  const {createWaterSystem}=await import('../../game/src/systems/water/water-system.mjs');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
- const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off'+(renderer==='2d'?'&renderer=2d':'');
+ const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off';
  const names=(process.env.PZ_GAMEPLAY_CASES??'death,death-continue,unsupported,rest,market,swim').split(',');
  assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim'].includes(n)),'Unknown gameplay case');
  try{
@@ -32,7 +31,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
     await page.locator(selector).click({timeout});
     await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});
     if(error){assert.equal(await page.locator('#menu').isHidden(),false);assert.match(await page.locator('#status').textContent(),/unsupported/);}
-    else {assert.equal(await page.locator('#menu').isHidden(),true,await page.locator('#status').textContent());assert.equal(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().renderMode),renderer==='2d'?'compatibility-2d':'webgl2');}
+    else {assert.equal(await page.locator('#menu').isHidden(),true,await page.locator('#status').textContent());const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.equal(d.renderMode,'webgl2');assert.deepEqual(d.framebuffer,{width:1920,height:1080,compliant:true});}
    };
    const panel=async(title)=>{await page.waitForFunction(title=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent===title,title,{timeout});};
    const close=()=>page.locator('#close').click({timeout});

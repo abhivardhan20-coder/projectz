@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRenderBudget,framebufferPixelLimits,preferLowMemoryGraphics,framebufferPlan,allocateFullHD,assertFullHD,MIN_WIDTH,MIN_HEIGHT,MIN_PIXELS} from '../game/src/host/render-budget.mjs';
+import {createRenderBudget,framebufferPixelLimits,preferLowMemoryGraphics,framebufferPlan,allocateFullHD,assertFullHD,playableFrameAvailable,MIN_WIDTH,MIN_HEIGHT,MIN_PIXELS} from '../game/src/host/render-budget.mjs';
 import {selectGameRenderer,contextProfiles} from '../game/src/host/renderer-startup.mjs';
 test('all presets enforce exact Full HD bounded allocation on small, desktop, HiDPI, ultrawide and portrait displays',()=>{
  for(const q of ['auto','low','high'])for(const [w,h] of [[3840,2160],[7680,4320],[5120,1440],[960,540],[1917,856],[360,640],[1,1]]){
@@ -18,3 +18,11 @@ test('reject driver undersizing, loss, missing depth and incomplete framebuffer'
 test('texture, renderbuffer and each viewport cap are validated before allocation',()=>{for(const limits of [[1919,4096,4096,4096],[4096,1079,4096,4096],[4096,4096,1024,4096],[4096,4096,4096,1024]]){const f=allocationFixture({limits});assert.throws(()=>allocateFullHD(f.renderer,960,540,'auto'),/1080p/);assert.equal(f.calls,0);}});
 test('auto and low prefer single-sample Full HD; explicit high and recovery profiles remain bounded',()=>{assert.equal(preferLowMemoryGraphics('auto'),true);assert.equal(preferLowMemoryGraphics('low'),true);assert.equal(preferLowMemoryGraphics('high'),false);assert.equal(rendererFixture(true).calls[0].attrs.antialias,false);});
 test('offscreen target cannot satisfy main scene contract',()=>{const f=allocationFixture();allocateFullHD(f.renderer,1920,1080,'low');f.renderer.getRenderTarget=()=>({width:1280,height:720});assert.throws(()=>assertFullHD(f.renderer),/1080p/);});
+
+test('driver loss before the event enters normal recovery, but invalid live buffers still fail',()=>{
+ const f=allocationFixture();allocateFullHD(f.renderer,1920,1080,'low');assert.equal(playableFrameAvailable(f.renderer),true);
+ f.gl.isContextLost=()=>true;assert.equal(playableFrameAvailable(f.renderer),false);
+ f.gl.isContextLost=()=>false;f.gl.drawingBufferWidth=1280;assert.throws(()=>playableFrameAvailable(f.renderer),/1080p/);
+ f.gl.drawingBufferWidth=1920;f.renderer.getRenderTarget=()=>({width:1280,height:720});assert.throws(()=>playableFrameAvailable(f.renderer),/1080p/);
+ let checks=0;f.gl.isContextLost=()=>++checks>1;assert.equal(playableFrameAvailable(f.renderer),false);
+});
