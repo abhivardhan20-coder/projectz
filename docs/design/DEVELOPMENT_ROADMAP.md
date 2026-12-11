@@ -31,3 +31,5 @@ Phase 02 [engine review](../qa/PHASE_02_ACCEPTANCE_REPORT.md) is **blocked for a
 Phase 03 [world acceptance](../qa/PHASE_03_ACCEPTANCE_REPORT.md) is **blocked**. The [technical world snapshot](../world/HILLVIEW_WORLD_FOUNDATION_BASELINE.md) locks current geometry against drift, not against an approved calibrated survey. The [Phase 04 backlog](PHASE_04_IMPLEMENTATION_BACKLOG.md) is handoff only.
 
 Phase 04 [asset acceptance](../qa/PHASE_04_ACCEPTANCE_REPORT.md) is **blocked**, despite audited registry, native representative QA and shared authoring tools. See the [Phase 05 prerequisites and backlog](PHASE_05_IMPLEMENTATION_BACKLOG.md). The 15-phase sequence is unchanged.
+
+Phase 07 [survival acceptance](../qa/PHASE_07_ACCEPTANCE_REPORT.md) remains **blocked** despite bounded authoritative fixes, inventory tests and native software gameplay checks. [Phase 08 backlog](PHASE_08_IMPLEMENTATION_BACKLOG.md) is a handoff, not a phase advance. The previous Phase 05 and 06 acceptance gates remain open.

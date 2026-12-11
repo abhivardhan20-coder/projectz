@@ -1,0 +1,52 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "death",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "deathLocked": true,
+        "restartHealth": 100,
+        "inventory": {
+          "water": 1,
+          "beans": 1,
+          "bandage": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "rest",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "fatigueBefore": 50.00425000000002,
+        "fatigueAfter": 49.89783333333345,
+        "staminaBefore": 21.700000000000024,
+        "staminaAfter": 28.733333333333306,
+        "craftRejection": true
+      },
+      "pass": true
+    },
+    {
+      "name": "market",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "shelfDepleted": true,
+        "inventory": {
+          "water": 1,
+          "beans": 1,
+          "pickles": 2,
+          "bandage": 1
+        },
+        "health": 87.8133333333335,
+        "bleeding": 10,
+        "thirst": 33.988333333333344,
+        "reloadDepletion": true
+      },
+      "pass": true
+    }
+  ]
+}

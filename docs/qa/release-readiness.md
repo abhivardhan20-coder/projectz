@@ -233,3 +233,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## P07-001 survival baseline (2026-12-11)
 
 [Scope and ownership](../survival/SURVIVAL_SYSTEM_BASELINE.md): fixed false exertion on stationary sprint input and verified scoped survival tests. This does not change prior map/asset/player acceptance or approve a Vercel deployment.
+
+## Phase 07 survival review (2026-12-11)
+
+**BLOCKED.** [Acceptance and outstanding gates](PHASE_07_ACCEPTANCE_REPORT.md); [evidence](PHASE_07_TEST_EVIDENCE.md). No approved uninterrupted day, full production mechanic scope, earlier phase approval or physical GPU certification. No production deployment or Phase 08 implementation.
