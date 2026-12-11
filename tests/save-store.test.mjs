@@ -96,3 +96,13 @@ test('an exhausted but valid revision stays readable and cannot be overwritten',
  await assert.rejects(store.save(s),/revision exhausted/);
  assert.deepEqual(f.raw('current'),s);assert.equal(f.raw('revision'),Number.MAX_SAFE_INTEGER);
 });
+
+test('empty slot tombstone still requires a current observation before writes',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),state=newGame([30,0,30]);
+ f.seed('revision',7);
+ await assert.rejects(store.clear(),/inspected before clearing/);
+ const write=store.save(state);f.succeed(f.requests[0]);await assert.rejects(write,{name:'SaveConflictError'});
+ assert.equal(f.raw('revision'),7);assert.equal(f.raw('current'),undefined);
+ await store.inspect();assert.equal(await store.save(state),true);
+ assert.equal(f.raw('revision'),8);
+});

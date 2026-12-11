@@ -72,7 +72,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   return {exists:raw.current!==undefined||raw.previous!==undefined,state:current??previous,recovered,malformed:raw.current!==undefined&&!current};
  }
  function check(raw,expected){
-  if(expected?!equal(raw,expected):raw.current!==undefined||raw.previous!==undefined)throw conflict();
+  if(expected?!equal(raw,expected):raw.current!==undefined||raw.previous!==undefined||raw.revision!==undefined)throw conflict();
   return revision(raw.revision);
  }
  function nextRevision(raw,expected){
@@ -101,6 +101,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
   },
   async clear(){
    const expected=observed;
+   if(!expected)throw Error('Save must be inspected before clearing');
    const next=await transaction('readwrite',(store,raw)=>{const rev=nextRevision(raw,expected);store.delete('current');store.delete('previous');store.put(rev,'revision');return {current:undefined,previous:undefined,revision:rev};});
    observed=next;recovered=false;
   },
