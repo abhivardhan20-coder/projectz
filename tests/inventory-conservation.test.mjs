@@ -26,3 +26,17 @@ test('deterministic valid and invalid container transfers conserve ownership thr
   assert.ok(pass>10&&fail>10);
  }
 });
+
+test('authored pantry contents are deterministic, but an initialized empty pantry never reseeds',async()=>{
+ const {initialHomeStock}=await import('../game/src/gameplay/food-equipment-r03.mjs');
+ const s=newGame([64,6,74]),key='qa:A01:pantry',base={beans:2};
+ const source=initialHomeStock('A01','pantry',base);
+ assert.deepEqual(source,{beans:2,tomatoes:1,tuna:1});
+ assert.deepEqual(initialHomeStock('A01','pantry',{beans:2}),source);
+ assert.deepEqual(base,{beans:2});
+ registerContainer(s,key,source);
+ for(const [item,n] of Object.entries(source))assert.ok(transfer(s,key,item,n));
+ let saved=validateSave(s);
+ for(let i=0;i<4;i++){assert.deepEqual(registerContainer(saved,key,source),{});saved=validateSave(saved);}
+ assert.deepEqual(saved.world.containers[key],{});
+});
