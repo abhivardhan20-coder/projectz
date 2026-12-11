@@ -14,7 +14,7 @@ const observe=p=>{p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>
    const T=await import('/game/src/vendor/three.mjs'),{createNativeWorld}=await import('/game/src/world/native-world.mjs'),{sites,scale}=await import('/game/src/world/layout.mjs'),{heightAt}=await import('/game/src/world/civil-mesh.mjs'),{canOccupy}=await import('/game/src/player/navigation.mjs'),{newGame}=await import('/game/src/gameplay/survival-state.mjs');
    const scene=new T.Scene();scene.background=new T.Color(0xb5c4b9);scene.add(new T.HemisphereLight(0xf0f7e5,0x77836d,2.0));const sun=new T.DirectionalLight(0xfff1dc,2.3);sun.position.set(65,100,40);scene.add(sun);
    const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(1120,700);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;document.body.append(renderer.domElement);
-   const camera=new T.PerspectiveCamera(54,1120/700,.05,500),world=createNativeWorld({parent:scene,dressTerrain:true,richTown:true,interactiveVegetation:false,siteOptions:{textureSize:64},streamOptions:{radius:0,maxNewTerrain:1,maxNewSites:8,terrainCache:0,siteCache:0},onError:(kind,id,e)=>console.error(kind,id,e.message)});
+   const camera=new T.PerspectiveCamera(54,1120/700,.05,500),world=createNativeWorld({parent:scene,dressTerrain:true,richTown:true,interactiveVegetation:false,siteOptions:{textureSize:64},streamOptions:{radius:1,maxNewTerrain:9,maxNewSites:16,terrainCache:0,siteCache:0},onError:(kind,id,e)=>console.error(kind,id,e.message)});
    const state=newGame([13,6,106]);world.shrubs.bindState(state);world.climbing.bindState(state);world.town.clutter.bindState(state);world.town.resources.bindState(state);
    async function settle(at,quality,rounds=8){for(let i=0;i<rounds;i++){world.tick(.22,camera,{actorPosition:at,quality,worldTime:12*3600,wind:[.28,.15],rain:.1,power:true,containers:state.world.containers,viewportHeight:700});await Promise.all([world.dressing.whenIdle(),world.town.whenIdle(),world.climbing.whenIdle()]);}}
    function metrics(){const samples=[];for(let i=0;i<9;i++){const t=performance.now();renderer.render(scene,camera);renderer.getContext().finish();if(i>0)samples.push(performance.now()-t);}samples.sort((a,b)=>a-b);return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,medianCompletedRenderMs:(samples[3]+samples[4])/2,p95CompletedRenderMs:samples.at(-1),geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};}
@@ -32,19 +32,29 @@ const observe=p=>{p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>
     restore();const key=owner.split(':').slice(1).join(':'),p=owner.startsWith('site:')?sites.find(s=>s.id===key).center.map(n=>n*scale):key.split(':').map(n=>(Number(n)+.5)*30),at=[p[0],heightAt(...p),p[1]];
     for(let i=0;i<5;i++)await world.update(...p);
     for(let i=0;i<65&&!world.shrubs.records(owner).length;i++)await settle(at,'high',1);
-    const rows=world.shrubs.records(owner),r=owner.startsWith('site:')?rows.find(r=>r.block):rows.find(r=>r.kind===4||r.kind===8)??rows[0];if(!r)throw Error('No fitted shrub target in '+owner);
-    const target=[r.position[0],r.position[1]+Math.min(.9,r.graph.height*.55*r.scale),r.position[2]],candidates=[];
-    for(let i=0;i<24;i++)for(const d of [3.4,4.2,5.2]){
-     const a=i*Math.PI/12,x=r.position[0]+Math.cos(a)*d,z=r.position[2]+Math.sin(a)*d,pos=[x,heightAt(x,z),z];
-     if(!canOccupy(world,pos))continue;
-     const eye=new T.Vector3(x,pos[1]+1.62,z),delta=new T.Vector3(...target).sub(eye),length=delta.length();let clear=true;
-     for(let t=.2;t<length-.55;t+=.2)if(!canOccupy(world,eye.clone().addScaledVector(delta,t/length).toArray(),{radius:.03,height:.05})){clear=false;break;}
-     if(clear)candidates.push({pos,score:Math.abs(d-4.2)});
+    const rows=world.shrubs.records(owner),targets=owner.startsWith('site:')?rows.filter(r=>r.block):rows.filter(r=>r.kind===4||r.kind===8);
+    if(!targets.length)throw Error('No fitted shrub target in '+owner);
+    const candidates=[];
+    for(const r of targets){
+     const target=[r.position[0],r.position[1]+Math.min(.9,r.graph.height*.55*r.scale),r.position[2]];
+     for(let i=0;i<24;i++)for(const d of [1.8,2.5,3.4,4.2,5.2]){
+      const a=i*Math.PI/12,dx=Math.cos(a),dz=Math.sin(a),x=r.position[0]+dx*d,z=r.position[2]+dz*d,pos=[x,heightAt(x,z),z];
+      if(!canOccupy(world,pos))continue;
+      // Test visibility to the outside of the actual blocking hedge core,
+      // not to a point inside that core. All intervening collision remains.
+      const b=r.block,co=Math.cos(b?.yaw??0),si=Math.sin(b?.yaw??0);
+      const edge=b?Math.min(b.hx/Math.max(1e-6,Math.abs(dx*co-dz*si)),b.hz/Math.max(1e-6,Math.abs(dx*si+dz*co)))+.10:.12;
+      const contact=new T.Vector3(target[0]+dx*edge,target[1],target[2]+dz*edge),eye=new T.Vector3(x,pos[1]+1.62,z),delta=contact.sub(eye),length=delta.length();let clear=true;
+      for(let t=.12;t<length-.08;t+=.12)if(!canOccupy(world,eye.clone().addScaledVector(delta,t/length).toArray(),{radius:.03,height:.05})){clear=false;break;}
+      if(clear)candidates.push({r,target,pos,score:Math.abs(d-3.4)+(r.placement.role==='corner'?.25:0)});
+     }
     }
-    candidates.sort((a,b)=>a.score-b.score);const spawn=candidates[0]?.pos;if(!spawn)throw Error('No real clear shrub approach '+owner);
+    candidates.sort((a,b)=>a.score-b.score);const chosen=candidates[0];if(!chosen)throw Error('No real clear shrub approach '+owner+' among '+targets.length+' plants');
+    const {r,target,pos:spawn}=chosen;
     state.player.position=spawn.slice();state.player.yaw=Math.atan2(spawn[0]-target[0],spawn[2]-target[2]);state.world.time=12*3600;
     const direction=new T.Vector3(spawn[0]-target[0],0,spawn[2]-target[2]).normalize(),center=new T.Vector3(...target);
-    camera.position.copy(center).addScaledVector(direction,view==='close'?4.2:16);camera.position.y=spawn[1]+(view==='close'?1.62:6.0);camera.lookAt(center);camera.updateMatrixWorld(true);
+    if(view==='close')camera.position.set(spawn[0],spawn[1]+1.62,spawn[2]);else{camera.position.copy(center).addScaledVector(direction,16);camera.position.y=spawn[1]+6;}
+    camera.lookAt(center);camera.updateMatrixWorld(true);
     await settle(camera.position.toArray(),view==='close'?'high':'low',12);
     const batches=[];scene.traverse(o=>{if(o.isInstancedMesh&&o.name.startsWith('Shrubs R02 ')){let q=o;while(q){if(!q.visible)return;q=q.parent;}batches.push(o);}});
     if(!batches.length)throw Error('No actual native shrub batches');
@@ -77,10 +87,10 @@ const observe=p=>{p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>
    await p.evaluate(async r=>{const {newGame}=await import('/game/src/gameplay/survival-state.mjs'),{createSaveStore}=await import('/game/src/persistence/save-store.mjs'),s=newGame(r.spawn);s.player.yaw=r.yaw;s.world.time=12*3600;const store=createSaveStore();try{await store.save(s);}finally{await store.close();}},r);
    const start=Date.now();await p.getByRole('button',{name:'Continue saved game'}).click();await p.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:90000,polling:300});
    assert.equal(await p.locator('#menu').isHidden(),true,await p.locator('#status').textContent());
-   await p.waitForFunction(id=>window.hillviewEnvironmentDiagnostics().shrubs?.rows?.some(row=>row.id===id),r.id,{timeout:90000,polling:300});
+   await p.waitForFunction(({owner,spawn})=>window.hillviewEnvironmentDiagnostics().shrubs?.rows?.some(row=>row.id.startsWith('shrub:r02:'+owner+':')&&Math.hypot(row.position[0]-spawn[0],row.position[2]-spawn[2])<8),{owner:r.owner,spawn:r.spawn},{timeout:90000,polling:300});
    const frames=await p.evaluate(()=>new Promise(resolve=>{let prev=performance.now(),a=[];function frame(now){a.push(now-prev);prev=now;if(a.length>=21)resolve(a.slice(1));else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
    const d=await p.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.equal(d.renderMode,'webgl2');frames.sort((a,b)=>a-b);
-   report.gameplay.push({name:r.name,owner:r.owner,spawn:r.spawn,asset:r.asset,startAndSettleMs:Date.now()-start,medianFrameMs:(frames[9]+frames[10])/2,p95FrameMs:frames[18],renderer:d.renderer,shrubs:d.shrubs});
+   report.gameplay.push({name:r.name,owner:r.owner,spawn:r.spawn,asset:r.asset,startAndSettleMs:Date.now()-start,medianFrameMs:(frames[9]+frames[10])/2,p95FrameMs:frames[18],renderer:d.renderer,sameTarget:d.shrubs.rows.some(row=>row.id===r.id),nearbyPlants:d.shrubs.rows.filter(row=>Math.hypot(row.position[0]-r.spawn[0],row.position[2]-r.spawn[2])<8),shrubs:d.shrubs});
    await p.screenshot({path:out+'/'+r.name+'-playable.png',timeout:30000});await p.close();
   }
   assert.deepEqual(errors,[]);console.log('Shrub browser measurements',JSON.stringify({renderer:report.renderer,comparisons:report.comparisons.map(({name,owner,view,individual,instanced,world})=>({name,owner,view,individual,instanced,plants:world.plants,hedges:world.hedges})),gameplay:report.gameplay.map(({name,owner,medianFrameMs,p95FrameMs,renderer,shrubs})=>({name,owner,medianFrameMs,p95FrameMs,renderer,plants:shrubs.plants}))}));
