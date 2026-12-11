@@ -23,6 +23,13 @@ export function playableSaveMessage(result){
  return result?.exists?'No playable saved game or recovery snapshot.':'No saved game exists';
 }
 
+export function craftRejection(availability,definitions){
+ const label=Object.hasOwn(definitions,availability.item)?definitions[availability.item].name:'the required item';
+ if(availability.reason==='missing-ingredients')return 'Cannot craft: need '+label+' × '+availability.required+'; you have '+availability.available+'.';
+ if(availability.reason==='carrying-limit')return 'Cannot craft: the result would exceed your carrying limit.';
+ if(availability.reason==='output-stack-limit')return 'Cannot craft: the output stack is full.';
+ return 'Cannot craft: this action is unavailable.';
+}
 export function itemStackWeight(definition,count){return (definition.weight*count).toFixed(2)+' kg';}
 export function updateFieldLocation(root,location,time){
  const label=(location.id?location.id+' / ':'')+location.name+' · '+time;if(root.dataset.label===label)return false;

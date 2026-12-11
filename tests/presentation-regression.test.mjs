@@ -33,3 +33,11 @@ test('a lone contextual equipment prompt has no leading separator',async()=>{
  assert.equal(contextualPrompt(['','L: portable lighting']),'L: portable lighting');
  assert.equal(contextualPrompt(['E: Open',null,'B: wearable storage']),'E: Open · B: wearable storage');
 });
+
+test('crafting feedback uses canonical item labels and gracefully handles an unavailable label',async()=>{
+ const {craftRejection}=await import('../game/src/host/field-presentation.mjs');
+ const need={reason:'missing-ingredients',item:'cloth',required:2,available:0};
+ assert.equal(craftRejection(need,{cloth:{name:'Cloth'}}),'Cannot craft: need Cloth × 2; you have 0.');
+ assert.match(craftRejection(need,{}),/the required item/);
+ assert.match(craftRejection({reason:'carrying-limit'},{}),/carrying limit/);
+});
