@@ -37,6 +37,19 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
     await page.waitForFunction(()=>{const c=document.querySelector('#view'),g=c.getContext('2d'),x=Math.floor(c.width/2),y=Math.floor(c.height/2);if(!g||x<20||y<20)return false;const pixels=g.getImageData(x-12,y-12,24,24).data,background=g.getImageData(x+18,y+18,1,1).data;let marker=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]>=240&&pixels[i+1]>=210&&pixels[i+2]>=145&&pixels[i+2]<=180&&pixels[i+3]===255)marker++;return marker>=3&&background[3]===255&&(background[0]<240||background[1]<210);},null,{timeout:15000});
     await page.keyboard.down('KeyW');try{await page.waitForFunction(p=>{const q=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(q[0]-p[0],q[2]-p[2])>.12;},pos,{timeout});}finally{await page.keyboard.up('KeyW');}
     await pause();const after=await save();assert.equal(after.world.sites.A01.components.find(c=>c.id==='FRONT_ENTRY').state.target,1);assert.deepEqual(after.player.inventory,before.player.inventory);assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);
+    if(mode==='gameplay'){
+     // Existing recovery checks above remain mandatory. Now exercise an
+     // explicit save/restart with a fresh, non-multisampled WebGL2 renderer.
+     const beforeRetry=Date.now();
+     await page.getByRole('button',{name:'Save and retry 3D graphics',exact:true}).click({timeout});
+     await page.waitForFunction(()=>!document.querySelector('#menu').hidden||window.hillviewEnvironmentDiagnostics().renderMode==='webgl2',null,{timeout});
+     await page.waitForFunction(()=>document.querySelector('#menu').hidden&&window.hillviewEnvironmentDiagnostics().renderMode==='webgl2'&&window.hillviewEnvironmentDiagnostics().renderer.calls>0,null,{timeout});
+     const gl=await page.evaluate(()=>{const g=document.querySelector('#view').getContext('webgl2');return {lost:g.isContextLost(),antialias:g.getContextAttributes().antialias,width:g.drawingBufferWidth,height:g.drawingBufferHeight};});
+     assert.equal(gl.lost,false);assert.equal(gl.antialias,false);assert.ok(gl.width>0&&gl.height>0&&gl.width*gl.height<=1280*720);
+     assert.deepEqual((await diag()).position,after.player.position);
+     await pause();const restored=await save();assert.deepEqual(restored.player.position,after.player.position);assert.deepEqual(restored.player.inventory,after.player.inventory);assert.equal(restored.world.sites.A01.components.find(c=>c.id==='FRONT_ENTRY').state.target,1);
+     assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);row.retry3D={pass:true,elapsedMs:Date.now()-beforeRetry,framebuffer:[gl.width,gl.height],antialias:gl.antialias};
+    }
     row.pass=true;row.position=after.player.position;row.door=1;row.inventoryPreserved=true;console.log(JSON.stringify(row));
    }catch(e){console.error('CASE',mode,e,JSON.stringify(await page.evaluate(()=>{const c=document.querySelector('#view'),g=c.getContext('2d');return {d:window.hillviewEnvironmentDiagnostics?.(),canvas:[c.width,c.height],pixels:g?Array.from(g.getImageData(Math.floor(c.width/2)-4,Math.floor(c.height/2)-4,8,8).data):null};}).catch(()=>null)));throw e;}finally{await context.close();}
   }

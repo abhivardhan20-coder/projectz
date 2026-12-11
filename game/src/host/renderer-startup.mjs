@@ -7,10 +7,15 @@ export const contextProfiles=Object.freeze([
  Object.freeze({powerPreference:'default',antialias:false})
 ]);
 const release=gl=>{try{gl?.getExtension?.('WEBGL_lose_context')?.loseContext();}catch{}};
-export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCompatibility=false,createCanvas=()=>original.cloneNode(false)}={}){
+export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCompatibility=false,lowMemory=false,createCanvas=()=>original.cloneNode(false)}={}){
  const attempts=[];
- if(!forceCompatibility)for(const profile of contextProfiles){
-  const canvas=createCanvas();let gl=null;
+ // A cloned canvas retains the old drawing buffer dimensions. Never create
+ // a second context with a large inherited framebuffer. On recovery (and
+ // default adaptive quality), prefer non-multisampled contexts.
+ const profiles=lowMemory?contextProfiles.filter(p=>!p.antialias):contextProfiles;
+ const fresh=()=>{const canvas=createCanvas();canvas.width=canvas.height=1;return canvas;};
+ if(!forceCompatibility)for(const profile of profiles){
+  const canvas=fresh();let gl=null;
   try{
    gl=canvas.getContext('webgl2',{alpha:false,depth:true,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,failIfMajorPerformanceCaveat:false,...profile});
    if(!gl||gl.isContextLost?.())throw Error('WebGL2 context unavailable');
@@ -18,7 +23,7 @@ export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCo
    return {canvas,renderer,mode:'webgl2',attempts};
   }catch(error){attempts.push({profile:profile.powerPreference,message:String(error?.message??error)});release(gl);}
  }
- const canvas=createCanvas();
+ const canvas=fresh();
  try{
   const renderer=makeCompatibility(canvas);
   return {canvas,renderer,mode:'compatibility-2d',attempts};

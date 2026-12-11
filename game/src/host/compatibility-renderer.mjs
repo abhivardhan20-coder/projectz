@@ -40,5 +40,5 @@ export function createCompatibilityRenderer(canvas){
  };
  const resize=()=>{canvas.width=Math.max(1,Math.round(width*ratio));canvas.height=Math.max(1,Math.round(height*ratio));last=-Infinity;};
  return {domElement:canvas,mode:'compatibility-2d',shadowMap:{enabled:false},info:{memory:{geometries:0,textures:0},programs:[]},
-  setPixelRatio(n){ratio=Math.min(1.5,Math.max(.5,n||1));resize();},setSize(w,h){width=Math.max(1,w);height=Math.max(1,h);resize();},renderWorld:draw,dispose(){disposed=true;}};
+  setPixelRatio(n){ratio=Math.min(1.5,Math.max(.01,n||1));resize();},setSize(w,h){width=Math.max(1,w);height=Math.max(1,h);resize();},setDrawingBufferSize(w,h,n){width=Math.max(1,w);height=Math.max(1,h);ratio=Math.min(1.5,Math.max(.01,n||1));resize();},renderWorld:draw,dispose(){disposed=true;}};
 }
