@@ -88,3 +88,22 @@ test('bounded infected motion can make local progress around a small blocker, no
  assert.equal(resolveInfectedAdvance(empty,p,site,[target[0],p[1]+3,target[2]],.2),p);
  assert.equal(resolveInfectedAdvance(empty,p,site,target,999),p);
 });
+
+test('lost sight investigates only the last observation, then forgets without tracking a hidden player',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),s=newGame([site.x,y,site.z+3]),a=ensureInfected(s,site);
+ stepInfected(s,empty,site,.1);
+ assert.equal(a.mode,'chase');assert.deepEqual(a.memory.position,[site.x,y,site.z+3]);
+ s.player.position=[site.x,y+3,site.z-6];
+ stepInfected(s,empty,site,.1);assert.equal(a.mode,'investigate');assert.deepEqual(a.memory.position,[site.x,y,site.z+3]);
+ const restored=validateSave(s),b=restored.world.actors[site.id];let searched=false;
+ for(let i=0;i<43;i++){stepInfected(restored,empty,site,.1);searched||=b.mode==='search';}
+ assert.equal(searched,true);assert.equal(b.memory,undefined);assert.equal(b.mode,'walk');assert.equal(restored.player.health,100);
+});
+
+test('noise-only acquisition investigates and never starts a strike without sight',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),s=newGame([site.x,y,site.z-3]),a=ensureInfected(s,site);
+ stepInfected(s,empty,site,.1,{noise:.6});
+ assert.equal(a.mode,'investigate');assert.equal(a.memory.kind,'noise');assert.equal(s.player.health,100);
+ const bad=structuredClone(s);bad.world.actors[site.id].memory.remaining=999;
+ assert.throws(()=>validateSave(bad),/Invalid infected actor/);
+});

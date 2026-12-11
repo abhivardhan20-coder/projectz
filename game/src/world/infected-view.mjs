@@ -22,7 +22,7 @@ export function makeInfectedModel(variant,pool){
  const root=rig.group;let disposed=false,triangles=0;
  root.traverse(o=>{if(o.isSkinnedMesh){triangles+=o.geometry.index.count/3;o.frustumCulled=false;o.castShadow=true;}});
  function pose(a){
-  const b=rig.bones,walk=['walk','chase'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t),stride=running?.50:.29;
+  const b=rig.bones,walk=['walk','chase','investigate'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t),stride=running?.50:.29;
   for(const j of b)j.rotation.set(0,0,0);
   b[0].position.set(0,.87+(walk?.018*Math.abs(s):.004*Math.sin(t)),0);
   b[1].rotation.x=.12;b[2].rotation.z=.035*Math.sin(t*.57);b[4].rotation.z=.07;
