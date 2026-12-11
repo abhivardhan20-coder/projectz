@@ -54,6 +54,8 @@ test('native population batches preserve triangles, source state, weather, wood 
  const za=siteClutterZones(a,yardPlan(a)),zd=siteClutterZones(d,yardPlan(d)),aid='site:A01',did='site:D01';
  try{
   w.bindState(state);w.mount(aid,root,za,a);w.mount(did,root,zd,d);const s0=JSON.stringify(w.states(aid)),stats=w.stats();assert.ok(stats.draws<stats.nativeDraws,JSON.stringify(stats));assert.ok(stats.triangles>0);assert.equal(stats.triangles,stats.nativeTriangles);console.log('R01 native draw submissions',stats.nativeDraws,'->',stats.draws,'triangles',stats.triangles);
+  const plan=yardPlan(a),legacy=populateClutterZones(siteClutterZones(a,plan.filter(p=>!p.hedge)),aid,{site:a});assert.deepEqual(w.states(aid),legacy,'New hedges must preserve legacy clutter and salvage IDs');
+  for(const s of legacy)for(const hedge of plan.filter(p=>p.hedge)){const f=clutterFootprint(s);assert.ok(!overlap(f,{x:hedge.x,z:hedge.z,hx:hedge.pad,hz:hedge.pad}),s.instanceId+' intersects new hedge');}
   const wood=w.states(aid).find(s=>s.interactionRole==='collectible');assert.ok(wood);const p=[...wood.position];assert.ok(w.canSearch(wood.instanceId,p));assert.equal(w.nearbyLoot(p).id,wood.instanceId);assert.ok(transfer(state,wood.instanceId,'wood',1));w.syncInventory();assert.equal(w.nearbyLoot(p)?.id===wood.instanceId,false);
   const bag=w.states(did).find(s=>s.interactionRole==='searchable');assert.ok(bag);const item=Object.keys(bag.loot)[0];assert.ok(w.canSearch(bag.instanceId,bag.position));assert.ok(transfer(state,bag.instanceId,item,1));assert.deepEqual(state.world.containers[bag.instanceId],{});
   assert.equal(w.canSearch(bag.instanceId,[0,0,0]),false);

@@ -98,7 +98,7 @@ export function yardPlan(site){
  }
  const safeRows=out.filter(p=>!wasteReserved(site,p));
  const hedges=yardHedgePlan(site,safeRows);
- return [...safeRows.filter(p=>p.id!=='SW-01-01'||!hedges.some(q=>shrubOverlap(shrubRect(p,.05),shrubRect(q),.08))),...hedges];
+ return [...safeRows,...hedges];
 }
 // Merge non-animated factory meshes by material and attribute layout. Keep native materials
 // (including generated textures) and leases alive. Unsupported mesh types stay untouched.

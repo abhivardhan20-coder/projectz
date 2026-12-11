@@ -6,6 +6,7 @@ import {districtBSurfaceAt} from './district-b-exterior.mjs';
 import {terrainRegions} from './terrain-regions.mjs';
 import {yardPointAllowed} from './yard-landscape.mjs';
 import {wasteReserved} from './waste-layout.mjs';
+import {siteClutterZones,populateClutterZones,clutterFootprint} from './clutter-layout.mjs';
 const hash=s=>[...String(s)].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
 function random(s){let n=hash(s);return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
 export const shrubRect=(p,padding=0)=>[p.x-p.pad-padding,p.z-p.pad-padding,p.x+p.pad+padding,p.z+p.pad+padding];
@@ -54,10 +55,15 @@ export function yardShrubAllowed(site,p,reserved=[]){
 export function yardHedgePlan(site,base=[]){
  const s=sites.find(s=>s.id===site.id);if(!s||s.family!=='house')return [];
  const [x0,z0,x1,z1]=s.bounds.map(n=>n*scale),step=1.42,inward=s.entry==='S'?1:-1;
- // Existing isolated SW-01-01 hedges may be replaced by this authored
- // boundary run. All fences, trees, ornamental beds and other props stay
- // reserved; the caller removes only the actual superseded decorations.
- const obstacles=base.filter(p=>p.pad>0&&p.id!=='SW-01-01').map(p=>shrubRect(p,.05)),candidates=[];
+ // Existing litter and salvage IDs are seeded using the original yard
+ // reservation set. New hedges yield to those stable placements rather
+ // than rerolling the existing resource population. Keep old yard props.
+ const legacy=populateClutterZones(siteClutterZones(site,base),'site:'+site.id,{site});
+ const obstacles=base.filter(p=>p.pad>0).map(p=>shrubRect(p,.05)),candidates=[];
+ for(const state of legacy){
+  const f=clutterFootprint(state),pad=state.loot ? .70 : .12;
+  obstacles.push([f.x-f.hx-pad,f.z-f.hz-pad,f.x+f.hx+pad,f.z+f.hz+pad]);
+ }
  const valid=p=>yardShrubAllowed(site,p,obstacles);
  const make=(x,z,id,yaw,key,role='straight',extra={})=>({key:'wave:shrubs-r02',id,x,z,yaw,pad:1.32,identity:'yard:'+site.id+':hedge:'+key,hedge:true,role,...extra});
  const yaw=(dx,dz)=>-Math.atan2(dz,dx);

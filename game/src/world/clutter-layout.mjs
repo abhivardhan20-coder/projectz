@@ -85,7 +85,9 @@ export function terrainClutterZones(cellId,reserved=[],{modular=false}={}){
 export function siteClutterZones(site,reserved=[]){
  const p=parcels.find(s=>s.id===site.id);if(!p)return [];
  const s=sites.find(v=>v.id===site.id),b=p.b,[a,c,d,e]=b,bb=boxRect(site.bounds),zones=[];
- const solids=solidFootprints(site),outside=[...rectExclusions(reserved),...reserveEntry(site),...solids];
+ // Modular hedges are planned against the original seeded site clutter.
+ // Do not feed their new footprints back into the old RNG population.
+ const solids=solidFootprints(site),outside=[...rectExclusions(reserved.filter(p=>!p.hedge)),...reserveEntry(site),...solids];
  // Exclude actual shell rather than a demo footprint. Workshop's rear
  // enclosure is a separate source record; don't exclude its entire yard.
  let shell=bb;
