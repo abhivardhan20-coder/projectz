@@ -11,6 +11,6 @@ const v1=manifest.sources.find(x=>x.category==='bamboo');const legacy=await read
 const html=raw.toString('utf8');assert.match(html,/<title>PZ \| Bamboo Vegetation R01<\/title>/);
 const match=html.match(/<script\s+type="module">([\s\S]*?)<\/script>/);assert.ok(match);const source=match[1].trim().split('const $=id=>document.getElementById(id)')[0];
 assert.equal(source.length,32467);
-const native=await read(p.module);const section=native.slice(native.indexOf('// PZ Bamboo Blueprint'),native.indexOf('\nexport {variants'));assert.equal(section.trimEnd(),source.trimEnd());
+const native=await read(p.module);const section=native.slice(native.indexOf('// PZ Bamboo Blueprint'),native.indexOf('\nexport {variants'));const patches=JSON.parse(await read('tools/extraction/bamboo-r01-runtime-patch.json'));let expected=source.trimEnd();for(const {from,to} of patches){assert.equal(expected.split(from).length,2,'Patch must match exactly once: '+from.slice(0,80));expected=expected.replace(from,to);}assert.equal(section.trimEnd(),expected.trimEnd());
 const m=await import(new URL(p.module,root));assert.equal(m.models.length,90);assert.equal(new Set(m.models.map(x=>x.id)).size,90);assert.deepEqual(r.models.map(x=>x.id),m.models.map(x=>x.id));assert.ok(r.models.every(x=>x.registryId==='wave2.bamboo-r01.'+x.id.toLowerCase()));
-console.log('Bamboo R01 exact archive, historical V1 and 90 stable registry IDs verified');
+console.log('Bamboo R01 exact archive, reviewed runtime delta, historical V1 and 90 stable registry IDs verified');

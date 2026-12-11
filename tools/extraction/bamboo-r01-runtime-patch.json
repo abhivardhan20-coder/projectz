@@ -1,0 +1,46 @@
+[
+  {
+    "from": "||t0<0||t1>1||t0>=t1)",
+    "to": "||!Number.isFinite(t0)||!Number.isFinite(t1)||t0<0||t1>1||t0>=t1)"
+  },
+  {
+    "from": "const t=no.t;const a=no.position;const rr=no.outerRadius;tube(b.sheath,[a,add(a,[0,.055,0]),add(a,[.013,.14,0])]",
+    "to": "const t=no.t;if(t<t0||t>=t1)continue;const a=no.position;const rr=no.outerRadius,k=Math.min(1,(t1-t)*c.height/.14);tube(b.sheath,[a,add(a,[0,.055*k,0]),add(a,[.013*k,.14*k,0])]"
+  },
+  {
+    "from": "br.nodeT<t0||br.nodeT>t1||",
+    "to": "br.nodeT<t0||br.nodeT>=t1||"
+  },
+  {
+    "from": "const c=graph.culms.find(x=>x.id===culmId);if(!c||!Number.isFinite(t)||t<=0||t>=1)",
+    "to": "const c=graph.culms.find(x=>x.id===culmId),[start,end]=graph.range??[0,1];if(!c||!Number.isFinite(t)||t<=start||t>=end)"
+  },
+  {
+    "from": "lower:section(0,t),upper:section(t,1)",
+    "to": "lower:section(start,t),upper:section(t,end)"
+  },
+  {
+    "from": "function createBambooAsset(T,{id='B4-01',structure,lod=0,cutaway=false,roots=false,t0=0,t1=1}={}){",
+    "to": "// Canonical native geometry leases. Per-instance wind/contact uniforms and\n// materials are deliberately NOT shared. Custom/cut graphs are never keyed\n// by an untrusted ID, and entries retire as soon as their last handle closes.\nconst bambooGeometryPools=new WeakMap();\nfunction leaseBambooGeometry(T,{id,structure,lod,cutaway,roots,t0,t1}){\n if(structure?.range)[t0,t1]=structure.range;\n const canonical=structure==null,key=canonical?JSON.stringify([id,lod,!!cutaway,!!roots,t0,t1]):null;\n let map=bambooGeometryPools.get(T);if(!map){map=new Map();bambooGeometryPools.set(T,map);}\n let entry=key===null?null:map.get(key);\n if(!entry){\n  const g=structure??createBambooStructure(id),b=buildBambooBuffers(g,lod,{cutaway,roots,t0,t1}),parts={};\n  const srgb=x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4),pad=g.culms.some(c=>c.flex)?2.8:.05;\n  try{for(const [k,v] of Object.entries(b)){if(!v.index?.length)continue;const geom=new T.BufferGeometry();parts[k]=geom;\n   for(const [name,arr,n] of [['position',v.position,3],['color',v.color.map(srgb),3],['uv',v.uv,2],['aFlex',v.flex,1],['aSeed',v.phase,1],['aBase',v.base,3],['aHeight',v.height,1]])geom.setAttribute(name,new T.Float32BufferAttribute(arr,n));\n   geom.setIndex(v.index);geom.computeVertexNormals();geom.computeBoundingBox();geom.computeBoundingSphere();geom.boundingSphere.radius+=pad;geom.boundingBox.expandByScalar(pad);\n  }}catch(e){for(const geom of Object.values(parts))geom.dispose();throw e;}\n  entry={g,parts,stats:b.stats,refs:0};if(key!==null)map.set(key,entry);\n }\n entry.refs++;let released=false;\n return {g:entry.g,parts:entry.parts,stats:entry.stats,t0,t1,release(){if(released)return;released=true;if(--entry.refs===0){if(key!==null)map.delete(key);for(const geom of Object.values(entry.parts))geom.dispose();}}};\n}\nfunction createBambooAsset(T,{id='B4-01',structure,lod=0,cutaway=false,roots=false,t0=0,t1=1}={}){"
+  },
+  {
+    "from": " const g=structure??createBambooStructure(id);if(g.range){[t0,t1]=g.range}const b=buildBambooBuffers(g,lod,{cutaway,roots,t0,t1}),group=new T.Group(),owned=[],leases=[];group.name='PZ_BAMBOO_'+g.id;",
+    "to": " const geometry=leaseBambooGeometry(T,{id,structure,lod,cutaway,roots,t0,t1}),g=geometry.g,group=new T.Group(),owned=[],leases=[];({t0,t1}=geometry);group.name='PZ_BAMBOO_'+g.id;"
+  },
+  {
+    "from": " for(const [key,v] of Object.entries(b)){if(!v.index?.length)continue;const geom=new T.BufferGeometry(),srgb=x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4);for(const [k,arr,n] of [['position',v.position,3],['color',v.color.map(srgb),3],['uv',v.uv,2],['aFlex',v.flex,1],['aSeed',v.phase,1],['aBase',v.base,3],['aHeight',v.height,1]])geom.setAttribute(k,new T.Float32BufferAttribute(arr,n));geom.setIndex(v.index);geom.computeVertexNormals();geom.computeBoundingBox();geom.computeBoundingSphere();geom.boundingSphere.radius+=g.culms.some(c=>c.flex)?2.8:.05;geom.boundingBox.expandByScalar(g.culms.some(c=>c.flex)?2.8:.05);const foliage=key==='leaf',lease=texLease(T,foliage?'leaf':key==='cut'?'cut':'grain');leases.push(lease);const opts={map:lease.texture,vertexColors:true,roughness:foliage?.79:key==='wood'?.63:.91,side:foliage||key==='sheath'?T.DoubleSide:T.FrontSide};if(foliage){opts.emissive=0x182b13;opts.emissiveIntensity=.12}else{opts.bumpMap=lease.texture;opts.bumpScale=key==='wood'?.0009:.0015}const mat=hook(new T.MeshStandardMaterial(opts)),depth=hook(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:opts.side}));const mesh=new T.Mesh(geom,mat);mesh.name=key.toUpperCase();mesh.castShadow=lod<=1;mesh.receiveShadow=true;mesh.customDepthMaterial=depth;group.add(mesh);owned.push(geom,mat,depth)}",
+    "to": " try{for(const [key,geom] of Object.entries(geometry.parts)){const foliage=key==='leaf',lease=texLease(T,foliage?'leaf':key==='cut'?'cut':'grain');leases.push(lease);const opts={map:lease.texture,vertexColors:true,roughness:foliage?.79:key==='wood'?.63:.91,side:foliage||key==='sheath'?T.DoubleSide:T.FrontSide};if(foliage){opts.emissive=0x182b13;opts.emissiveIntensity=.12}else{opts.bumpMap=lease.texture;opts.bumpScale=key==='wood'?.0009:.0015}const mat=hook(new T.MeshStandardMaterial(opts));owned.push(mat);const depth=hook(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:opts.side}));owned.push(depth);const mesh=new T.Mesh(geom,mat);mesh.name=key.toUpperCase();mesh.castShadow=lod<=1;mesh.receiveShadow=true;mesh.customDepthMaterial=depth;group.add(mesh);}\n }catch(e){group.clear();owned.forEach(x=>x.dispose());leases.forEach(x=>x.release());geometry.release();throw e;}"
+  },
+  {
+    "from": "const stats={...b.stats,drawCalls:group.children.length};",
+    "to": "const stats={...geometry.stats,drawCalls:group.children.length};"
+  },
+  {
+    "from": "colliders:g.culms.map(c=>({id:c.id,type:c.fallen?'capsule':'cylinder',radius:c.diameter*.5,height:c.height,base:c.base,fallen:c.fallen}))",
+    "to": "colliders:g.culms.map(c=>{const full={id:c.id,type:c.fallen?'capsule':'cylinder',radius:c.diameter*.5,height:c.height,base:c.base,fallen:c.fallen};return t0!==0||t1!==1?{...full,base:pathAt(c,t0),height:c.height*(t1-t0),radius:radiusAt(c,t0),inspectionOnly:true}:full;})"
+  },
+  {
+    "from": "owned.forEach(x=>x.dispose());leases.forEach(x=>x.release())}};",
+    "to": "owned.forEach(x=>x.dispose());leases.forEach(x=>x.release());geometry.release()}};"
+  }
+]

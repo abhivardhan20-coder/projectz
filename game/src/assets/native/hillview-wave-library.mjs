@@ -42,7 +42,7 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   }else if(key==='woodland-r03'){
    h=m.createBlueprintWoodlandTree(T,{id,...settings,lod});blocks=h.collider?[{...h.collider,base:[0,0,0]}]:[];
   }else if(key==='bamboo-r01'){
-   h=m.createBambooAsset(T,{id,...settings,lod});blocks=h.colliders.filter(c=>!c.fallen);
+   h=m.createBambooAsset(T,{id,...settings,lod});blocks=h.colliders.filter(c=>!c.fallen&&!c.inspectionOnly);
   }else if(key.startsWith('climbing')){
    h=m.createClimbingAsset(T,{id,...settings,lod});
   }else if(key==='conifer-r02'||key==='shrubs-r02'||key==='ground-clutter'){
