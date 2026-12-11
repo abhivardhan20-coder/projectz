@@ -42,7 +42,7 @@ if(require.main===module)(async()=>{await new Promise(resolve=>server.listen(0,'
  try{
   if(suite!==undefined&&utilityOnly)throw Error('Choose only one district suite selector');
   const all=await scenarios({includeUtility:utilityOnly||suite==='utility'});
-  const scenes=suite!==undefined?selectSuite(all,suite):all.filter(s=>!utilityOnly||s.name.startsWith('utility-'));const priority=s=>s.name==='supermarket'||s.name.startsWith('market-')?2:s.name.startsWith('apartment-')?1:0;scenes.sort((a,b)=>priority(b)-priority(a));browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
+  const scenes=suite!==undefined?selectSuite(all,suite):all.filter(s=>!utilityOnly||s.name.startsWith('utility-'));const priority=s=>s.name==='supermarket'||s.name.startsWith('market-')?2:s.name.startsWith('apartment-')?1:0;scenes.sort((a,b)=>priority(b)-priority(a));browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const url='http://127.0.0.1:'+server.address().port;
   for(const scene of scenes){
    const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1}),errors=[],bad=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url());});
    try{
