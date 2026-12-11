@@ -6,7 +6,8 @@ const reports=Object.fromEntries(['release','graphics-recovery','reliability','g
 const entry=(name,args=[],env={})=>({name,args:['tools/qa/'+name+'.cjs',...args],env});
 const gates={
  startup:[entry('graphics-startup'),entry('public-browser-smoke',['dist'],{PZ_SOFTWARE_GL:'1',PZ_SCREENSHOT:path.join(out,'public-smoke.png')})],
- districts:[entry('district-tour',['--utility-only']),entry('district-tour')],
+ districts:['utility','built','market','environment'].map(s=>entry('district-tour',['--suite='+s])),
+ ...Object.fromEntries(['utility','built','market','environment'].map(s=>['district-'+s,[entry('district-tour',['--suite='+s])]])),
  recovery:[entry('graphics-retirement-browser',[],{PZ_GRAPHICS_REPORT:reports['graphics-recovery']}),entry('release-browser',['candidate'],{PZ_TEST_FAIL_ASSET:'first-native',PZ_REPORT:reports.release})],
  persistence:[entry('reliability-browser',[],{PZ_RELIABILITY_RENDERER:'webgl2',PZ_RELIABILITY_AUTOSAVE:'1',PZ_RELIABILITY_REPORT:reports.reliability}),entry('stream-roundtrip-browser',[],{PZ_STREAM_REPORT:reports.stream})],
  gameplay:[entry('gameplay-lifecycle-browser',[],{PZ_GAMEPLAY_REPORT:reports.gameplay}),entry('district-gameplay',[],{PZ_DISTRICT_REPORT:reports['district-gameplay']})],
