@@ -156,3 +156,24 @@ test('population selection retains defeated identity through repeated relevance 
  const again=nearbyInfected(restored);assert.deepEqual(again.map(v=>v.site.id),first.map(v=>v.site.id));
  assert.deepEqual(again[0].actor,a);assert.equal(Object.keys(restored.world.actors).filter(k=>k.startsWith('infected:')).length,infectedSites.length);
 });
+
+test('local simulation does not depend on a mounted mesh and cannot hit without a warning model',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),state=newGame([site.x,y,site.z+1.1]),system=createInfectedSystem();
+ const world={...empty,wearables:{mountActor(){throw Error('no visual');}}};
+ try{
+  for(let i=0;i<21;i++)system.tick(state,world,.1,0);
+  const record=state.world.actors[site.id];assert.ok(record.elapsed>=2.0);
+  assert.equal(state.player.health,100);assert.equal(system.stats().active,0);assert.equal(system.stats().simulated,1);
+  state.player.position=[70,6,70];system.tick(state,world,.1,0);assert.equal(system.stats().simulated,0);
+  assert.deepEqual(validateSave(state).world.actors[site.id],record);
+ }finally{system.close();}
+});
+
+test('bounded decision rates retain fixed-step remainder across uneven updates',()=>{
+ const site=infectedSites[0],p=[site.x,heightAt(site.x,site.z),site.z-10],a=newGame(p),b=newGame(p),x=createInfectedSystem(),y=createInfectedSystem();
+ try{
+  for(let i=0;i<20;i++)x.tick(a,empty,.05,0);
+  for(let i=0;i<10;i++){y.tick(b,empty,.03,0);y.tick(b,empty,.07,0);}
+  assert.deepEqual(a.world.actors[site.id],b.world.actors[site.id]);
+ }finally{x.close();y.close();}
+});

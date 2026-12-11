@@ -35,15 +35,20 @@ export function makeInfectedModel(variant,pool){
  return {root,rig,pose,triangles,dispose(){if(disposed)return;disposed=true;root.removeFromParent();for(const h of leases)h.dispose();rig.skeleton.dispose();root.clear();}};
 }
 export function createInfectedSystem({parent,onError=()=>{}}={}){
- const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set();let closed=false,acc=0,lastStep=.1,stateRef=null,notice='',noticeTime=0;
+ const group=new T.Group();group.name='Native infected patrols';parent?.add(group);const pool=createMaterialPool(T),live=new Map(),failed=new Set(),engaged=new Set();let closed=false,acc=0,stateRef=null,notice='',noticeTime=0;
  function remove(id){const o=live.get(id);if(o){o.releaseWearable?.();o.model.dispose();live.delete(id);}}
  function tick(state,world,dt,noise){
-  if(closed)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
-  if(acc<.1-1e-9)return;const elapsed=Math.min(.2,acc);lastStep=elapsed;acc=0;
+  if(closed||!Number.isFinite(dt)||dt<=0||dt>.25)return;stateRef=state;noticeTime=Math.max(0,noticeTime-dt);acc+=dt;
+  const elapsed=infectedLocalBudget.stepSeconds;
+  if(acc<elapsed-1e-9)return;acc=Math.max(0,acc-elapsed);
   const candidates=nearbyInfected(state);
-  const wanted=new Set(candidates.map(v=>v.site.id));for(const id of [...live.keys()])if(!wanted.has(id))remove(id);
+  const wanted=new Set(candidates.map(v=>v.site.id));
+  for(const id of engaged)if(!wanted.has(id))engaged.delete(id);
+  for(const id of live.keys())if(!wanted.has(id))remove(id);
   let created=false;for(const {site:s,actor:a,d} of candidates){
-   if(!created&&!live.has(s.id)&&d<infectedLocalBudget.mountWithin&&!failed.has(s.id)&&canOccupy(world,a.position,{radius:.28,height:1.68})){
+   if(!engaged.has(s.id)&&d<infectedLocalBudget.mountWithin&&canOccupy(world,a.position,{radius:.28,height:1.68}))engaged.add(s.id);
+   if(!engaged.has(s.id))continue;
+   if(!created&&!live.has(s.id)&&d<infectedLocalBudget.mountWithin&&!failed.has(s.id)){
     let model,releaseWearable;
     try{
      model=makeInfectedModel(s.variant,pool);releaseWearable=world.wearables?.mountActor(s.id,model.rig);
@@ -54,11 +59,14 @@ export function createInfectedSystem({parent,onError=()=>{}}={}){
      onError('infected',s.id,errors.length===1?error:new AggregateError(errors,'Infected mount rollback failed'));
     }
    }
-   const o=live.get(s.id);if(o){o.previous={position:a.position.slice(),yaw:a.yaw,phase:a.phase,elapsed:a.elapsed,mode:a.mode};stepInfected(state,world,s,elapsed,{noise});}
+   const o=live.get(s.id);if(o)o.previous={position:a.position.slice(),yaw:a.yaw,phase:a.phase,elapsed:a.elapsed,mode:a.mode};
+   // Resource mounting isn't simulation authority. Impact is withheld only
+   // when required warning presentation cannot exist, preserving fairness.
+   stepInfected(state,world,s,elapsed,{noise,canStrike:!!o});
   }
  }
- function render(residual=0){if(!stateRef)return;const t=Math.max(0,Math.min(1,(acc+residual)/lastStep));for(const [id,o] of live){const a=stateRef.world.actors[id],p=o.previous??a,phaseDelta=(a.phase-p.phase+10000)%10000;const same=p.mode===a.mode;o.model.pose({...a,position:a.position.map((v,i)=>p.position[i]+(v-p.position[i])*t),yaw:mixAngle(p.yaw,a.yaw,t),phase:(p.phase+phaseDelta*t)%10000,elapsed:same?p.elapsed+(a.elapsed-p.elapsed)*t:a.elapsed});}}
- function attack(state,world){const result=melee(state,world,[...live.keys()].map(id=>state.world.actors[id]));notice=result.reason;noticeTime=1.35;return result;}
- function markers(){return [...live.keys()].map(id=>{const a=stateRef.world.actors[id];return {id,x:a.position[0],z:a.position[2],yaw:a.yaw,health:a.health,mode:a.mode};});}
- return {tick,render,attack,markers,warning:()=>noticeTime>0?notice:[...live.keys()].some(id=>['chase','strike'].includes(stateRef.world.actors[id].mode))?'Infected nearby':'',stats:()=>({active:live.size,triangles:[...live.values()].reduce((n,o)=>n+o.model.triangles,0),actors:markers()}),close(){if(closed)return;closed=true;for(const id of [...live.keys()])remove(id);pool.dispose();group.removeFromParent();group.clear();}};
+ function render(residual=0){if(!stateRef)return;const t=Math.max(0,Math.min(1,(acc+residual)/infectedLocalBudget.stepSeconds));for(const [id,o] of live){const a=stateRef.world.actors[id];if(!a)continue;const p=o.previous??a,phaseDelta=(a.phase-p.phase+10000)%10000;const same=p.mode===a.mode;o.model.pose({...a,position:a.position.map((v,i)=>p.position[i]+(v-p.position[i])*t),yaw:mixAngle(p.yaw,a.yaw,t),phase:(p.phase+phaseDelta*t)%10000,elapsed:same?p.elapsed+(a.elapsed-p.elapsed)*t:a.elapsed});}}
+ function attack(state,world){const result=melee(state,world,[...live.keys()].map(id=>state.world.actors[id]).filter(Boolean));notice=result.reason;noticeTime=1.35;return result;}
+ function markers(){const actual=stateRef?.world.actors;return [...live.keys()].flatMap(id=>{const a=actual?.[id];return a?[{id,x:a.position[0],z:a.position[2],yaw:a.yaw,health:a.health,mode:a.mode}]:[];});}
+ return {tick,render,attack,markers,warning:()=>noticeTime>0?notice:[...live.keys()].some(id=>['chase','strike'].includes(stateRef?.world.actors[id]?.mode))?'Infected nearby':'',stats:()=>({active:live.size,simulated:engaged.size,triangles:[...live.values()].reduce((n,o)=>n+o.model.triangles,0),actors:markers()}),close(){if(closed)return;closed=true;for(const id of [...live.keys()])remove(id);engaged.clear();failed.clear();stateRef=null;pool.dispose();group.removeFromParent();group.clear();}};
 }

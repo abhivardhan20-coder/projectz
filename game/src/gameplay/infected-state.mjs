@@ -60,7 +60,7 @@ export function ensureInfected(state,site){
  if(Object.hasOwn(state.world.actors,site.id))throw Error('Invalid infected actor '+site.id);
  return state.world.actors[site.id]={version:1,position:[site.x,heightAt(site.x,site.z),site.z],yaw:0,health:100,mode:'idle',elapsed:0,phase:site.variant*.41,cooldown:0,hit:false};
 }
-export const infectedLocalBudget=Object.freeze({mountWithin:23,retireAt:31,maxLocal:4});
+export const infectedLocalBudget=Object.freeze({mountWithin:23,retireAt:31,maxLocal:4,stepSeconds:.1});
 export function nearbyInfected(state,{limit=infectedLocalBudget.maxLocal}={}){
  const position=state.player.position,near=[];
  for(const site of infectedSites){
@@ -139,7 +139,7 @@ function walk(world,a,site,target,speed,dt){
  const desired=Math.atan2(q[0]-p[0],q[2]-p[2]);a.yaw=angle(a.yaw+clamp(angle(desired-a.yaw),-4*dt,4*dt));
  a.position=q;return true;
 }
-export function stepInfected(state,world,site,dt,{noise=0}={}){
+export function stepInfected(state,world,site,dt,{noise=0,canStrike=true}={}){
  if(!Number.isFinite(dt)||dt<=0||dt>.25)return null;
  const a=ensureInfected(state,site),p=state.player.position;
  if(infectedDefeated(a)){mode(a,'dead');delete a.memory;return a;}
@@ -155,13 +155,13 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
    a.hit=true;
    // A saved action already past its active edge may finish recovery but cannot
    // land a late hit. Ordinary ticks commit only on the authoritative crossing.
-   if(previousElapsed<INFECTED_STRIKE_TIMING.impact&&d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);
+   if(canStrike&&previousElapsed<INFECTED_STRIKE_TIMING.impact&&d<1.65&&Math.abs(p[1]-a.position[1])<.9&&clearSight(world,a.position,p)&&state.player.health>0)damage(state,12,8);
   }
   if(a.elapsed>=INFECTED_STRIKE_TIMING.end){a.cooldown=INFECTED_STRIKE_TIMING.recovery;mode(a,'idle');}
  }else if(a.mode==='stagger'){if(a.elapsed>=.55)mode(a,'idle');}
  else if(seen){
   const target=perception.position,targetYaw=Math.atan2(target[0]-a.position[0],target[2]-a.position[2]);a.yaw=angle(a.yaw+clamp(angle(targetYaw-a.yaw),-4*dt,4*dt));
-  if(d<1.30&&a.cooldown===0&&Math.abs(angle(targetYaw-a.yaw))<.7)mode(a,'strike');
+  if(canStrike&&d<1.30&&a.cooldown===0&&Math.abs(angle(targetYaw-a.yaw))<.7)mode(a,'strike');
   else if(d>1.25){mode(a,'chase');walk(world,a,site,target,1.65,dt);}
   else mode(a,'idle');
  }else if(a.memory){
