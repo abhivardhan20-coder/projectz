@@ -8,3 +8,5 @@
 - [Development packet](evidence/development-release-packet.json) · [blocked preflight](evidence/release-preflight-result.json)
 
 Final evidence: 668 Phase 14 Node tests passed and 19 targeted Phase 15 preflight/release-security checks passed. Local startup and full software profile remain uncertified; neither test count changes the no-go decision.
+
+Follow-up: [pinned startup and live-browser recheck](PRODUCTION_STARTUP_RECHECK.md).
