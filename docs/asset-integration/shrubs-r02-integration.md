@@ -22,3 +22,29 @@ Local deterministic donor audit passed all 120 IDs, five seasons and three mesh 
 
 ### Follow-up legacy salvage correction
 The subsequent integration's full-suite logs exposed A01 collectible wood loss when newly generated hedge exclusions altered the older deterministic clutter population. Preserve the original yard prop reservations and seeded clutter rows; new hedge candidates avoid those actual footprints and reserve an additional 0.70 m around loot. New hedges do not feed back into the old clutter RNG. The earlier hedge totals are therefore provisional and may decrease; existing collectible IDs and access take priority. Regression coverage explicitly checks the unchanged legacy population and no hedge intersection.
+
+## Verified CI evidence — 2026-12-11
+
+Evidence applies to tested commit `0c0aac16faf2f57a14778eb0bf2dfd7d01866618` on the integration branch (not main). The original feature commit is [`ed057097`](https://github.com/abhivardhan20-coder/projectz/commit/ed057097b2adde013d1d2c618b8626c21fcbc50c). [Workflow run 48796550490](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490), shrub job 150023101905, completed successfully.
+
+- Focused regression: 39 passed, zero failed; 20.963 seconds, including shrub catalog, canonical placement, maintenance, save recovery, stream eviction and neighboring vegetation regressions.
+- Donor audit: 120 IDs, 10 families, 1800 seasonal mesh configurations; summer triangle totals 524002 / 238902 / 107552 for LOD0 / LOD1 / LOD2.
+- Canonical residential hedge plan after salvage fixes: A01 11, A02 6, A03 7, A04 14, A05 12, A06 7, G01-HOUSE 12 (69 modules total; one G01-HOUSE corner).
+- Natural habitat plan: 471 placements (98 woodland, 324 meadow, 45 verge, 4 neglected-vacant). These are planned placements, not the number simultaneously rendered.
+- Shrub public build and public audit passed; residential and woodland native/playable browser capture step passed. The same run's complete Node suite, asset catalog, source provenance, public build and public audit steps passed. The wider office job was still running unrelated visual comparisons at the time of inspection; no overall workflow success is claimed.
+- Evidence: [native regression artifact](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490/artifacts/16528575458), [browser evidence artifact](https://github.com/abhivardhan20-coder/projectz/actions/runs/48796550490/artifacts/16527603195). Artifacts were present and unexpired at inspection; capture contents were not independently visually reviewed.
+
+### Renderer comparison
+
+Three.js r170, CI Chromium WebGL; individual and instanced submissions have identical geometry and matched culling within each comparison. Times are software-completed render samples in milliseconds, not hardware FPS or a guarantee of real-device frame rate.
+
+| Scene | View | Triangles (both) | Calls individual / instanced | Median ms individual / instanced | P95 ms individual / instanced |
+|---|---|---:|---:|---:|---:|
+| Residential A01 | Close | 136079 | 235 / 221 | 3.00 / 2.00 | 8.90 / 5.30 |
+| Residential A01 | Distant | 92001 | 287 / 261 | 4.00 / 1.55 | 8.30 / 2.00 |
+| Woodland 0:3 | Close | 77459 | 132 / 106 | 1.15 / 1.20 | 2.40 / 1.60 |
+| Woodland 0:3 | Distant | 48889 | 142 / 118 | 1.20 / 1.25 | 4.40 / 4.00 |
+
+The playable host recorded median/P95 frame times of 616.7/1683.3 ms (residential, 273 calls, 162659 triangles) and 216.6/783.3 ms (woodland, 35 calls, 62733 triangles). These slow CI frame samples are reported explicitly; real-device gameplay performance and visual signoff remain unverified. Instancing reduced calls in all four controlled comparisons, but did not improve every median render time.
+
+Berry harvesting remains intentionally unavailable: an approved berry item, yield policy and persistent harvest contract are absent. Do not substitute canned fruit or grant loot from decorative species. No gameplay or geometry changes are justified solely by the green regression results.
