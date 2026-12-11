@@ -5,6 +5,7 @@ import * as T from '../vendor/three.mjs';
 import {SupermarketInteriorAssetFactory,ASSET_REGISTRY,PRODUCE} from '../assets/retail/checkout.mjs';
 import {RetailShelvingFactory} from '../assets/retail/shelving.mjs';
 import {shelfSpec,SHELF_IDS} from './market-shelving-plan.mjs';
+import {indexMarketSolids} from './market-collision-index.mjs';
 import {mergeParts,productInstances} from '../assets/retail/checkout-shelving.mjs';
 const zero=new T.Matrix4().makeScale(0,0,0);
 const P=Math.PI, F=.158, idFor=s=>'D01:stock:'+s;
@@ -105,6 +106,14 @@ export function makeMarketRetail(m){
 }
 export function mountMarketRetail(g,r){
  g.add(r.root);g.retail=r;g.userData.marketRevision=5;const collision=g.getCollision.bind(g),animate=g.animate.bind(g),power=g.setPowerState.bind(g),stock=g.syncMarketStock.bind(g),refresh=g.refreshVisibility.bind(g),dispose=g.dispose.bind(g),stats=g.marketStats.bind(g),restore=g.restoreMarketState.bind(g);
- g.getCollision=()=>[...collision(),...r.dynamic()];const nav=g.getNavigation();g.getNavigation=()=>nav;
- g.animate=(dt,player)=>{animate(dt,player);r.update(dt);};g.setPowerState=v=>{const result=power(v);r.setPower(['on','partial'].includes(result));return result;};g.syncMarketStock=(contents,force)=>{stock(contents,force);r.syncStock(contents,force);};g.refreshVisibility=(...args)=>{refresh(...args);r.visible(g);};g.marketStats=()=>({...stats(),revision:5,stockInstances:r.rows.length,retail:r.stats()});const shelfOwners=new Set(r.assets.filter(a=>a.shelving&&a.assetId!=='SH06').map(a=>a.owner)),rawFixture=g.setFixtureState.bind(g);g.setFixtureState=(id,state)=>shelfOwners.has(id)?g.getFixture(id)?.state===state:rawFixture(id,state);g.restoreMarketState=s=>{const shelves=shelfOwners;const expected=new Map(g.captureMarketShelves().map(v=>[v.id,v]));for(const row of s.shelfDamage??[]){const v=expected.get(row.id);if(!v||v.damage!==row.damage||v.seed!==row.seed)throw Error('Invalid authored shelf state '+row.id);}restore({...s,fixtures:s.fixtures?.filter(f=>!shelves.has(f.id)),components:s.components?.filter(c=>!Array.from(r.replaced).some(id=>c.id.startsWith(id+'_')))});r.restore(s.retail);};g.captureMarketRetail=()=>r.capture();g.captureMarketShelves=()=>r.assets.filter(a=>a.shelving).map(a=>({id:a.asset.instanceId,damage:a.asset.config.damageState,seed:a.asset.config.seed}));g.refrigerationStatus=()=>g.model.fixtures.filter(f=>f.type==='refrigeration').map(f=>({id:f.id,powered:r.assets.filter(a=>a.owner===f.id).every(a=>a.asset.state.power),doors:r.controls.filter(c=>c.owner===f.id).map(c=>({id:c.id,state:c.read()?'open':'closed'}))}));g.dispose=()=>{r.dispose();dispose();};r.visible(g);return g;
+ let solidIndex=null;
+ g.getCollision=()=>[...collision(),...r.dynamic()];
+ g.collisionCandidates=(q,radius)=>{
+  solidIndex??=indexMarketSolids(g.model.solids);
+  // Only fixed solids enter the grid. Doors and moving equipment use their
+  // current descriptors even mid-animation; full collision exports are unchanged.
+  return [...solidIndex(q[0],q[2],radius),...collision().slice(g.model.solids.length),...r.dynamic()];
+ };
+ const nav=g.getNavigation();g.getNavigation=()=>nav;
+ g.animate=(dt,player)=>{animate(dt,player);r.update(dt);};g.setPowerState=v=>{const result=power(v);r.setPower(['on','partial'].includes(result));return result;};g.syncMarketStock=(contents,force)=>{stock(contents,force);r.syncStock(contents,force);};g.refreshVisibility=(...args)=>{refresh(...args);r.visible(g);};g.marketStats=()=>({...stats(),revision:5,stockInstances:r.rows.length,retail:r.stats()});const shelfOwners=new Set(r.assets.filter(a=>a.shelving&&a.assetId!=='SH06').map(a=>a.owner)),rawFixture=g.setFixtureState.bind(g);g.setFixtureState=(id,state)=>{if(shelfOwners.has(id))return g.getFixture(id)?.state===state;const changed=rawFixture(id,state);if(changed)solidIndex=null;return changed;};g.restoreMarketState=s=>{solidIndex=null;const shelves=shelfOwners;const expected=new Map(g.captureMarketShelves().map(v=>[v.id,v]));for(const row of s.shelfDamage??[]){const v=expected.get(row.id);if(!v||v.damage!==row.damage||v.seed!==row.seed)throw Error('Invalid authored shelf state '+row.id);}restore({...s,fixtures:s.fixtures?.filter(f=>!shelves.has(f.id)),components:s.components?.filter(c=>!Array.from(r.replaced).some(id=>c.id.startsWith(id+'_')))});r.restore(s.retail);};g.captureMarketRetail=()=>r.capture();g.captureMarketShelves=()=>r.assets.filter(a=>a.shelving).map(a=>({id:a.asset.instanceId,damage:a.asset.config.damageState,seed:a.asset.config.seed}));g.refrigerationStatus=()=>g.model.fixtures.filter(f=>f.type==='refrigeration').map(f=>({id:f.id,powered:r.assets.filter(a=>a.owner===f.id).every(a=>a.asset.state.power),doors:r.controls.filter(c=>c.owner===f.id).map(c=>({id:c.id,state:c.read()?'open':'closed'}))}));g.dispose=()=>{r.dispose();dispose();};r.visible(g);return g;
 }
