@@ -1,0 +1,22 @@
+{
+  "profileClosedAndReopened": true,
+  "reconstructed": true,
+  "wood": 2,
+  "depleted": {},
+  "position": [
+    148.8,
+    3.6869565217391305,
+    125
+  ],
+  "framebuffer": {
+    "width": 1920,
+    "height": 1080,
+    "compliant": true
+  },
+  "softwareTiming": {
+    "manualSaveStatusMs": 72,
+    "profileReopenAndContinueMs": 2220
+  },
+  "errors": [],
+  "failed": []
+}

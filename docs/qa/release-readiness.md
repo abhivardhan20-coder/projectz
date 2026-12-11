@@ -257,3 +257,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 11 presentation review (2026-12-11)
 
 **BLOCKED.** [Acceptance](PHASE_11_ACCEPTANCE_REPORT.md) and [evidence](PHASE_11_TEST_EVIDENCE.md). Core native interfaces and loading frame verified in scope. Cleared production audio, full visual/accessibility review and physical GPU evidence remain open. No production release.
+
+## Phase 12 persistence review (2026-12-11)
+
+**BLOCKED.** [Acceptance](PHASE_12_ACCEPTANCE_REPORT.md) · [evidence](PHASE_12_TEST_EVIDENCE.md). No actual user saves modified; approved progression, full multi-district and physical-certification gates remain.

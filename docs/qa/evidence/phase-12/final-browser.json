@@ -1,0 +1,70 @@
+{
+  "renderer": "webgl2",
+  "storage": {
+    "staleTabRejected": true,
+    "quotaRollback": true,
+    "recoveredWithoutRewrite": true,
+    "recoveryCancelPreservesRecords": true,
+    "manualRecovery": true,
+    "cancelPreservesSave": true
+  },
+  "cycles": [
+    {
+      "before": {
+        "geometries": 421,
+        "textures": 59,
+        "programs": 15,
+        "calls": 232,
+        "triangles": 91342
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 0,
+        "programs": 0,
+        "calls": 232,
+        "triangles": 91342
+      }
+    },
+    {
+      "before": {
+        "geometries": 371,
+        "textures": 59,
+        "programs": 15,
+        "calls": 232,
+        "triangles": 91342
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 0,
+        "programs": 0,
+        "calls": 227,
+        "triangles": 89998
+      }
+    },
+    {
+      "before": {
+        "geometries": 371,
+        "textures": 59,
+        "programs": 15,
+        "calls": 227,
+        "triangles": 89998
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 0,
+        "programs": 0,
+        "calls": 227,
+        "triangles": 89998
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "baselineRetired": {
+    "geometries": 10,
+    "textures": 0,
+    "programs": 0,
+    "calls": 62,
+    "triangles": 16198
+  }
+}
