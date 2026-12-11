@@ -1,0 +1,5 @@
+# P03-006 district parity report
+
+**Technical fixture evidence, not signed-off blueprint parity.** [Layout checks](../../game/src/world/layout.mjs) validate bounds, ID uniqueness, road overlap and parcel overlap. Runtime [placement extract](../world/BUILDING_PLACEMENT_MANIFEST.md) records mounted positions separately from parcel centres. [House](../../authoring/blueprints/forge/world/M69-houses.svg), [apartment](../../authoring/blueprints/forge/world/M69-apartments.svg) and [civic](../../authoring/blueprints/forge/world/M69-civic.svg) SVGS are structural exports, not full-world browser roof-off captures.
+
+`node --test tests/forge-world.test.mjs tests/hillview-apartments.test.mjs tests/hillview-district-extensions.test.mjs` covers source artefacts, native apartment floor/stair traversal, room/balcony reachability and selected clinic/farm streaming/interaction. It does not approve source footprints or prove exterior approach routes at every building. Origin, orientation and dimensions need matched layer comparison after owner review of the [registration uncertainty](../world/BLUEPRINT_CALIBRATION.md). No runtime placement was moved.
