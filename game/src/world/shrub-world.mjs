@@ -64,7 +64,7 @@ export function createShrubWorld({onError=()=>{}}={}){
   if(closed)return;active.clear();for(const t of tiles){active.add('terrain:'+t.id);active.add('town:'+t.id);}for(const s of sites)active.add('site:'+s.id);
   if(!pool)return;elapsed+=Math.max(0,Math.min(.25,dt??0));const actor=environment.actorPosition,wind=environment.wind??[.3,.1],wx=Number.isFinite(wind[0])?wind[0]:.3,wz=Number.isFinite(wind[1])?wind[1]:.1;
   const moving=actor&&lastActor&&distance(actor,lastActor)>.006;lastActor=actor?.slice()??null;
-  pool.setWind(elapsed,Math.min(.7,Math.hypot(wx,wz)),Math.atan2(wz,wx),actor?{x:actor[0],z:actor[2],radius:.65,strength:moving?.30:0}:null);
+  pool.setWind(elapsed,Math.min(.7,Math.hypot(wx,wz)),Math.atan2(wz,wx),actor?{x:actor[0],z:actor[2],radius:.65,strength:moving?.18:0}:null);
   if(state?.player.health>0&&moving&&elapsed>=nextTrample){
    nextTrample=elapsed+.20;
    const feet=state.player.position,r=actorRows().find(r=>small(r)&&Math.abs(feet[1]-r.position[1])<.42&&distance(feet,r.position)<.31&&!effectiveShrubState(shrubMutation(state,r),time()).cut&&effectiveShrubState(shrubMutation(state,r),time()).state==='mature');
@@ -79,7 +79,7 @@ export function createShrubWorld({onError=()=>{}}={}){
   const [x,y,z]=p;
   for(const id of active)for(const r of owners.get(id)?.blocks??[]){
    const b=r.block;if(!b||y+height<=b.y||y+.025>=b.y+b.h)continue;
-   const co=Math.cos(b.yaw),si=Math.sin(b.yaw),dist=(u,v)=>{const dx=u-b.x,dz=v-b.z;return Math.hypot(Math.max(0,Math.abs(dx*co-dz*si)-b.hx),Math.max(0,Math.abs(dx*si+dz*co)-b.hz));};
+   const co=Math.cos(b.yaw),si=Math.sin(b.yaw),dist=(u,v)=>{const dx=u-b.x,dz=v-b.z;const u0=Math.abs(dx*co-dz*si)-b.hx,v0=Math.abs(dx*si+dz*co)-b.hz;return Math.hypot(Math.max(0,u0),Math.max(0,v0))+Math.min(Math.max(u0,v0),0);};
    const d=dist(x,z);if(d>=radius)continue;
    if(from&&dist(from[0],from[2])<d-1e-6)continue;return true;
   }return false;

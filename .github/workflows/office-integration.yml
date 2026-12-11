@@ -141,7 +141,7 @@ jobs:
   shrubs:
     if: github.ref == 'refs/heads/integration/hillview-asset-expansion'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -163,3 +163,20 @@ jobs:
           name: shrubs-r02-native
           path: qa-artifacts/shrubs-r02/
           if-no-files-found: error
+      - name: Build shrub QA public runtime
+        id: shrub_public
+        run: npm run build:public
+      - name: Audit shrub QA public runtime
+        run: npm run audit:public
+      - name: Install isolated Chromium for shrub captures
+        id: shrub_chromium
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Shrubs R02 residential and woodland native/playable captures
+        run: node tools/qa/shrubs-r02-browser.cjs
+      - name: Archive shrub browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shrubs-r02-browser
+          path: qa-artifacts/shrubs-r02-browser/
+          if-no-files-found: warn

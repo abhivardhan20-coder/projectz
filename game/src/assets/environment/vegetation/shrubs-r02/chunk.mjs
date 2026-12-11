@@ -24,7 +24,7 @@ export function createShrubPool(T){
  }
  function fit(owner,p,heightAt,normalAt){
   const dimensions=p.dimensions??{},e=envelope(p.id,dimensions),normal=normalAt(p.x,p.z);if(!normal.every(Number.isFinite)||normal[1]<.96)return null;
-  const tilt=Math.sqrt(Math.max(0,1-normal[1]**2)),wind=.10+.07*e.top,extent=e.radius+e.top*tilt+wind;
+  const tilt=Math.sqrt(Math.max(0,1-normal[1]**2)),wind=.12+.09*e.top,extent=e.radius+e.top*tilt+wind;
   // Preserve natural proportions. Reject a full-size hedge that doesn't fit;
   // compact decorative species may be uniformly adjusted at most 20%.
   const scale=p.hedge?1:Math.min(1,(p.pad-.015)/extent);if(extent*scale>p.pad+.0001||scale<.8)return null;

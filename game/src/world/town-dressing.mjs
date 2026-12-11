@@ -6,7 +6,7 @@ import {heightAt,surfaceAt} from './civil-mesh.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
-import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubGroundAllowed,shrubRect} from './shrub-layout.mjs';
+import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubGroundAllowed,shrubRect,shrubOverlap} from './shrub-layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
@@ -98,7 +98,7 @@ export function yardPlan(site){
  }
  const safeRows=out.filter(p=>!wasteReserved(site,p));
  const hedges=yardHedgePlan(site,safeRows);
- return [...safeRows.filter(p=>p.id!=='SW-01-01'||!hedges.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<p.pad+q.pad+.15)),...hedges];
+ return [...safeRows.filter(p=>p.id!=='SW-01-01'||!hedges.some(q=>shrubOverlap(shrubRect(p,.05),shrubRect(q),.08))),...hedges];
 }
 // Merge non-animated factory meshes by material and attribute layout. Keep native materials
 // (including generated textures) and leases alive. Unsupported mesh types stay untouched.

@@ -7893,7 +7893,7 @@
         "bytes": 742832,
         "module": "game/src/assets/environment/vegetation/shrubs-r02/index.mjs",
         "revisionStatus": "candidate",
-        "status": "fit-checked native landscape planning and modular hedges",
+        "status": "chunk-instanced habitats; fit-checked modular hedges and revision-qualified maintenance",
         "models": [
           {
             "id": "SW-01-01",

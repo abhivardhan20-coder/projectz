@@ -110,10 +110,10 @@ test('streamed real woodland and residential shrub chunks use existing ownership
  async function settle(x,z,owner,max=65){for(let i=0;i<4;i++)await world.update(x,z);state.player.position=[x,heightAt(x,z),z];for(let i=0;i<max&&!world.shrubs.records(owner).length;i++){world.tick(.25,null,env(state));await world.dressing.whenIdle();await world.town.whenIdle();await world.climbing.whenIdle();}world.tick(.25,null,env(state));return world.shrubs.records(owner);}
  try{
   const forest=await settle(13,106,'terrain:0:3');assert.ok(forest.length>=2);assert.ok(forest.some(r=>r.kind===4||r.kind===8));const ids=forest.map(r=>r.id);
-  const yard=await settle(65,75,'site:A01');assert.ok(yard.length>0,'No actual garden plants');assert.ok(yard.some(r=>r.block),'No actual modular hedge');const block=yard.find(r=>r.block);assert.ok(world.shrubs.obstructs(block.position,{radius:.23,height:1.68}));assert.equal(world.shrubs.records('terrain:0:3').length,0);
+  const yard=await settle(65,75,'site:A01');assert.ok(yard.length>0,'No actual garden plants');assert.ok(yard.some(r=>r.block),'No actual modular hedge');const block=yard.find(r=>r.block);const yardCount=yard.length;assert.ok(world.shrubs.obstructs(block.position,{radius:.23,height:1.68}));assert.equal(world.shrubs.obstructs([block.position[0]+.03,block.position[1],block.position[2]],{radius:.23,height:1.68,from:block.position}),false,'Escape an already-overlapping saved player');assert.equal(world.shrubs.records('terrain:0:3').length,0);
   const entry=world.stream.activeBuildings().find(s=>s.id==='A01').entry.position;assert.equal(world.shrubs.obstructs(entry,{radius:.23,height:1.68}),false);
   const again=await settle(13,106,'terrain:0:3');assert.deepEqual(again.map(r=>r.id),ids);assert.deepEqual(errors,[]);
-  console.log('Streamed actual shrubs',JSON.stringify({forest:again.length,yard:yard.length,hedge:block.asset,stats:world.shrubs.stats()}));
+  console.log('Streamed actual shrubs',JSON.stringify({forest:again.length,yard:yardCount,hedge:block.asset,stats:world.shrubs.stats()}));
  }finally{await world.close();reset();}
  assert.equal(world.shrubs.stats().owners,0);assert.equal(world.shrubs.stats().pool?.leases??0,0);
 });
