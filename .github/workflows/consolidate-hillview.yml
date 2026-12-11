@@ -244,3 +244,48 @@ jobs:
           name: consolidation-browser-${{ matrix.gate }}
           path: qa-artifacts/
           if-no-files-found: warn
+
+  cleanup:
+    if: github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[cleanup-merged-hillview-20261211]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Delete only verified merged Hillview branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          a=refs/heads/integration/hillview-asset-expansion
+          b=refs/heads/integration/hillview-vegetation-parity
+          asset=fe411d8785739b28588d269fc8b0c7f40157da3c
+          veg=9faa841555a025a577455dd815bdbd7cf11fd0f9
+          candidate=8eb3d8e7823a3a342d3a009bc74c1ac825aef083
+          git fetch --no-tags origin main
+          main=$(git rev-parse FETCH_HEAD)
+          git merge-base --is-ancestor "$candidate" "$main"
+          git merge-base --is-ancestor "$asset" "$main"
+          git merge-base --is-ancestor "$veg" "$main"
+          remote_a=$(git ls-remote origin "$a" | cut -f1)
+          remote_b=$(git ls-remote origin "$b" | cut -f1)
+          [[ -z "$remote_a" || "$remote_a" == "$asset" ]]
+          [[ -z "$remote_b" || "$remote_b" == "$veg" ]]
+          leases=()
+          deletes=()
+          if [[ -n "$remote_a" ]]; then
+            leases+=("--force-with-lease=$a:$asset")
+            deletes+=(":$a")
+          fi
+          if [[ -n "$remote_b" ]]; then
+            leases+=("--force-with-lease=$b:$veg")
+            deletes+=(":$b")
+          fi
+          if (( ${#deletes[@]} )); then
+            git push --atomic "${leases[@]}" origin "${deletes[@]}"
+          fi
+          test -z "$(git ls-remote origin "$a" "$b")"
+          git ls-remote --heads origin
