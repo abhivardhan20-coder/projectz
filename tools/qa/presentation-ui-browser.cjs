@@ -1,5 +1,7 @@
 /* Accessible controls and actual movement in the shipped compatibility path. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright');
+const {verifyTitleIntro}=require('./title-intro-browser.cjs');
+const {waitForManualSave}=require('./save-feedback.cjs');
 const root=path.resolve(process.env.PZ_DIST??'dist'),timeout=45000;
 const types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.bin':'application/octet-stream'};
 const server=createServer(require('./public-http.cjs').servePublic(root));
@@ -9,6 +11,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--disable-dev-shm-usage']});
   const page=await browser.newPage({viewport:{width:960,height:540},reducedMotion:'reduce'});page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.failed.push(r.status()+' '+r.url());});
   const url='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&renderer=2d&dressing=off&infected=off&environment=off';
+  report.titleIntro=await verifyTitleIntro(browser,url);
   await page.goto(url,{waitUntil:'domcontentloaded',timeout});
   const overflow=async()=>page.evaluate(()=>{const menu=document.querySelector('#menu'),overlay=document.querySelector('#overlay'),panel=(overlay.hidden?menu:overlay).querySelector('.panel'),r=panel.getBoundingClientRect(),content=overlay.querySelector('#overlay-content');return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1&&panel.scrollWidth<=panel.clientWidth+1&&(overlay.hidden||content.scrollWidth<=content.clientWidth+1);});
   for(const [width,height] of [[360,640],[800,560],[1280,720]]){
@@ -35,7 +38,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   const before=(await diag()).position;await page.keyboard.press('KeyZ');assert.deepEqual((await diag()).position,before);await page.locator('#close').click();
   await page.keyboard.press('KeyM');await page.getByRole('heading',{name:'Hillview map'}).waitFor({timeout});assert.ok(await page.getByRole('img',{name:/North-up Hillview map/}).isVisible());await page.locator('#close').click();
   await page.locator('#pause').focus();await page.keyboard.press('Space');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await page.keyboard.press('KeyI');await page.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});await page.keyboard.press('KeyM');await page.getByRole('heading',{name:'Hillview map',exact:true}).waitFor({timeout});await page.locator('#close').click();await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});await page.getByRole('button',{name:'Settings & controls',exact:true}).click();await page.getByRole('button',{name:'Reset preferences'}).click();assert.equal(await page.locator('#binding-KeyW').inputValue(),'KeyW');await page.keyboard.press('Escape');await page.getByRole('heading',{name:'Paused',exact:true}).waitFor({timeout});
-  await page.getByRole('button',{name:'Save game',exact:true}).click();await page.getByText('Saved to IndexedDB',{exact:true}).waitFor({timeout});await page.getByRole('button',{name:'Save and return to main menu',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#menu').hidden&&!document.querySelector('#new').disabled,null,{timeout});assert.equal((await diag()).sessionActive,false);
+  await page.getByRole('button',{name:'Save game',exact:true}).click();await waitForManualSave(page,{timeout});await page.getByRole('button',{name:'Save and return to main menu',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#menu').hidden&&!document.querySelector('#new').disabled,null,{timeout});assert.equal((await diag()).sessionActive,false);assert.equal(await page.locator('#title-screen').count(),0);
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.failed,[]);report.passed=true;report.controlsRemapped=true;report.preferencesPersisted=true;report.saveRetired=true;console.log(JSON.stringify(report));
   if(process.env.PZ_UI_REPORT)await fs.writeFile(process.env.PZ_UI_REPORT,JSON.stringify(report,null,2)+'\n');
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

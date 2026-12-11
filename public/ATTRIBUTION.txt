@@ -6,3 +6,7 @@ license grant.
 
 Three.js r170: copyright Three.js authors. MIT license:
 game/src/vendor/LICENSE-three.txt
+
+Official Project Z title artwork (PZ-UI-001): supplied and authorized for game
+integration/publication by the requester on 2026-12-11. Independent legal
+review not performed. The runtime WebP derives from the supplied PNG.

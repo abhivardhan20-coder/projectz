@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {regularFile} from '../build/public-policy.mjs';
+import {approvedTitleArtwork} from '../build/title-artwork.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const readJSON=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
@@ -70,6 +72,8 @@ export async function validateCatalog(){
   const data=await file(item.path);
   assert.equal(hash(data),item.chosenSha256??item.checkpointSha256,item.path+' differs from its selected source');
  }
+ await approvedTitleArtwork((name,limit)=>regularFile(root,name,limit));
+ console.log('Validated approved PZ-UI-001 title artwork');
  console.log(`Validated ${packages.size} packages, ${entries.size} catalog entries and ${native.size} native IDs`);
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await validateCatalog();

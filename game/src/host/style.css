@@ -1,4 +1,4 @@
-/* Restrained field-journal interface. No web fonts, images or backdrop blur. */
+/* Restrained field-journal interface. No web fonts or backdrop blur. */
 :root{font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ebece4;background:#121916;color-scheme:dark;--surface:#202923;--edge:#526157;--muted:#b2bfb3;--accent:#e2c891;--ink:#141a16;--danger:#ffac95}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}canvas#view{width:100%;height:100%;display:block}[hidden]{display:none!important}button,input,select{font:inherit}button{color:inherit;cursor:pointer;background:#29382f;border:1px solid #607164;border-radius:4px;padding:.7rem .95rem;min-height:42px;transition:background-color .12s,border-color .12s;text-align:left}button:hover{background:#3a4d40;border-color:#a3b4a3}button:disabled{opacity:.53;cursor:default}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}button.primary:hover{background:#f0d9a9}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1d99e;outline-offset:3px}h2:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button[hidden]{display:none!important}
 .screen{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(.65rem,2vw,1.5rem);background:linear-gradient(120deg,#101713f5,#18231bd9 60%,#111914e8)}#overlay{background:#0c100de0}.panel{width:min(100%,1000px);max-height:100%;min-height:0;overflow:auto;border:1px solid var(--edge);border-top:3px solid #ae9b72;background:#1b241e;box-shadow:0 16px 48px #0005;border-radius:6px;padding:clamp(1rem,2.8vw,2.1rem)}.identity{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #49594b}.wordmark{letter-spacing:.2em;font-size:.93rem;font-weight:750}.wordmark b{color:var(--accent);font-size:1.2em}.build-mark,.eyebrow{color:var(--accent);font-weight:650;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase}.menu-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:center;padding:1.5rem 0}.eyebrow{margin:0 0 .75rem}.menu-story h1{font-size:clamp(2.6rem,6.1vw,5.7rem);line-height:.92;letter-spacing:-.055em;margin:.6rem 0 1rem;font-weight:800}.menu-story h1 span{display:block;font-size:.55em;color:var(--accent);letter-spacing:.14em;margin-top:.4em}.tagline{font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;margin:.6rem 0}.intro{max-width:42ch;color:var(--muted)}.world-facts{display:flex;gap:1.3rem;flex-wrap:wrap;border-top:1px solid #49594b;padding-top:1rem;margin-top:1.25rem}.world-facts span{display:grid;gap:.15rem;color:var(--muted);font-size:.72rem;letter-spacing:.02em}.world-facts b{font-size:.9rem;color:#ebece4}.menu-actions{display:grid;gap:.5rem}.menu-actions button{width:100%;min-height:47px}.startup-state{margin-top:.4rem;min-height:3rem;padding:.6rem .8rem;background:#141c17;border-left:3px solid #a99870}.startup-state p{margin:0;color:#e2d5b6;font-size:.85rem}.startup-state progress{width:100%;height:.5rem;margin-top:.4rem}.menu-foot{border-top:1px solid #49594b;padding-top:.8rem}.menu-foot p{margin:.35rem 0}.warning{color:#edd19c;font-size:.85rem}.hint,small{font-size:.83rem;color:var(--muted);margin:.35rem 0}.danger,#status.danger{color:var(--danger)}
@@ -11,3 +11,24 @@
 .save-feedback{border-left:3px solid #c3b17d;background:#151f18;padding:.6rem .75rem;flex:none}.save-feedback.danger{color:var(--danger)!important;border-left-color:var(--danger)}
 
 .panel-feedback{position:sticky;top:0;z-index:1;background:#332d20;border-left:3px solid #e2c891;padding:.65rem .75rem;flex:none}
+
+/* Official title artwork: preserve the entire 16:9 composition, never crop or
+ * stretch the embedded wordmark. Dark surround is intentional on other ratios. */
+#title-screen{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#080a09;overflow:hidden;opacity:1;transition:opacity .34s ease-out;outline:none}
+#title-screen.leaving{opacity:0}
+#title-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;animation:pz-title-in .5s ease-out both}
+#title-screen[data-reduced-motion=true],#title-screen[data-reduced-motion=true] #title-art{animation:none;transition:none}
+@keyframes pz-title-in{from{opacity:0}to{opacity:1}}
+#title-fallback{grid-area:1/1;text-align:center;color:#e5e2d7;display:grid;gap:.6rem;justify-items:center;padding:1rem;max-width:100%}
+#title-fallback strong{font-size:clamp(2.2rem,11vw,10rem);font-weight:900;line-height:1;letter-spacing:-.045em}
+#title-fallback span{color:#c5a46b;font-size:clamp(.95rem,2.4vw,2rem);letter-spacing:.46em;font-weight:700}
+#title-fallback small{color:#e5e2d7;font-size:clamp(.7rem,1.4vw,1rem);letter-spacing:.2em}
+.title-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.title-noscript{position:absolute;bottom:1rem;left:1rem;right:1rem;padding:1rem;background:#101210;color:#e5e2d7;text-align:center}
+/* Continue into the existing menu, not a second launcher. Limit the brand
+ * palette changes to the menu so in-game HUD and dialogs retain their style. */
+#menu{background:#101210;color:#e5e2d7;--accent:#c5a46b;--ink:#101210;--muted:#b7bfb2;--edge:#465048}
+#menu .menu-panel{background:#181d18;border-top-color:#c5a46b}
+#menu .startup-state{background:#101210;border-left-color:#c5a46b}
+#menu .menu-actions button:not(.primary){background:#262e26}
+#menu .menu-actions button:not(.primary):hover{background:#354036}

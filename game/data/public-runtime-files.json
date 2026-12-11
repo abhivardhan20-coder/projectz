@@ -122,6 +122,7 @@
     "game/src/host/session-activation.mjs",
     "game/src/host/smooth-presentation.mjs",
     "game/src/host/style.css",
+    "game/src/host/title-intro.mjs",
     "game/src/host/world-lighting.mjs",
     "game/src/persistence/save-store.mjs",
     "game/src/player/loot-interaction.mjs",
