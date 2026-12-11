@@ -17,8 +17,7 @@ or CDN bootstraps.
   bedside table where the existing layout permits. Their persistent IDs and loot
   remain intact.
 - The native desk, chair and filing cabinet remain confined to authored study rooms, including A05's ground-floor study. The office adapter uses reachable placements, native desktop sockets, individual drawer controls (K), gated filing-cabinet loot and town-power-driven workstation controls. Acceptance on the integration branch is pending the full world and public-build checks.
-- The alternate bedrooms, the earlier climbing set and civilian clothing are
-  catalogued. The clothing's inspection rig is not the live player model.
+- The historical Bedroom Lab is catalogued for inspection and regression only. Its former third visual-selection slot now uses the Realistic R2 candidate, subject to the same collision-preserving fit gate. Existing Foundry assignments and persistent furnishing IDs remain intact. The other alternate bedrooms, earlier climbing set and civilian clothing are catalogued. The clothing's inspection rig is not the live player model.
   Harvesting and wall-mounted vegetation are not enabled by this integration.
 
 Use `?dressing=off` to compare against the original world dressing. To regenerate

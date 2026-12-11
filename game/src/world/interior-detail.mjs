@@ -11,7 +11,12 @@ import {mergeParts} from '../assets/retail/checkout-shelving.mjs';
 import {houseFoodSupports,apartmentFoodSupports,serviceFoodSupports,chooseFoodSupport} from './food-equipment-layout.mjs';
 const nativeIds=Object.freeze({FUR19:'LR_Sofa_3Seat_LOD0',FUR12:'BA_ShowerEnclosure_LOD2',FUR11:'BA_Toilet_LOD2',FUR09:'BA_SinkVanity_LOD2',FUR05:'LU_Washer_FrontLoad_LOD0'});
 const bedroomIds=Object.freeze({FUR17:'BR-02-01',FUR06:'BR-07-01',FUR08:'BR-06-01'});
-const packs=['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-lab'];
+// Keep the original slot assignments for Foundry and R2. Historical Lab was
+// erroneously selected by the third slot; R2 is the equivalent authored
+// visual candidate, subject to the existing collider fit gate. Save IDs and
+// authoritative furniture/container placement remain owned by the host.
+const packs=Object.freeze(['bedroom-foundry-r02','bedroom-realistic-r02','bedroom-realistic-r02']);
+export const bedroomVisualPackForSiteIndex=index=>packs[Math.max(0,index)%packs.length];
 const leaseRelease=h=>(h.release??h.dispose)?.call(h);
 const zero=new T.Matrix4().makeScale(0,0,0);
 // These native labels are authored for close-up asset inspection. The gameplay
@@ -77,7 +82,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
   const tasks=[],index=sites.findIndex(s=>s.id===site.id),house=site.group.userData.houseModel;
   if(house)for(const f of site.furnishings??[]){
    if(nativeIds[f.asset]&&nativeLibrary?.entries.has(nativeIds[f.asset]))tasks.push({type:'replace',f,id:nativeIds[f.asset]});
-   else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:packs[Math.max(0,index)%packs.length]});
+   else if(bedroomIds[f.asset])tasks.push({type:'replace',f,id:bedroomIds[f.asset],pack:bedroomVisualPackForSiteIndex(index)});
    // Small toiletries are mounted only on a real vanity's existing top; never over a doorway.
    if(f.id.endsWith(':vanity')&&nativeLibrary?.entries.has('BA_FoldedTowels_LOD2'))tasks.push({type:'surface',f,id:'BA_FoldedTowels_LOD2'});
    // A few deliberately placed personal belongings. Only clear, flat authored

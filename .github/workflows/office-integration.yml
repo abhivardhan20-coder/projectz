@@ -20,6 +20,15 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Office integration regression
         run: node --test tests/office-r01-integration.test.mjs
+      - name: Historical bedroom revision comparison
+        run: node tools/qa/bedroom-revision-comparison.mjs
+      - name: Archive all-variant comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bedroom-revision-comparison
+          path: qa-artifacts/bedroom-revisions/
+          if-no-files-found: warn
       - name: Complete Node suite
         if: always()
         run: npm test
