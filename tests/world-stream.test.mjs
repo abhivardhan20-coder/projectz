@@ -89,3 +89,14 @@ test('closing drains an active stream operation but does not start the next queu
  assert.equal(closed.status,'fulfilled');
  assert.deepEqual(loaded,['0:0']);assert.deepEqual(retired,['0:0']);
 });
+
+test('stable world updates do not rewrite terrain or site visibility',async()=>{
+ let writes=0;const f=fixture({supportedSites:['A01'],setVisible:(v,value)=>{writes++;v.visible=value;}});
+ try{
+  await f.world.update(64,74);assert.equal(writes,2);
+  const active=f.world.activeBuildings()[0];for(let i=0;i<5;i++)await f.world.update(64,74);
+  assert.equal(writes,2);assert.equal(active.visible,true);
+  await f.world.update(1,1);assert.equal(writes,3);
+  await f.world.update(64,74);assert.equal(writes,5);assert.equal(f.world.activeBuildings()[0].visible,true);
+ }finally{await f.world.close();}
+});

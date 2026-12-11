@@ -25,12 +25,16 @@ export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite
  const supported=new Set(supportedSites),terrain=new Map(),buildings=new Map(),saved=new Map(),captureFailures=new Map();let activeTerrain=new Set(),activeSites=new Set(),requested=[],queue=Promise.resolve(),closing=false,closeJob=null;
  // Navigation, obstruction tests and world rendering share immutable member
  // lists. The lists contain live site objects, not cloned simulation state.
- const terrainView=activeView(terrain),buildingView=activeView(buildings);
- const terrainStream=new ChunkStream({maxNew:maxNewTerrain,cacheLimit:terrainCache,onError:(id,e)=>onError('terrain',id,e),load:async(id,signal)=>{const v=await loadTerrain(id,signal);terrain.set(id,v);terrainView.changed(id);return v;},unload:async(id,v)=>{terrain.delete(id);terrainView.changed(id);await unloadTerrain(id,v);}});
+ const terrainView=activeView(terrain),buildingView=activeView(buildings),terrainVisibility=new Map(),siteVisibility=new Map();
+ const terrainStream=new ChunkStream({maxNew:maxNewTerrain,cacheLimit:terrainCache,onError:(id,e)=>onError('terrain',id,e),load:async(id,signal)=>{const v=await loadTerrain(id,signal);terrain.set(id,v);terrainView.changed(id);return v;},unload:async(id,v)=>{terrain.delete(id);terrainVisibility.delete(id);terrainView.changed(id);await unloadTerrain(id,v);}});
  const buildingStream=new ChunkStream({maxNew:maxNewSites,cacheLimit:siteCache,onError:(id,e)=>onError('site',id,e),load:async(id,signal)=>{
    if(captureFailures.has(id))throw Error("Site state unavailable; reload last good save: "+id);const v=await loadSite(id,signal);try{if(saved.has(id))await restoreState(id,v,structuredClone(saved.get(id)));buildings.set(id,v);buildingView.changed(id);return v;}catch(e){await unloadSite(id,v);throw e;}
- },unload:async(id,v)=>{try{const state=await captureState(id,v);if(state!==undefined)saved.set(id,structuredClone(state));}catch(error){captureFailures.set(id,error);throw error;}finally{buildings.delete(id);buildingView.changed(id);await unloadSite(id,v);}}});
- const syncVisibility=()=>{for(const [id,v] of terrain)setVisible(v,activeTerrain.has(id));for(const [id,v] of buildings)setVisible(v,activeSites.has(id));};
+ },unload:async(id,v)=>{try{const state=await captureState(id,v);if(state!==undefined)saved.set(id,structuredClone(state));}catch(error){captureFailures.set(id,error);throw error;}finally{buildings.delete(id);siteVisibility.delete(id);buildingView.changed(id);await unloadSite(id,v);}}});
+ function syncMembers(entries,active,visibility){for(const [id,v] of entries){
+  const visible=active.has(id);if(visibility.get(id)===visible)continue;
+  setVisible(v,visible);visibility.set(id,visible);
+ }}
+ const syncVisibility=()=>{syncMembers(terrain,activeTerrain,terrainVisibility);syncMembers(buildings,activeSites,siteVisibility);};
  function canEnterCell(id){return activeTerrain.has(id)&&terrain.has(id)&&queryCell(id).every(s=>supported.has(s.id)&&activeSites.has(s.id)&&buildings.has(s.id));}
  function snapshot(){const missing=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>!supported.has(id));return {requested:[...requested],terrain:[...activeTerrain],sites:[...activeSites],ready:requested.filter(canEnterCell),unsupported:missing};}
  function update(x,z){if(closing)return Promise.reject(Error('World stream closed'));const task=queue.then(async()=>{
