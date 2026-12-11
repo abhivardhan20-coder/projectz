@@ -58,3 +58,15 @@ test('rest cannot grant recovery while moving or swimming, and does not waive th
  assert.equal(rest.player.stamina,53);
  assert.equal(rest.player.fatigue,49.8);
 });
+
+test('one canonical bandage is consumed once, and the last usable unit cannot heal twice',()=>{
+ const s=newGame([64,6,74]);damage(s,25,40);
+ assert.equal(consume(s,'bandage'),true);
+ assert.equal(s.player.health,93);assert.equal(s.player.bleeding,10);
+ assert.equal(Object.hasOwn(s.player.inventory,'bandage'),false);
+ const expected=validateSave(s);
+ assert.equal(consume(s,'bandage'),false);
+ assert.deepEqual(s,expected);
+ const dead=newGame([64,6,74]);damage(dead,100,30);
+ assert.equal(consume(dead,'bandage'),false);assert.equal(dead.player.inventory.bandage,1);
+});

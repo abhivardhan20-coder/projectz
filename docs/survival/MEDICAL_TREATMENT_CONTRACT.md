@@ -1,0 +1,3 @@
+# Fictional medical treatment
+
+The [instant game transaction](../../game/src/gameplay/survival-state.mjs) consumes one canonical bandage from an alive player, clamps health recovery and reduces the gameplay bleed meter. [Medical fixture state](../../game/src/gameplay/medical-state.mjs) tracks supported articulated fixture channels, not a second treatment/stock system. No transaction may start from an animation callback. The current bandage has no timed reservation to cancel; future timed treatment needs the approved action commit policy, resource availability invariant and save semantics. Purely fictional simulation values.
