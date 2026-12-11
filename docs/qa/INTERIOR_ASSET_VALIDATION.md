@@ -1,0 +1,3 @@
+# Interior asset validation
+
+**26/26 focused tests passed**: home-furnishing-lifecycle, bedroom-foundry-integration, bedroom-lab-reconciliation, hillview-market, hillview-medical-r04, hillview-workshop-r03. Covered 72 Foundry recipes and 12 support assemblies, A02/A05 placement ownership, seven D01 aisle routes and service fixtures, C01 tray supports and E01 tools/stock. Failed placements release detached leases. Remaining: laundry and alternate-kitchen physical fit, every shutter/drawer at game camera distance, comparable GPU workload and complete scene approval. [Prior eye views](DISTRICT_VISUAL_VERIFICATION.md) are representative and historical.
