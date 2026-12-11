@@ -1,0 +1,549 @@
+{
+  "baseline": "7f0242401f9b994e22ce93f1242a5a6b6454a77d",
+  "browser": "Chromium 141.0.7390.37 / SwiftShader",
+  "viewport": [
+    960,
+    540
+  ],
+  "quality": "low",
+  "cases": [
+    {
+      "district": "A",
+      "scenario": "residential-kitchen",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        67.7799999666214,
+        6.4354347824969365,
+        71.96450018405915
+      ],
+      "yaw": -1.562393163365091,
+      "worldTime": 43200,
+      "camera": [
+        67.7799999666214,
+        8.055434782496937,
+        71.96450018405915
+      ],
+      "before": {
+        "sha256": "140f07a160ab172e292f685f12d85ea3ad38e024c53200eb7c8e954a8e99ae47",
+        "renderer": {
+          "geometries": 665,
+          "textures": 104,
+          "programs": 28,
+          "calls": 725,
+          "triangles": 309563
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 687.631615625,
+          "p95FrameMs": 899.9000000000001,
+          "sampledFrames": 5
+        },
+        "startMs": 4336
+      },
+      "after": {
+        "sha256": "aad11670250d2abeba94f1c5ce7fe128d19972ccae1425ece0c09de2a9765e5e",
+        "renderer": {
+          "geometries": 672,
+          "textures": 109,
+          "programs": 30,
+          "calls": 454,
+          "triangles": 260747
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 542.334703,
+          "p95FrameMs": 666.6999999999998,
+          "sampledFrames": 6
+        },
+        "startMs": 4370
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "B",
+      "scenario": "apartment-b01-floor-1",
+      "captureMode": "native live eye camera",
+      "position": [
+        185.97499990463257,
+        5.908695652173913,
+        70.5
+      ],
+      "yaw": 0.8034467448753784,
+      "worldTime": 43200,
+      "camera": [
+        185.97499990463257,
+        7.528695652173913,
+        70.5
+      ],
+      "before": {
+        "sha256": "afa1001973bfab937f129214822034f3676a0c56a7995c74b0e08484ce77001c",
+        "renderer": {
+          "geometries": 455,
+          "textures": 115,
+          "programs": 28,
+          "calls": 655,
+          "triangles": 645904
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 2038.82715205415,
+          "p95FrameMs": 6149.700000000001,
+          "sampledFrames": 10
+        },
+        "startMs": 7723
+      },
+      "after": {
+        "sha256": "2d01b61390e31daa9d6de36ec9e483d3122728dae03ec0b20ae87574b6461de2",
+        "renderer": {
+          "geometries": 455,
+          "textures": 115,
+          "programs": 28,
+          "calls": 655,
+          "triangles": 645904
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 2267.9255154714747,
+          "p95FrameMs": 7133,
+          "sampledFrames": 12
+        },
+        "startMs": 9066
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "C",
+      "scenario": "clinic",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        211.5,
+        2.009565217391305,
+        133.20999999999998
+      ],
+      "yaw": -1.5223966547735686,
+      "worldTime": 43200,
+      "camera": [
+        211.5,
+        3.629565217391305,
+        133.20999999999998
+      ],
+      "before": {
+        "sha256": "67ebbe68bc0ce004aa3629e000a3fc94f6b57f358731062108ce73b779ebde71",
+        "renderer": {
+          "geometries": 277,
+          "textures": 85,
+          "programs": 32,
+          "calls": 260,
+          "triangles": 106199
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 212.62493231834415,
+          "p95FrameMs": 533.3999999999996,
+          "sampledFrames": 11
+        },
+        "startMs": 4715
+      },
+      "after": {
+        "sha256": "12ebf1c6487d4157699162882385d02e6dcb82be78b9989b174dba333c4b45df",
+        "renderer": {
+          "geometries": 277,
+          "textures": 85,
+          "programs": 32,
+          "calls": 260,
+          "triangles": 106191
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 165.88982854137132,
+          "p95FrameMs": 483.1999999999998,
+          "sampledFrames": 12
+        },
+        "startMs": 4764
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "D",
+      "scenario": "supermarket",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        92.4,
+        5.6797391304347835,
+        216.70999980926513
+      ],
+      "yaw": 0,
+      "worldTime": 43200,
+      "camera": [
+        92.4,
+        7.299739130434784,
+        216.70999980926513
+      ],
+      "before": {
+        "sha256": "d16e8c9328f7bb41e9c8071234ca609f276f518a44025f5faccb506092fe8043",
+        "renderer": {
+          "geometries": 403,
+          "textures": 270,
+          "programs": 36,
+          "calls": 420,
+          "triangles": 540388
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 7838.812984156249,
+          "p95FrameMs": 14532.800000000001,
+          "sampledFrames": 6
+        },
+        "startMs": 15023
+      },
+      "after": {
+        "sha256": "1cfd8153a02358e097fe112a70e8a12db63d76a5a418a20e472e71a83fba7dd5",
+        "renderer": {
+          "geometries": 403,
+          "textures": 270,
+          "programs": 36,
+          "calls": 420,
+          "triangles": 540388
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 5547.719661549983,
+          "p95FrameMs": 13749.36,
+          "sampledFrames": 8
+        },
+        "startMs": 15588
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "E",
+      "scenario": "workshop-night",
+      "captureMode": "native live eye camera",
+      "position": [
+        181.75,
+        2.5847826086956522,
+        198.81
+      ],
+      "yaw": 0,
+      "worldTime": 3600,
+      "camera": [
+        181.75,
+        4.204782608695652,
+        198.81
+      ],
+      "before": {
+        "sha256": "23a5fce507408abf7ae97f630cf693045d0cb929bdc953e9f967cd8fcc593870",
+        "renderer": {
+          "geometries": 244,
+          "textures": 98,
+          "programs": 27,
+          "calls": 229,
+          "triangles": 188986
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 3808.85190657242,
+          "p95FrameMs": 9566.3,
+          "sampledFrames": 8
+        },
+        "startMs": 15061
+      },
+      "after": {
+        "sha256": "aa0c41bcaabfe4eae70064074139dbd52872f5afbd15856bb2633fc05a118707",
+        "renderer": {
+          "geometries": 241,
+          "textures": 94,
+          "programs": 27,
+          "calls": 225,
+          "triangles": 188150
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 4597.4315021249995,
+          "p95FrameMs": 9399.6,
+          "sampledFrames": 6
+        },
+        "startMs": 14355
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "F",
+      "scenario": "utility-compound",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        238.5,
+        1.0869565217391308,
+        223.70999999999998
+      ],
+      "yaw": 0,
+      "worldTime": 43200,
+      "camera": [
+        238.5,
+        2.706956521739131,
+        223.70999999999998
+      ],
+      "before": {
+        "sha256": "8b9c9866074290ff7f7c3f3df267e339608fb9db0d6e82b739367a3371c8e4cb",
+        "renderer": {
+          "geometries": 353,
+          "textures": 206,
+          "programs": 34,
+          "calls": 357,
+          "triangles": 138941
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 4635.378425,
+          "p95FrameMs": 6916.4,
+          "sampledFrames": 4
+        },
+        "startMs": 8825
+      },
+      "after": {
+        "sha256": "2d77665804aa518502524602660d54ca49f904b32eaf3b94f240308a533e2343",
+        "renderer": {
+          "geometries": 360,
+          "textures": 211,
+          "programs": 36,
+          "calls": 365,
+          "triangles": 190317
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 2965.1495250249995,
+          "p95FrameMs": 6666.4,
+          "sampledFrames": 7
+        },
+        "startMs": 8603
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "G",
+      "scenario": "farm",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        111,
+        4.695652173913043,
+        279.01
+      ],
+      "yaw": -1.5687129964756392,
+      "worldTime": 43200,
+      "camera": [
+        111,
+        6.315652173913043,
+        279.01
+      ],
+      "before": {
+        "sha256": "a7114548a64a87cceb08633d6306c8c696063138b12de6a2366d213324e0c4f5",
+        "renderer": {
+          "geometries": 129,
+          "textures": 53,
+          "programs": 16,
+          "calls": 171,
+          "triangles": 130584
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 472.32295273281244,
+          "p95FrameMs": 783.4000000000001,
+          "sampledFrames": 7
+        },
+        "startMs": 3394
+      },
+      "after": {
+        "sha256": "7cf5e64dbdcfdad3201a1969646935a66fa361d242808e62738af4171f496be0",
+        "renderer": {
+          "geometries": 130,
+          "textures": 54,
+          "programs": 18,
+          "calls": 173,
+          "triangles": 130680
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 483.1703387406249,
+          "p95FrameMs": 799.9000000000001,
+          "sampledFrames": 7
+        },
+        "startMs": 3418
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "H",
+      "scenario": "woodland",
+      "captureMode": "viewport incl HUD; initial UI candidate",
+      "position": [
+        15,
+        7.5662601092688275,
+        142
+      ],
+      "yaw": 0.10598435798959989,
+      "worldTime": 43200,
+      "camera": [
+        15,
+        9.186260109268828,
+        142
+      ],
+      "before": {
+        "sha256": "dbfd742cac623490b61ae63fc9144e1aa4ba958312ef0c9e848c2bb3af8ddc46",
+        "renderer": {
+          "geometries": 269,
+          "textures": 134,
+          "programs": 30,
+          "calls": 120,
+          "triangles": 113356
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 647.0459258856131,
+          "p95FrameMs": 1966.6,
+          "sampledFrames": 11
+        },
+        "startMs": 2104
+      },
+      "after": {
+        "sha256": "5d5de56cb6352be49370859a0b34b3a937aa4d0b0faf35a4013e34fa3665715b",
+        "renderer": {
+          "geometries": 269,
+          "textures": 134,
+          "programs": 30,
+          "calls": 120,
+          "triangles": 113356
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 681.3172088432273,
+          "p95FrameMs": 2016.6000000000001,
+          "sampledFrames": 12
+        },
+        "startMs": 2179
+      },
+      "errors": 0,
+      "failedRequests": 0
+    },
+    {
+      "district": "I",
+      "scenario": "estuary-wildlife",
+      "captureMode": "native live eye camera",
+      "position": [
+        272,
+        0.1205824287442287,
+        150
+      ],
+      "yaw": -1.5707963267948966,
+      "worldTime": 43200,
+      "camera": [
+        272,
+        1.7405824287442289,
+        150
+      ],
+      "before": {
+        "sha256": "4a47ec1e82385f3e274c8781e5884f098842610fc84d0beb1e48d752779f3d75",
+        "renderer": {
+          "geometries": 30,
+          "textures": 26,
+          "programs": 14,
+          "calls": 29,
+          "triangles": 68830
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 206.6417794968529,
+          "p95FrameMs": 583.3000000000002,
+          "sampledFrames": 16
+        },
+        "startMs": 2176
+      },
+      "after": {
+        "sha256": "23cbfed11f53f59bedfe34ce49f86017d0d020d5eab52fd3b0e01a459707f1c5",
+        "renderer": {
+          "geometries": 30,
+          "textures": 26,
+          "programs": 14,
+          "calls": 29,
+          "triangles": 68830
+        },
+        "budget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 0.65,
+          "averageFrameMs": 195.1888719986953,
+          "p95FrameMs": 649.9000000000001,
+          "sampledFrames": 16
+        },
+        "startMs": 2360
+      },
+      "errors": 0,
+      "failedRequests": 0
+    }
+  ],
+  "nightWorkshopLuminance": {
+    "method": "Pillow RGB-to-L conversion; central 60% rectangle; JPEG pixels 0-255, not calibrated photometry",
+    "before": {
+      "mean": 2.7469968253968253,
+      "median": 2,
+      "resolution": [
+        624,
+        351
+      ]
+    },
+    "after": {
+      "mean": 12.104990476190476,
+      "median": 9,
+      "resolution": [
+        624,
+        351
+      ]
+    }
+  },
+  "changedRuntimeFiles": {
+    "beforeBytes": 62131,
+    "afterBytes": 84740,
+    "beforeGzipBytes": 20271,
+    "afterGzipBytes": 27699
+  }
+}
