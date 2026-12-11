@@ -78,3 +78,12 @@ test('uninspected session and newly inserted legacy records fail closed',async()
  await store.assertUnchanged();
  f.seed('current',first);await assert.rejects(store.assertUnchanged(),{name:'SaveConflictError'});assert.deepEqual(f.raw('current'),first);
 });
+
+test('raw legacy mutations with equal sparse keys but different array shape are distinct revisions',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB});
+ f.seed('current',{invalidLegacy:new Array(1)});f.seed('previous',newGame([30,0,30]));f.seed('revision',2);
+ const inspected=store.inspect();f.succeed(f.requests[0]);assert.equal((await inspected).recovered,true);
+ f.seed('current',{invalidLegacy:new Array(2)});
+ await assert.rejects(store.assertUnchanged(),{name:'SaveConflictError'});
+ assert.equal(f.raw('revision'),2);
+});

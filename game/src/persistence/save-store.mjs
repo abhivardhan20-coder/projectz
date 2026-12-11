@@ -39,6 +39,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
  function equal(a,b,seen=new Map()){
   if(Object.is(a,b))return true;
   if(!a||!b||typeof a!=='object'||typeof b!=='object'||Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;
+  if(Array.isArray(a)&&a.length!==b.length)return false;
   if(seen.has(a))return seen.get(a)===b;seen.set(a,b);
   if(!Array.isArray(a)&&Object.getPrototypeOf(a)!==Object.prototype&&Object.getPrototypeOf(a)!==null)return false;
   const ak=Object.keys(a),bk=Object.keys(b);return ak.length===bk.length&&ak.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k],seen));
