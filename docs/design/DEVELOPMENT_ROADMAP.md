@@ -25,3 +25,5 @@ The numbered engineering phases are not release labels. Slice V1.0 is a playable
 ## Design checkpoint
 
 Phase 01 is [ready for owner review](PHASE_01_ACCEPTANCE_REPORT.md), not approved. Resolve source interpretation, measured hardware tiers and the P0 garment/route decisions. The [Phase 02 backlog](PHASE_02_IMPLEMENTATION_BACKLOG.md) is prepared only; no implementation starts automatically.
+
+Phase 02 [engine review](../qa/PHASE_02_ACCEPTANCE_REPORT.md) is **blocked for acceptance**, notwithstanding bounded engine improvements. Review its [Phase 03 prerequisites](PHASE_03_IMPLEMENTATION_BACKLOG.md) before geographical changes.
