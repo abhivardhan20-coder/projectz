@@ -113,7 +113,11 @@ jobs:
               put(p,s.replace(anchor,'').replace('refs/heads/'+branch,'refs/heads/main'))
           print('Native registry value equality and exact canonical digest:',new)
           PY
-          git diff --check --cached
+          # Exact donor archives retain original whitespace; verify their staged blob IDs.
+          for p in 'authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html' 'authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html' 'authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html' 'authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html' 'authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html' 'authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html'; do
+            test "$(git rev-parse ":$p")" = "$(git rev-parse "$veg:$p")"
+          done
+          git diff --check --cached -- . ':(exclude)authoring/environment-labs/grassland/source/PZ_Grassland_Showcase(3).html' ':(exclude)authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html' ':(exclude)authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html' ':(exclude)authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html' ':(exclude)authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html' ':(exclude)authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html'
           git commit -m "Merge all Hillview asset and vegetation integrations into main"
           candidate=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^1)" = "$parent"
