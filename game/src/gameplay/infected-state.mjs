@@ -27,9 +27,9 @@ function legacyAnchorDistance(position,site){
  return legacy?Math.hypot(position[0]-legacy[0],position[2]-legacy[1]):Infinity;
 }
 const transitions=Object.freeze({
- idle:Object.freeze(['walk','chase','investigate','strike','stagger','dead']),
- walk:Object.freeze(['idle','chase','investigate','strike','stagger','dead']),
- chase:Object.freeze(['idle','walk','investigate','strike','stagger','dead']),
+ idle:Object.freeze(['walk','chase','investigate','search','strike','stagger','dead']),
+ walk:Object.freeze(['idle','chase','investigate','search','strike','stagger','dead']),
+ chase:Object.freeze(['idle','walk','investigate','search','strike','stagger','dead']),
  investigate:Object.freeze(['idle','walk','chase','search','strike','stagger','dead']),
  search:Object.freeze(['idle','walk','chase','investigate','strike','stagger','dead']),
  strike:Object.freeze(['idle','stagger','dead']),
@@ -144,11 +144,8 @@ export function stepInfected(state,world,site,dt,{noise=0}={}){
   else mode(a,'idle');
  }else if(a.memory){
   const goal=a.memory.position;
-  if(distance(a.position,goal)<.35){
-   mode(a,'search');a.yaw=angle(a.yaw+(site.variant%2?1:-1)*dt);
-  }else{
-   mode(a,'investigate');walk(world,a,site,goal,1.05,dt);
-  }
+  if(distance(a.position,goal)>=.35&&walk(world,a,site,goal,1.05,dt))mode(a,'investigate');
+  else{mode(a,'search');a.yaw=angle(a.yaw+(site.variant%2?1:-1)*dt);}
  }else if(['chase','walk','investigate','search'].includes(a.mode)||a.elapsed>=4){
   mode(a,'walk');const target=patrolTarget(site,a.phase);
   walk(world,a,site,target,.59+site.variant*.045,dt);

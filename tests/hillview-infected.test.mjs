@@ -107,3 +107,13 @@ test('noise-only acquisition investigates and never starts a strike without sigh
  const bad=structuredClone(s);bad.world.actors[site.id].memory.remaining=999;
  assert.throws(()=>validateSave(bad),/Invalid infected actor/);
 });
+
+test('an obstacle closing after observation stops investigation in place and then times out',()=>{
+ const site=infectedSites[0],y=heightAt(site.x,site.z),s=newGame([site.x,y,site.z+3]),a=ensureInfected(s,site);
+ stepInfected(s,empty,site,.1);const position=a.position.slice();
+ const blocked={...empty,obstructs:()=>true};
+ for(let i=0;i<12;i++)stepInfected(s,blocked,site,.1);
+ assert.deepEqual(a.position,position);assert.equal(a.mode,'search');assert.equal(s.player.health,100);
+ for(let i=0;i<32;i++)stepInfected(s,blocked,site,.1);
+ assert.deepEqual(a.position,position);assert.equal(a.memory,undefined);
+});
