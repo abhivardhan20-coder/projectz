@@ -5,3 +5,5 @@ Technical prototype has representative scoped evidence. Pre-alpha and internal-a
 Prototype evidence: scoped native technical operation, no formal sign-off.
 
 Pre-alpha gate: unapproved; building and map parity evidence remains incomplete.
+
+Internal alpha gate: blocked on integrated human/ordinary gameplay and whole-world validation.
