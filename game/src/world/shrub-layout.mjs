@@ -1,0 +1,107 @@
+/* Pure, deterministic Hillview landscape planning. Existing site, road,
+ * resource and climbing reservations take priority over new planting. */
+import {sites,roads,scale,physicalRoadBounds} from './layout.mjs';
+import {heightAt,normalAt,surfaceAt,terrainAllowsVegetation} from './civil-mesh.mjs';
+import {districtBSurfaceAt} from './district-b-exterior.mjs';
+import {terrainRegions} from './terrain-regions.mjs';
+import {yardPointAllowed} from './yard-landscape.mjs';
+import {wasteReserved} from './waste-layout.mjs';
+const hash=s=>[...String(s)].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261);
+function random(s){let n=hash(s);return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
+export const shrubRect=(p,padding=0)=>[p.x-p.pad-padding,p.z-p.pad-padding,p.x+p.pad+padding,p.z+p.pad+padding];
+export const shrubOverlap=(a,b,pad=0)=>a[0]<b[2]+pad&&a[2]>b[0]-pad&&a[1]<b[3]+pad&&a[3]>b[1]-pad;
+const roadsAndParcels=roads.map(physicalRoadBounds).concat(sites.map(s=>s.bounds.map(v=>v*scale)));
+const protectedMasks=terrainRegions.filter(r=>['path','track','compacted'].includes(r.variant)||['parking','road','ditch','drainage'].includes(r.type)).map(r=>r.bounds);
+const samples=([a,b,c,d])=>[[a,b],[a,d],[c,b],[c,d],[(a+c)/2,b],[(a+c)/2,d],[a,(b+d)/2],[c,(b+d)/2],[(a+c)/2,(b+d)/2]];
+export function shrubGroundAllowed(p,{parcel=null,reserved=[]}={}){
+ const rect=shrubRect(p),[a,b,c,d]=rect;
+ if(![a,b,c,d,p.yaw].every(Number.isFinite)||a<.15||b<.15||c>299.85||d>299.85)return false;
+ if(parcel&&(a<parcel[0]||b<parcel[1]||c>parcel[2]||d>parcel[3]))return false;
+ if((parcel?roads.map(physicalRoadBounds):roadsAndParcels).some(r=>shrubOverlap(rect,r,.12))||protectedMasks.some(r=>shrubOverlap(rect,r,.10))||reserved.some(r=>shrubOverlap(rect,r,.08)))return false;
+ return samples(rect).every(([x,z])=>heightAt(x,z)>.23&&terrainAllowsVegetation(x,z)&&['grass','woodland','verge'].includes(surfaceAt(x,z))&&!districtBSurfaceAt(x,z)&&normalAt(x,z)[1]>.96);
+}
+export function excludePlantGrass(points,rows,{margin=.40}={}){
+ const boxes=rows.filter(r=>r.pad>0).map(r=>shrubRect(r,margin));
+ return points.filter(p=>!boxes.some(([a,b,c,d])=>p.x>=a&&p.x<=c&&p.z>=b&&p.z<=d));
+}
+// Real exterior door corridors, including rear/garage/patio exits. The
+// primary entry's existing exclusion remains enforced by yardPointAllowed.
+export function shrubDoorClear(site,p){
+ const interactions=site.group.userData.houseModel?.recipe?.interactions??[];
+ const rect=shrubRect(p);
+ for(const i of interactions){
+  if(!i.exterior||!i.type?.startsWith('D'))continue;
+  const q=site.localToWorld(i.pos),tip=site.localToWorld(i.pos.map((v,k)=>v+i.normal[k]*2));
+  const dx=(tip[0]-q[0])/2,dz=(tip[2]-q[2])/2,w=i.width/2+1.0;
+  // Keep the complete outward route clear as far as the parcel boundary.
+  for(const [x,z] of samples(rect)){
+   const along=(x-q[0])*dx+(z-q[2])*dz,lateral=Math.abs((x-q[0])*dz-(z-q[2])*dx);
+   if(along>=-p.pad-.2&&lateral<w+p.pad*.25)return false;
+  }
+ }
+ return true;
+}
+export function yardShrubAllowed(site,p,reserved=[]){
+ const s=sites.find(s=>s.id===site.id);if(!s)return false;
+ const parcel=s.bounds.map(n=>n*scale),b=site.bounds,rect=shrubRect(p);
+ if(shrubOverlap(rect,[b.min.x,b.min.z,b.max.x,b.max.z],.30))return false;
+ if(s.family==='house'&&(!yardPointAllowed(site,p.x,p.z,p.pad)||!shrubDoorClear(site,p)))return false;
+ return shrubGroundAllowed(p,{parcel,reserved})&&!wasteReserved(site,p);
+}
+// Rear-edge modules are derived from parcel lines, not a second map.
+// Adjacent modules deliberately overlap their leaf tips, but different runs
+// and all other plants/props remain separated. No gap is ever filled in.
+export function yardHedgePlan(site,base=[]){
+ const s=sites.find(s=>s.id===site.id);if(!s||s.family!=='house')return [];
+ const [x0,z0,x1,z1]=s.bounds.map(n=>n*scale),rear=s.entry==='S'?z0+1.65:z1-1.65,side=s.entry==='S'?1:-1;
+ const obstacles=base.filter(p=>p.pad>0).map(p=>shrubRect(p,.05)),out=[],step=1.42;
+ const valid=p=>yardShrubAllowed(site,p,obstacles);
+ const make=(x,z,id,yaw,key,role='straight',extra={})=>({key:'wave:shrubs-r02',id,x,z,yaw,pad:1.32,identity:'yard:'+site.id+':hedge:'+key,hedge:true,role,...extra});
+ let runs=[],run=[];
+ for(let k=0,x=x0+1.65;x<=x1-1.65;x+=step,k++){
+  const p=make(x,rear,'SW-01-08',0,'rear-'+k);
+  if(valid(p))run.push(p);else if(run.length){runs.push(run);run=[];}
+ }if(run.length)runs.push(run);
+ // Only deliberate runs of >=3 modules. Keep a full 2.8m gap between
+ // independent runs, even when rejected anchors were only 1.42m apart.
+ runs=runs.filter(r=>r.length>=3).sort((a,b)=>b.length-a.length||a[0].x-b[0].x);
+ for(const r of runs.slice(0,2)){
+  if(out.length&&Math.min(...r.map(p=>Math.min(...out.map(q=>Math.hypot(p.x-q.x,p.z-q.z)))))<4.15)continue;
+  const rows=r.slice(0,Math.min(r.length,8)).map((p,i,all)=>{
+   const endpoint=i===0||i===all.length-1,tilt=normalAt(p.x,p.z)[1]<.9975;
+   return {...p,id:endpoint?'SW-01-11':tilt?'SW-01-12':'SW-01-08',role:endpoint?'end':tilt?'slope':'connector',yaw:i===0?Math.PI:0};
+  });
+  // The donor's external-corner form is a short L with arms along +X and
+  // +Z. Turn the left end into a right-angle return only where that entire
+  // return and its reserved envelope are clear. Use metric donor dimensions
+  // for the corner; no scaling to fill arbitrary parcel lengths.
+  const first=rows[0],corner={...first,id:'SW-01-09',role:'corner',yaw:side>0?0:Math.PI,pad:1.45,dimensions:{width:1.6,depth:1.6}},leg=make(first.x,rear+side*step,'SW-01-11',side>0?-Math.PI/2:Math.PI/2,first.identity.split(':').at(-1)+'-return','end');
+  if(valid(corner)&&valid(leg)&&rows.slice(2).every(p=>Math.hypot(p.x-leg.x,p.z-leg.z)>2.4)){
+   // For a south-facing return the right-handed rotation would reverse
+   // the rear arm; use a straight run rather than mirror the donor.
+   if(side>0){rows[0]=corner;rows.push(leg);}
+  }
+  const group=rows[0].identity;out.push(...rows.map(p=>({...p,hedgeRun:group})));
+ }
+ return out;
+}
+export function terrainShrubPlan(cell,base,{reserved=[],trees=[],naturalRows=[]}={}){
+ const [i,j]=cell.split(':').map(Number),box=[i*30,j*30,(i+1)*30,(j+1)*30],r=random('shrubs-r02:'+cell),out=[];
+ if(![i,j].every(n=>Number.isInteger(n)&&n>=0&&n<10))throw Error('Invalid shrub cell');
+ const occupied=[...reserved,...naturalRows.filter(x=>x.solid).map(x=>x.footprint),...base.filter(p=>p.key!=='shrubs-r02'&&!['woodland-r03','conifer-r02'].includes(p.key)).map(p=>shrubRect(p,.1)),...trees.map(t=>shrubRect({x:t.x,z:t.z,pad:(t.radius??.35)+.35}))];
+ const take=p=>{
+  const rect=shrubRect(p);if(rect[0]<box[0]+.15||rect[1]<box[1]+.15||rect[2]>box[2]-.15||rect[3]>box[3]-.15||!shrubGroundAllowed(p,{reserved:occupied}))return false;
+  if(out.some(q=>shrubOverlap(rect,shrubRect(q),.12)))return false;
+  out.push({...p,key:'wave:shrubs-r02'});return true;
+ };
+ for(const [k,p] of base.entries())if(p.key==='shrubs-r02')take({...p,identity:'terrain:'+cell+':base-'+k,zone:i===0?'woodland':'meadow'});
+ const woodland=i===0,nearRoad=(x,z)=>roadsAndParcels.some(([a,b,c,d])=>x>=a-4&&x<=c+4&&z>=b-4&&z<=d+4);
+ const choices=woodland?[['SW-05-03',1.0],['SW-09-05',.85],['SW-05-07',.9],['SW-08-08',1.35],['SW-04-07',1.6],['SW-05-03',1.0]]:[['SW-06-04',.95],['SW-06-02',.9],['SW-07-06',.85],['SW-09-01',.75]];
+ for(let k=0;k<(woodland?8:4);k++)for(let attempt=0;attempt<36;attempt++){
+  const x=box[0]+1.7+r()*26.6,z=box[1]+1.7+r()*26.6,shade=trees.some(t=>Math.hypot(x-t.x,z-t.z)<Math.min(t.pad??4,6)+1.0),[id,pad]=choices[k%choices.length];
+  if(woodland&&(!shade||surfaceAt(x,z)!=='woodland'))continue;
+  if(id.startsWith('SW-07')&&!nearRoad(x,z))continue;
+  if(take({id,x,z,pad,yaw:r()*Math.PI*2,identity:'terrain:'+cell+':habitat-'+k,zone:woodland?'woodland':id.startsWith('SW-07')?'verge':'meadow'}))break;
+ }
+ return out;
+}

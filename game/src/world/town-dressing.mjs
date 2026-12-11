@@ -6,6 +6,7 @@ import {heightAt,surfaceAt} from './civil-mesh.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
+import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubRect} from './shrub-layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
@@ -95,7 +96,8 @@ export function yardPlan(site){
    add('traffic','TRAFFIC_ConstructionBarrier',a+2,d-2,1.1,0,{block:.95});
   }
  }
- return out.filter(p=>!wasteReserved(site,p));
+ const safeRows=out.filter(p=>!wasteReserved(site,p));
+ return [...safeRows,...yardHedgePlan(site,safeRows)];
 }
 // Merge non-animated factory meshes by material and attribute layout. Keep native materials
 // (including generated textures) and leases alive. Unsupported mesh types stay untouched.

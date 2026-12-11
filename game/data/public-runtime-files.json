@@ -185,6 +185,7 @@
     "game/src/world/resource-layout.mjs",
     "game/src/world/resource-world.mjs",
     "game/src/world/service-waste.mjs",
+    "game/src/world/shrub-layout.mjs",
     "game/src/world/site-view.mjs",
     "game/src/world/surface-detail.mjs",
     "game/src/world/terrain-regions.mjs",
