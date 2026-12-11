@@ -1,0 +1,3 @@
+# Phase 11 technical presentation baseline
+
+Status: **verified in scoped native paths, blocked for full production acceptance**. Preserve the [reference archive](APPROVED_SCREEN_REFERENCE_REGISTER.md), [screen ownership](SCREEN_STATE_ARCHITECTURE.md), [native draw gate](LOADING_PROGRESS_CONTRACT.md), [input routes](PAUSE_AND_INPUT_CONTEXT_POLICY.md), [HUD](PRODUCTION_HUD_SPECIFICATION.md), [canonical transactions](CONTAINER_INTERACTION_CONTRACT.md), [map](WORLD_TO_MAP_COORDINATE_CONTRACT.md), and [recovery](GRAPHICS_RECOVERY_INTERFACE.md). No approved art, map or gameplay systems were swapped. Final source, accessibility, audio and physical hardware gates are independent.

@@ -39,3 +39,5 @@ Phase 08 [living-world acceptance](../qa/PHASE_08_ACCEPTANCE_REPORT.md) remains 
 Phase 09 [threat acceptance](../qa/PHASE_09_ACCEPTANCE_REPORT.md) remains **blocked**. Native road encounter, bounded perception/pursuit, dynamic blockers and persistent combat fixes are verified in scope. Multi-storey routing, approved art/balance, full encounter and physical GPU gates remain open. See [Phase 10 dependencies](PHASE_10_PROGRESSION_REQUIREMENTS.md).
 
 Phase 10 [progression acceptance](../qa/PHASE_10_ACCEPTANCE_REPORT.md) remains **blocked**. Scoped canonical inventory, charge, authored layout and persistence work does not establish a sustainable constructed base. See [presentation dependencies](PHASE_11_PRESENTATION_REQUIREMENTS.md).
+
+Phase 11 [presentation acceptance](../qa/PHASE_11_ACCEPTANCE_REPORT.md) remains **blocked**. Native startup/UI regression and presentation-readiness fixes do not establish cleared sound and complete artistic, accessibility or hardware approval. See [save system prerequisites](PHASE_12_PERSISTENCE_REQUIREMENTS.md).

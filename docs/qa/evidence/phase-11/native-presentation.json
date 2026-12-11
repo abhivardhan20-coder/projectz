@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "errors": [],
+  "failed": [],
+  "viewports": [
+    [
+      360,
+      640
+    ],
+    [
+      800,
+      560
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "titleCount": 8,
+  "menuCount": 10,
+  "confirmationCount": 10,
+  "nativeStart": {
+    "loadingVisible": true,
+    "hudHidden": true,
+    "width": 1920,
+    "height": 1080
+  },
+  "invalidRegistryPreservedSave": true,
+  "retryWithMissingArtwork": true,
+  "controlsRemapped": true,
+  "preferencesPersisted": true,
+  "saveRetired": true
+}
