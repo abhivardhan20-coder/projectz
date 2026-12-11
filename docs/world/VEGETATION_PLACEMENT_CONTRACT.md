@@ -1,0 +1,5 @@
+# Vegetation placement contract
+
+[Terrain dressing](../../game/src/world/hillview-terrain-dressing.mjs) seeds per-cell candidates; [yard/town dressing](../../game/src/world/town-dressing.mjs) and [climbing hosts](../../game/src/world/climbing-hosts.mjs) retain their own deterministic reservations. Repeated seed, cell, asset revision and reservations must give the same eligibility and placement independent of visit order. Tie resources to stable authored/planner identity, never a mesh UUID or LOD.
+
+Current rules include a padded footprint, finite attempts, sampled terrain and spacing; grass uses a separate bounded patch sampler. Broad species zones are technical candidates, not globally fixed end densities. Use published native woodland individual-leaf, conifer, bamboo, grass, shrub, climbing and clutter assets. Batch only where editable/harvest/collision identity and approved close detail survive. Do not remove approved instances or add overlapping fallback copies. Phase 04 owns missing production assets; Phase 08 owns advanced ecology.

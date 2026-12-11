@@ -1,0 +1,5 @@
+# Infrastructure placement specification
+
+At `f34ee4c` (2026-12-11 UTC), [town dressing](../../game/src/world/town-dressing.mjs) derives streetlights, overhead poles, hydrants, benches, bins and cabinets from metric road anchors or approved local sites; these are deterministic offsets, **not surveyed blueprint coordinates**. [Traffic dressing](../../game/src/world/traffic-dressing.mjs) provides curated signal/sign/stop-bar rows and bypasses generic duplicated signs. Road grates and covers use existing road dressing, not new hydraulic links. The [utility adapter](../../game/src/world/utility-hillview.mjs) owns service equipment, gates and mounting; yard boundary rows and farm fences stay site-owned.
+
+Preserve native asset IDs, appearance, existing interaction/collision state, and site-vs-street ownership. Avoid path and doorway reservations. Fixed source landmarks remain subject to [map lock](MAP_LOCK_CONTRACT.md); exact fixture coordinates are unproven where the original raster does not define them.
