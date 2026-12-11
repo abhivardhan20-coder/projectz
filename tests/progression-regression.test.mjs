@@ -34,3 +34,16 @@ test('authored residential room evidence survives visual roof and floor toggles'
   assert.equal(authoredHouseShelterAt(site,site.localToWorld([0,.3,9])),null);
  }finally{site.dispose();lib.dispose();}
 });
+
+test('G01 candidate farm plots map exactly to existing authored bed and row transforms',async()=>{
+ const {G01_CULTIVATED_BEDS,createFarm}=await import('../game/src/world/district-extensions.mjs');
+ const {installCanvasDouble}=await import('./fixtures/canvas-double.mjs');
+ const reset=installCanvasDouble();let farm;
+ try{farm=await createFarm();
+  const rows=G01_CULTIVATED_BEDS.flatMap(b=>b.rows);
+  assert.equal(new Set(rows.map(r=>r.id)).size,15);
+  assert.equal(farm.group.children.filter(o=>o.name==='garden bed').length,5);
+  assert.deepEqual(farm.group.children.filter(o=>o.name==='garden furrow').map(o=>o.position.x),rows.map(r=>r.x));
+  assert.equal(farm.group.getObjectByName('Cultivated crop leaves').count,525);
+ }finally{farm?.dispose();reset();}
+});

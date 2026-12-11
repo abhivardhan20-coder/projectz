@@ -9,6 +9,10 @@ import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {makeSurfaceTexture} from './surface-detail.mjs';
 import {makeUtilityFactory,attachUtilityAssembly,UTILITY_SITE_PLAN} from './utility-hillview.mjs';
 export const extensionSiteIds=Object.freeze(['C01','G01']);
+export const G01_CULTIVATED_BEDS=Object.freeze(Array.from({length:5},(_,i)=>{
+ const x=-6+i*3,id='G01:bed:'+i;
+ return Object.freeze({id,x,z:9.5,width:2.35,depth:4.6,rows:Object.freeze(Array.from({length:3},(_,j)=>Object.freeze({id:id+':row:'+j,x:x-.76+j*.76})) )});
+}));
 const yawByEntry={N:0,E:-Math.PI/2,S:Math.PI,W:Math.PI/2};
 function assembly(id){
  const s=sites.find(x=>x.id===id),group=new T.Group(),resources=[],leases=[],solids=[],doors=[],furnishings=[],surfaces=[],geos=new Map(),mats=new Map();let dead=false;
@@ -129,13 +133,13 @@ export async function createFarm(nativeLibrary){
   for(const x of [-8,8])for(const z of [-4,0,4])fence(x,z,Math.PI/2,4);
   const runSoil=textured('compacted chicken run','soil',[10,8]),bedSoil=textured('cultivated loam','soil',[2,4],0xd0c6ad);
   box('chicken run',[0,.018,0],[15.8,.035,11.8],runSoil);
-  for(let i=0;i<5;i++){const x=-6+i*3;box('garden bed',[x,.035,9.5],[2.35,.07,4.6],bedSoil);for(let j=0;j<3;j++)box('garden furrow',[x-.76+j*.76,.083,9.5],[.32,.10,4.2],bedSoil);}
+  for(const bed of G01_CULTIVATED_BEDS){box('garden bed',[bed.x,.035,bed.z],[bed.width,.07,bed.depth],bedSoil);for(const row of bed.rows)box('garden furrow',[row.x,.083,bed.z],[.32,.10,4.2],bedSoil);}
   // New procedural crop foliage where no compatible crop model is supplied.
   // 5 beds x 3 rows x 7 plants x 5 leaves, one shared geometry/material batch.
   const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute([0,0,0,-.075,.10,.07,-.09,.20,.19,0,.31,.28,.09,.20,.19,.075,.10,.07,0,.16,.13],3));geometry.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);geometry.computeVertexNormals();
-  const cropMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,side:T.DoubleSide,emissive:0x26341b,emissiveIntensity:.08}),leaves=new T.InstancedMesh(geometry,cropMat,525),dummy=new T.Object3D(),color=new T.Color();let leaf=0;
-  for(let i=0;i<5;i++)for(let j=0;j<3;j++)for(let k=0;k<7;k++)for(let l=0;l<5;l++){
-   dummy.position.set(-6+i*3-.76+j*.76,.135,7.65+k*.60);dummy.rotation.y=l*2.399+(i*13+j*7+k)*.47;dummy.scale.setScalar(.77+.23*Math.sin((i*23+j*11+k*7+l)*3.41));dummy.updateMatrix();leaves.setMatrixAt(leaf,dummy.matrix);color.setHex([0x5b743a,0x708e45,0x3d632c,0x8a9c58][(i+j+k+l)%4]);leaves.setColorAt(leaf++,color);
+  const cropMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,side:T.DoubleSide,emissive:0x26341b,emissiveIntensity:.08}),leaves=new T.InstancedMesh(geometry,cropMat,G01_CULTIVATED_BEDS.reduce((n,bed)=>n+bed.rows.length*7*5,0)),dummy=new T.Object3D(),color=new T.Color();let leaf=0;
+  for(const [i,bed] of G01_CULTIVATED_BEDS.entries())for(const [j,row] of bed.rows.entries())for(let k=0;k<7;k++)for(let l=0;l<5;l++){
+   dummy.position.set(row.x,.135,7.65+k*.60);dummy.rotation.y=l*2.399+(i*13+j*7+k)*.47;dummy.scale.setScalar(.77+.23*Math.sin((i*23+j*11+k*7+l)*3.41));dummy.updateMatrix();leaves.setMatrixAt(leaf,dummy.matrix);color.setHex([0x5b743a,0x708e45,0x3d632c,0x8a9c58][(i+j+k+l)%4]);leaves.setColorAt(leaf++,color);
   }
   leaves.name='Cultivated crop leaves';leaves.instanceMatrix.needsUpdate=true;if(leaves.instanceColor)leaves.instanceColor.needsUpdate=true;leaves.computeBoundingSphere();group.add(leaves);resources.push(()=>{leaves.removeFromParent();leaves.dispose();geometry.dispose();cropMat.dispose();});
   const {createResourceAssetKit}=await import('../assets/equipment/resources.mjs'),res=createResourceAssetKit({THREE:T});resources.push(()=>res.dispose());
