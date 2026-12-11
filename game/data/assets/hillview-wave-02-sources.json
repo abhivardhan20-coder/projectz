@@ -101,7 +101,8 @@
       "sourceSha256": "730f6e3fad56a2b21b7b40d2988b6e6ea37cc5e81c0e97ed5d192eafed2c1b2e",
       "bytes": 742832,
       "module": "game/src/assets/environment/vegetation/shrubs-r02/index.mjs",
-      "revisionStatus": "candidate"
+      "revisionStatus": "candidate",
+      "sourcePath": "authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html"
     },
     {
       "key": "woodland-r03",
