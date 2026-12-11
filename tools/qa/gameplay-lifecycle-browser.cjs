@@ -73,7 +73,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    const before=(await diag()).player;
    await page.keyboard.down('KeyR');try{await page.waitForFunction(before=>window.hillviewEnvironmentDiagnostics().player.fatigue<before.fatigue-.10,before,{timeout:15000});}finally{await page.keyboard.up('KeyR');}
    const after=(await diag()).player;assert.ok(after.stamina>before.stamina);assert.ok(await page.locator('#overlay').isHidden());
-   await page.keyboard.press('KeyI');await panel('Inventory');await page.getByRole('button',{name:'Craft',exact:true}).first().click({timeout});await page.getByText('Cannot craft: missing materials or carrying limit reached.',{exact:true}).waitFor({timeout:5000});
+   await page.keyboard.press('KeyI');await panel('Inventory');await page.getByRole('button',{name:'Craft',exact:true}).first().click({timeout});await page.getByText('Cannot craft: need Cloth × 2; you have 0.',{exact:true}).waitFor({timeout:5000});if(process.env.PZ_SURVIVAL_SCREENSHOT)await page.screenshot({path:process.env.PZ_SURVIVAL_SCREENSHOT});
    await close();const s=await save();assert.equal(s.player.inventory.cloth,undefined);assert.equal(s.player.inventory.bandage,1);return {fatigueBefore:before.fatigue,fatigueAfter:after.fatigue,staminaBefore:before.stamina,staminaAfter:after.stamina,craftRejection:true};
   });
   const market=newGame([93.9,5.6797391304347835,216.48999980926513]);market.world.time=12*3600;market.player.health=70;market.player.bleeding=40;market.player.thirst=20;market.player.inventory.cloth=2;
