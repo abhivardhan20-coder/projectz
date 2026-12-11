@@ -12,9 +12,9 @@ class Element extends EventTarget{
  focus(){this.focused=true;}
 }
 function fixture(){
- const names=['session-loading','menu','status','loading-progress','session-loading-heading','session-loading-art','session-loading-wordmark','session-loading-brand-fallback','session-loading-progress-slot','session-loading-status-slot','home'];
+ const names=['session-loading','menu','status','loading-progress','session-loading-heading','session-loading-art','session-loading-native-art','session-loading-info','session-loading-wordmark','session-loading-brand-fallback','session-loading-progress-slot','session-loading-status-slot','home'];
  const nodes=Object.fromEntries(names.map(id=>[id,new Element(id)])),doc=new EventTarget();doc.getElementById=id=>nodes[id];
- const art=nodes['session-loading-art'],brand=nodes['session-loading-wordmark'];Object.assign(art,{naturalWidth:2048,naturalHeight:1152});Object.assign(brand,{naturalWidth:500,naturalHeight:182});nodes.home.append(nodes.status,nodes['loading-progress']);nodes['session-loading'].hidden=true;nodes['loading-progress'].hidden=true;
+ const art=nodes['session-loading-art'],brand=nodes['session-loading-wordmark'];Object.assign(art,{naturalWidth:2048,naturalHeight:1152});Object.assign(brand,{naturalWidth:500,naturalHeight:182});nodes['session-loading-info'].append(nodes['session-loading-heading'],nodes['session-loading-progress-slot'],nodes['session-loading-status-slot']);nodes.home.append(nodes.status,nodes['loading-progress']);nodes['session-loading'].hidden=true;nodes['loading-progress'].hidden=true;
  return {nodes,doc,ui:createLoadingPresentation(doc)};
 }
 test('loading uses the original semantic status and indeterminate progress; restores them exactly once',()=>{
@@ -35,4 +35,21 @@ test('initial frame failure and generation changes during submission reject the 
 });
 test('hidden tabs yield a task rather than waiting indefinitely for a suspended animation frame',async()=>{
  const doc=new EventTarget(),calls=[];doc.hidden=true;await yieldLoadingPaint(doc,async(s,o)=>{calls.push(o?.afterPaint??false);return true;});assert.deepEqual(calls,[false]);doc.hidden=false;await yieldLoadingPaint(doc,async(s,o)=>{calls.push(o?.afterPaint??false);if(o?.afterPaint){doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));assert.equal(s.aborted,true);return false;}return true;});assert.deepEqual(calls,[false,true,false]);
+});
+
+test('native asset stage switches the existing heading, status and progress without eager artwork',()=>{
+ const {nodes:n,ui}=fixture(),art=n['session-loading-native-art'],info=n['session-loading-info'],status=n['session-loading-status-slot'],progress=n['session-loading-progress-slot'];
+ ui.prepare();assert.equal(art.getAttribute('src'),null);assert.equal(ui.begin(1),true);assert.equal(art.getAttribute('src'),null);assert.equal(n['session-loading'].getAttribute('data-screen'),'initial');
+ assert.equal(ui.screen(1,'native-assets','Checking native asset registry…'),true);
+ assert.equal(n['session-loading-heading'].textContent,'Preparing the World');assert.equal(n['session-loading'].getAttribute('data-screen'),'native-assets');assert.equal(art.getAttribute('src'),'assets/ui/loading-native-assets.webp');assert.deepEqual(info.children,[n['session-loading-heading'],status,progress]);assert.equal(n.status.parentElement,status);assert.equal(n['loading-progress'].parentElement,progress);assert.equal(n['loading-progress'].getAttribute('value'),null);
+ ui.stage(1,'Validating native asset metadata…');assert.equal(n['session-loading-heading'].textContent,'Preparing the World');
+ ui.screen(1,'initial','Loading native world…');assert.deepEqual(info.children,[n['session-loading-heading'],progress,status]);assert.equal(n['session-loading-heading'].textContent,'Initializing Hillview');ui.finish(1);
+});
+test('unknown or stale screen changes cannot create a request or change an active generation',()=>{
+ const {nodes:n,ui}=fixture(),art=n['session-loading-native-art'];assert.equal(ui.screen(null,'native-assets','stale'),false);ui.begin(9);assert.equal(ui.screen(8,'native-assets','stale'),false);assert.equal(art.getAttribute('src'),null);
+ assert.throws(()=>ui.screen(9,'__proto__','Invalid'),/Invalid loading screen/);assert.throws(()=>ui.screen(9,'native-assets','Bad progress',{completed:2,total:1,label:'work'}),/Invalid scoped/);assert.equal(n['session-loading'].getAttribute('data-screen'),'initial');assert.equal(art.getAttribute('src'),null);ui.finish(9);assert.equal(ui.screen(9,'native-assets','Late'),false);assert.equal(art.getAttribute('src'),null);
+});
+test('native artwork failure leaves the prior approved image and real status available; next generation starts at initial',()=>{
+ const {nodes:n,ui}=fixture(),art=n['session-loading-native-art'];ui.begin(1);n['session-loading-art'].dispatchEvent(new Event('load'));ui.screen(1,'native-assets','Checking native asset registry…');art.naturalWidth=0;art.dispatchEvent(new Event('error'));assert.equal(art.hidden,true);assert.equal(n['session-loading-art'].hidden,false);assert.equal(n.status.textContent,'Checking native asset registry…');
+ ui.finish(1);ui.begin(2);assert.equal(n['session-loading'].getAttribute('data-screen'),'initial');assert.equal(ui.screen(1,'native-assets','Stale callback'),false);assert.equal(n.status.textContent,'Initializing native renderer…');ui.finish(2);
 });

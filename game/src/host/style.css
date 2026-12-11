@@ -124,3 +124,25 @@
 @media(prefers-reduced-motion:reduce){#session-loading-progress-slot:has(progress:indeterminate)::after{animation:none!important}}
 :root[data-reduced-motion=true] #session-loading-progress-slot:has(progress:indeterminate)::after{animation:none!important}
 #session-loading #status.danger{color:#e28b7c}
+
+/* PZ-UI-005: the second stage of the same loading presentation. Keep the
+ * initial plate as a fallback; no second renderer or decorative work loop. */
+#session-loading-native-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;pointer-events:none;display:none}
+#session-loading[data-screen="native-assets"] #session-loading-native-art:not([hidden]){display:block;animation:pz-loading-plate-in .22s ease-out both}
+@keyframes pz-loading-plate-in{from{opacity:0}to{opacity:1}}
+#session-loading[data-screen="native-assets"] .session-loading-brand{left:4.5%;top:7.4%;width:min(13vw,24vh)}
+#session-loading[data-screen="native-assets"] #session-loading-info{left:4.6%;bottom:6.3%;gap:1.35vh;width:min(90%,58vw)}
+#session-loading[data-screen="native-assets"] #session-loading-heading{font-size:clamp(25px,4.4vh,92px);letter-spacing:.005em}
+#session-loading[data-screen="native-assets"] #session-loading-progress-slot{width:min(34.3vw,100%);height:clamp(5px,.7vh,15px)}
+@media(max-aspect-ratio:4/3){
+ #session-loading[data-screen="native-assets"] .session-loading-brand{width:min(32vw,27vh)}
+ #session-loading[data-screen="native-assets"] #session-loading-info{width:90%}
+ #session-loading[data-screen="native-assets"] #session-loading-progress-slot{width:min(76vw,100%)}
+}
+@media(max-height:430px){
+ #session-loading[data-screen="native-assets"] .session-loading-brand{top:4%;width:min(24vw,27vh)}
+ #session-loading[data-screen="native-assets"] #session-loading-info{bottom:4%;gap:8px}
+ #session-loading[data-screen="native-assets"] #session-loading-heading{font-size:clamp(18px,5vh,30px)}
+}
+@media(prefers-reduced-motion:reduce){#session-loading[data-screen="native-assets"] #session-loading-native-art:not([hidden]){animation:none}}
+:root[data-reduced-motion=true] #session-loading[data-screen="native-assets"] #session-loading-native-art:not([hidden]){animation:none}

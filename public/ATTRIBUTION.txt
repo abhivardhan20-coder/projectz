@@ -17,3 +17,6 @@ PZ-UI-004 initial loading artwork: supplied and authorized for public game
 integration by the requester; original PNG preserved in authoring, clean
 plate locally reconstructed only in the former UI regions. Shared wordmark
 from PZ-UI-002. No independent third-party rights determination.
+PZ-UI-005 native asset loading artwork: supplied and authorized for game
+integration/publication by the requester on 2026-12-11; the runtime WebP
+derives from the exact archived PNG. No independent third-party rights review.
