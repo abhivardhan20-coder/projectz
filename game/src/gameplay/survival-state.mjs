@@ -64,6 +64,6 @@ export function tickSurvival(state,dt,{moving=false,sprinting=false,resting=fals
 }
 
 // One carried flashlight charge state. Older saves omit it and continue unchanged.
-export function toggleFlashlight(state){const p=state.player;if(!(p.inventory.flashlight>0)||(hasWearableHand(state)||hasPortableHand(state))&&!p.flashlight?.on)return false;p.flashlight??={on:false,charge:100};if(p.flashlight.charge<=0){p.flashlight.on=false;return false;}p.flashlight.on=!p.flashlight.on;return true;}
-export function reloadFlashlight(state){const p=state.player;if(!(p.inventory.flashlight>0)||!(p.inventory.battery>0))return false;p.flashlight??={on:false,charge:100};if(p.flashlight.charge>=99.9)return false;if(--p.inventory.battery===0)delete p.inventory.battery;p.flashlight.charge=100;return true;}
+export function toggleFlashlight(state){const p=state.player;if(p.health<=0||!(p.inventory.flashlight>0)||(hasWearableHand(state)||hasPortableHand(state))&&!p.flashlight?.on)return false;p.flashlight??={on:false,charge:100};if(p.flashlight.charge<=0){p.flashlight.on=false;return false;}p.flashlight.on=!p.flashlight.on;return true;}
+export function reloadFlashlight(state){const p=state.player;if(p.health<=0||!(p.inventory.flashlight>0)||!(p.inventory.battery>0))return false;p.flashlight??={on:false,charge:100};if(p.flashlight.charge>=99.9)return false;if(--p.inventory.battery===0)delete p.inventory.battery;p.flashlight.charge=100;return true;}
 export function tickFlashlight(state,dt){const p=state.player,f=p.flashlight;if(!f)return;if(!(p.inventory.flashlight>0)){f.on=false;return;}if(f.on){f.charge=Math.max(0,f.charge-Math.max(0,dt)*.14);if(f.charge===0)f.on=false;}}

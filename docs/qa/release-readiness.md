@@ -245,3 +245,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 09 threat review (2026-12-11)
 
 **BLOCKED.** [Acceptance](PHASE_09_ACCEPTANCE_REPORT.md) and [test evidence](PHASE_09_TEST_EVIDENCE.md). Existing roster and map preserved; local AI, combat, persistence and native road check verified. No final production art/balance, full encounter milestone or physical GPU certification. No production deployment.
+
+## P10-001 progression intake (2026-12-11)
+
+[Baseline and scope](../progression/PROGRESSION_SYSTEM_BASELINE.md). Long-term production acceptance is not implied by existing authored crop, shelter, cold-storage and utility art. Canonical inventories, resources and older saves are preserved.
