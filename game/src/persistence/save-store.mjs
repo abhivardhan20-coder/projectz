@@ -67,7 +67,7 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
  async function inspect(){
   const raw=await transaction('readonly',(_store,raw)=>raw);
   observed=raw;
-  const current=valid(raw.current),previous=valid(raw.previous);
+  const current=valid(raw.current),previous=current?null:valid(raw.previous);
   recovered=!current&&!!previous;
   return {exists:raw.current!==undefined||raw.previous!==undefined,state:current??previous,recovered,malformed:raw.current!==undefined&&!current};
  }

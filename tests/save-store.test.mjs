@@ -106,3 +106,11 @@ test('empty slot tombstone still requires a current observation before writes',a
  await store.inspect();assert.equal(await store.save(state),true);
  assert.equal(f.raw('revision'),8);
 });
+
+test('corrupt backup does not prevent a valid current save or get silently rewritten on read',async()=>{
+ const f=fakeIndexedDB(),store=createSaveStore({indexedDB:f.indexedDB}),state=newGame([30,0,30]),bad={version:99};
+ f.seed('current',state);f.seed('previous',bad);f.seed('revision',6);
+ const reading=store.inspect();f.succeed(f.requests[0]);const result=await reading;
+ assert.deepEqual(result.state,state);assert.equal(result.recovered,false);
+ assert.deepEqual(f.raw('previous'),bad);assert.equal(f.raw('revision'),6);
+});
