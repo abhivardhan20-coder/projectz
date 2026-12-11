@@ -1,0 +1,23 @@
+# Project Z production roadmap
+
+Source: [15-phase planning brief](https://chatgpt.com/library?file_id=libfile_e35982e2c2388191924c361be00e0027). Preserve sequence; measure current systems first and reuse them. This ordered plan does not reopen unrelated branch work or authorize Phase 02. [Work packages](PRODUCTION_BACKLOG.md) · [Scope](PUBLIC_ALPHA_SCOPE.md).
+
+| Phase | Original phase boundary | Exit gate |
+|---|---|---|
+| 01 | Pre-production | Audit, scope, art/world/technical standards and explicit design acceptance decision. |
+| 02 | Core 3D game engine | Native Full HD lifecycle and recovery, fixed-step and seam tests against current engine. |
+| 03 | World foundation and map construction | Approved map/transform and evidence for equivalent anchors/routes before geometry changes. |
+| 04 | Asset production pipeline | Native reusable assets, exact provenance, placement/collision/LOD/rights verification. |
+| 05 | World construction and interiors | Valid furnished residential/civic paths with authored interactions and no duplicate state. |
+| 06 | Player and character systems | Responsive input/pose/equipment with working scoped garment/pack. |
+| 07 | Core survival mechanics | Health/threat/resource/craft/return loop and item conservation. |
+| 08 | Living environment and ecology | Real woodland/farm/shore test, isolated habitat systems and bounded cost. |
+| 09 | Infected AI, combat and stealth | Readable encounter, detection/escape/defense, state independent of LOD. |
+| 10 | Long-term survival and progression | Owner-approved optional/deeper shelter/economy pilot and durable progression. |
+| 11 | UI, audio and visual presentation | Accessible truthful state, actual game art plate pipeline, authorized sound. |
+| 12 | Save system and persistence | Cross-session/stream, recovery/versions/rollback tests with disposable saves. |
+| 13 | Performance optimization | Matched physical native workloads, no lower resolution fallback, full soak. |
+| 14 | Testing and quality assurance | Exact artifact automation plus human gameplay/visual/rights/device acceptance. |
+| 15 | Release stages | Technical prototype → pre-alpha → internal alpha → public alpha → beta → 1.0; no promotion without owner approval and manual deploy. |
+
+The numbered engineering phases are not release labels. Slice V1.0 is a playable milestone, not Version 1.0. Early performance, map and save tests are dependencies throughout, not deferred until phases 12–14.

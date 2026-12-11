@@ -30,3 +30,7 @@ this verifies WebGL2 compatibility, not hardware FPS. Optionally set
 ## Strict native Full HD — phase 1
 
 The new rendering contract removes the explicit and automatic 2D gameplay pathways and requires a verified 1920 x 1080 default WebGL2 drawing buffer before activation and during recovery. All three existing quality presets retain Full HD; other viewport shapes letterbox. Legacy renderer=2d is ignored. Local focused graphics tests: 21/21. Full browser and physical GPU validation, matched-resolution profiling, Medium/Ultra and higher-resolution choices remain pending. No deployment or relaxed render-work ceiling. See docs/STRICT_3D_RENDERING_CONTRACT.md, docs/NATIVE_1080P_RENDERING_POLICY.md and docs/PERFORMANCE_OPTIMIZATION_REPORT.md for the contract, baseline evidence and outstanding blockers.
+
+## Phase 01 release scope
+
+The [public alpha scope](design/PUBLIC_ALPHA_SCOPE.md) and [Vertical Slice V1.0 acceptance](qa/VERTICAL_SLICE_ACCEPTANCE_PLAN.md) now describe intended gates, not an accepted release. The [exact P01-001 audit](design/PROJECT_BASELINE.md) supersedes old test counts and saved-state assumptions only for its inspected revision. Public source builds, authority for individual visual assets, completed browser acceptance and manual deployment approval are independent.

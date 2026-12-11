@@ -1,0 +1,13 @@
+# Public alpha scope — proposed release contract
+
+[Vertical Slice](VERTICAL_SLICE_V1_SPECIFICATION.md) must pass first. Scope is not completion. See [verified baseline](PROJECT_BASELINE.md), [mechanic IDs](GAMEPLAY_SYSTEMS_SPECIFICATION.md), [roadmap](DEVELOPMENT_ROADMAP.md), [release evaluation](../qa/release-readiness.md).
+
+| Tier | Coverage | Rationale |
+|---|---|---|
+| P0 — Vertical Slice | GP-01/02/03; GP-04 functional garment/pack subset; GP-05/06/07; GP-11/12/13 pack; GP-14 harvest; GP-15 craft; GP-17 one threat; GP-19 door/shelter; GP-22 essential UI; GP-23. Outdoor wildlife boundaries readable, encounter support only as needed. | Complete practical survival loop without inventing features. Prioritize dependencies, real state, collision and save before breadth. |
+| P1 — Public alpha | P0 plus A–I reachable and stitched; representative passable furnished houses, both B entries and approved floors, clinic, market, workshop, utility and farm. Extend GP-13 portable equipment, GP-15 cooking subset, GP-16 workshop, GP-17 repeatable encounters, GP-18 fauna, GP-19 representative power, GP-22 licensed cue baseline; protect GP-23 across all contacts. | Reuses native site systems, expands readable world and enough functionality to make repeat trips meaningful; disclose unverified areas. |
+| P2 — Beta | GP-04 validated body/animation breadth, GP-08 and GP-09 bounded thermal/health, GP-16 complete repair where approved, GP-20 limited long-term pilot and GP-21 tuning. More supported browsers and legacy-save cohorts. | Introduces cross-system balancing and durable fields; needs stable slice and real data first. |
+| P3 — Version 1.0 | GP-10 only if approved and meaningful, GP-20 resource independence, deep tuning and polished authored interiors/lighting/sound. | Final cohesion without creating unrelated narrative or technology. |
+| P4 — Optional/future | GP-24 multiplayer/vehicle gameplay, expansion maps, factions, elaborate quest progression; evaluate independently. | No reliance in launch loop; preserve working sources and existing functionality. |
+
+Minimum public alpha requires route/browser/hardware gates, severe bugs closed or explicitly disclosed with an accepted workaround, licensed assets and sound (or clearly scoped absence if owner approves), readable UI/scene contrast, provenance, native WebGL2 at minimum supported native 1080p and no automatic 2D fallback. Persistence includes save/Continue, conflict and graphics recovery, loot/door state through travel. Visual checks use real rendered views and owner review over approved references; automated tests alone do not permit release. Measure final exact package and supported browsers and prepare rollback; no automatic production promotion.
