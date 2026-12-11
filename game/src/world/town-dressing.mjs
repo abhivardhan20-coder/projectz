@@ -120,7 +120,7 @@ export function compact(group){
  }
  return {root,dispose(){for(const g of owned)g.dispose();root.clear();}};
 }
-export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false,roadSurface=null,naturalClutter=false,groundTrees=async()=>[]}={}){
+export function createTownDressing({onError=()=>{},enabled=true,modularRoads=false,roadSurface=null,naturalClutter=false,climbing=null,groundTrees=async()=>[]}={}){
  const wave=createWaveLibrary(),kits=new Map(),owners=new Map(),materials={yellow:new T.MeshBasicMaterial({color:0xc1a052,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),white:new T.MeshBasicMaterial({color:0xc4c2b1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1})};
  let current=null,closed=false,seq=0,signalState=null;
  const trafficClock=createTrafficVisualClock(),signals=new Map(),clutter=createClutterWorld({roadSurface,onError}),resources=createResourceWorld({onError});let actor=null;
@@ -186,6 +186,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    o.root.add(root);o.ids.push(p.id);
    if(p.signal)signals.set(p.identity,{h,signal:p.signal,last:JSON.stringify(trafficVisualPatch(p.signal,signalState??trafficClock(0,false)))});
    o.leases.push(()=>{signals.delete(p.identity);root.removeFromParent();release();});
+   if(climbing&&p.key==='boundary'&&p.id==='BOUNDARY_WoodenPrivacyFence')climbing.fence(o,root,h,p.identity);
    if(p.trafficFixture)for(const c of h.getCollisionDescriptors?.()??[]){if(!c.navigation)continue;const [cx,cy,cz]=c.center,cos=Math.cos(p.yaw),sin=Math.sin(p.yaw);const radius=c.shape==='cylinder'?c.radius:Math.hypot(c.size[0],c.size[2])/2;const height=c.height??c.size[1];o.blocks.push({x:p.x+cos*cx+sin*cz,z:p.z-sin*cx+cos*cz,y:ground+cy-height/2,r:radius,h:height});}
    if(p.block)o.blocks.push({x:p.x,z:p.z,y:heightAt(p.x,p.z),r:p.block,h:Math.min(2.5,b.max.y-b.min.y)});
    if(p.tree||p.key==='wave:shrubs-r02')o.shadows.push({x:p.x,z:p.z,pad:Math.max(.45,Math.min(4,p.pad)),radius:Math.max(.1,Math.min(.4,p.pad*.15))});

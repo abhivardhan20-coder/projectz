@@ -43,7 +43,7 @@ export function grassPatchPlan(cell,maxPoints=64){
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
-export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,naturalClutter=true,naturalReservations=async()=>({reserved:[],trees:[]}),yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,climbing=null,naturalClutter=true,naturalReservations=async()=>({reserved:[],trees:[]}),yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
  const byCell=new Map();let current=null,closed=false,closeJob=null,naturalModule=null,elapsed=0,nextDetail=0,wetness=0,activeCells=new Set();
@@ -72,11 +72,12 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   }c.loaded=true;
   // Let the host paint the first playable frame. Build at most one cell at a time.
   current=(async()=>{if(!await yieldTask(c.controller.signal))return;
-   const base=dressingPlan(c.tile.id),trees=[];
+   const base=dressingPlan(c.tile.id),trees=[],climbTrees=[];let reserved=[];
    for(const p of base){
     // Existing two generic GC anchors remain reservations for old resource
     // placement, not duplicate renderers beside the new habitat population.
     if(naturalClutter&&library.groundClutterBatch&&p.key==='ground-clutter')continue;
+    if(climbing&&p.key==='climbing-r02')continue;
     if(c.cancelled||closed)break;
     if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))break;
     if(c.cancelled||closed)break;
@@ -90,6 +91,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
      }
      c.tile.group.add(h.group);c.assets.push(h);
      if(['woodland-r03','conifer-r02'].includes(p.key))trees.push({x:p.x,z:p.z,pad:p.pad,radius:h.blocks[0]?.radius??.3});
+     if(climbing&&p.key==='woodland-r03')climbTrees.push(h);
      const motion=ecology&&createVegetationMotion(h,p.key);if(motion)c.motion.push(motion);
      for(const b of h.blocks){
       if(!(b.radius>0)||!(b.height>0))continue;
@@ -101,7 +103,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
    if(!c.cancelled&&!closed&&naturalClutter&&library.groundClutterBatch)try{
     if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))return;
     const [m,extra]=await Promise.all([import('./natural-ground-clutter.mjs'),naturalReservations(c.tile.id)]);
-    if(c.cancelled||closed)return;naturalModule=m;
+    if(c.cancelled||closed)return;naturalModule=m;reserved=extra?.reserved??[];
     const rows=m.naturalClutterPlan(c.tile.id,{base,trees:[...trees,...(extra?.trees??[])],reserved:extra?.reserved??[]}),detail=m.naturalClutterDetail(rows,c.tile.id,environment?.actorPosition,environment?.quality??'auto');
     if(rows.length){
      const h=await library.groundClutterBatch(rows,{lod:detail.lod,limit:detail.limit});if(c.cancelled||closed){h.dispose();return;}
@@ -109,6 +111,10 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
      for(const row of rows)if(row.block)c.blocks.push(row.block);
     }
    }catch(error){onError('natural clutter',c.tile.id,error);}
+   if(!c.cancelled&&!closed&&climbing){
+    const anchor=base.find(p=>p.key==='climbing-r02');if(anchor)climbing.ground(c.tile,anchor,{reserved,naturalRows:c.naturalRows});
+    if(climbTrees.length&&c.tile.id.startsWith('0:'))climbing.tree(c.tile,climbTrees[0],'tree');
+   }
    if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
     const {points:all,id,x,z}=grassPatchPlan(c.tile.id,grassDensity),points=all.filter(p=>!c.naturalRows.some(r=>r.solid&&p.x>=r.footprint[0]-.12&&p.x<=r.footprint[2]+.12&&p.z>=r.footprint[1]-.12&&p.z<=r.footprint[3]+.12));
     if(points.length){

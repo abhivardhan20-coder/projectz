@@ -149,6 +149,7 @@
     "game/src/world/apartment-loot.mjs",
     "game/src/world/civil-mesh.mjs",
     "game/src/world/climbing-hosts.mjs",
+    "game/src/world/climbing-world.mjs",
     "game/src/world/clinic-medical.mjs",
     "game/src/world/clutter-layout.mjs",
     "game/src/world/clutter-world.mjs",

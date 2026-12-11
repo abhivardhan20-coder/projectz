@@ -162,8 +162,8 @@ export function fenceClimbingCandidates(owner,parent,root,handle,identity){
   const start=V([x+dx*w,y-h/2+dy*h,z+d/2+.45]).applyMatrix4(matrix),dir=V([0,0,-1]).transformDirection(matrix);ray.set(start,dir);ray.far=.85;
   const hit=ray.intersectObject(root,true)[0];if(hit)samples.push(hit.point.clone().applyMatrix4(matrix.clone().invert()).z);
  }
- if(samples.length<6||Math.max(...samples)-Math.min(...samples)>.09)return [];
- const face=samples.sort((a,b)=>a-b)[Math.floor(samples.length/2)],origin=V([x,y-h/2+.035,face]),world=origin.clone().applyMatrix4(matrix).toArray(),out=n.clone().transformDirection(matrix).toArray(),approach=[world[0]+out[0]*.9,0,world[2]+out[2]*.9];approach[1]=heightAt(approach[0],approach[2]);
+ if(samples.length<6||Math.max(...samples)-Math.min(...samples)>.025)return [];
+ const face=Math.max(...samples),origin=V([x,y-h/2+.035,face]),world=origin.clone().applyMatrix4(matrix).toArray(),out=n.clone().transformDirection(matrix).toArray(),approach=[world[0]+out[0]*.9,0,world[2]+out[2]*.9];approach[1]=heightAt(approach[0],approach[2]);
  const key='fence-'+hash(identity).toString(16);
  return ['young','emerging'].map(stage=>makeSpec(owner,key,'fence',parent,[identity,rounded(matrix.elements),origin.toArray(),half,height],'CV-02-09','fence',stage,localPlanar({parent:root,origin,u,n,half,height,depth:.3}),{center:world,normal:out,approach,coverage:.58}));
 }
