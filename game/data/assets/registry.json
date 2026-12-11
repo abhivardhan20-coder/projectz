@@ -4163,6 +4163,7 @@
         "bytes": 60880,
         "module": "game/src/assets/environment/vegetation/climbing-r02/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/hillview-wave-02/climbing-r02/source/PZ_Climbing_Vegetation_R02(2).html",
         "status": "selected variants in streamed terrain",
         "models": [
           {
