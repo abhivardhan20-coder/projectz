@@ -42,7 +42,7 @@ const oakQA=document.documentElement.dataset.pzQaBuild==='oak-kitchen';
 const $=id=>document.getElementById(id), menu=$('menu'),hud=$('hud'),overlay=$('overlay'),status=$('status'),keys=createPlayerInput(),saveStore=createSaveStore(oakQA?{name:'projectz-hillview-oak-qa-v1'}:{});
 let canvas=$('view'),renderer,renderMode='webgl2',scene,camera,sun,world,furnisher,library,state,frame=0,paused=true,loading=false,pitch=0,streamAt=0,streaming=null,hudAt=0,runId=0,quality='auto';
 let saveJob=null,readingSave=false,crouched=false,autoSaveArmed=false,autoSaveAt=Infinity,saveNotice='',inputNotice='';
-const AUTOSAVE_WORLD_SECONDS=120*48,CONTEXT_LOSS_MENU='Graphics context lost. Waiting for 3D recovery; saved games are unchanged.';
+const AUTOSAVE_WORLD_SECONDS=120*VITAL_TUNING.gameSecondsPerSecond,CONTEXT_LOSS_MENU='Graphics context lost. Waiting for 3D recovery; saved games are unchanged.';
 let graphicsContextLost=false,graphicsPausePending=false,unwatchGraphics=null;
 const graphicsDialog=$('graphics-recovery-dialog'),graphicsMessage=$('graphics-recovery-status'),graphicsRetry=$('graphics-retry');
 graphicsDialog.addEventListener('cancel',event=>event.preventDefault());
@@ -318,7 +318,7 @@ function saveGame({automatic=false}={}){
    if(streaming)await streaming;
    if(waterLoading?.pending)await waterLoading.pending;
    if(environmentEnabled&&sessionState.player.position[0]>=210&&!water)throw Error('Water simulation not ready; existing save preserved');
-   session.workshop?.stopCharge();captureContainers();
+   captureContainers();
    const sites=await session.stream.saveSnapshot(),snapshot=structuredClone(sessionState);
    snapshot.world.sites=sites;if(water)snapshot.world.environment={version:1,water:water.serialize()};
    await saveStore.save(snapshot);

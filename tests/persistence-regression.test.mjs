@@ -44,3 +44,13 @@ test('time and a defeated infected persist together without reinitialization',as
  assert.deepEqual(weatherAt(again.world.time,'auto'),weatherAt(state.world.time,'auto'));
  assert.deepEqual(ensureInfected(again,site),state.world.actors[site.id]);
 });
+
+test('an active authorized drill charge can be checkpointed without changing live battery state',async()=>{
+ const {controlsFor}=await import('../game/src/gameplay/workshop-state.mjs');
+ const s=newGame([63,6,75]);s.player.inventory.tool_drill=1;const drill=controlsFor(s,'tool_drill');
+ drill.battery=0;drill.trigger=0;drill.charge=71;s.world.workshopCharging=true;
+ const restored=validateSave(JSON.parse(JSON.stringify(s)));
+ assert.equal(restored.world.workshopCharging,true);
+ assert.equal(restored.world.workshopControls.tool_drill.charge,71);
+ assert.equal(s.world.workshopCharging,true);
+});
