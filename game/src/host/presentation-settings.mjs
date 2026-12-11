@@ -27,3 +27,6 @@ export function movementCode(code,bindings){
  return Object.keys(movementDefaults).find(k=>bindings[k]===code)??(Object.hasOwn(movementDefaults,code)?null:code);
 }
 export const keyLabel=code=>code.startsWith('Key')?code.slice(3):code.replace('Numpad','Num ');
+
+const heldGameplayControls=new Set([...Object.keys(movementDefaults),'ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','KeyC','KeyR']);
+export const isHeldGameplayControl=code=>heldGameplayControls.has(code);

@@ -19,3 +19,11 @@ test('panel focus never restores to disabled, hidden, inert or retired controls'
  assert.ok(isAvailableFocusTarget({isConnected:true,closest:()=>null}));
  for(const n of [null,{isConnected:false},{isConnected:true,disabled:true},{isConnected:true,closest:()=>({hidden:true})},{isConnected:true,closest:()=>({inert:true})}])assert.equal(isAvailableFocusTarget(n),false);
 });
+
+test('settings do not register action buttons, unknown modifiers or a raw replaced key as held movement',async()=>{
+ const {isHeldGameplayControl,movementCode,bindMovement,normalizePreferences}=await import('../game/src/host/presentation-settings.mjs');
+ const p=bindMovement(normalizePreferences(),'KeyW','KeyZ');
+ assert.equal(isHeldGameplayControl(movementCode('KeyZ',p.bindings)),true);
+ for(const code of ['KeyW','KeyQ','KeyE','AltLeft','ControlLeft','Space'])assert.equal(isHeldGameplayControl(movementCode(code,p.bindings)),false);
+ assert.equal(isHeldGameplayControl('KeyR'),true);
+});
