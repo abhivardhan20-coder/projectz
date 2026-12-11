@@ -26,8 +26,8 @@ const collectionDirs={
  equipmentAndResources:['equipment','interactions'], environmentalDetail:['environment','vehicles','materials']
 };
 function collection(p){const rel=p.slice('game/src/assets/'.length);for(const [family,dirs] of Object.entries(collectionDirs))if(dirs.some(d=>rel.startsWith(d+'/')))return family;return 'sharedOrLegacyAdapter';}
-export function auditProductionAssetCatalog(){
- const files=tracked(),paths=new Set(files),m=json(production),registry=json('game/data/public-native-registry.json');
+export function auditProductionAssetCatalog({manifest=json(production),registry=json('game/data/public-native-registry.json')}={}){
+ const files=tracked(),paths=new Set(files),m=manifest;
  const ids=new Set(),groupCounts={},runtimeRefs=new Set(),sourceRefs=new Set(),unresolvedSourceLabels=new Set();
  const checkPath=p=>{assert.ok(safe(p)&&paths.has(p),'Missing tracked reference: '+p);};
  const takeSource=(v)=>{

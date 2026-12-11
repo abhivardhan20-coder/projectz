@@ -12,3 +12,7 @@
 | Official UI | [Title](../../game/data/assets/public-ui.json), [menu](../../game/data/assets/public-menu-ui.json), [enter](../../game/data/assets/public-world-loading-ui.json), [Continue](../../game/data/assets/public-continue-loading-ui.json), [archive](../../authoring/ui), [integration](../qa/CINEMATIC_UI_INTEGRATION.md) | Exact source parts are reconstructable, review derivatives separately, identify where actual game capture replaced visual concept; archive standalone concept art, don't bundle its PNG. |
 
 Validated with 16/16 existing source checks. Add exact original path/member, whole-file SHA, material/animation origins, author/license/permission basis and original notices. Record each derivative recipe/hash and its mount/registry path and cleanup ownership. Mark no usable evidence as unknown instead of borrowing provenance from a similarly named asset. Keep hold reason/date when rights are pending or version conflicts unresolved.
+
+## Phase 04 checked inventory
+
+See the [hash and path evidence](../qa/evidence/phase-04/inventory-evidence.json) and [version register](ASSET_VERSION_REGISTER.md) for the reviewed source rows. The audit matches exact public native descriptor bytes. This evidence neither turns an unresolved original reference into a usable source nor grants rights or approval.
