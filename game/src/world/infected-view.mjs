@@ -10,7 +10,9 @@ export function makeInfectedModel(variant,pool){
  const outfit=buildOutfit(outfits[variant%outfits.length],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
  // Muted, mottled skin on the supplied anatomical form. No claims of a final face sculpt.
  for(const part of Object.values(body.parts))for(let i=0;i<part.color.length;i+=3){const y=part.position[i+1],v=.86+.12*Math.sin(i*1.23+y*13);part.color[i]=.39*v;part.color[i+1]=.43*v;part.color[i+2]=.35*v;}
- const leases=[createSkinnedAsset(T,body,rig,pool),...outfit.garments.map(g=>createSkinnedAsset(T,g,rig,pool))];
+ const leases=[];
+ try{for(const data of [body,...outfit.garments])leases.push(createSkinnedAsset(T,data,rig,pool));}
+ catch(error){const errors=[error];for(const h of leases.reverse())try{h.dispose();}catch(e){errors.push(e);}try{rig.skeleton.dispose();}catch(e){errors.push(e);}rig.group.clear();if(errors.length>1)throw new AggregateError(errors,'Infected outfit rollback failed');throw error;}
  const root=rig.group;let disposed=false,triangles=0;
  root.traverse(o=>{if(o.isSkinnedMesh){triangles+=o.geometry.index.count/3;o.frustumCulled=false;o.castShadow=true;}});
  function pose(a){
