@@ -1,0 +1,5 @@
+# System update order
+
+[Host](../../game/src/host/game.mjs) composes: check native frame and guarded session → if eligible, sample current input per fixed tick → orientation and movement intent → terrain/water/collision resolution → player/survival, weather and actor rules → eligible post-tick presentation updates → bounded world request and readiness → HUD/interaction projection → eligible autosave → render and schedule next frame. Existing one-shot DOM commands retain semantics; they check session/gameplay context before invoking an authoritative action. Visual submissions are separately throttled in pause or hidden states.
+
+Fixed gameplay state consumes only legal simulation steps. View updates use accepted steps/visual interpolation and actual detail; async streamed completions use generation/readiness guards. Save records must not read an incomplete stream snapshot or advance a second simulation. Cases to investigate separately: cross-device timing of asynchronous input, stateful animated fixtures, extension scheduling and browser-driven focus changes. No native/visual/asset changes in this clock extraction.

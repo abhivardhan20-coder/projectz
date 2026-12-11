@@ -96,6 +96,7 @@
     "game/src/assets/vehicles/sedan.mjs",
     "game/src/assets/vehicles/suv.mjs",
     "game/src/core/chunk-stream.mjs",
+    "game/src/core/fixed-timestep.mjs",
     "game/src/core/host-yield.mjs",
     "game/src/core/plain-data.mjs",
     "game/src/gameplay/estuary-wildlife.mjs",
