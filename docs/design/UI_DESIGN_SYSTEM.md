@@ -1,0 +1,15 @@
+# Project Z UI design system (P01-005)
+
+Preserve the cinematic, rugged, low-noise presentation. [Approved title/menu integration](../qa/TITLE_SCREEN.md) · [main menu](../qa/MAIN_MENU.md) · [cinematic integration](../qa/CINEMATIC_UI_INTEGRATION.md) · [reference collection](https://chatgpt.com/library?file_id=libfile_e66403685754819196e730025e97da72). The reference collection guides design; it is not blanket production approval. [Current shell](../../index.html) and [stylesheet](../../game/src/host/style.css) are implementation evidence.
+
+| Area | Guidance and acceptance |
+|---|---|
+| Palette | Reference palette: carbon #101210, field olive #262E26, gunmetal #363B38, weathered ivory #E5E2D7, restrained amber #C5A46B, distress #963E37. Never rely on red or amber alone; pair icon/word/state and contrast test. |
+| Type and layout | Condensed industrial title/wordmark, clean readable control sans, restrained mono IDs/figures. Left-aligned labels, thin structure, strong negative space, no generic stacked cards or noisy microtext. Proposed spacing increments 4/8 CSS px and generous input targets; exact tokens tested against current app. Use fonts actually bundled or system fonts; no network font prerequisite. |
+| HUD and panels | Compact six-vital presentation; contextual targeting and controls reflect actual state. Inventory, containers, tools and pause retain real game canvas with restrained dimming; no frozen invented kitchen or copy-pasted values. Item rows expose actual ID/action and limits; false controls omitted. |
+| Loading/title | Use approved wordmark and separate byte-reviewed artwork; new backgrounds from real in-game capture where required. Use static compressed plates before world starts, a real stage label and indeterminate status when no total exists. No fake percentages, delay for animation, duplicated loader or extra WebGL scene. |
+| Motion/settings | Concise transition, reduced-motion setting bypasses decorative animation; no forced player wait after readiness. Test keyboard movement, focus indication, Escape, real Low/Auto/High and settings labels. Full HD 3D contract stays untouched. |
+| Recovery/save | Non-alarming explicit status, reachable retry or back, distinguish failed save, recovered-save decision and success. Confirm recovery once to protect previous records. Restore focus, never announce saved before a completed transaction, never switch to 2D. |
+| Accessibility | Keyboard-only end-to-end, focus/selection not color-only, semantic control labels and appropriate live regions. Proposed WCAG design targets 4.5:1 body/3:1 large or UI indicator; validate over best/worst live background. Desktop/ultrawide/small window read and tab focus, not implicit touch support. |
+
+QA uses actual app paths: title, New Game/Continue confirmation, registry/ready state, menu and mode failure, inventory in two different locations, known persisted mutations and keyboard-only settings. Capture 16:9, ultrawide, common laptop and smaller smoke. Only use authored reference assets with provenance and explicit permission.
