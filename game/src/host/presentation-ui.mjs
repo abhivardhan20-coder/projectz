@@ -46,6 +46,9 @@ export function createPanelNavigation({overlay,menu,hud,heading,content}){
  document.addEventListener('keydown',trap);
  return {begin,end};
 }
+export function contextualPrompt(parts){
+ return parts.filter(part=>typeof part==='string'&&part.trim()).join(' · ');
+}
 export function createVitals(root){
  const stats=[['health','Health'],['hunger','Hunger'],['thirst','Thirst'],['stamina','Stamina'],['fatigue','Fatigue'],['bleeding','Bleeding']];
  const rows=stats.map(([key,label])=>{const row=el('div',undefined,'vital'),name=el('span',label+' ','vital-name'),value=el('span','—','vital-value'),track=el('span',undefined,'vital-track'),fill=el('span',undefined,'vital-fill');track.setAttribute('aria-hidden','true');track.append(fill);row.append(name,value,track);root.append(row);return {key,row,value,fill,last:-1};});

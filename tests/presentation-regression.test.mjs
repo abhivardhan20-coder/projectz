@@ -27,3 +27,9 @@ test('settings do not register action buttons, unknown modifiers or a raw replac
  for(const code of ['KeyW','KeyQ','KeyE','AltLeft','ControlLeft','Space'])assert.equal(isHeldGameplayControl(movementCode(code,p.bindings)),false);
  assert.equal(isHeldGameplayControl('KeyR'),true);
 });
+
+test('a lone contextual equipment prompt has no leading separator',async()=>{
+ const {contextualPrompt}=await import('../game/src/host/presentation-ui.mjs');
+ assert.equal(contextualPrompt(['','L: portable lighting']),'L: portable lighting');
+ assert.equal(contextualPrompt(['E: Open',null,'B: wearable storage']),'E: Open · B: wearable storage');
+});
