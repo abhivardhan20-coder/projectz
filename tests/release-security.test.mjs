@@ -48,8 +48,8 @@ test('registry and save reject unsafe keys and paths, valid legacy saves are unc
 });
 test('public URLs cannot enable diagnostics or alter gameplay subsystems',()=>{
  const query='?envDiagnostics=1&infected=off&environment=off&weather=clear&nativeFurnishings=on&quality=low&renderer=2d';
- const remote=gameParameters({hostname:'projectz.example',search:query});assert.deepEqual([...remote],[['quality','low'],['renderer','2d']]);
- assert.equal(gameParameters({hostname:'127.0.0.1',search:query}).get('envDiagnostics'),'1');
+ const remote=gameParameters({hostname:'projectz.example',search:query});assert.deepEqual([...remote],[['quality','low']]);
+ assert.equal(gameParameters({hostname:'127.0.0.1',search:query}).get('envDiagnostics'),'1');assert.equal(gameParameters({hostname:'127.0.0.1',search:query}).has('renderer'),false);assert.equal(remote.has('renderer'),false);
 });
 test('artifact audit rejects missing, modified, unexpected and symbolic-link files',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'pz-audit-'));try{

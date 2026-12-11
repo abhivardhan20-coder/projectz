@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.mjs';
+import {restoreClimbingArchive} from './climbing-revisions.mjs';
 
 // One shared engine. Donors are importable on demand, never at game bootstrap.
 const load={
@@ -27,13 +28,14 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   const lib=new m.Runtime.BotanicalLibrary(T,{atlasTile:64,atlasCanvas,...(field?{field,fieldTexture:grassTrail.texture}:{})});
   return lib;
  });}
- function moduleFor(key){if(!pending.has(key)){const job=Promise.resolve().then(()=>loadModule(key));pending.set(key,job);job.catch(()=>{if(pending.get(key)===job)pending.delete(key);});}return pending.get(key);}
+ function moduleFor(key){if(!pending.has(key)){const job=Promise.resolve().then(()=>key==='ground-clutter:chunk'?import('../environment/natural-clutter/ground-clutter/chunk.mjs'):key==='climbing-r02:hosted'?import('../environment/vegetation/climbing-r02/hosted.mjs'):loadModule(key));pending.set(key,job);job.catch(()=>{if(pending.get(key)===job)pending.delete(key);});}return pending.get(key);}
  async function create(key,id,opts={}){
   if(closed)throw Error('Wave library closed');
   const m=await moduleFor(key);
   if(closed)throw Error('Wave library closed');
-  const {lod=2,...settings}=opts, level=Math.max(0,Math.min(2,lod));
-  if(!m.models.some(x=>x.id===id))throw Error('Unknown model '+key+':'+id);
+  const {lod=2,...settings}=opts, level=Math.max(0,Math.min(key==='ground-clutter'||key==='climbing-r02'||key==='conifer-r02'?3:2,lod));
+  const primary=m.models.find(x=>x.id===id),support=key==='conifer-r02'&&m.Geometry.SUPPORT.some(x=>x.id===id);
+  if(!primary&&!support)throw Error('Unknown model '+key+':'+id);
   let h,tick,blocks=[];
   if(key==='grassland'){
    const lib=grassPool(m),mesh=lib.createAsset(id,{...settings,lod});
@@ -47,8 +49,10 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   }else if(key==='conifer-r02'||key==='shrubs-r02'||key==='ground-clutter'){
    const C=m.Runtime.ConiferLibrary??m.Runtime.PlantLibrary??m.Runtime.ClutterLibrary;
    const lib=getPool(key,()=>new C(T));h=lib.create(id,level,settings);
-   if(key==='conifer-r02'){
-    const g=m.models.find(x=>x.id===id);blocks=[{base:[0,0,0],radius:g.diameter/2,height:Math.min(g.height,2.2)}];
+   // Support modules and catalog-only fallen trunks must not acquire an
+   // upright trunk collider. No world loot or collision is implied by inspection.
+   if(key==='conifer-r02'&&primary&&primary.family!=='C6'&&!h.graph?.fallen){
+    blocks=[{base:[0,0,0],radius:primary.diameter/2,height:Math.min(primary.height,2.2)}];
    }
   }else if(key==='bedroom-foundry-r02'){
    const pool=getPool(key,()=>m.Materials.createMaterialLibrary(T));
@@ -62,8 +66,10 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   }else{
    // Inspection rig only. Never bind garments to an unverified live character.
    const pool=getPool(key,()=>m.createMaterialPool(T)),rig=m.createRig(T);
-   const skin=m.createSkinnedAsset(T,m.generateGarment(id,{...settings,lod:level}),rig,pool);
-   h={group:rig.group,dispose(){skin.dispose();rig.skeleton.dispose();rig.group.clear();}};
+   let skin;try{skin=m.createSkinnedAsset(T,m.generateGarment(id,{...settings,lod:level}),rig,pool);}
+   catch(e){rig.skeleton.dispose();rig.group.clear();throw e;}
+   // Keep the existing single-garment options, including custom belt/fit offsets.
+   h={group:rig.group,rig,dispose(){try{skin.dispose();}finally{try{rig.skeleton.dispose();}finally{rig.group.clear();}}}};
   }
   const group=h.group??h.root;if(!group?.isObject3D){h.dispose?.();throw Error('No native Three.js root: '+key+':'+id);}
   group.userData.hillviewAsset={key,id};
@@ -71,6 +77,16 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
    update(dt){if(live){tick?.(dt);if(key!=='grassland')h.update?.(dt);}},
    dispose(){if(!live)return;live=false;instances.delete(result);group.removeFromParent();h.dispose?.();}};
   instances.add(result);return result;
+ }
+ // Explicit archive loading is separate from default R02 hosted placement.
+ async function restoreClimbing(input,{lod=2,season='summer'}={}){
+  if(closed)throw Error('Wave library closed');
+  if(!Number.isInteger(lod)||lod<0||lod>3||!['spring','summer','autumn','winter'].includes(season))throw Error('Invalid climbing archive presentation');
+  const {archive,pack,graph}=await restoreClimbingArchive(input,moduleFor);
+  if(closed)throw Error('Wave library closed');
+  const h=await create(pack,archive.source.variantId,{lod,season,structure:graph});
+  h.archive=archive;h.group.userData.climbingArchive={registryId:archive.registryId,stateId:archive.stateId,version:archive.source.version};
+  return h;
  }
  async function grassBatch(id,points){
   if(closed)throw Error('Wave library closed');
@@ -123,10 +139,26 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
   try{for(const [id,rows] of bins){const h=await grassBatch(id,rows);parts.push(h);group.add(h.group);}if(closed)throw Error('Wave library closed');instances.add(result);return result;}
   catch(error){result.dispose();throw error;}
  }
+ async function groundClutterBatch(rows,opts={}){
+  if(closed)throw Error('Wave library closed');
+  const m=await moduleFor('ground-clutter'),{createGroundClutterChunk}=await moduleFor('ground-clutter:chunk');
+  if(closed)throw Error('Wave library closed');
+  const pool=getPool('ground-clutter',()=>new m.Runtime.ClutterLibrary(T)),handle=createGroundClutterChunk(T,pool,rows,opts);
+  let live=true;const result={group:handle.group,handle,dispose(){if(!live)return;live=false;instances.delete(result);handle.dispose();}};
+  instances.add(result);return result;
+ }
+ async function prepareGroundResourceProjection(){
+  if(closed)throw Error('Wave library closed');const m=await moduleFor('ground-clutter'),{fitGroundResource}=await moduleFor('ground-clutter:chunk');if(closed)throw Error('Wave library closed');const pool=getPool('ground-clutter',()=>new m.Runtime.ClutterLibrary(T));return (spec,bounds)=>fitGroundResource(T,pool,m.models,m.Geometry,spec,bounds);
+ }
+ async function hostedClimbing(){
+  if(closed)throw Error('Wave library closed');const m=await moduleFor('climbing-r02:hosted');if(closed)throw Error('Wave library closed');
+  return getPool('climbing-r02:hosted',()=>m.createHostedClimbingPool(T));
+ }
+ function setGroundClutterMoisture(value){if(Number.isFinite(value))pools.get('ground-clutter')?.setMoisture(Math.max(0,Math.min(1,value)));}
  function advanceGrass(time,wind,angle,gust){
   const lib=pools.get('grassland');if(!lib)return;
   lib.uniforms.vegTime.value=time;
   lib.setWind(wind,angle,gust);
  }
- return {create,grassBatch,grassBatches,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
+ return {create,restoreClimbing,grassBatch,grassBatches,groundClutterBatch,prepareGroundResourceProjection,hostedClimbing,setGroundClutterMoisture,advanceGrass,close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{await Promise.allSettled([...pending.values()]);const errors=[];for(const h of [...instances])try{h.dispose();}catch(error){errors.push(error);}for(const p of pools.values())try{p.dispose?.();}catch(error){errors.push(error);}pools.clear();pending.clear();if(errors.length)throw new AggregateError(errors,'Wave library cleanup failed');})();return closeJob;}};
 }

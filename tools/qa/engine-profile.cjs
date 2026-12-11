@@ -73,7 +73,7 @@ const quantiles=samples=>{const sorted=samples.slice().sort((a,b)=>a-b),q=p=>sor
     const {profile}=await cdp.send('Profiler.stop'),m2=await cdp.send('Performance.getMetrics');
     row.initial=quantiles(sample.initial);row.afterWarmup=quantiles(sample.stable);row.resources=sample.resources;
     row.profile=summarizeProfile(profile);row.sample={taskMs:duration(m1,m2,'TaskDuration'),scriptMs:duration(m1,m2,'ScriptDuration'),v8CompileMs:duration(m1,m2,'V8CompileDuration'),heapBefore:metric(m1,'JSHeapUsedSize'),heapAfter:metric(m2,'JSHeapUsedSize')};
-    const compact=d=>({renderer:d.renderer,mode:d.renderMode,ratio:d.renderBudget.ratio,sites:d.activeSites.map(a=>a.id),light:d.flashlight&&{active:d.flashlight.active,spots:d.flashlight.spots,points:d.flashlight.points,shadows:d.flashlight.shadows},renderActivity:d.renderActivity});
+    const compact=d=>({renderer:d.renderer,mode:d.renderMode,ratio:d.renderBudget.ratio,framebuffer:d.framebuffer,sites:d.activeSites.map(a=>a.id),light:d.flashlight&&{active:d.flashlight.active,spots:d.flashlight.spots,points:d.flashlight.points,shadows:d.flashlight.shadows},renderActivity:d.renderActivity});
     row.before=compact(sample.before);row.after=compact(sample.after);if(scenario.site)assert.ok(row.after.sites.includes(scenario.site),'expected site not mounted');
     // Check real keyboard/UI readiness independently of the timed frame sample.
     await page.keyboard.press('KeyI');await page.waitForFunction(()=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent==='Inventory',null,{timeout:10000});

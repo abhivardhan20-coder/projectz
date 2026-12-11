@@ -3,7 +3,7 @@
 import * as T from '../vendor/three.mjs';
 import {createResourceAssetKit} from '../assets/equipment/resources.mjs';
 import {registerContainer,transfer} from '../gameplay/survival-state.mjs';
-import {siteResourcePlan,terrainResourcePlan} from './resource-layout.mjs';
+import {siteResourcePlan,terrainResourcePlan,resourceBounds} from './resource-layout.mjs';
 import {collisionShape} from '../player/navigation.mjs';
 const visibleCount=o=>Object.values(o??{}).some(n=>n>0);
 const countMesh=root=>{let calls=0,triangles=0;root.traverseVisible(o=>{if(o.isMesh){calls++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);}});return {calls,triangles};};
@@ -57,9 +57,9 @@ export function createResourceWorld({onError=()=>{}}={}){
    if(!best||distance<best.distance)best={id:l.id,distance,label:'Materials · '+l.id.split(':').at(-1),type:'container'};
   }return best;
  }
- function mount(id,parent,site=null,clutter=[]){
+ function mount(id,parent,site=null,clutter=[],{specs:planned=null,project=null}={}){
   if(closed||owners.has(id))return null;
-  const specs=site?siteResourcePlan(site,clutter):terrainResourcePlan(id.replace(/^cell:/,''),clutter);
+  const specs=planned??(site?siteResourcePlan(site,clutter):terrainResourcePlan(id.replace(/^cell:/,''),clutter));
   if(!specs.length)return null;const root=new T.Group();root.name='Hillview resource R01 '+id;parent.add(root);
   const o={id,root,site,rows:[],ledgers:new Set(),kit:null};owners.set(id,o);active.add(id);
   const adapter={requestExistingAction(action,{instanceId,context}){const r=o.rows.find(r=>r.spec.id===instanceId);if(!r?.ledger||action!=='gather')return {ok:false,reason:'Unsupported host action'};return {ok:transact(r.ledger.id,r.spec.item,context.quantity??1,'take',state?.player.position)};}};
@@ -72,15 +72,16 @@ export function createResourceWorld({onError=()=>{}}={}){
      if(l.owner!==o||Object.hasOwn(l.initial,spec.item))throw Error('Duplicate resource ownership '+lid+' '+spec.item);
      l.initial[spec.item]=spec.quantity;
     }
-    const handle=o.kit.create(spec.asset,{instanceId:spec.id,quantity:spec.quantity,arrangement:spec.arrangement,variantId:spec.variantId,seed:spec.seed,cosmeticCondition:spec.cosmeticCondition,lod:1});
-    const r={spec,ledger:l,handle,current:spec.quantity,lod:1,viewVisible:true};o.rows.push(r);l?.rows.push(r);
+    const projected=!site&&project?project(spec,(lod,quantity)=>resourceBounds(spec,lod,quantity)):null;
+    const handle=projected??o.kit.create(spec.asset,{instanceId:spec.id,quantity:spec.quantity,arrangement:spec.arrangement,variantId:spec.variantId,seed:spec.seed,cosmeticCondition:spec.cosmeticCondition,lod:1});
+    const r={spec,ledger:l,handle,projected:!!projected,current:spec.quantity,lod:1,viewVisible:true};o.rows.push(r);l?.rows.push(r);
     const h=handle.root;h.rotation.y=spec.worldYaw;anchor(r);root.add(h);
    }
    for(const lid of o.ledgers)register(ledgers.get(lid));for(const r of o.rows)sync(r);
    return o;
   }catch(e){remove(id);throw e;}
  }
- function remove(id){const o=owners.get(id);if(!o)return;owners.delete(id);active.delete(id);for(const lid of o.ledgers)ledgers.delete(lid);o.kit?.dispose();o.root.removeFromParent();o.root.clear();}
+ function remove(id){const o=owners.get(id);if(!o)return;owners.delete(id);active.delete(id);for(const lid of o.ledgers)ledgers.delete(lid);const errors=[];for(const r of o.rows)if(r.projected)try{r.handle.dispose();}catch(e){errors.push(e);}try{o.kit?.dispose();}catch(e){errors.push(e);}o.root.removeFromParent();o.root.clear();if(errors.length)throw new AggregateError(errors,'Resource owner disposal failed '+id);}
  let nextSync=0;
  function tick(activeIds,environment={}){
   active.clear();for(const id of activeIds)active.add(id);const actor=environment.actorPosition,now=environment.resourceTime??performance.now();
@@ -95,7 +96,7 @@ export function createResourceWorld({onError=()=>{}}={}){
  }
  function stats(){
   const a=[...owners.values()].filter(o=>active.has(o.id)),rows=a.flatMap(o=>o.rows),resources=a.reduce((n,o)=>{const r=o.kit.resources();for(const k of Object.keys(r))n[k]=(n[k]??0)+r[k];return n;},{});
-  return {owners:a.length,nodes:rows.length,ledgers:[...ledgers.values()].filter(activeLedger).length,logicalPieces:rows.reduce((n,r)=>n+r.current,0),calls:a.reduce((n,o)=>n+countMesh(o.root).calls,0),triangles:a.reduce((n,o)=>n+countMesh(o.root).triangles,0),resources,rows:rows.map(r=>({id:r.spec.id,ledger:r.ledger?.id??null,asset:r.spec.asset,item:r.spec.item,quantity:r.current,position:r.spec.worldPosition,approach:r.spec.worldApproach,lod:r.lod}))};
+  return {owners:a.length,nodes:rows.length,naturalProjections:rows.filter(r=>r.projected).length,ledgers:[...ledgers.values()].filter(activeLedger).length,logicalPieces:rows.reduce((n,r)=>n+r.current,0),calls:a.reduce((n,o)=>n+countMesh(o.root).calls,0),triangles:a.reduce((n,o)=>n+countMesh(o.root).triangles,0),resources,rows:rows.map(r=>({id:r.spec.id,ledger:r.ledger?.id??null,asset:r.spec.asset,...(r.projected?{visualAsset:r.handle.visualAsset}:{}),item:r.spec.item,quantity:r.current,position:r.spec.worldPosition,approach:r.spec.worldApproach,lod:r.lod}))};
  }
  return {mount,remove,tick,bindState,syncInventory,canSearch,nearbyLoot,transact,owns:id=>ledgers.has(id),canStore:(id,item)=>Object.hasOwn(ledgers.get(id)?.initial??{},item),stats,records:id=>owners.get(id)?.rows??[],close(){if(closed)return;closed=true;for(const id of [...owners.keys()])remove(id);active.clear();}};
 }

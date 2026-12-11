@@ -53,14 +53,13 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    await waitForManualSave(p,{timeout});
    return read();
   };
-  const start=async(name,compatibility=false)=>{
+  const start=async(name)=>{
    const at=performance.now();await p.getByRole('button',{name,exact:true}).click({timeout});
    await p.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});
    const status=await p.locator('#status').textContent();
-   assert.equal(status,compatibility?'Playable compatibility scene initialized (2D)':'Playable development scene initialized');
-   if(compatibility){report.traces.push({label:name,backend:'Canvas 2D',ms:Math.round(performance.now()-at)});return;}
+   assert.equal(status,'Playable development scene initialized');
    const gl=await p.evaluate(()=>{const c=document.getElementById('view'),g=c.getContext('webgl2');return g?{backend:g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??g.RENDERER),width:g.drawingBufferWidth,height:g.drawingBufferHeight}:null;});
-   assert.ok(gl?.width&&gl?.height);const boot={label:name,ms:Math.round(performance.now()-at),...gl};
+   assert.equal(gl?.width,1920);assert.equal(gl?.height,1080);const boot={label:name,ms:Math.round(performance.now()-at),...gl};
    report.traces.push(boot);console.log('START',JSON.stringify(boot));
    if(process.env.PZ_TEST_GROUND_CLUTTER==='1'){
     await p.waitForFunction(()=>window.hillviewEnvironmentDiagnostics()?.town?.models.some(id=>id.startsWith('GC-')),null,{timeout});
@@ -157,7 +156,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
     await p.getByText(/Waiting for 3D recovery/).waitFor({timeout});
    }else assert.equal(await p.locator('#overlay-title').textContent(),'Inventory');
    const recoveryMs=await restoreContext(p,timeout);
-   if(loss==='menu'){await start('Continue saved game',true);assert.deepEqual(await current(),second.player.position);}
+   if(loss==='menu'){await start('Continue saved game');assert.deepEqual(await current(),second.player.position);}
    else{await p.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});await p.locator('#close').click();}
    assert.equal(await p.evaluate(()=>window.hillviewEnvironmentDiagnostics().renderMode),'webgl2');
    const before=await current();
@@ -166,7 +165,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    finally{await p.keyboard.up('KeyW');}
    const recovered=await save();assert.equal(door(recovered),1);assert.deepEqual(recovered.player.inventory,second.player.inventory);
    await p.getByRole('button',{name:'Return to main menu',exact:true}).click();
-   await start('Continue saved game',true);
+   await start('Continue saved game');
    assert.deepEqual(await current(),recovered.player.position);
    report.verified={contextLoss:loss,restoredSameWebGLCanvas:true,recoveryMs,movedAfterLoss:true,saveResumed:true,door:door(recovered),position:recovered.player.position};
   }else{

@@ -2347,7 +2347,8 @@
         "bytes": 709059,
         "module": "game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected assets in A01 front bedroom",
+        "sourcePath": "authoring/hillview-wave-02/bedroom-foundry-r02/source/PZ_Bedroom_Showcase (1)(2).html",
+        "status": "preferred fit-checked native residential bedroom candidate",
         "models": [
           {
             "id": "BR-01-01",
@@ -2790,6 +2791,7 @@
         "bytes": 74171,
         "module": "game/src/assets/interiors/bedroom/bedroom-lab/index.mjs",
         "revisionStatus": "historical",
+        "sourcePath": "authoring/hillview-wave-02/bedroom-lab/source/PZ-Bedroom-Asset-Lab(2).html",
         "status": "historical",
         "models": [
           {
@@ -3676,7 +3678,7 @@
         "bytes": 56879,
         "module": "game/src/assets/environment/vegetation/climbing-r01/index.mjs",
         "revisionStatus": "historical",
-        "status": "historical",
+        "status": "historical native revision; exact viewer-state restore; R02 preferred world placement",
         "models": [
           {
             "id": "CV-01-01",
@@ -4158,7 +4160,8 @@
             "name": "Dry brown",
             "family": 7
           }
-        ]
+        ],
+        "sourcePath": "authoring/hillview-wave-02/climbing-r01/source/PZ_Climbing_Vegetation_R01(2).html"
       },
       {
         "key": "climbing-r02",
@@ -4167,7 +4170,8 @@
         "bytes": 60880,
         "module": "game/src/assets/environment/vegetation/climbing-r02/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected variants in streamed terrain",
+        "sourcePath": "authoring/hillview-wave-02/climbing-r02/source/PZ_Climbing_Vegetation_R02(2).html",
+        "status": "native support-chart vegetation; revision-qualified shears pruning",
         "models": [
           {
             "id": "CV-01-01",
@@ -4658,6 +4662,7 @@
         "bytes": 69679,
         "module": "game/src/assets/characters/clothing/clothing-r01/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/hillview-wave-02/clothing-r01/source/PZ_Civilian_Clothing_R01(2).html",
         "status": "inspection-rig-only",
         "models": [
           {
@@ -5245,7 +5250,9 @@
         "bytes": 741978,
         "module": "game/src/assets/environment/vegetation/conifer-r02/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected variants in streamed terrain",
+        "sourcePath": "authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html",
+        "sourceRevision": "R03",
+        "status": "R03 source under stable conifer-r02 runtime key; primary terrain anchors and native support catalog",
         "models": [
           {
             "id": "C1-01",
@@ -5606,6 +5613,1184 @@
             "registryId": "wave2.conifer-r02.c6-08",
             "name": "Rotten trunk fragment",
             "family": "C6"
+          }
+        ],
+        "supportModels": [
+          {
+            "id": "pineNeedle-01",
+            "registryId": "wave2.conifer-r02.pineneedle-01",
+            "name": "pineNeedle-01",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineNeedle-02",
+            "registryId": "wave2.conifer-r02.pineneedle-02",
+            "name": "pineNeedle-02",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineNeedle-03",
+            "registryId": "wave2.conifer-r02.pineneedle-03",
+            "name": "pineNeedle-03",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineNeedle-04",
+            "registryId": "wave2.conifer-r02.pineneedle-04",
+            "name": "pineNeedle-04",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineNeedle-05",
+            "registryId": "wave2.conifer-r02.pineneedle-05",
+            "name": "pineNeedle-05",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineNeedle-06",
+            "registryId": "wave2.conifer-r02.pineneedle-06",
+            "name": "pineNeedle-06",
+            "family": "pineNeedle"
+          },
+          {
+            "id": "pineFascicle-01",
+            "registryId": "wave2.conifer-r02.pinefascicle-01",
+            "name": "pineFascicle-01",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-02",
+            "registryId": "wave2.conifer-r02.pinefascicle-02",
+            "name": "pineFascicle-02",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-03",
+            "registryId": "wave2.conifer-r02.pinefascicle-03",
+            "name": "pineFascicle-03",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-04",
+            "registryId": "wave2.conifer-r02.pinefascicle-04",
+            "name": "pineFascicle-04",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-05",
+            "registryId": "wave2.conifer-r02.pinefascicle-05",
+            "name": "pineFascicle-05",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-06",
+            "registryId": "wave2.conifer-r02.pinefascicle-06",
+            "name": "pineFascicle-06",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-07",
+            "registryId": "wave2.conifer-r02.pinefascicle-07",
+            "name": "pineFascicle-07",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineFascicle-08",
+            "registryId": "wave2.conifer-r02.pinefascicle-08",
+            "name": "pineFascicle-08",
+            "family": "pineFascicle"
+          },
+          {
+            "id": "pineCluster-01",
+            "registryId": "wave2.conifer-r02.pinecluster-01",
+            "name": "pineCluster-01",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-02",
+            "registryId": "wave2.conifer-r02.pinecluster-02",
+            "name": "pineCluster-02",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-03",
+            "registryId": "wave2.conifer-r02.pinecluster-03",
+            "name": "pineCluster-03",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-04",
+            "registryId": "wave2.conifer-r02.pinecluster-04",
+            "name": "pineCluster-04",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-05",
+            "registryId": "wave2.conifer-r02.pinecluster-05",
+            "name": "pineCluster-05",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-06",
+            "registryId": "wave2.conifer-r02.pinecluster-06",
+            "name": "pineCluster-06",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-07",
+            "registryId": "wave2.conifer-r02.pinecluster-07",
+            "name": "pineCluster-07",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-08",
+            "registryId": "wave2.conifer-r02.pinecluster-08",
+            "name": "pineCluster-08",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-09",
+            "registryId": "wave2.conifer-r02.pinecluster-09",
+            "name": "pineCluster-09",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-10",
+            "registryId": "wave2.conifer-r02.pinecluster-10",
+            "name": "pineCluster-10",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-11",
+            "registryId": "wave2.conifer-r02.pinecluster-11",
+            "name": "pineCluster-11",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineCluster-12",
+            "registryId": "wave2.conifer-r02.pinecluster-12",
+            "name": "pineCluster-12",
+            "family": "pineCluster"
+          },
+          {
+            "id": "pineSpray-01",
+            "registryId": "wave2.conifer-r02.pinespray-01",
+            "name": "pineSpray-01",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-02",
+            "registryId": "wave2.conifer-r02.pinespray-02",
+            "name": "pineSpray-02",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-03",
+            "registryId": "wave2.conifer-r02.pinespray-03",
+            "name": "pineSpray-03",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-04",
+            "registryId": "wave2.conifer-r02.pinespray-04",
+            "name": "pineSpray-04",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-05",
+            "registryId": "wave2.conifer-r02.pinespray-05",
+            "name": "pineSpray-05",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-06",
+            "registryId": "wave2.conifer-r02.pinespray-06",
+            "name": "pineSpray-06",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-07",
+            "registryId": "wave2.conifer-r02.pinespray-07",
+            "name": "pineSpray-07",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-08",
+            "registryId": "wave2.conifer-r02.pinespray-08",
+            "name": "pineSpray-08",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-09",
+            "registryId": "wave2.conifer-r02.pinespray-09",
+            "name": "pineSpray-09",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-10",
+            "registryId": "wave2.conifer-r02.pinespray-10",
+            "name": "pineSpray-10",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-11",
+            "registryId": "wave2.conifer-r02.pinespray-11",
+            "name": "pineSpray-11",
+            "family": "pineSpray"
+          },
+          {
+            "id": "pineSpray-12",
+            "registryId": "wave2.conifer-r02.pinespray-12",
+            "name": "pineSpray-12",
+            "family": "pineSpray"
+          },
+          {
+            "id": "spruceNeedle-01",
+            "registryId": "wave2.conifer-r02.spruceneedle-01",
+            "name": "spruceNeedle-01",
+            "family": "spruceNeedle"
+          },
+          {
+            "id": "spruceNeedle-02",
+            "registryId": "wave2.conifer-r02.spruceneedle-02",
+            "name": "spruceNeedle-02",
+            "family": "spruceNeedle"
+          },
+          {
+            "id": "spruceNeedle-03",
+            "registryId": "wave2.conifer-r02.spruceneedle-03",
+            "name": "spruceNeedle-03",
+            "family": "spruceNeedle"
+          },
+          {
+            "id": "spruceNeedle-04",
+            "registryId": "wave2.conifer-r02.spruceneedle-04",
+            "name": "spruceNeedle-04",
+            "family": "spruceNeedle"
+          },
+          {
+            "id": "spruceCluster-01",
+            "registryId": "wave2.conifer-r02.sprucecluster-01",
+            "name": "spruceCluster-01",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-02",
+            "registryId": "wave2.conifer-r02.sprucecluster-02",
+            "name": "spruceCluster-02",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-03",
+            "registryId": "wave2.conifer-r02.sprucecluster-03",
+            "name": "spruceCluster-03",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-04",
+            "registryId": "wave2.conifer-r02.sprucecluster-04",
+            "name": "spruceCluster-04",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-05",
+            "registryId": "wave2.conifer-r02.sprucecluster-05",
+            "name": "spruceCluster-05",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-06",
+            "registryId": "wave2.conifer-r02.sprucecluster-06",
+            "name": "spruceCluster-06",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-07",
+            "registryId": "wave2.conifer-r02.sprucecluster-07",
+            "name": "spruceCluster-07",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-08",
+            "registryId": "wave2.conifer-r02.sprucecluster-08",
+            "name": "spruceCluster-08",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-09",
+            "registryId": "wave2.conifer-r02.sprucecluster-09",
+            "name": "spruceCluster-09",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-10",
+            "registryId": "wave2.conifer-r02.sprucecluster-10",
+            "name": "spruceCluster-10",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-11",
+            "registryId": "wave2.conifer-r02.sprucecluster-11",
+            "name": "spruceCluster-11",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceCluster-12",
+            "registryId": "wave2.conifer-r02.sprucecluster-12",
+            "name": "spruceCluster-12",
+            "family": "spruceCluster"
+          },
+          {
+            "id": "spruceSpray-01",
+            "registryId": "wave2.conifer-r02.sprucespray-01",
+            "name": "spruceSpray-01",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-02",
+            "registryId": "wave2.conifer-r02.sprucespray-02",
+            "name": "spruceSpray-02",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-03",
+            "registryId": "wave2.conifer-r02.sprucespray-03",
+            "name": "spruceSpray-03",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-04",
+            "registryId": "wave2.conifer-r02.sprucespray-04",
+            "name": "spruceSpray-04",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-05",
+            "registryId": "wave2.conifer-r02.sprucespray-05",
+            "name": "spruceSpray-05",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-06",
+            "registryId": "wave2.conifer-r02.sprucespray-06",
+            "name": "spruceSpray-06",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-07",
+            "registryId": "wave2.conifer-r02.sprucespray-07",
+            "name": "spruceSpray-07",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-08",
+            "registryId": "wave2.conifer-r02.sprucespray-08",
+            "name": "spruceSpray-08",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-09",
+            "registryId": "wave2.conifer-r02.sprucespray-09",
+            "name": "spruceSpray-09",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-10",
+            "registryId": "wave2.conifer-r02.sprucespray-10",
+            "name": "spruceSpray-10",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-11",
+            "registryId": "wave2.conifer-r02.sprucespray-11",
+            "name": "spruceSpray-11",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "spruceSpray-12",
+            "registryId": "wave2.conifer-r02.sprucespray-12",
+            "name": "spruceSpray-12",
+            "family": "spruceSpray"
+          },
+          {
+            "id": "dryCluster-01",
+            "registryId": "wave2.conifer-r02.drycluster-01",
+            "name": "dryCluster-01",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-02",
+            "registryId": "wave2.conifer-r02.drycluster-02",
+            "name": "dryCluster-02",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-03",
+            "registryId": "wave2.conifer-r02.drycluster-03",
+            "name": "dryCluster-03",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-04",
+            "registryId": "wave2.conifer-r02.drycluster-04",
+            "name": "dryCluster-04",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-05",
+            "registryId": "wave2.conifer-r02.drycluster-05",
+            "name": "dryCluster-05",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-06",
+            "registryId": "wave2.conifer-r02.drycluster-06",
+            "name": "dryCluster-06",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-07",
+            "registryId": "wave2.conifer-r02.drycluster-07",
+            "name": "dryCluster-07",
+            "family": "dryCluster"
+          },
+          {
+            "id": "dryCluster-08",
+            "registryId": "wave2.conifer-r02.drycluster-08",
+            "name": "dryCluster-08",
+            "family": "dryCluster"
+          },
+          {
+            "id": "damagedSpray-01",
+            "registryId": "wave2.conifer-r02.damagedspray-01",
+            "name": "damagedSpray-01",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-02",
+            "registryId": "wave2.conifer-r02.damagedspray-02",
+            "name": "damagedSpray-02",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-03",
+            "registryId": "wave2.conifer-r02.damagedspray-03",
+            "name": "damagedSpray-03",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-04",
+            "registryId": "wave2.conifer-r02.damagedspray-04",
+            "name": "damagedSpray-04",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-05",
+            "registryId": "wave2.conifer-r02.damagedspray-05",
+            "name": "damagedSpray-05",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-06",
+            "registryId": "wave2.conifer-r02.damagedspray-06",
+            "name": "damagedSpray-06",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-07",
+            "registryId": "wave2.conifer-r02.damagedspray-07",
+            "name": "damagedSpray-07",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "damagedSpray-08",
+            "registryId": "wave2.conifer-r02.damagedspray-08",
+            "name": "damagedSpray-08",
+            "family": "damagedSpray"
+          },
+          {
+            "id": "pineLog-01",
+            "registryId": "wave2.conifer-r02.pinelog-01",
+            "name": "pineLog-01",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-02",
+            "registryId": "wave2.conifer-r02.pinelog-02",
+            "name": "pineLog-02",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-03",
+            "registryId": "wave2.conifer-r02.pinelog-03",
+            "name": "pineLog-03",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-04",
+            "registryId": "wave2.conifer-r02.pinelog-04",
+            "name": "pineLog-04",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-05",
+            "registryId": "wave2.conifer-r02.pinelog-05",
+            "name": "pineLog-05",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-06",
+            "registryId": "wave2.conifer-r02.pinelog-06",
+            "name": "pineLog-06",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-07",
+            "registryId": "wave2.conifer-r02.pinelog-07",
+            "name": "pineLog-07",
+            "family": "pineLog"
+          },
+          {
+            "id": "pineLog-08",
+            "registryId": "wave2.conifer-r02.pinelog-08",
+            "name": "pineLog-08",
+            "family": "pineLog"
+          },
+          {
+            "id": "spruceLog-01",
+            "registryId": "wave2.conifer-r02.sprucelog-01",
+            "name": "spruceLog-01",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-02",
+            "registryId": "wave2.conifer-r02.sprucelog-02",
+            "name": "spruceLog-02",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-03",
+            "registryId": "wave2.conifer-r02.sprucelog-03",
+            "name": "spruceLog-03",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-04",
+            "registryId": "wave2.conifer-r02.sprucelog-04",
+            "name": "spruceLog-04",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-05",
+            "registryId": "wave2.conifer-r02.sprucelog-05",
+            "name": "spruceLog-05",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-06",
+            "registryId": "wave2.conifer-r02.sprucelog-06",
+            "name": "spruceLog-06",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-07",
+            "registryId": "wave2.conifer-r02.sprucelog-07",
+            "name": "spruceLog-07",
+            "family": "spruceLog"
+          },
+          {
+            "id": "spruceLog-08",
+            "registryId": "wave2.conifer-r02.sprucelog-08",
+            "name": "spruceLog-08",
+            "family": "spruceLog"
+          },
+          {
+            "id": "weatheredLog-01",
+            "registryId": "wave2.conifer-r02.weatheredlog-01",
+            "name": "weatheredLog-01",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-02",
+            "registryId": "wave2.conifer-r02.weatheredlog-02",
+            "name": "weatheredLog-02",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-03",
+            "registryId": "wave2.conifer-r02.weatheredlog-03",
+            "name": "weatheredLog-03",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-04",
+            "registryId": "wave2.conifer-r02.weatheredlog-04",
+            "name": "weatheredLog-04",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-05",
+            "registryId": "wave2.conifer-r02.weatheredlog-05",
+            "name": "weatheredLog-05",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-06",
+            "registryId": "wave2.conifer-r02.weatheredlog-06",
+            "name": "weatheredLog-06",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-07",
+            "registryId": "wave2.conifer-r02.weatheredlog-07",
+            "name": "weatheredLog-07",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "weatheredLog-08",
+            "registryId": "wave2.conifer-r02.weatheredlog-08",
+            "name": "weatheredLog-08",
+            "family": "weatheredLog"
+          },
+          {
+            "id": "needleBranch-01",
+            "registryId": "wave2.conifer-r02.needlebranch-01",
+            "name": "needleBranch-01",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-02",
+            "registryId": "wave2.conifer-r02.needlebranch-02",
+            "name": "needleBranch-02",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-03",
+            "registryId": "wave2.conifer-r02.needlebranch-03",
+            "name": "needleBranch-03",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-04",
+            "registryId": "wave2.conifer-r02.needlebranch-04",
+            "name": "needleBranch-04",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-05",
+            "registryId": "wave2.conifer-r02.needlebranch-05",
+            "name": "needleBranch-05",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-06",
+            "registryId": "wave2.conifer-r02.needlebranch-06",
+            "name": "needleBranch-06",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-07",
+            "registryId": "wave2.conifer-r02.needlebranch-07",
+            "name": "needleBranch-07",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-08",
+            "registryId": "wave2.conifer-r02.needlebranch-08",
+            "name": "needleBranch-08",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-09",
+            "registryId": "wave2.conifer-r02.needlebranch-09",
+            "name": "needleBranch-09",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-10",
+            "registryId": "wave2.conifer-r02.needlebranch-10",
+            "name": "needleBranch-10",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-11",
+            "registryId": "wave2.conifer-r02.needlebranch-11",
+            "name": "needleBranch-11",
+            "family": "needleBranch"
+          },
+          {
+            "id": "needleBranch-12",
+            "registryId": "wave2.conifer-r02.needlebranch-12",
+            "name": "needleBranch-12",
+            "family": "needleBranch"
+          },
+          {
+            "id": "deadBranch-01",
+            "registryId": "wave2.conifer-r02.deadbranch-01",
+            "name": "deadBranch-01",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-02",
+            "registryId": "wave2.conifer-r02.deadbranch-02",
+            "name": "deadBranch-02",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-03",
+            "registryId": "wave2.conifer-r02.deadbranch-03",
+            "name": "deadBranch-03",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-04",
+            "registryId": "wave2.conifer-r02.deadbranch-04",
+            "name": "deadBranch-04",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-05",
+            "registryId": "wave2.conifer-r02.deadbranch-05",
+            "name": "deadBranch-05",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-06",
+            "registryId": "wave2.conifer-r02.deadbranch-06",
+            "name": "deadBranch-06",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-07",
+            "registryId": "wave2.conifer-r02.deadbranch-07",
+            "name": "deadBranch-07",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-08",
+            "registryId": "wave2.conifer-r02.deadbranch-08",
+            "name": "deadBranch-08",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-09",
+            "registryId": "wave2.conifer-r02.deadbranch-09",
+            "name": "deadBranch-09",
+            "family": "deadBranch"
+          },
+          {
+            "id": "deadBranch-10",
+            "registryId": "wave2.conifer-r02.deadbranch-10",
+            "name": "deadBranch-10",
+            "family": "deadBranch"
+          },
+          {
+            "id": "twig-01",
+            "registryId": "wave2.conifer-r02.twig-01",
+            "name": "twig-01",
+            "family": "twig"
+          },
+          {
+            "id": "twig-02",
+            "registryId": "wave2.conifer-r02.twig-02",
+            "name": "twig-02",
+            "family": "twig"
+          },
+          {
+            "id": "twig-03",
+            "registryId": "wave2.conifer-r02.twig-03",
+            "name": "twig-03",
+            "family": "twig"
+          },
+          {
+            "id": "twig-04",
+            "registryId": "wave2.conifer-r02.twig-04",
+            "name": "twig-04",
+            "family": "twig"
+          },
+          {
+            "id": "twig-05",
+            "registryId": "wave2.conifer-r02.twig-05",
+            "name": "twig-05",
+            "family": "twig"
+          },
+          {
+            "id": "twig-06",
+            "registryId": "wave2.conifer-r02.twig-06",
+            "name": "twig-06",
+            "family": "twig"
+          },
+          {
+            "id": "twig-07",
+            "registryId": "wave2.conifer-r02.twig-07",
+            "name": "twig-07",
+            "family": "twig"
+          },
+          {
+            "id": "twig-08",
+            "registryId": "wave2.conifer-r02.twig-08",
+            "name": "twig-08",
+            "family": "twig"
+          },
+          {
+            "id": "twig-09",
+            "registryId": "wave2.conifer-r02.twig-09",
+            "name": "twig-09",
+            "family": "twig"
+          },
+          {
+            "id": "twig-10",
+            "registryId": "wave2.conifer-r02.twig-10",
+            "name": "twig-10",
+            "family": "twig"
+          },
+          {
+            "id": "twig-11",
+            "registryId": "wave2.conifer-r02.twig-11",
+            "name": "twig-11",
+            "family": "twig"
+          },
+          {
+            "id": "twig-12",
+            "registryId": "wave2.conifer-r02.twig-12",
+            "name": "twig-12",
+            "family": "twig"
+          },
+          {
+            "id": "cone-01",
+            "registryId": "wave2.conifer-r02.cone-01",
+            "name": "cone-01",
+            "family": "cone"
+          },
+          {
+            "id": "cone-02",
+            "registryId": "wave2.conifer-r02.cone-02",
+            "name": "cone-02",
+            "family": "cone"
+          },
+          {
+            "id": "cone-03",
+            "registryId": "wave2.conifer-r02.cone-03",
+            "name": "cone-03",
+            "family": "cone"
+          },
+          {
+            "id": "cone-04",
+            "registryId": "wave2.conifer-r02.cone-04",
+            "name": "cone-04",
+            "family": "cone"
+          },
+          {
+            "id": "cone-05",
+            "registryId": "wave2.conifer-r02.cone-05",
+            "name": "cone-05",
+            "family": "cone"
+          },
+          {
+            "id": "cone-06",
+            "registryId": "wave2.conifer-r02.cone-06",
+            "name": "cone-06",
+            "family": "cone"
+          },
+          {
+            "id": "cone-07",
+            "registryId": "wave2.conifer-r02.cone-07",
+            "name": "cone-07",
+            "family": "cone"
+          },
+          {
+            "id": "cone-08",
+            "registryId": "wave2.conifer-r02.cone-08",
+            "name": "cone-08",
+            "family": "cone"
+          },
+          {
+            "id": "cone-09",
+            "registryId": "wave2.conifer-r02.cone-09",
+            "name": "cone-09",
+            "family": "cone"
+          },
+          {
+            "id": "cone-10",
+            "registryId": "wave2.conifer-r02.cone-10",
+            "name": "cone-10",
+            "family": "cone"
+          },
+          {
+            "id": "stump-01",
+            "registryId": "wave2.conifer-r02.stump-01",
+            "name": "stump-01",
+            "family": "stump"
+          },
+          {
+            "id": "stump-02",
+            "registryId": "wave2.conifer-r02.stump-02",
+            "name": "stump-02",
+            "family": "stump"
+          },
+          {
+            "id": "stump-03",
+            "registryId": "wave2.conifer-r02.stump-03",
+            "name": "stump-03",
+            "family": "stump"
+          },
+          {
+            "id": "stump-04",
+            "registryId": "wave2.conifer-r02.stump-04",
+            "name": "stump-04",
+            "family": "stump"
+          },
+          {
+            "id": "stump-05",
+            "registryId": "wave2.conifer-r02.stump-05",
+            "name": "stump-05",
+            "family": "stump"
+          },
+          {
+            "id": "stump-06",
+            "registryId": "wave2.conifer-r02.stump-06",
+            "name": "stump-06",
+            "family": "stump"
+          },
+          {
+            "id": "stump-07",
+            "registryId": "wave2.conifer-r02.stump-07",
+            "name": "stump-07",
+            "family": "stump"
+          },
+          {
+            "id": "stump-08",
+            "registryId": "wave2.conifer-r02.stump-08",
+            "name": "stump-08",
+            "family": "stump"
+          },
+          {
+            "id": "firewood-01",
+            "registryId": "wave2.conifer-r02.firewood-01",
+            "name": "firewood-01",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-02",
+            "registryId": "wave2.conifer-r02.firewood-02",
+            "name": "firewood-02",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-03",
+            "registryId": "wave2.conifer-r02.firewood-03",
+            "name": "firewood-03",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-04",
+            "registryId": "wave2.conifer-r02.firewood-04",
+            "name": "firewood-04",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-05",
+            "registryId": "wave2.conifer-r02.firewood-05",
+            "name": "firewood-05",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-06",
+            "registryId": "wave2.conifer-r02.firewood-06",
+            "name": "firewood-06",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-07",
+            "registryId": "wave2.conifer-r02.firewood-07",
+            "name": "firewood-07",
+            "family": "firewood"
+          },
+          {
+            "id": "firewood-08",
+            "registryId": "wave2.conifer-r02.firewood-08",
+            "name": "firewood-08",
+            "family": "firewood"
+          },
+          {
+            "id": "barkFragment-01",
+            "registryId": "wave2.conifer-r02.barkfragment-01",
+            "name": "barkFragment-01",
+            "family": "barkFragment"
+          },
+          {
+            "id": "barkFragment-02",
+            "registryId": "wave2.conifer-r02.barkfragment-02",
+            "name": "barkFragment-02",
+            "family": "barkFragment"
+          },
+          {
+            "id": "barkFragment-03",
+            "registryId": "wave2.conifer-r02.barkfragment-03",
+            "name": "barkFragment-03",
+            "family": "barkFragment"
+          },
+          {
+            "id": "barkFragment-04",
+            "registryId": "wave2.conifer-r02.barkfragment-04",
+            "name": "barkFragment-04",
+            "family": "barkFragment"
+          },
+          {
+            "id": "barkFragment-05",
+            "registryId": "wave2.conifer-r02.barkfragment-05",
+            "name": "barkFragment-05",
+            "family": "barkFragment"
+          },
+          {
+            "id": "barkFragment-06",
+            "registryId": "wave2.conifer-r02.barkfragment-06",
+            "name": "barkFragment-06",
+            "family": "barkFragment"
+          },
+          {
+            "id": "rootPlate-01",
+            "registryId": "wave2.conifer-r02.rootplate-01",
+            "name": "rootPlate-01",
+            "family": "rootPlate"
+          },
+          {
+            "id": "rootPlate-02",
+            "registryId": "wave2.conifer-r02.rootplate-02",
+            "name": "rootPlate-02",
+            "family": "rootPlate"
+          },
+          {
+            "id": "rootPlate-03",
+            "registryId": "wave2.conifer-r02.rootplate-03",
+            "name": "rootPlate-03",
+            "family": "rootPlate"
+          },
+          {
+            "id": "rootPlate-04",
+            "registryId": "wave2.conifer-r02.rootplate-04",
+            "name": "rootPlate-04",
+            "family": "rootPlate"
+          },
+          {
+            "id": "rootPlate-05",
+            "registryId": "wave2.conifer-r02.rootplate-05",
+            "name": "rootPlate-05",
+            "family": "rootPlate"
+          },
+          {
+            "id": "rootPlate-06",
+            "registryId": "wave2.conifer-r02.rootplate-06",
+            "name": "rootPlate-06",
+            "family": "rootPlate"
+          },
+          {
+            "id": "needleLitter-01",
+            "registryId": "wave2.conifer-r02.needlelitter-01",
+            "name": "needleLitter-01",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-02",
+            "registryId": "wave2.conifer-r02.needlelitter-02",
+            "name": "needleLitter-02",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-03",
+            "registryId": "wave2.conifer-r02.needlelitter-03",
+            "name": "needleLitter-03",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-04",
+            "registryId": "wave2.conifer-r02.needlelitter-04",
+            "name": "needleLitter-04",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-05",
+            "registryId": "wave2.conifer-r02.needlelitter-05",
+            "name": "needleLitter-05",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-06",
+            "registryId": "wave2.conifer-r02.needlelitter-06",
+            "name": "needleLitter-06",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-07",
+            "registryId": "wave2.conifer-r02.needlelitter-07",
+            "name": "needleLitter-07",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-08",
+            "registryId": "wave2.conifer-r02.needlelitter-08",
+            "name": "needleLitter-08",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-09",
+            "registryId": "wave2.conifer-r02.needlelitter-09",
+            "name": "needleLitter-09",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-10",
+            "registryId": "wave2.conifer-r02.needlelitter-10",
+            "name": "needleLitter-10",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-11",
+            "registryId": "wave2.conifer-r02.needlelitter-11",
+            "name": "needleLitter-11",
+            "family": "needleLitter"
+          },
+          {
+            "id": "needleLitter-12",
+            "registryId": "wave2.conifer-r02.needlelitter-12",
+            "name": "needleLitter-12",
+            "family": "needleLitter"
+          },
+          {
+            "id": "woodChips-01",
+            "registryId": "wave2.conifer-r02.woodchips-01",
+            "name": "woodChips-01",
+            "family": "woodChips"
+          },
+          {
+            "id": "woodChips-02",
+            "registryId": "wave2.conifer-r02.woodchips-02",
+            "name": "woodChips-02",
+            "family": "woodChips"
+          },
+          {
+            "id": "woodChips-03",
+            "registryId": "wave2.conifer-r02.woodchips-03",
+            "name": "woodChips-03",
+            "family": "woodChips"
+          },
+          {
+            "id": "woodChips-04",
+            "registryId": "wave2.conifer-r02.woodchips-04",
+            "name": "woodChips-04",
+            "family": "woodChips"
+          },
+          {
+            "id": "woodChips-05",
+            "registryId": "wave2.conifer-r02.woodchips-05",
+            "name": "woodChips-05",
+            "family": "woodChips"
+          },
+          {
+            "id": "woodChips-06",
+            "registryId": "wave2.conifer-r02.woodchips-06",
+            "name": "woodChips-06",
+            "family": "woodChips"
           }
         ]
       },
@@ -6174,7 +7359,8 @@
         "bytes": 741451,
         "module": "game/src/assets/environment/natural-clutter/ground-clutter/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected variants in streamed terrain",
+        "sourcePath": "authoring/hillview-wave-02/ground-clutter/source/PZ_Ground_Clutter_Showcase(2).html",
+        "status": "habitat-aware chunk instances; fit-checked host resource projections",
         "models": [
           {
             "id": "GC-01-01",
@@ -7049,7 +8235,8 @@
         "bytes": 737153,
         "module": "game/src/assets/interiors/office/office-r01/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected assets in A05 study",
+        "sourcePath": "authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html",
+        "status": "selected interactive assets in authored study rooms",
         "models": [
           {
             "id": "DESK-01",
@@ -7900,7 +9087,7 @@
         "bytes": 742832,
         "module": "game/src/assets/environment/vegetation/shrubs-r02/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected variants in streamed terrain",
+        "status": "chunk-instanced habitats; fit-checked modular hedges and revision-qualified maintenance",
         "models": [
           {
             "id": "SW-01-01",
@@ -8622,7 +9809,8 @@
             "name": "Dry garden plant",
             "family": "SW-10"
           }
-        ]
+        ],
+        "sourcePath": "authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html"
       },
       {
         "key": "woodland-r03",

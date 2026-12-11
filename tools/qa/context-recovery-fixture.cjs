@@ -9,7 +9,7 @@ async function forceContextLoss(page,timeout){
  await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().graphicsContextLost,null,{timeout});
  const diagnostic=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
  const frozen=await diagnostic();
- assert.equal(frozen.renderMode,'webgl2');
+ assert.equal(frozen.renderMode,'webgl2');assert.equal(frozen.framebuffer?.compliant,false);
  assert.equal(await page.evaluate(()=>{const f=window.__pzContextLoss;return f.canvas===document.querySelector('#view')&&f.gl.isContextLost();}),true);
  if(frozen.sessionActive)await page.getByRole('dialog',{name:'3D graphics interrupted',exact:true}).waitFor({timeout});
  await page.keyboard.press('KeyW');
@@ -22,7 +22,7 @@ async function restoreContext(page,timeout){
  await page.evaluate(()=>window.__pzContextLoss.extension.restoreContext());
  await page.waitForFunction(()=>{
   const d=window.hillviewEnvironmentDiagnostics(),f=window.__pzContextLoss;
-  return d.renderMode==='webgl2'&&!d.graphicsContextLost&&document.querySelector('#view')===f.canvas&&!f.gl.isContextLost()&&(!d.sessionActive||d.renderer.calls>0);
+  return d.renderMode==='webgl2'&&!d.graphicsContextLost&&document.querySelector('#view')===f.canvas&&!f.gl.isContextLost()&&d.framebuffer?.compliant&&f.gl.drawingBufferWidth===1920&&f.gl.drawingBufferHeight===1080&&(!d.sessionActive||d.renderer.calls>0);
  },null,{timeout});
  assert.equal(await page.locator('#graphics-recovery-dialog').evaluate(e=>e.open),false);
  return Date.now()-started;

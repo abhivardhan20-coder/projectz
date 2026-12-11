@@ -1,0 +1,21 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8');
+const manifest=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),rows=manifest.packs.filter(x=>x.key==='conifer-r02');
+assert.equal(rows.length,1);assert.ok(!manifest.packs.some(x=>x.key==='conifer-r03'));const p=rows[0];
+assert.equal(p.sourcePath,'authoring/hillview-wave-02/conifer-r03/source/PZ_Conifer_Showcase (2)(2).html');assert.equal(p.sourceRevision,'R03');
+const b=await readFile(new URL(p.sourcePath,root));assert.equal(b.length,741978);assert.equal(b.length,p.bytes);
+const sha=createHash('sha256').update(b).digest('hex');assert.equal(sha,'63d6d50e6b95e21cdde5b373169828efe5dfd026be0205e85278d08dea5f14ba');assert.equal(sha,p.sourceSha256);
+const html=b.toString('utf8'),native=await read(p.module);
+assert.match(html,/<title>Project Z \| Conifer Foundry R03<\/title>/);
+function section(s,end){const a=s.indexOf('const Structure=(()=>{'),z=s.indexOf(end,a);assert.ok(a>=0&&z>a);return s.slice(a,z);}
+const expected=section(html,'const GrassBotany=(()=>{');assert.equal(expected.length,51760);assert.equal(section(native,'export {Structure,'),expected);
+const m=await import(new URL(p.module,root));assert.equal(m.models.length,60);assert.equal(new Set(m.models.map(x=>x.family)).size,6);
+assert.equal(m.Geometry.SUPPORT.length,196);assert.equal(new Set(m.Geometry.SUPPORT.map(x=>x.kind)).size,22);
+const r=JSON.parse(await read('game/data/assets/registry.json')).hillviewWave2.collections.find(x=>x.key===p.key);
+assert.equal(r.sourcePath,p.sourcePath);assert.equal(r.sourceSha256,sha);assert.equal(r.sourceRevision,'R03');
+assert.deepEqual(r.models.map(x=>x.id),m.models.map(x=>x.id));
+assert.deepEqual(r.supportModels,m.Geometry.SUPPORT.map(x=>({id:x.id,registryId:'wave2.conifer-r02.'+x.id.toLowerCase(),name:x.id,family:x.kind})));
+const ids=[...r.models,...r.supportModels].map(x=>x.registryId);assert.equal(new Set(ids).size,256);assert.ok(ids.every(id=>id.startsWith('wave2.conifer-r02.')));
+console.log('Conifer Foundry R03 exact source and 60 primary / 196 support IDs verified under stable conifer-r02 key');

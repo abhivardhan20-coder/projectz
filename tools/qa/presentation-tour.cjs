@@ -39,7 +39,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
      for(let i=0;i<pixels.length;i+=4){const v=Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]);sum+=v;squares+=v*v;}
      const n=pixels.length/4,mean=sum/n;return {width:c.width,height:c.height,mean,deviation:Math.sqrt(Math.max(0,squares/n-mean*mean))};
     },image);row.capture.bytes=imageBytes.length;row.capture.signature=await page.evaluate(captureSignature,image);
-    assert.ok(row.capture.mean>2&&row.capture.deviation>.75,'Blank or unreadable eye-camera capture');
+    assert.equal(row.capture.width,1920);assert.equal(row.capture.height,1080);assert.ok(row.capture.mean>2&&row.capture.deviation>.75,'Blank or unreadable eye-camera capture');
     const captured=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.renderer=captured.renderer;row.camera=captured.cameraPosition;
     await page.locator('#close').click({timeout});
     if(district==='A'){await page.keyboard.press('KeyI');await page.locator('#overlay-title').getByText('Inventory',{exact:true}).waitFor({timeout});await page.screenshot({path:path.join(out,'inventory.png'),timeout});}

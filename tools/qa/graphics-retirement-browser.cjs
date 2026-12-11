@@ -46,7 +46,7 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
      await page.waitForFunction(()=>!document.querySelector('#menu').hidden||window.hillviewEnvironmentDiagnostics().renderMode==='webgl2',null,{timeout});
      await page.waitForFunction(()=>document.querySelector('#menu').hidden&&window.hillviewEnvironmentDiagnostics().renderMode==='webgl2'&&!window.hillviewEnvironmentDiagnostics().graphicsContextLost&&window.hillviewEnvironmentDiagnostics().renderer.calls>0,null,{timeout});
      const gl=await page.evaluate(()=>{const g=document.querySelector('#view').getContext('webgl2');return {lost:g.isContextLost(),antialias:g.getContextAttributes().antialias,width:g.drawingBufferWidth,height:g.drawingBufferHeight};});
-     assert.equal(gl.lost,false);assert.equal(gl.antialias,false);assert.ok(gl.width>0&&gl.height>0&&gl.width*gl.height<=1280*720);
+     assert.equal(gl.lost,false);assert.equal(gl.antialias,false);assert.equal(gl.width,1920);assert.equal(gl.height,1080);
      assert.deepEqual((await diag()).position,after.player.position);
      await pause();const restored=await save();assert.deepEqual(restored.player.position,after.player.position);assert.deepEqual(restored.player.inventory,after.player.inventory);assert.equal(restored.world.sites.A01.components.find(c=>c.id==='FRONT_ENTRY').state.target,1);
      assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);row.retry3D={pass:true,elapsedMs:Date.now()-beforeRetry,framebuffer:[gl.width,gl.height],antialias:gl.antialias};

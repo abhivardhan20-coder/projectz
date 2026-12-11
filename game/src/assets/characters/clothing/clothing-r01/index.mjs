@@ -175,17 +175,38 @@ function buildOutfit(items,{lod=0,condition={},fit=1,hood='auto',closure='closed
  const top=garments.filter(g=>['base','mid','outer'].includes(g.variant.slot)).at(-1);const belt=garments.find(g=>g.variant.slot==='waist');if(top&&belt&&top.coverage.hem<belt.coverage.beltY-.025&&!top.coverage.open)belt.hidden=true;
  return {garments,warnings,items:[...chosen.values()].map(({v,...d})=>Object.fromEntries(Object.entries(d).filter(([k,value])=>value!==undefined))),lod,settings:{condition,fit,hood,closure}};}
 function createRig(T,{group=new T.Group(),bones=null,skeleton=null}={}){
- if(bones||skeleton){if(!bones||!skeleton||bones.length!==JOINTS.length||bones.some((b,i)=>b.name!==JOINTS[i][0])||skeleton.bones.some((b,i)=>b!==bones[i]))throw Error('Rig incompatible: expected PZ legacy 19-bone rest layout');return {group,bones,skeleton,owned:false};}
- bones=JOINTS.map(([name,x,y,z,parent])=>{let b=new T.Bone(),p=JOINTS[parent];b.name=name;b.position.set(x-(p?.[1]??0),y-(p?.[2]??0),z-(p?.[3]??0));return b});JOINTS.forEach((r,i)=>{if(r[4]!==undefined)bones[r[4]].add(bones[i]);else group.add(bones[i]);});group.updateMatrixWorld(true);skeleton=new T.Skeleton(bones);return {group,bones,skeleton,owned:true};}
+ if(bones||skeleton)return assertLegacyRig(T,{group,bones,skeleton,owned:false});
+ if(!group?.isObject3D)throw Error('Rig incompatible: missing native group');
+ group.updateWorldMatrix(true,false);
+ if(!matrixEqual(group.matrixWorld,new T.Matrix4()))throw Error('Rig incompatible: create at canonical identity rest before moving root');
+ bones=JOINTS.map(([name,x,y,z,parent])=>{let b=new T.Bone(),p=JOINTS[parent];b.name=name;b.position.set(x-(p?.[1]??0),y-(p?.[2]??0),z-(p?.[3]??0));return b});
+ JOINTS.forEach((r,i)=>{if(r[4]!==undefined)bones[r[4]].add(bones[i]);else group.add(bones[i]);});
+ group.updateMatrixWorld(true);skeleton=new T.Skeleton(bones);
+ try{return assertLegacyRig(T,{group,bones,skeleton,owned:true});}catch(e){bones[0].removeFromParent();skeleton.dispose();throw e;}
+}
 // Tileable procedural textile color/normal patterns at yarn scale. Vertex colors provide condition masks.
 function fabricPixels(kind,size=128){const albedo=new Uint8Array(size*size*4),normal=new Uint8Array(size*size*4),rng=rand(1941+kind.length*781),height=new Float32Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++){let u=x/size*TAU,v=y/size*TAU,w=0;let noise=rng()-.5;
  if(kind==='denim')w=.42*Math.sin(20*u+13*v)+.21*Math.sin(26*u-4*v)+.15*Math.cos(25*v);else if(kind==='knit'||kind==='wool')w=.50*Math.sin(12*u+.6*Math.sin(16*v))+.24*Math.cos(20*v+8*u);else if(kind==='leather')w=.24*Math.sin(15*u+13*v)+.18*Math.sin(31*u-23*v)+.17*Math.cos(13*u-27*v);else if(kind==='nylon')w=.21*Math.sin(24*u)*Math.cos(25*v)+.13*(Math.cos(8*u)+Math.cos(8*v));else if(kind==='fleece')w=.22*Math.sin(34*u+7*v)+.18*Math.cos(25*v+21*u);else if(kind==='mesh')w=.42*Math.cos(16*u)*Math.cos(16*v);else w=.31*Math.sin(20*u)*Math.cos(20*v)+.18*Math.cos(21*u)+.14*Math.cos(19*v);height[y*size+x]=w+noise*.16;let n=clamp(223+22*w+noise*10,160,252);let tint=[n,n,n];if(kind==='flannel'){let a=(Math.floor(x/16)%4===0||Math.floor(y/16)%4===0)?.73:(Math.floor(x/32)+Math.floor(y/32))%2?.88:1;tint=tint.map(t=>t*a)}const i=(y*size+x)*4;albedo.set([...tint.map(Math.round),255],i);}
  const at=(x,y)=>height[((y+size)%size)*size+(x+size)%size];for(let y=0;y<size;y++)for(let x=0;x<size;x++){const v=unit([-(at(x+1,y)-at(x-1,y))*.55,-(at(x,y+1)-at(x,y-1))*.55,1]);normal.set([...v.map(n=>Math.round((n*.5+.5)*255)),255],(y*size+x)*4);}return {albedo,normal,size};}
 function createMaterialPool(T){const textures=new Map(),materials=new Map();let disposed=false;function getTextures(kind){if(textures.has(kind))return textures.get(kind);const p=fabricPixels(kind),make=(data,srgb)=>{let t=new T.DataTexture(data,p.size,p.size,T.RGBAFormat);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(kind==='flannel'?1:10,kind==='flannel'?1.5:14);t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;};let value={map:make(p.albedo,true),normalMap:make(p.normal,false)};textures.set(kind,value);return value;}
- function acquire(fabric,key,condition={},wire=false){let isSkin=key==='skin'||key==='hair',metal=key==='metal',rubber=key==='sole'||key==='midsole',type=key.startsWith('under_')?'cotton':key==='thread'?'webbing':fabric;let wet=Math.round(clamp(condition.wetness??0)*10)/10,cacheKey=[type,key,wet,wire].join(':');let e=materials.get(cacheKey);if(e){e.refs++;return {material:e.mat,release:()=>release(cacheKey)}}let rough=metal?.36:rubber?.89:isSkin?.86:({nylon:.64,leather:.73,denim:.94,cotton:.91,fleece:.99,knit:.94,wool:.95,canvas:.91,mesh:.92}[type]??.9);let o={vertexColors:true,roughness:clamp(rough-wet*(type==='nylon'?.18:.09),.4,1),metalness:metal?.72:0,side:T.DoubleSide,wireframe:wire};if(!isSkin&&!metal&&!rubber){Object.assign(o,getTextures(type));o.normalScale=new T.Vector2(type==='knit'?.33:.18,type==='knit'?.33:.18);}let mat=new T.MeshStandardMaterial(o);materials.set(cacheKey,{refs:1,mat});return {material:mat,release:()=>release(cacheKey)};}
- function release(key){let e=materials.get(key);if(e&&--e.refs===0){e.mat.dispose();materials.delete(key)}}return {acquire,stats:()=>({materials:materials.size,textures:textures.size*2}),dispose(){if(disposed)return;disposed=true;for(let e of materials.values())e.mat.dispose();for(let t of textures.values()){t.map.dispose();t.normalMap.dispose()}materials.clear();textures.clear();}};}
-function createSkinnedAsset(T,data,rig,pool,{wire=false}={}){const group=new T.Group(),owned=[],leases=[];group.name=data.id??'PZ mannequin';for(let [key,b] of Object.entries(data.parts)){let g=new T.BufferGeometry();for(let [name,a,n] of [['position',b.position,3],['uv',b.uv,2],['color',b.color,3],['skinWeight',b.skinWeight,4]])g.setAttribute(name,new T.Float32BufferAttribute(a,n));g.setAttribute('skinIndex',new T.Uint16BufferAttribute(b.skinIndex,4));g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();let lease=pool.acquire(data.config?.fabric??'cotton',key,data.condition,wire);leases.push(lease);let mesh=new T.SkinnedMesh(g,lease.material);mesh.name=`${data.id??'BODY'}_${key}`;mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;group.add(mesh);mesh.bind(rig.skeleton,new T.Matrix4());owned.push(g);}
- rig.group.add(group);group.visible=!data.hidden;let disposed=false;return {group,data,dispose(){if(disposed)return;disposed=true;group.removeFromParent();group.clear();for(let g of owned)g.dispose();for(let l of leases)l.release()}};}
+ function acquire(fabric,key,condition={},wire=false){if(disposed)throw Error('Clothing material pool closed');let isSkin=key==='skin'||key==='hair',metal=key==='metal',rubber=key==='sole'||key==='midsole',type=key.startsWith('under_')?'cotton':key==='thread'?'webbing':fabric;let wet=Math.round(clamp(condition.wetness??0)*10)/10,cacheKey=[type,key,wet,wire].join(':');let e=materials.get(cacheKey);if(e){e.refs++;return lease(cacheKey,e)}let rough=metal?.36:rubber?.89:isSkin?.86:({nylon:.64,leather:.73,denim:.94,cotton:.91,fleece:.99,knit:.94,wool:.95,canvas:.91,mesh:.92}[type]??.9);let o={vertexColors:true,roughness:clamp(rough-wet*(type==='nylon'?.18:.09),.4,1),metalness:metal?.72:0,side:T.DoubleSide,wireframe:wire};if(!isSkin&&!metal&&!rubber){Object.assign(o,getTextures(type));o.normalScale=new T.Vector2(type==='knit'?.33:.18,type==='knit'?.33:.18);}let mat=new T.MeshStandardMaterial(o);const entry={refs:1,mat};materials.set(cacheKey,entry);return lease(cacheKey,entry);}
+ function lease(key,entry){let live=true;return {material:entry.mat,release(){if(!live)return;live=false;if(materials.get(key)===entry&&--entry.refs===0){materials.delete(key);entry.mat.dispose();}}};}return {acquire,stats:()=>({materials:materials.size,textures:textures.size*2}),dispose(){if(disposed)return;disposed=true;for(let e of materials.values())e.mat.dispose();for(let t of textures.values()){t.map.dispose();t.normalMap.dispose()}materials.clear();textures.clear();}};}
+function createSkinnedAsset(T,data,rig,pool,{wire=false}={}){
+ assertLegacyRig(T,rig);validateSkinnedData(data);
+ const group=new T.Group(),owned=[],leases=[];group.name=data.id??'PZ mannequin';let disposed=false;
+ function dispose(){if(disposed)return;disposed=true;cleanupClothing([()=>group.removeFromParent(),()=>group.clear(),...owned.map(g=>()=>g.dispose()),...leases.map(l=>()=>l.release())]);}
+ try{
+  for(const [key,b] of Object.entries(data.parts)){
+   const g=new T.BufferGeometry();owned.push(g);
+   for(const [name,values,n] of [['position',b.position,3],['uv',b.uv,2],['color',b.color,3],['skinWeight',b.skinWeight,4]])g.setAttribute(name,new T.Float32BufferAttribute(values,n));
+   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(b.skinIndex,4));g.setIndex(b.index);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+   const lease=pool.acquire(data.config?.fabric??'cotton',key,data.condition,wire);leases.push(lease);
+   const mesh=new T.SkinnedMesh(g,lease.material);mesh.name=(data.id??'BODY')+'_'+key;mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;group.add(mesh);mesh.bind(rig.skeleton,new T.Matrix4());
+  }
+  rig.group.add(group);group.visible=!data.hidden;rig.group.updateMatrixWorld(true);
+  return {group,data,dispose};
+ }catch(e){try{dispose();}catch(cleanup){throw new AggregateError([e,cleanup],'Skinned asset rollback failed');}throw e;}
+}
 // Preview pose driver. It uses shared legacy bone indices and exercises garments;
 // it does not substitute for the game's existing motion driver or imported animation clips.
 function previewPose(rig,pose,t=0,amount=1){const b=rig.bones;for(const j of b)j.rotation.set(0,0,0);b[0].position.set(0,.87,0);if(pose==='rest')return;const sin=Math.sin(t*TAU),cos=Math.cos(t*TAU);let A=amount;
@@ -197,5 +218,67 @@ function serializeOutfit(outfit){return JSON.stringify({version:1,rig:'PZ-legacy
 function restoreOutfit(json){let s=typeof json==='string'?JSON.parse(json):json;if(s.version!==1||s.rig!=='PZ-legacy19'||!Array.isArray(s.items))throw Error('Invalid outfit state');return buildOutfit(s.items,{...s.settings,lod:s.lod});}
 
 
-export {FAMILIES,VARIANTS,JOINTS,generateGarment,generateMannequin,buildOutfit,createRig,createMaterialPool,createSkinnedAsset,serializeOutfit,restoreOutfit};
+export {FAMILIES,VARIANTS,JOINTS,generateGarment,generateMannequin,buildOutfit,createRig,createMaterialPool,createSkinnedAsset,previewPose,serializeOutfit,restoreOutfit};
 export const models=VARIANTS;
+
+// Runtime-only compatibility adapter; native garment generators above remain
+// byte-equivalent to the authoring donor. No name-only Adventurer retargeting.
+const LEGACY_RIG=Object.freeze(JOINTS.map(([name,x,y,z,parent],index)=>Object.freeze({index,name,parent:parent??null,rest:Object.freeze([x,y,z])})));
+export const legacyRigContract=()=>({id:'PZ-legacy19',space:'metres/Y-up; identity mesh bind matrix; canonical rest origins',bones:LEGACY_RIG});
+const EPS=1e-6,near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=EPS;
+const matrixEqual=(a,b)=>a?.elements?.length===16&&a.elements.every((v,i)=>near(v,b.elements[i]));
+export function assertLegacyRig(T,rig){
+ const {group,bones,skeleton}=rig??{};
+ if(!group?.isObject3D||!Array.isArray(bones)||bones.length!==LEGACY_RIG.length||!(skeleton instanceof T.Skeleton)||skeleton.bones.length!==bones.length||skeleton.boneInverses.length!==bones.length)throw Error('Rig incompatible: expected complete PZ-legacy19 skeleton');
+ if(new Set(bones).size!==bones.length)throw Error('Rig incompatible: duplicate bones');
+ for(const spec of LEGACY_RIG){
+  const b=bones[spec.index],expected=new T.Matrix4().makeTranslation(...spec.rest.map(v=>-v));
+  if(!b?.isBone||b.name!==spec.name||skeleton.bones[spec.index]!==b||b.parent!==(spec.parent===null?group:bones[spec.parent]))throw Error('Rig incompatible: hierarchy/order '+spec.name);
+  if(!matrixEqual(skeleton.boneInverses[spec.index],expected))throw Error('Rig incompatible: inverse bind pose '+spec.name);
+  if(!b.position.toArray().every(Number.isFinite)||!b.quaternion.toArray().every(Number.isFinite)||!near(b.quaternion.lengthSq(),1)||!b.scale.toArray().every(v=>near(v,1)))throw Error('Rig incompatible: non-finite or scaled bone '+spec.name);
+ }
+ return rig;
+}
+export function validateSkinnedData(data){
+ if(!data?.parts||!Object.keys(data.parts).length)throw Error('Invalid garment: no native mesh parts');
+ let vertices=0,triangles=0,maxWeightError=0;
+ for(const [key,b] of Object.entries(data.parts)){
+  const fail=reason=>{throw Error('Invalid garment '+(data.id??'body')+'/'+key+': '+reason);};
+  const n=b.position?.length/3;
+  if(!Number.isSafeInteger(n)||n<=0||b.uv?.length!==n*2||b.color?.length!==n*3||b.skinWeight?.length!==n*4||b.skinIndex?.length!==n*4)fail('attribute length');
+  if(![b.position,b.uv,b.color].every(a=>a.every(Number.isFinite)))fail('nonfinite attribute');
+  if(!b.index?.length||b.index.length%3||!b.index.every(i=>Number.isInteger(i)&&i>=0&&i<n))fail('triangle index');
+  for(let i=0;i<n;i++){
+   let sum=0;
+   for(let j=0;j<4;j++){const k=i*4+j,index=b.skinIndex[k],w=b.skinWeight[k];if(!Number.isInteger(index)||index<0||index>=LEGACY_RIG.length||!Number.isFinite(w)||w<0||w>1)fail('invalid bone influence');sum+=w;}
+   const err=Math.abs(sum-1);if(err>EPS)fail('weights not normalized');maxWeightError=Math.max(maxWeightError,err);
+  }
+  vertices+=n;triangles+=b.index.length/3;
+ }
+ return {vertices,triangles,parts:Object.keys(data.parts).length,maxWeightError};
+}
+function cleanupClothing(steps){
+ const errors=[];for(const step of steps)try{step();}catch(e){errors.push(e);}if(errors.length)throw new AggregateError(errors,'Clothing resource cleanup failed');
+}
+// Inspection equipment only: a single native skeleton for all outfit layers,
+// preserve legacy v1 recipe snapshots and make LOD changes transactional.
+export function createInspectionOutfit(T,items,{pool:sharedPool,lod=2,condition={},fit=1,hood='auto',closure='closed',showBody=true,saved}={}){
+ const rig=createRig(T),pool=sharedPool??createMaterialPool(T),ownPool=!sharedPool;
+ let outfit,handles=[],disposed=false;
+ function make(next){
+  const staged=[];
+  try{
+   if(showBody)staged.push(createSkinnedAsset(T,generateMannequin(next.garments),rig,pool));
+   for(const garment of next.garments)staged.push(createSkinnedAsset(T,garment,rig,pool));
+   return staged;
+  }catch(e){try{cleanupClothing(staged.map(h=>()=>h.dispose()).reverse());}catch(cleanup){throw new AggregateError([e,cleanup],'Inspection assembly rollback failed');}throw e;}
+ }
+ function dispose(){if(disposed)return;disposed=true;cleanupClothing([()=>rig.group.removeFromParent(),...handles.map(h=>()=>h.dispose()).reverse(),()=>rig.skeleton.dispose(),()=>rig.group.clear(),...(ownPool?[()=>pool.dispose()]:[])]);handles=[];}
+ try{outfit=saved===undefined?buildOutfit(items,{lod,condition,fit,hood,closure}):restoreOutfit(saved);handles=make(outfit);}
+ catch(e){try{dispose();}catch(cleanup){throw new AggregateError([e,cleanup],'Inspection rig rollback failed');}throw e;}
+ rig.group.name='Civilian Clothing R01 inspection';rig.group.userData.clothingRig='PZ-legacy19';
+ return {group:rig.group,rig,get outfit(){return outfit;},get lod(){return outfit.lod;},
+  setPose(pose,phase=0,amount=1){if(disposed)throw Error('Inspection disposed');if(!['rest','idle','walk','run','crouch','reach','carry'].includes(pose)||!Number.isFinite(phase)||!Number.isFinite(amount)||amount<0||amount>1)throw Error('Invalid preview pose');previewPose(rig,pose,phase,amount);rig.group.updateMatrixWorld(true);},
+  setLOD(next){if(disposed)throw Error('Inspection disposed');if(![0,1,2].includes(next))throw Error('Invalid LOD');if(next===outfit.lod)return false;const candidate=buildOutfit(outfit.items,{...outfit.settings,lod:next}),staged=make(candidate),old=handles;outfit=candidate;handles=staged;cleanupClothing(old.map(h=>()=>h.dispose()).reverse());return true;},
+  snapshot(){return serializeOutfit(outfit);},stats(){let triangles=0,meshes=0;rig.group.traverseVisible(o=>{if(o.isSkinnedMesh){triangles+=o.geometry.index.count/3;meshes++;}});return {rig:'PZ-legacy19',triangles,meshes,lod:outfit.lod,...pool.stats()};},dispose};
+}

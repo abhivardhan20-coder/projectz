@@ -13,6 +13,7 @@ export function nearestFurnishingLoot(world,state,p,buildings=world.stream.activ
     if(d<distance){distance=d;reachable=true;}
    }
    if(!reachable)continue;
+   if(f.officeStorage&&!a.officeControls?.canSearch(f.id,p,world))continue;
    if(world.medical?.owns(f.id)&&!world.medical.canSearch(f.id,p,world))continue;
    if(a.group.retail&&!a.group.retail.canLoot(f.id,local??=a.worldToLocal(p)))continue;
    if(a.group.utilityControls){const c=f.id.includes('DUMPSTER_LOOT')?a.group.utilityControls.find(c=>c.id==='waste:DUMPSTER_01'):null;if(c&&c.read().progress<.55)continue;}

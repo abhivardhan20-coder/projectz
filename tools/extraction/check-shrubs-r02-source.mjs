@@ -1,0 +1,12 @@
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../../',import.meta.url),read=p=>readFile(new URL(p,root),'utf8'),manifest=JSON.parse(await read('game/data/assets/hillview-wave-02-sources.json')),p=manifest.packs.find(x=>x.key==='shrubs-r02');
+assert.equal(p.sourcePath,'authoring/hillview-wave-02/shrubs-r02/source/PZ_Shrub_Showcase (1)(2).html');
+const b=await readFile(new URL(p.sourcePath,root));assert.equal(b.length,742832);assert.equal(b.length,p.bytes);const sha=createHash('sha256').update(b).digest('hex');assert.equal(sha,'730f6e3fad56a2b21b7b40d2988b6e6ea37cc5e81c0e97ed5d192eafed2c1b2e');assert.equal(p.sourceSha256,sha);
+const html=b.toString('utf8'),native=await read(p.module),math=await read('game/src/assets/native/showcase-maths.mjs');
+const section=(s,a,z)=>s.slice(s.indexOf(a),s.indexOf(z,s.indexOf(a)));assert.equal(section(native,'const Mesh=','export {Maths,'),section(html,'const Mesh=','const GrassBotany='));
+assert.equal(section(math,'const Maths=','export ' ).trim(),section(html,'const Maths=','const Mesh=').trim());
+const m=await import(new URL(p.module,root));assert.equal(m.models.length,120);assert.equal(new Set(m.models.map(x=>x.id)).size,120);assert.equal(new Set(m.models.map(x=>x.family)).size,10);
+const r=JSON.parse(await read('game/data/assets/registry.json')).hillviewWave2.collections.find(x=>x.key===p.key);assert.equal(r.sourcePath,p.sourcePath);assert.equal(r.sourceSha256,sha);assert.deepEqual(r.models.map(x=>x.id),m.models.map(x=>x.id));
+console.log('Shrubs R02 exact source, native generator, runtime and 120 IDs verified');

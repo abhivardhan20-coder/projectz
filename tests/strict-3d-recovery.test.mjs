@@ -12,9 +12,7 @@ test('exhausted WebGL2 attempts fail closed, without ever allocating a compatibi
 test('successful profile retry remains in WebGL2 and uses the same GPU safety profiles',()=>{
  const f=fixture({firstFails:true}),r=selectGameRenderer({},f.options);assert.equal(r.mode,'webgl2');assert.equal(r.attempts.length,1);assert.equal(r.canvas,f.canvases[1]);assert.equal(f.compatibilityCalls,0);assert.equal(f.requests[0].attrs.antialias,true);assert.equal(f.requests[1].attrs.antialias,false);
 });
-test('compatibility is possible only through explicit selection',()=>{
- const f=fixture({forceCompatibility:true,deny:true}),r=selectGameRenderer({},f.options);assert.equal(r.mode,'compatibility-2d');assert.equal(f.requests.length,0);assert.equal(f.compatibilityCalls,1);assert.equal(r.canvas.width,1);assert.equal(r.canvas.height,1);
-});
+test('legacy explicit compatibility options cannot select 2D',()=>{const f=fixture({forceCompatibility:true,deny:true});assert.throws(()=>selectGameRenderer({},f.options),/3D graphics unavailable/);assert.equal(f.compatibilityCalls,0);assert.ok(f.requests.length>0&&f.requests.every(r=>r.type==='webgl2'));const good=fixture({forceCompatibility:true});assert.equal(selectGameRenderer({},good.options).mode,'webgl2');assert.equal(good.compatibilityCalls,0);});
 test('current canvas permits native restoration and dispatches both events in order',()=>{
  const canvas=new EventTarget(),events=[];watchWebGLRecovery(canvas,{isCurrent:()=>true,onLost:()=>events.push('lost'),onRestored:()=>events.push('restored')});const loss=new Event('webglcontextlost',{cancelable:true});assert.equal(canvas.dispatchEvent(loss),false);assert.equal(loss.defaultPrevented,true);canvas.dispatchEvent(new Event('webglcontextrestored'));assert.deepEqual(events,['lost','restored']);
 });

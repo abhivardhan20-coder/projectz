@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createHostYield} from '../core/host-yield.mjs';
+import {terrainShrubPlan,excludePlantGrass} from './shrub-layout.mjs';
 import {sites,roads,scale,chunkSize,physicalRoadBounds} from './layout.mjs';
 import {heightAt,surfaceAt,WORLD_METRES,terrainAllowsVegetation} from './civil-mesh.mjs';
 import {createInteractiveVegetation,createVegetationMotion} from '../systems/vegetation/interactive-vegetation.mjs';
@@ -44,28 +45,43 @@ export function grassPatchPlan(cell,maxPoints=64){
  }
  return {points,id:['G3-02','G2-04','G8-01'][(ix*7+iz)%3],x:(ix+.5)*span,z:(iz+.5)*span};
 }
-export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,woodlandSeason='summer',yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
+export function createTerrainDressing({onError=()=>{},library=null,interactive=true,grassDensity=64,woodlandSeason='summer',climbing=null,shrubs=null,naturalClutter=true,naturalReservations=async()=>({reserved:[],trees:[]}),yieldTask=createHostYield(),paintBetweenAssets=typeof requestAnimationFrame==='function'}={}){
  if(!['spring','summer','autumn','winter'].includes(woodlandSeason))throw Error('Invalid woodland season');
  const ecology=interactive?createInteractiveVegetation({extent:WORLD_METRES,terrainHeight:heightAt}):null;
  library??=createWaveLibrary({grassTrail:ecology?.trail});
- const byCell=new Map();let current=null,closed=false,closeJob=null;
- function register(tile){if(closed)throw Error('Terrain dressing closed');if(byCell.has(tile.id))throw Error('Duplicate terrain dressing '+tile.id);byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,loaded:false,cancelled:false,controller:new AbortController()});}
+ const byCell=new Map();let current=null,closed=false,closeJob=null,naturalModule=null,elapsed=0,nextDetail=0,wetness=0,activeCells=new Set();
+ function register(tile){if(closed)throw Error('Terrain dressing closed');if(byCell.has(tile.id))throw Error('Duplicate terrain dressing '+tile.id);byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,natural:null,naturalRows:[],naturalDetail:null,loaded:false,cancelled:false,controller:new AbortController()});}
  function remove(id){
   const c=byCell.get(id);if(!c)return;c.cancelled=true;c.controller.abort();byCell.delete(id);
-  const errors=[];for(const m of c.motion)try{m.dispose();}catch(error){errors.push(error);}c.motion.length=0;
-  for(const a of c.assets)try{a.dispose();}catch(error){errors.push(error);}c.assets.length=0;c.blocks.length=0;c.batch=null;
+  const errors=[];try{shrubs?.remove('terrain:'+id);}catch(error){errors.push(error);}for(const m of c.motion)try{m.dispose();}catch(error){errors.push(error);}c.motion.length=0;
+  for(const a of c.assets)try{a.dispose();}catch(error){errors.push(error);}c.assets.length=0;c.blocks.length=0;c.batch=null;c.natural=null;c.naturalRows=[];
   if(errors.length)throw new AggregateError(errors,'Terrain dressing cell disposal failed: '+id);
  }
  function tick(active,dt,environment){
   if(closed)return;
-  const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);
+  const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);activeCells=new Set(cells.map(c=>c.tile.id));
   ecology?.advance(dt,environment,cells,library);
+  elapsed+=Math.max(0,Math.min(.25,dt??0));const rain=Number.isFinite(environment?.rain)?Math.max(0,Math.min(1,environment.rain)):0;wetness+=(rain-wetness)*Math.min(1,Math.max(0,dt??0)*.6);library.setGroundClutterMoisture?.(wetness);
   if(current)return;
   const c=cells.find(c=>!c.loaded&&!c.cancelled);
-  if(!c)return;c.loaded=true;
+  if(!c){
+   if(naturalModule&&elapsed>=nextDetail){
+    nextDetail=elapsed+.35;
+    const actor=environment?.actorPosition??environment?.camera?.position?.toArray?.(),quality=environment?.quality??'auto';
+    const n=cells.find(c=>{if(!c.natural)return false;const d=naturalModule.naturalClutterDetail(c.naturalRows,c.tile.id,actor,quality,c.naturalDetail);return d.lod!==c.naturalDetail.lod||d.limit!==c.naturalDetail.limit;});
+    if(n){const detail=naturalModule.naturalClutterDetail(n.naturalRows,n.tile.id,actor,quality,n.naturalDetail);try{n.natural.handle.setDetail(detail.lod,detail.limit);n.naturalDetail=detail;}catch(error){onError('natural clutter detail',n.tile.id,error);}}
+   }
+   return;
+  }c.loaded=true;
   // Let the host paint the first playable frame. Build at most one cell at a time.
   current=(async()=>{if(!await yieldTask(c.controller.signal))return;
-   for(const p of dressingPlan(c.tile.id)){
+   const base=dressingPlan(c.tile.id),trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
+   for(const p of base){
+    // Existing two generic GC anchors remain reservations for old resource
+    // placement, not duplicate renderers beside the new habitat population.
+    if(naturalClutter&&library.groundClutterBatch&&p.key==='ground-clutter')continue;
+    if(climbing&&p.key==='climbing-r02')continue;
+    if(shrubs&&p.key==='shrubs-r02')continue;
     if(c.cancelled||closed)break;
     if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))break;
     if(c.cancelled||closed)break;
@@ -78,6 +94,8 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
       h.dispose();continue;
      }
      c.tile.group.add(h.group);c.assets.push(h);
+     if(['woodland-r03','conifer-r02'].includes(p.key))trees.push({x:p.x,z:p.z,pad:p.pad,radius:h.blocks[0]?.radius??.3});
+     if(climbing&&p.key==='woodland-r03')climbTrees.push(h);
      const motion=ecology&&createVegetationMotion(h,p.key);if(motion)c.motion.push(motion);
      for(const b of h.blocks){
       if(!(b.radius>0)||!(b.height>0))continue;
@@ -86,10 +104,30 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
      }
     }catch(error){onError('decoration',c.tile.id,error);}
    }
+   if(!c.cancelled&&!closed&&naturalClutter&&library.groundClutterBatch)try{
+    if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))return;
+    const [m,extra]=await Promise.all([import('./natural-ground-clutter.mjs'),naturalReservations(c.tile.id)]);
+    if(c.cancelled||closed)return;naturalModule=m;reserved=extra?.reserved??[];extraTrees=extra?.trees??[];
+    const rows=m.naturalClutterPlan(c.tile.id,{base,trees:[...trees,...(extra?.trees??[])],reserved:extra?.reserved??[]}),detail=m.naturalClutterDetail(rows,c.tile.id,environment?.actorPosition,environment?.quality??'auto');
+    if(rows.length){
+     const h=await library.groundClutterBatch(rows,{lod:detail.lod,limit:detail.limit});if(c.cancelled||closed){h.dispose();return;}
+     c.tile.group.add(h.group);c.assets.push(h);c.natural=h;c.naturalRows=rows;c.naturalDetail=detail;
+     for(const row of rows)if(row.block)c.blocks.push(row.block);
+    }
+   }catch(error){onError('natural clutter',c.tile.id,error);}
+   if(!c.cancelled&&!closed&&shrubs)try{
+    const plan=terrainShrubPlan(c.tile.id,base,{reserved,trees:[...trees,...extraTrees],naturalRows:c.naturalRows});
+    const o=await shrubs.mount('terrain:'+c.tile.id,c.tile.group,plan,environment);
+    if(c.cancelled||closed)return;
+    shrubRows=o?.rows.map(r=>r.placement)??[];
+   }catch(error){onError('terrain shrubs',c.tile.id,error);}
+   if(!c.cancelled&&!closed&&climbing){
+    const anchor=base.find(p=>p.key==='climbing-r02');if(anchor)climbing.ground(c.tile,anchor,{reserved,naturalRows:c.naturalRows});
+    if(climbTrees.length&&c.tile.id.startsWith('0:'))climbing.tree(c.tile,climbTrees[0],'tree');
+   }
    if(!c.cancelled&&!closed&&ecology&&library.grassBatch)try{
-    const plan=grassPatchPlan(c.tile.id,grassDensity),{id,x,z}=plan;
-    const cover=c.assets.filter(a=>['grassland','ground-clutter'].includes(a.group.userData.hillviewAsset?.key)).map(a=>a.group.position);
-    const points=plan.points.filter(p=>!c.blocks.some(b=>Math.hypot(p.x-b.x,p.z-b.z)<b.radius+.35*p.size)&&!cover.some(v=>Math.hypot(p.x-v.x,p.z-v.z)<.55));
+    const {points:all,id,x,z}=grassPatchPlan(c.tile.id,grassDensity),cover=c.assets.filter(a=>['grassland','ground-clutter'].includes(a.group.userData.hillviewAsset?.key)).map(a=>a.group.position);
+    const points=excludePlantGrass(all,[...shrubRows,...base.filter(p=>p.key==='climbing-r02'||!shrubs&&p.key==='shrubs-r02')]).filter(p=>!reserved.some(([a,b,d,e])=>p.x>=a-.35&&p.x<=d+.35&&p.z>=b-.35&&p.z<=e+.35)).filter(p=>!c.naturalRows.some(r=>r.solid&&p.x>=r.footprint[0]-.12&&p.x<=r.footprint[2]+.12&&p.z>=r.footprint[1]-.12&&p.z<=r.footprint[3]+.12)).filter(p=>!c.blocks.some(b=>{const d=(b.segment||b.shape==='box')&&naturalModule?naturalModule.naturalObstacleDistance(b,p.x,p.z):Math.hypot(p.x-b.x,p.z-b.z);return d<b.radius+.35*p.size;})&&!cover.some(v=>Math.hypot(p.x-v.x,p.z-v.z)<.55));
     if(points.length){
      const h=library.grassBatches?await library.grassBatches(c.tile.id,points):await library.grassBatch(id,points);
      if(c.cancelled||closed){h.dispose();return;}
@@ -102,17 +140,18 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   const [x,y,z]=p;
   for(const tile of active)for(const b of byCell.get(tile.id)?.blocks??[])
    if(y+height>b.y&&y+.025<b.y+b.height){
-    const distance=Math.hypot(x-b.x,z-b.z);
+    const dist=(u,v)=>(b.segment||b.shape==='box')&&naturalModule?naturalModule.naturalObstacleDistance(b,u,v):Math.hypot(u-b.x,v-b.z);
+    const distance=dist(x,z);
     if(distance>=radius+b.radius)continue;
     // A pre-wave save or streaming player can already overlap a newly loaded
     // trunk. Permit only movement that strictly escapes that overlap.
     if(from&&from[1]+height>b.y&&from[1]+.025<b.y+b.height&&
-      distance>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;
+      distance>dist(from[0],from[2])+1e-6)continue;
     return true;
    }
   return false;
  }
- return {register,remove,tick,obstructs,vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+ return {register,remove,tick,obstructs,naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
   close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{
    const errors=[];for(const id of [...byCell.keys()])try{remove(id);}catch(error){errors.push(error);}
    try{await current;}catch(error){errors.push(error);}try{await library.close();}catch(error){errors.push(error);}try{ecology?.close();}catch(error){errors.push(error);}

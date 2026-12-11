@@ -1,0 +1,7 @@
+# Main consolidation preflight
+
+Original pinned heads: main 590a1736837ffeceb775a5d1df46720239b58c48; asset expansion fe411d8785739b28588d269fc8b0c7f40157da3c; vegetation parity 9cc0bdc0e05212313c9f81d8f5efb2b31eb909a7. All three are ancestors of this staged merge candidate. Nine overlapping paths were reconciled: source and asset catalogs by stable key, public allowlist by union except the intentionally retired compatibility renderer, world and wave library ownership by retaining both branches' functionality, host by retaining main's native-1080p and strict-3D policy, cinematic UI plus office, shrub and climbing actions, mandatory provenance gate by union. The newest main rendering-policy commit is preserved.
+
+Known baseline failures before consolidation: main district and presentation browser gates (run 48801862480, older main); parity fresh procedural atlas bake differs from pinned pixels (run 48812936761). Asset expansion last CI run 48799313686 succeeded. Runtime atlas exact pinned RGBA hash remains mandatory. No release budget, performance threshold or regression assertion waived.
+
+This is a staged merge candidate, not a release approval. Run full repository tests, provenance, deterministic public build/budget, all seven browser gates, combined vegetation captures and asset-expansion integration regressions against this exact tree before updating main. Preserve both source branch refs until the verified merged main contains them. Do not force-push or delete unmerged refs.
