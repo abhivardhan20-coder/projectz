@@ -2,7 +2,7 @@ import {hasRepairTool} from './workshop-state.mjs';
 /* Lightweight native infected gameplay, independent of model construction.
  * The roads are authored Hillview positions, not a second navigation world. */
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
-import {canOccupy,movePlayer,collisionShape} from '../player/navigation.mjs';
+import {movePlayer,collisionShape} from '../player/navigation.mjs';
 import {cellAt,scale,roads,roadNodes} from '../world/layout.mjs';
 import {damage} from './player-vitals.mjs';
 // Stable ID order and legacy saved anchors. Spawn axes come from the same
@@ -90,13 +90,28 @@ export function perceiveInfected(world,actor,site,position,noise=0){
 }
 export const INFECTED_STRIKE_TIMING=Object.freeze({impact:.62,end:1.15,recovery:1.25});
 function mode(a,next){if(a.mode!==next&&infectedTransitionAllowed(a.mode,next)){a.mode=next;a.elapsed=0;a.hit=false;}}
+const infectedCollider=Object.freeze({radius:.28,height:1.68});
+export function resolveInfectedAdvance(world,position,site,target,maxStep){
+ const d=distance(position,target);
+ if(!Number.isFinite(maxStep)||maxStep<=0||maxStep>.5||!Number.isFinite(d)||d<.15||Math.abs(position[1]-target[1])>1.1)return position;
+ const x=target[0]-position[0],z=target[2]-position[2],step=Math.min(maxStep,d);
+ // First the normal shared movement/slide; only if it can't advance, test
+ // two conservative local offsets. No new graph, teleports, or stale paths.
+ const side=site.variant%2?1:-1;
+ for(const offset of [0,side*Math.PI/4,-side*Math.PI/4]){
+  const co=Math.cos(offset),si=Math.sin(offset);
+  const q=movePlayer(world,position,(co*x-si*z)/d*step,(si*x+co*z)/d*step,infectedCollider);
+  if(distance(q,[site.x,0,site.z])<=24&&surfaceAt(q[0],q[2])!=='estuary-bed'&&distance(q,target)<d-.002)return q;
+ }
+ return position;
+}
 function walk(world,a,site,target,speed,dt){
- const p=a.position,dx=target[0]-p[0],dz=target[2]-p[2],d=Math.hypot(dx,dz);
- if(d<.15)return false;
- const desired=Math.atan2(dx,dz);a.yaw=angle(a.yaw+clamp(angle(desired-a.yaw),-4*dt,4*dt));
- const step=Math.min(speed*dt,d),q=movePlayer(world,p,dx/d*step,dz/d*step,{radius:.28,height:1.68});
- if(distance(q,[site.x,0,site.z])>24||surfaceAt(q[0],q[2])==='estuary-bed')return false;
- a.position=q;return distance(p,q)>.002;
+ const p=a.position,dx=target[0]-p[0],dz=target[2]-p[2];
+ if(Math.hypot(dx,dz)<.15)return false;
+ const q=resolveInfectedAdvance(world,p,site,target,speed*dt);
+ if(q===p)return false;
+ const desired=Math.atan2(q[0]-p[0],q[2]-p[2]);a.yaw=angle(a.yaw+clamp(angle(desired-a.yaw),-4*dt,4*dt));
+ a.position=q;return true;
 }
 export function stepInfected(state,world,site,dt,{noise=0}={}){
  if(!Number.isFinite(dt)||dt<=0||dt>.25)return null;

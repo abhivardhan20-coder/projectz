@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected} from '../game/src/gameplay/infected-state.mjs';
+import {infectedSites,ensureInfected,stepInfected,clearSight,melee,tickMelee,patrolTarget,INFECTED_STRIKE_TIMING,infectedTransitionAllowed,perceiveInfected,resolveInfectedAdvance} from '../game/src/gameplay/infected-state.mjs';
 import {newGame,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeInfectedModel,createInfectedSystem,infectedStrikePose} from '../game/src/world/infected-view.mjs';
 import {assertLegacyRig,createMaterialPool} from '../game/src/assets/characters/clothing/clothing-r01/index.mjs';
@@ -75,4 +75,16 @@ test('perception separates facing and hearing; invalid floors and walls reveal n
  assert.equal(perceiveInfected(empty,a,site,[site.x,a.position[1],site.z+4]).seen,true);
  assert.equal(perceiveInfected(empty,a,site,[site.x,a.position[1]+3,site.z-4],1.2).position,null);
  assert.equal(perceiveInfected({...empty,obstructs:p=>Math.abs(p[2]-(site.z-2))<.12},a,site,target,1.2).position,null);
+});
+
+test('bounded infected motion can make local progress around a small blocker, not through unavailable cells',()=>{
+ const site=infectedSites[0],p=[site.x,heightAt(site.x,site.z),site.z],target=[site.x,p[1],site.z+3];
+ let probes=0;
+ const obstacle={...empty,obstructs:q=>{probes++;return q[2]>p[2]+.06&&Math.abs(q[0]-p[0])<.06;}};
+ const next=resolveInfectedAdvance(obstacle,p,site,target,.2);
+ assert.ok(next[2]>p[2]+.06&&Math.abs(next[0]-p[0])>=.06);
+ assert.ok(Math.hypot(next[0]-p[0],next[2]-p[2])<=.2+1e-9);assert.ok(probes<=40);
+ assert.equal(resolveInfectedAdvance({stream:{...empty.stream,canEnterCell:()=>false}},p,site,target,.2),p);
+ assert.equal(resolveInfectedAdvance(empty,p,site,[target[0],p[1]+3,target[2]],.2),p);
+ assert.equal(resolveInfectedAdvance(empty,p,site,target,999),p);
 });
