@@ -23,7 +23,8 @@
       "sourceSha256": "fa7af2e0f2cead8ac925fb67369bf61679981be5d9da133925a4d31a461a6745",
       "bytes": 74171,
       "module": "game/src/assets/interiors/bedroom/bedroom-lab/index.mjs",
-      "revisionStatus": "historical"
+      "revisionStatus": "historical",
+      "sourcePath": "authoring/hillview-wave-02/bedroom-lab/source/PZ-Bedroom-Asset-Lab(2).html"
     },
     {
       "key": "bedroom-realistic-r02",
