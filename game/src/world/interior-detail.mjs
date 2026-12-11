@@ -85,7 +85,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    if(f.id.endsWith(':dresser')&&f.asset==='FUR07')tasks.push({type:'clutter',f,id:'CLUTTER_AbandonedClothing',offset:[0,0]});
    if(f.id.endsWith(':coffee-table')&&site.id!=='A01')tasks.push({type:'clutter',f,id:'CLUTTER_DiscardedNewspaper',offset:[.19,.02]});
    if(f.id.endsWith(':dining-table'))for(const [id,item,offset] of [['PRES_CannedBeans','beans',[-.25,0]],['PRES_CannedSoup','soup',[.25,0]]])tasks.push({type:'food',f,id,item,support:{width:1.16,depth:.63,height:.78},offset});
-   if(f.id.endsWith(':study-desk'))for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
+   if(f.id.endsWith(':study-desk')&&!f.officeDesktop)for(const [id,offset] of [['MON-01',[-.10,.12]],['KBD-01',[.10,-.15]],['MSE-01',[.34,-.15]]])tasks.push({type:'surface',f,id,pack:'office-r01',offset});
   }
   if(house)tasks.push({type:'pack15-house'});
   if(['E01','G01','C01'].includes(site.id))tasks.push({type:'pack15-service'});

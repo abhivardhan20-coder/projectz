@@ -7036,7 +7036,8 @@
         "bytes": 737153,
         "module": "game/src/assets/interiors/office/office-r01/index.mjs",
         "revisionStatus": "candidate",
-        "status": "selected assets in A05 study",
+        "sourcePath": "authoring/hillview-wave-02/office-r01/source/PZ_Office_Showcase(3).html",
+        "status": "selected interactive assets in authored study rooms",
         "models": [
           {
             "id": "DESK-01",
