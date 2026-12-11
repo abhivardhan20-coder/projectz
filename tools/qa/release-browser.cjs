@@ -1,3 +1,4 @@
+const {forceContextLoss,restoreContext}=require('./context-recovery-fixture.cjs');
 const {waitForManualSave}=require('./save-feedback.cjs');
 /* Real-browser production and same-origin upgrade check. Each invocation uses
  * a new browser profile and writes only its disposable IndexedDB. */
@@ -148,32 +149,17 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
     await p.locator('#close').click();await p.keyboard.press('KeyI');
     await p.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});
    }
-   await p.evaluate(()=>{
-    const gl=document.querySelector('#view').getContext('webgl2');
-    const extension=gl?.getExtension('WEBGL_lose_context');
-    if(!extension)throw Error('Cannot exercise real context loss in this browser');
-    extension.loseContext();
-   });
-   await p.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().renderMode==='compatibility-2d',null,{timeout});
+   if(loss==='menu')await p.waitForFunction(()=>!document.querySelector('#menu').hidden&&!document.querySelector('#new').disabled,null,{timeout});
+   await forceContextLoss(p,timeout);
    const current=()=>p.evaluate(()=>window.hillviewEnvironmentDiagnostics().position);
    if(loss==='menu'){
     assert.equal(await p.locator('#overlay').isVisible(),false,'GPU loss must not cover the main menu');
-    await p.getByText(/New and continued games will use 2D compatibility mode/).waitFor({timeout});
-    await start('Continue saved game',true);
-    assert.deepEqual(await current(),second.player.position);
-   }else{
-    await p.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});
-    await p.getByText(/Graphics context lost.*current game is preserved/).waitFor({timeout});
-    await p.locator('#close').click();
-   }
-   // Read visible Canvas 2D pixels rather than relying on its status flag.
-   await p.waitForFunction(()=>{
-    const c=document.querySelector('#view'),g=c.getContext('2d'),x=Math.floor(c.width/2),y=Math.floor(c.height/2);
-    if(!g||x<16||y<16)return false;
-    const pixel=g.getImageData(x,y-4,1,1).data;
-    const background=g.getImageData(x+14,y+14,1,1).data;
-    return pixel[0]>200&&pixel[1]>180&&pixel[2]>120&&background[3]===255&&background[0]!==pixel[0];
-   },null,{timeout});
+    await p.getByText(/Waiting for 3D recovery/).waitFor({timeout});
+   }else assert.equal(await p.locator('#overlay-title').textContent(),'Inventory');
+   const recoveryMs=await restoreContext(p,timeout);
+   if(loss==='menu'){await start('Continue saved game',true);assert.deepEqual(await current(),second.player.position);}
+   else{await p.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});await p.locator('#close').click();}
+   assert.equal(await p.evaluate(()=>window.hillviewEnvironmentDiagnostics().renderMode),'webgl2');
    const before=await current();
    await p.keyboard.down('KeyW');
    try{await p.waitForFunction(pos=>{const d=window.hillviewEnvironmentDiagnostics();return Math.hypot(d.position[0]-pos[0],d.position[2]-pos[2])>.12;},before,{timeout});}
@@ -182,7 +168,7 @@ const timeout=80000,report={mode,traces:[],errors:[],failed:[]};
    await p.getByRole('button',{name:'Return to main menu',exact:true}).click();
    await start('Continue saved game',true);
    assert.deepEqual(await current(),recovered.player.position);
-   report.verified={contextLoss:loss,paintedCanvas2d:true,movedAfterLoss:true,saveResumed:true,door:door(recovered),position:recovered.player.position};
+   report.verified={contextLoss:loss,restoredSameWebGLCanvas:true,recoveryMs,movedAfterLoss:true,saveResumed:true,door:door(recovered),position:recovered.player.position};
   }else{
    if(mode==='upgrade'){
     // Keep the public origin and its test save, but serve the local candidate

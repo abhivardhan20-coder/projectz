@@ -232,3 +232,5 @@
 @media(max-width:650px){#overlay[data-panel=container] #overlay-title{border-left:0;padding-left:0}}
 
 #pause span{display:inline-block}
+
+#graphics-recovery-dialog{width:min(92vw,540px);max-height:90vh;overflow:auto;padding:clamp(1rem,4vw,2rem);background:#141a16;color:#e5e2d7;border:1px solid #a58b58}#graphics-recovery-dialog::backdrop{background:#080a09d9}#graphics-recovery-dialog h2{color:#d8b479;text-transform:uppercase}#graphics-recovery-dialog button{display:block;width:100%;margin-top:.7rem}

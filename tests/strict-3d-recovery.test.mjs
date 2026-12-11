@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {selectGameRenderer,contextProfiles,watchWebGLRecovery} from '../game/src/host/renderer-startup.mjs';
+function fixture({deny=false,lowMemory=false,forceCompatibility=false,firstFails=false}={}){
+ const requests=[],canvases=[];let compatibilityCalls=0;const gl={isContextLost:()=>false};
+ const options={lowMemory,forceCompatibility,createCanvas(){const i=canvases.length,c={width:3840,height:2160,getContext(type,attrs){requests.push({type,attrs,width:this.width,height:this.height});return deny||firstFails&&i===0?null:gl;}};canvases.push(c);return c;},makeWebGL:({context})=>({context}),makeCompatibility:c=>{compatibilityCalls++;return {canvas:c};}};
+ return {requests,canvases,options,get compatibilityCalls(){return compatibilityCalls;}};
+}
+test('exhausted WebGL2 attempts fail closed, without ever allocating a compatibility canvas',()=>{
+ for(const lowMemory of [false,true]){const f=fixture({deny:true,lowMemory});const count=lowMemory?contextProfiles.filter(p=>!p.antialias).length:contextProfiles.length;assert.throws(()=>selectGameRenderer({},f.options),e=>/3D graphics unavailable/.test(e.message)&&e.attempts.length===count);assert.equal(f.compatibilityCalls,0);assert.equal(f.canvases.length,count);assert.equal(f.requests.length,count);assert.ok(f.requests.every(c=>c.type==='webgl2'&&c.width===1&&c.height===1));}
+});
+test('successful profile retry remains in WebGL2 and uses the same GPU safety profiles',()=>{
+ const f=fixture({firstFails:true}),r=selectGameRenderer({},f.options);assert.equal(r.mode,'webgl2');assert.equal(r.attempts.length,1);assert.equal(r.canvas,f.canvases[1]);assert.equal(f.compatibilityCalls,0);assert.equal(f.requests[0].attrs.antialias,true);assert.equal(f.requests[1].attrs.antialias,false);
+});
+test('compatibility is possible only through explicit selection',()=>{
+ const f=fixture({forceCompatibility:true,deny:true}),r=selectGameRenderer({},f.options);assert.equal(r.mode,'compatibility-2d');assert.equal(f.requests.length,0);assert.equal(f.compatibilityCalls,1);assert.equal(r.canvas.width,1);assert.equal(r.canvas.height,1);
+});
+test('current canvas permits native restoration and dispatches both events in order',()=>{
+ const canvas=new EventTarget(),events=[];watchWebGLRecovery(canvas,{isCurrent:()=>true,onLost:()=>events.push('lost'),onRestored:()=>events.push('restored')});const loss=new Event('webglcontextlost',{cancelable:true});assert.equal(canvas.dispatchEvent(loss),false);assert.equal(loss.defaultPrevented,true);canvas.dispatchEvent(new Event('webglcontextrestored'));assert.deepEqual(events,['lost','restored']);
+});
+test('retired canvas cannot suspend or restore a newer renderer',()=>{
+ let current=true;const canvas=new EventTarget(),events=[];watchWebGLRecovery(canvas,{isCurrent:()=>current,onLost:()=>events.push('lost'),onRestored:()=>events.push('restored')});canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}));current=false;canvas.dispatchEvent(new Event('webglcontextrestored'));const loss=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(loss);assert.equal(loss.defaultPrevented,false);assert.deepEqual(events,['lost']);
+});

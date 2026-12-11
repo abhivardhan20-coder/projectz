@@ -23,11 +23,21 @@ export function selectGameRenderer(original,{makeWebGL,makeCompatibility,forceCo
    return {canvas,renderer,mode:'webgl2',attempts};
   }catch(error){attempts.push({profile:profile.powerPreference,message:String(error?.message??error)});release(gl);}
  }
+ if(!forceCompatibility){
+  const error=Error('3D graphics unavailable. Enable browser graphics acceleration, restart the browser, or retry 3D graphics. Your saved game is unchanged.');error.attempts=attempts;throw error;
+ }
  const canvas=fresh();
  try{
   const renderer=makeCompatibility(canvas);
   return {canvas,renderer,mode:'compatibility-2d',attempts};
  }catch(error){
-  throw Error('Graphics unavailable: this browser could not initialize WebGL2 or Canvas 2D. Enable graphics acceleration in your browser settings, restart the browser, or try another browser. ('+String(error?.message??error)+')');
+  throw Error('Explicit compatibility renderer unavailable. Enable graphics acceleration in your browser settings, restart the browser, or try another browser. ('+String(error?.message??error)+')');
  }
+}
+
+// Three.js owns restoration of its GPU resources on the original canvas.
+// Ignore events from retired canvases; preventDefault permits browser recovery.
+export function watchWebGLRecovery(canvas,{isCurrent,onLost,onRestored}){
+ canvas.addEventListener('webglcontextlost',event=>{if(!isCurrent()||event.target!==canvas)return;event.preventDefault();onLost();});
+ canvas.addEventListener('webglcontextrestored',event=>{if(isCurrent()&&event.target===canvas)onRestored();});
 }

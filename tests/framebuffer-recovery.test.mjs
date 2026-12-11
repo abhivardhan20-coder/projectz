@@ -26,14 +26,14 @@ test('severe repeated stalls trigger immediate auto resolution and detail backof
 });
 function rendererFixture(lowMemory,deny=false){
  const calls=[],canvases=[];const gl={isContextLost:()=>false};
- const selected=selectGameRenderer({}, {lowMemory,createCanvas(){const canvas={width:7680,height:4320,getContext(type,attrs){calls.push({type,attrs,width:this.width,height:this.height});return deny?null:gl;}};canvases.push(canvas);return canvas;},makeWebGL:opts=>({opts}),makeCompatibility:canvas=>({canvas})});return {selected,calls,canvases};
+ let selected,error;try{selected=selectGameRenderer({}, {lowMemory,createCanvas(){const canvas={width:7680,height:4320,getContext(type,attrs){calls.push({type,attrs,width:this.width,height:this.height});return deny?null:gl;}};canvases.push(canvas);return canvas;},makeWebGL:opts=>({opts}),makeCompatibility:()=>assert.fail('Unexpected automatic 2D')});}catch(e){error=e;}return {selected,calls,canvases,error};
 }
 test('large viewport and retry graphics initialize a fresh minimal non-multisampled context',()=>{
  const {selected,calls}=rendererFixture(true);assert.equal(selected.mode,'webgl2');assert.equal(calls.length,1);assert.equal(calls[0].attrs.antialias,false);assert.equal(calls[0].width,1);assert.equal(calls[0].height,1);
  const regular=rendererFixture(false);assert.equal(regular.calls[0].attrs.antialias,true);
 });
-test('denied recovery remains compatible without multisample retries or inherited framebuffer',()=>{
- const {selected,calls,canvases}=rendererFixture(true,true);assert.equal(selected.mode,'compatibility-2d');assert.equal(calls.length,contextProfiles.filter(p=>!p.antialias).length);assert.ok(calls.every(c=>!c.attrs.antialias&&c.width===1&&c.height===1));assert.equal(selected.canvas,canvases.at(-1));assert.equal(selected.canvas.width,1);assert.equal(selected.canvas.height,1);
+test('denied recovery fails closed without multisample retries or inherited framebuffer',()=>{
+ const {selected,calls,canvases,error}=rendererFixture(true,true);assert.equal(selected,undefined);assert.match(error.message,/3D graphics unavailable/);assert.equal(calls.length,contextProfiles.filter(p=>!p.antialias).length);assert.equal(canvases.length,calls.length);assert.ok(calls.every(c=>!c.attrs.antialias&&c.width===1&&c.height===1));assert.ok(canvases.every(c=>c.width===1&&c.height===1));
 });
 test('compatibility renderer applies a large-viewport ratio without a hidden .5 floor',()=>{
  const canvas={getContext:()=>({})},renderer=createCompatibilityRenderer(canvas),b=createRenderBudget(3,'low'),ratio=b.setViewport(7680,4320);renderer.setDrawingBufferSize(7680,4320,ratio);assert.ok(canvas.width*canvas.height<=framebufferPixelLimits.low);assert.equal(canvas.width,1280);assert.equal(canvas.height,720);
