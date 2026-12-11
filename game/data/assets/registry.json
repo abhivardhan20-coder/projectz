@@ -8624,6 +8624,12 @@
         "bytes": 61929,
         "module": "game/src/assets/environment/vegetation/woodland-r03/index.mjs",
         "revisionStatus": "candidate",
+        "sourcePath": "authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html",
+        "filenameAliases": [
+          "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+          "PZ_Woodland_Assets_R03_Individual_Leaves(2).html",
+          "PZ_Woodland_Assets_R03_Individual_Leaves(3).html"
+        ],
         "status": "selected variants in streamed terrain",
         "models": [
           {

@@ -6,7 +6,7 @@ export const mandatorySourceVerifiers=Object.freeze([
  'check-food-equipment-r03-source.mjs','check-market-v5-source.mjs','check-medical-r04-source.mjs',
  'check-resources-r01-source.mjs','check-retail-r02-source.mjs','check-shelving-source.mjs',
  'check-traffic-source.mjs','check-utility-r02-source.mjs','check-wearable-r05-source.mjs',
- 'check-workshop-r03-source.mjs','extract-terrain-foundry.mjs','extract-oak-kitchen.mjs','check-wildlife-source.py'
+ 'check-workshop-r03-source.mjs','check-woodland-r03-source.mjs','extract-terrain-foundry.mjs','extract-oak-kitchen.mjs','check-wildlife-source.py'
 ]);
 export function sourceVerifierSpecs(names,{node=process.execPath,python=process.env.PZ_PYTHON??'python3'}={}){
  const present=new Set(names),required=new Set(mandatorySourceVerifiers);

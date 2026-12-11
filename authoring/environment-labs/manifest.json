@@ -65,6 +65,21 @@
         "PZ_Bamboo_Vegetation_R01(1).html",
         "PZ_Bamboo_Vegetation_R01(3).html"
       ]
+    },
+    {
+      "category": "woodland-r03",
+      "sourceFile": "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+      "path": "authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html",
+      "sourceSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
+      "archiveSha256": "739a5eb73358d04c4ddc514059c0be1006c64492f615bb969006ee61ec6dc8db",
+      "sourceBytes": 61929,
+      "archiveBytes": 61929,
+      "referenceStillRemoved": false,
+      "filenameAliases": [
+        "PZ_Woodland_Assets_R03_Individual_Leaves(1).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(2).html",
+        "PZ_Woodland_Assets_R03_Individual_Leaves(3).html"
+      ]
     }
   ]
 }

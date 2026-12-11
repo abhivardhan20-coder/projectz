@@ -37,9 +37,9 @@ test('original saves and versioned optional environment data round-trip in one s
  old.world.environment={version:1,water:{version:1,bodies:{estuary:{meanSurface:.04}}}};
  assert.deepEqual(validateSave(old).world.environment,old.world.environment);
 });
-test('all five original laboratories and the separate Bamboo R01 archive match the original source checksums and stay outside runtime',async()=>{
+test('all five original laboratories and separate Bamboo R01 and Woodland R03 archives match the original source checksums and stay outside runtime',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../authoring/environment-labs/manifest.json',import.meta.url)));
- assert.deepEqual(manifest.sources.map(x=>x.category).sort(),['bamboo','bamboo-r01','conifers','grassland','water','woodland']);
+ assert.deepEqual(manifest.sources.map(x=>x.category).sort(),['bamboo','bamboo-r01','conifers','grassland','water','woodland','woodland-r03']);
  for(const r of manifest.sources){
    const bytes=await readFile(new URL('../'+r.path,import.meta.url));
    assert.equal(r.sourceBytes,bytes.length);assert.equal(r.archiveBytes,bytes.length);

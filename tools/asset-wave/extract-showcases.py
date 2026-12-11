@@ -63,6 +63,12 @@ def extract(root,src,key):
     for edit in json.loads(patch_file.read_text()):
      if raw.count(edit['from'])!=1:raise ValueError('Bamboo R01 runtime patch no longer matches donor')
      raw=raw.replace(edit['from'],edit['to'])
+  if key=='woodland-r03':
+   patch_file=root/'tools/extraction/woodland-r03-runtime-patch.json'
+   if not patch_file.exists():raise ValueError('Woodland R03 runtime delta missing')
+   for edit in json.loads(patch_file.read_text()):
+    if raw.count(edit['from'])!=1:raise ValueError('Woodland R03 runtime delta no longer matches donor')
+    raw=raw.replace(edit['from'],edit['to'])
   write(dest/'index.mjs',note+raw+'\nexport {'+','.join(compact[key])+'};\nexport const models='+entry[key]+';')
  elif key in bundled:
   raw=body[0].strip(); chunks=list(re.finditer(r'^const (\w+)=\(\(\)=>\{',raw,re.M))
@@ -103,5 +109,9 @@ if __name__=='__main__':
    archived=root/'authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html'
    if not archived.exists() or archived.read_bytes()!=data:raise ValueError('Bamboo R01 canonical archive differs')
    catalog[-1].update(sourceFile='PZ_Bamboo_Vegetation_R01(1).html',sourcePath=archived.relative_to(root).as_posix(),filenameAliases=['PZ_Bamboo_Vegetation_R01.html','PZ_Bamboo_Vegetation_R01(1).html','PZ_Bamboo_Vegetation_R01(3).html'])
+  if key=='woodland-r03':
+   archived=root/'authoring/environment-labs/woodland/source/PZ_Woodland_Assets_R03_Individual_Leaves(3).html'
+   if not archived.exists() or archived.read_bytes()!=data:raise ValueError('Woodland R03 canonical archive differs')
+   catalog[-1].update(sourceFile='PZ_Woodland_Assets_R03_Individual_Leaves(1).html',sourcePath=archived.relative_to(root).as_posix(),filenameAliases=["PZ_Woodland_Assets_R03_Individual_Leaves(1).html","PZ_Woodland_Assets_R03_Individual_Leaves(2).html","PZ_Woodland_Assets_R03_Individual_Leaves(3).html"])
  if len(catalog)!=len(id_to_key) or len({a['key'] for a in catalog})!=len(id_to_key):raise ValueError('incomplete source wave')
  write(root/'game/data/assets/hillview-wave-02-sources.json',json.dumps({'schema':1,'packs':sorted(catalog,key=lambda d:d['key'])},indent=2))
