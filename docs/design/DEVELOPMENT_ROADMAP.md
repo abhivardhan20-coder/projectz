@@ -33,3 +33,5 @@ Phase 03 [world acceptance](../qa/PHASE_03_ACCEPTANCE_REPORT.md) is **blocked**.
 Phase 04 [asset acceptance](../qa/PHASE_04_ACCEPTANCE_REPORT.md) is **blocked**, despite audited registry, native representative QA and shared authoring tools. See the [Phase 05 prerequisites and backlog](PHASE_05_IMPLEMENTATION_BACKLOG.md). The 15-phase sequence is unchanged.
 
 Phase 07 [survival acceptance](../qa/PHASE_07_ACCEPTANCE_REPORT.md) remains **blocked** despite bounded authoritative fixes, inventory tests and native software gameplay checks. [Phase 08 backlog](PHASE_08_IMPLEMENTATION_BACKLOG.md) is a handoff, not a phase advance. The previous Phase 05 and 06 acceptance gates remain open.
+
+Phase 08 [living-world acceptance](../qa/PHASE_08_ACCEPTANCE_REPORT.md) remains **blocked**. Published scopes preserve source labs, apply saved initial daylight and protect the native estuary actor ledger. Complete autonomous ecology and physical-hardware signoff remain open. [Threat-system requirements](PHASE_09_THREAT_SYSTEM_REQUIREMENTS.md) are handoff only.

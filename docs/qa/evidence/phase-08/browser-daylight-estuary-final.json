@@ -1,0 +1,86 @@
+{
+  "renderer": "webgl2",
+  "cases": [
+    {
+      "name": "daylight-noon",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "initialDaylight": {
+          "seconds": 129600,
+          "hour": 12,
+          "day": 1
+        },
+        "restoredTime": 129672.80000000026,
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "drawCalls": 41,
+        "triangles": 12114,
+        "renderBudget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 1,
+          "width": 1920,
+          "height": 1080,
+          "letterboxed": true,
+          "averageFrameMs": 1021.8372387500002,
+          "p95FrameMs": 1250.0000000000005,
+          "p99FrameMs": 1250.0000000000005,
+          "sampledFrames": 5
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "daylight-night",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "initialDaylight": {
+          "seconds": 86400,
+          "hour": 0,
+          "day": 0
+        },
+        "restoredTime": 86462.40000000023,
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "drawCalls": 41,
+        "triangles": 12114,
+        "renderBudget": {
+          "quality": "low",
+          "detail": "low",
+          "ratio": 1,
+          "width": 1920,
+          "height": 1080,
+          "letterboxed": true,
+          "averageFrameMs": 1556.924275,
+          "p95FrameMs": 1699.9000000000005,
+          "p99FrameMs": 1699.9000000000005,
+          "sampledFrames": 4
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "swim",
+      "errors": [],
+      "failed": [],
+      "result": {
+        "modeAtStart": "swim",
+        "position": [
+          289.7426000000002,
+          -1.0414102661326976,
+          150.04604166666695
+        ],
+        "reloadMode": "swim"
+      },
+      "pass": true
+    }
+  ]
+}

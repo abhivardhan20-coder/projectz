@@ -1,0 +1,152 @@
+{
+  "scene": "G01",
+  "build": "after",
+  "startMs": 17874,
+  "benchmark": {
+    "frames": 16,
+    "p50Ms": 150,
+    "p95Ms": 9166.299999999996
+  },
+  "framebuffer": {
+    "width": 1920,
+    "height": 1080,
+    "compliant": true
+  },
+  "render": {
+    "geometries": 154,
+    "textures": 88,
+    "programs": 27,
+    "calls": 191,
+    "triangles": 136269
+  },
+  "health": 100,
+  "position": [
+    110,
+    4.735652173913043,
+    279
+  ],
+  "renderMode": "webgl2",
+  "wildlife": null,
+  "hen": {
+    "actors": 5,
+    "active": 5,
+    "lods": [
+      0,
+      1,
+      4
+    ],
+    "triangles": 35440,
+    "updates": 17,
+    "props": 0,
+    "records": [
+      {
+        "id": "G01:hen-0",
+        "version": 1,
+        "x": -5.5,
+        "z": -2.8,
+        "heading": 0,
+        "seed": 420392482,
+        "mode": "idle",
+        "phase": 1.7000000000000004,
+        "remaining": 1.6425808825995771,
+        "health": 100,
+        "sequence": 0,
+        "nextEggAt": 44064,
+        "nextDropAt": 45264,
+        "nextJumpAt": 43200
+      },
+      {
+        "id": "G01:hen-1",
+        "version": 1,
+        "x": -1.9,
+        "z": 1.2,
+        "heading": 2.399963,
+        "seed": 11151,
+        "mode": "idle",
+        "phase": 2.230000000000001,
+        "remaining": 0.3699999999999991,
+        "health": 100,
+        "sequence": 0,
+        "nextEggAt": 45456,
+        "nextDropAt": 46752,
+        "nextJumpAt": 43200
+      },
+      {
+        "id": "G01:hen-2",
+        "version": 1,
+        "x": 2.8,
+        "z": -3.1,
+        "heading": -1.4832593071795863,
+        "seed": 21422,
+        "mode": "idle",
+        "phase": 2.7600000000000016,
+        "remaining": 0.9399999999999983,
+        "health": 100,
+        "sequence": 0,
+        "nextEggAt": 46848,
+        "nextDropAt": 48240,
+        "nextJumpAt": 43200
+      },
+      {
+        "id": "G01:hen-3",
+        "version": 1,
+        "x": 5.7,
+        "z": 2.4,
+        "heading": 0.9167036928204142,
+        "seed": 31693,
+        "mode": "idle",
+        "phase": 3.2900000000000014,
+        "remaining": 1.5099999999999985,
+        "health": 100,
+        "sequence": 0,
+        "nextEggAt": 48240,
+        "nextDropAt": 49728,
+        "nextJumpAt": 43200
+      },
+      {
+        "id": "G01:hen-4",
+        "version": 1,
+        "x": -4.1,
+        "z": 3.8,
+        "heading": -2.9665186143591726,
+        "seed": 41964,
+        "mode": "idle",
+        "phase": 0.22000000000000136,
+        "remaining": 2.0799999999999983,
+        "health": 100,
+        "sequence": 0,
+        "nextEggAt": 49632,
+        "nextDropAt": 51216,
+        "nextJumpAt": 43200
+      }
+    ]
+  },
+  "roads": {
+    "modules": 156,
+    "assets": [
+      "R03",
+      "R02",
+      "R01",
+      "R09"
+    ],
+    "junctions": 11,
+    "corners": 4,
+    "sectors": 22,
+    "triangles": 150348,
+    "draws": 303,
+    "plants": 4042,
+    "features": {
+      "manhole": 22,
+      "pothole": 145,
+      "storm-drain": 76,
+      "stop-bar": 6
+    },
+    "connected": 156,
+    "materialMaps": true,
+    "culledDetailDraws": 60,
+    "wet": false
+  },
+  "errors": [],
+  "bad": [],
+  "reload": true
+}

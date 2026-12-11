@@ -237,3 +237,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 07 survival review (2026-12-11)
 
 **BLOCKED.** [Acceptance and outstanding gates](PHASE_07_ACCEPTANCE_REPORT.md); [evidence](PHASE_07_TEST_EVIDENCE.md). No approved uninterrupted day, full production mechanic scope, earlier phase approval or physical GPU certification. No production deployment or Phase 08 implementation.
+
+## Phase 08 living-world review (2026-12-11)
+
+**BLOCKED.** [Review](PHASE_08_ACCEPTANCE_REPORT.md) and [native evidence](PHASE_08_TEST_EVIDENCE.md). Global autonomous growth/behavior, approved shelter/sensory scope, prior map/player/survival gates and physical hardware are not certified. No production deployment or Phase 09 implementation.

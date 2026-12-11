@@ -2,7 +2,7 @@
 
 | Workstream | Current evidence | Incomplete gate |
 |---|---|---|
-| P08-001 source/authority | 13 checked archive files, preserved originals and version aliases; 72 baseline tests and swim reload | Hardware and complete scenic baseline |
+| P08-001 source/authority | 14 checked archive files, preserved originals and version aliases; 72 baseline tests and swim reload | Hardware and complete scenic baseline |
 | P08-002/003 time/weather | Shared saved clock, initial daylight, bounded gust/front and continuity | Full live transition cycle, approved precipitation/shelter and temperature |
 | P08-004/005 plants | Stable instances, donor poses, trail/spring & repeated lease scopes | Native dense matched views and physical cost |
 | P08-006 plant ecology | Existing harvested and cut records preserve identity | Approved generalized lifecycle, renewable scope and dormant progression |

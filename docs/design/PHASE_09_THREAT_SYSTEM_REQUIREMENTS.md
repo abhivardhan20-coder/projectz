@@ -1,0 +1,3 @@
+# Phase 09 threat handoff requirements
+
+Retain the current infected native rigs, saved IDs, bounded state/movement and authored collision/interaction interface. Approved environmental input candidates: world seconds, shared deterministic weather/wind, actual geometry/occlusion, traceable player noise and existing habitat state. Fog, visual draw eligibility, sky and night aren't themselves authority for detection. Any new use needs explicit approved rules and reproducible gameplay checks. The prior world/player/survival and living-world gates remain open; this document does not start implementation.
