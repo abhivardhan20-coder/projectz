@@ -100,3 +100,21 @@ test('stable world updates do not rewrite terrain or site visibility',async()=>{
   await f.world.update(64,74);assert.equal(writes,5);assert.equal(f.world.activeBuildings()[0].visible,true);
  }finally{await f.world.close();}
 });
+
+test('initial site state becomes immutable once the first update is queued',async()=>{
+ const f=fixture({supportedSites:['A01']});f.world.loadSnapshot({A01:{open:false}});
+ const first=f.world.update(64,74);
+ try{
+  assert.throws(()=>f.world.loadSnapshot({A01:{open:true}}),/before world streaming/);
+  await first;
+  assert.equal(f.buildings.get('A01').state.open,false);
+ }finally{await first;await f.world.close();}
+});
+test('failed initial snapshot does not partially replace an accepted snapshot',async()=>{
+ const f=fixture({supportedSites:['A01','A02']});
+ try{
+  f.world.loadSnapshot({A01:{open:false}});
+  assert.throws(()=>f.world.loadSnapshot({A01:{open:true},A02:()=>{}}));
+  await f.world.update(64,74);assert.equal(f.buildings.get('A01').state.open,false);
+ }finally{await f.world.close();}
+});

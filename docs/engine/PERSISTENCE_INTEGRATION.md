@@ -1,0 +1,5 @@
+# Persistence integration
+
+[Save store](../../game/src/persistence/save-store.mjs) uses IndexedDB v1 and guards raw current/previous/revision against the one observed snapshot to detect old clients and concurrent tabs. Inspect is separate from mutation; confirmation checks unchanged state, then writes compare under the transaction. Conflicts, quota or failed capture preserve existing storage and readiness feedback. Recovery loads an accepted copy; autosave can only rearm on an explicit successful save where required.
+
+Host suspends fixed steps during a consistent save, drains entered work, captures streamed site state and validates the session generation. Do not bypass via direct camera, render or UI values. Initial world restore is atomic and before the queue opens, as asserted by [stream tests](../../tests/world-stream.test.mjs). Current and previous saves stay valid under the existing schema. Focused tests: world-stream, save store, gameplay lifecycle, loot interaction and session activation; cross-browser/real old-save cohorts and full eviction play route remain separate.

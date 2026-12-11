@@ -22,7 +22,7 @@ export function nearbyCells(x,z,radius=1){
 }
 export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite,supportedSites=sites.map(s=>s.id),captureState=()=>undefined,restoreState=()=>{},setVisible=()=>{},onError=()=>{},radius=1,maxNewTerrain=3,maxNewSites=1,terrainCache=8,siteCache=2}){
  if([loadTerrain,unloadTerrain,loadSite,unloadSite].some(fn=>typeof fn!=='function'))throw Error('Missing world streaming services');
- const supported=new Set(supportedSites),terrain=new Map(),buildings=new Map(),saved=new Map(),captureFailures=new Map();let activeTerrain=new Set(),activeSites=new Set(),requested=[],queue=Promise.resolve(),closing=false,closeJob=null;
+ const supported=new Set(supportedSites),terrain=new Map(),buildings=new Map(),saved=new Map(),captureFailures=new Map();let activeTerrain=new Set(),activeSites=new Set(),requested=[],queue=Promise.resolve(),closing=false,closeJob=null,streamStarted=false;
  // Navigation, obstruction tests and world rendering share immutable member
  // lists. The lists contain live site objects, not cloned simulation state.
  const terrainView=activeView(terrain),buildingView=activeView(buildings),terrainVisibility=new Map(),siteVisibility=new Map();
@@ -37,7 +37,7 @@ export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite
  const syncVisibility=()=>{syncMembers(terrain,activeTerrain,terrainVisibility);syncMembers(buildings,activeSites,siteVisibility);};
  function canEnterCell(id){return activeTerrain.has(id)&&terrain.has(id)&&queryCell(id).every(s=>supported.has(s.id)&&activeSites.has(s.id)&&buildings.has(s.id));}
  function snapshot(){const missing=[...new Set(requested.flatMap(id=>queryCell(id).map(s=>s.id)))].filter(id=>!supported.has(id));return {requested:[...requested],terrain:[...activeTerrain],sites:[...activeSites],ready:requested.filter(canEnterCell),unsupported:missing};}
- function update(x,z){if(closing)return Promise.reject(Error('World stream closed'));const task=queue.then(async()=>{
+ function update(x,z){if(closing)return Promise.reject(Error('World stream closed'));streamStarted=true;const task=queue.then(async()=>{
   // close() can win while this operation is still waiting in the queue.
   // Keep already-entered work draining, but never allocate for a retired session.
   if(closing)throw Error('World stream closed');
@@ -60,7 +60,11 @@ export function createWorldStream({loadTerrain,unloadTerrain,loadSite,unloadSite
   });
   queue=task.catch(()=>{});return task;
  }
- function loadSnapshot(states){if(terrain.size||buildings.size)throw Error('Restore before world streaming');for(const [id,state] of Object.entries(states??{})){if(supported.has(id))saved.set(id,structuredClone(state));}}
+ function loadSnapshot(states){
+  if(closing||streamStarted)throw Error('Restore before world streaming');
+  const next=new Map();for(const [id,state] of Object.entries(states??{}))if(supported.has(id))next.set(id,structuredClone(state));
+  saved.clear();for(const [id,state] of next)saved.set(id,state);
+ }
  function close(){if(closeJob)return closeJob;closing=true;closeJob=queue.then(async()=>{
   const errors=[];try{await buildingStream.close();}catch(e){errors.push(e);}try{await terrainStream.close();}catch(e){errors.push(e);}
   activeTerrain.clear();activeSites.clear();terrainView.set([]);buildingView.set([]);requested=[];if(errors.length)throw new AggregateError(errors,'World stream close failed');
