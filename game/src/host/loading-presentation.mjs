@@ -4,13 +4,14 @@ import {createHostYield} from '../core/host-yield.mjs';
 export function createLoadingPresentation(doc){
  const layer=doc.getElementById('session-loading'),menu=doc.getElementById('menu'),status=doc.getElementById('status'),progress=doc.getElementById('loading-progress');
  const home=status.parentElement,heading=doc.getElementById('session-loading-heading'),art=doc.getElementById('session-loading-art'),brand=doc.getElementById('session-loading-wordmark'),fallback=doc.getElementById('session-loading-brand-fallback');
+ const worldArt=doc.getElementById('session-loading-world-art'),continueArt=doc.getElementById('session-loading-continue-art'),locationLabel=doc.getElementById('session-loading-location');
  const nativeArt=doc.getElementById('session-loading-native-art'),info=doc.getElementById('session-loading-info'),progressSlot=doc.getElementById('session-loading-progress-slot'),statusSlot=doc.getElementById('session-loading-status-slot');
  const verifyNativeArt=()=>{nativeArt.hidden=!(nativeArt.naturalWidth===2048&&nativeArt.naturalHeight===1152);};
  const verifyArt=()=>{art.hidden=!(art.naturalWidth===2048&&art.naturalHeight===1152);};
  const verifyBrand=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};
- for(const [image,verify] of [[art,verifyArt],[nativeArt,verifyNativeArt],[brand,verifyBrand]]){image.addEventListener('load',verify);image.addEventListener('error',verify);verify();}
+ for(const [image,verify] of [[art,verifyArt],[nativeArt,verifyNativeArt],[brand,verifyBrand],...[worldArt,continueArt].filter(Boolean).map(i=>[i,()=>{i.hidden=!(i.naturalWidth===2048&&i.naturalHeight===1152);}]) ]){image.addEventListener('load',verify);image.addEventListener('error',verify);verify();}
  const defaultBackground='assets/ui/loading-initial.webp',nativeBackground='assets/ui/loading-native-assets.webp';
- const screens=Object.freeze({initial:{title:'Initializing Hillview',statusFirst:false},'native-assets':{title:'Preparing the World',statusFirst:true}});
+ const screens=Object.freeze({initial:{title:'Initializing Hillview',statusFirst:false},'native-assets':{title:'Preparing the World',statusFirst:true},'world-streaming':{title:'Entering Hillview',statusFirst:true},'continue':{title:'Resuming Survival',statusFirst:false}});
  // Idle prefetch is optional: begin() can start immediately with the black
  // fallback while artwork is loading. No waiting on decode or external URLs.
  function prepare(){if(!art.getAttribute('src'))art.setAttribute('src',defaultBackground);}
@@ -30,6 +31,8 @@ export function createLoadingPresentation(doc){
  function applyScreen(name,title){
   const config=screens[name];layer.setAttribute('data-screen',name);heading.textContent=title??config.title;
   info.append(heading,...(config.statusFirst?[statusSlot,progressSlot]:[progressSlot,statusSlot]));
+  if(locationLabel){locationLabel.hidden=name!=='world-streaming';(name==='world-streaming'?info:layer).append(locationLabel);}
+  for(const [stage,image,path] of [['world-streaming',worldArt,'assets/ui/loading-world-streaming.webp'],['continue',continueArt,'assets/ui/loading-continue.webp']])if(name===stage&&image&&!image.getAttribute('src'))image.setAttribute('src',path);
   if(name==='native-assets'&&!nativeArt.getAttribute('src'))nativeArt.setAttribute('src',nativeBackground);
  }
  function screen(id,name,message,measurement=null){
@@ -37,12 +40,13 @@ export function createLoadingPresentation(doc){
   if(!Object.hasOwn(screens,name))throw Error('Invalid loading screen');
   stage(id,message,measurement);applyScreen(name);return true;
  }
- function begin(id,{title='Initializing Hillview',message='Initializing native renderer…',background=defaultBackground}={}){
+ function begin(id,{title,message='Initializing native renderer…',background=defaultBackground,screen:screenName='initial'}={}){
   if(active!==null)return false;
   if(!Number.isSafeInteger(id)||id<0)throw Error('Invalid loading generation');
   // Backgrounds are supplied by trusted application code, not URL params.
   if(!/^assets\/ui\/[a-z0-9-]+\.webp$/.test(background))throw Error('Invalid loading artwork path');
-  active=id;priorInert=menu.inert;menu.inert=true;applyScreen('initial',title);
+  if(!Object.hasOwn(screens,screenName))throw Error('Invalid loading screen');
+  active=id;priorInert=menu.inert;menu.inert=true;if(locationLabel)locationLabel.textContent='Location: Hillview';applyScreen(screenName,title);
   if(art.getAttribute('src')!==background){art.hidden=true;art.setAttribute('src',background);}
   doc.getElementById('session-loading-progress-slot').append(progress);
   doc.getElementById('session-loading-status-slot').append(status);
@@ -52,7 +56,8 @@ export function createLoadingPresentation(doc){
   if(!current(id))return false;
   layer.hidden=true;active=null;progress.hidden=true;progress.removeAttribute('value');progress.removeAttribute('max');progress.setAttribute('aria-label','Loading game resources');home.append(status,progress);menu.inert=priorInert;return true;
  }
- return {prepare,begin,screen,stage,finish,current,get active(){return active;}};
+ function location(id,text){if(!current(id))return false;if(locationLabel&&locationLabel.textContent!==text)locationLabel.textContent=text;return true;}
+ return {prepare,begin,screen,stage,finish,current,location,get active(){return active;}};
 }
 
 // A visible document gets a paint opportunity before synchronous startup

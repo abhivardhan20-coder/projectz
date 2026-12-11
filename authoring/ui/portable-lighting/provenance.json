@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-012",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-012 · Portable lighting(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 2935428,
+    "sha256": "73fa2faeaabce913376ca8a28e5b6f7b90e75cc7a07a87b9f9bd0aa4f5289ec7",
+    "parts": [
+      {
+        "path": "authoring/ui/portable-lighting/PZ-UI-012.png.part-00",
+        "bytes": 1671168,
+        "sha256": "617cb4818fd0d01159c91e8d75c04ea52feefeea90eb437bd7520bd80548de40"
+      },
+      {
+        "path": "authoring/ui/portable-lighting/PZ-UI-012.png.part-01",
+        "bytes": 1264260,
+        "sha256": "b733881ee7efc962ec231cb197431de7d08a243d8a0609f1e464bdfaea5b640b"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

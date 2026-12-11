@@ -1,10 +1,9 @@
 /* The existing session controller owns save inspection and initialization.
  * This small native HTML dialog only obtains one explicit decision. */
-export function createNewGameConfirmation(doc){
- const dialog=doc.getElementById('new-game-confirmation'),yes=doc.getElementById('confirm-new-game'),no=doc.getElementById('cancel-new-game');
- const brand=doc.getElementById('confirmation-wordmark'),fallback=doc.getElementById('confirmation-brand-fallback');
- const art=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};
- brand.addEventListener('load',art);brand.addEventListener('error',art);art();
+export function createNewGameConfirmation(doc,{dialogId='new-game-confirmation',yesId='confirm-new-game',noId='cancel-new-game',brandId='confirmation-wordmark',fallbackId='confirmation-brand-fallback'}={}){
+ const dialog=doc.getElementById(dialogId),yes=doc.getElementById(yesId),no=doc.getElementById(noId);
+ const brand=doc.getElementById(brandId),fallback=doc.getElementById(fallbackId);
+ if(brand&&fallback){const art=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};brand.addEventListener('load',art);brand.addEventListener('error',art);art();}
  let pending=null,acceptedHold=null;
  // Keep the accepted cinematic frame visible while the existing controller
  // verifies the observed save revision. Release in the same task that opens

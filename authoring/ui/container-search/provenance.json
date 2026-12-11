@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-010",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-010 · Container search(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 3193138,
+    "sha256": "f2c01a9995b2c488ebf11b8e5a4e10bfb97102ea03d17bf05c908d6c1d918b3c",
+    "parts": [
+      {
+        "path": "authoring/ui/container-search/PZ-UI-010.png.part-00",
+        "bytes": 1671168,
+        "sha256": "791cbd0b7483fbb6c481dcdaf5af674c8d62027a95094baaae55e3368acae5fe"
+      },
+      {
+        "path": "authoring/ui/container-search/PZ-UI-010.png.part-01",
+        "bytes": 1521970,
+        "sha256": "8ccd06070727241f1f41c72ca42fcfe88c6ae5b249dc63bee04cc2a1afc616ec"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

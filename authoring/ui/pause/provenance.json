@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-016",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-016 · Pause menu(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 2608720,
+    "sha256": "f6e3ae7b7de266c29d994ef8b2a7564cd0928860c3b6536fb433233305ba87c7",
+    "parts": [
+      {
+        "path": "authoring/ui/pause/PZ-UI-016.png.part-00",
+        "bytes": 1671168,
+        "sha256": "ee24ba921c7e946f61217fe2e5bc130d177235aa8f835e1136468b22f702eeea"
+      },
+      {
+        "path": "authoring/ui/pause/PZ-UI-016.png.part-01",
+        "bytes": 937552,
+        "sha256": "6a058fafc3629b4826127a4837b42a1804730dc047e7f712426e0630e9cb7bee"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-017",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-017 · Settings and controls(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 3045471,
+    "sha256": "422a56110b5902fc91969fa67abde64989092d57ee9b43174b05b1d597d81372",
+    "parts": [
+      {
+        "path": "authoring/ui/settings/PZ-UI-017.png.part-00",
+        "bytes": 1671168,
+        "sha256": "ca5bde25ada66a1a0544cb2e5a52b15b43181c4c2eab11c6a52efc0a7ee437ec"
+      },
+      {
+        "path": "authoring/ui/settings/PZ-UI-017.png.part-01",
+        "bytes": 1374303,
+        "sha256": "890a8fc61571733ba0840e020df885e9a47efbc2583bfaa1f330254b148c6a34"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

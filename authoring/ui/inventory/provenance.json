@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-009",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-009 · Inventory interface(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 2785740,
+    "sha256": "cd603628754308b7311a74f0b2312eeabdd7ad90a3e1fef943915be388b5bd49",
+    "parts": [
+      {
+        "path": "authoring/ui/inventory/PZ-UI-009.png.part-00",
+        "bytes": 1671168,
+        "sha256": "7ce41998a370e53dce7fd890daf1d3eff0612950eae2417ba76cb56392f17b67"
+      },
+      {
+        "path": "authoring/ui/inventory/PZ-UI-009.png.part-01",
+        "bytes": 1114572,
+        "sha256": "d72c836ea108715169105f3936fa767a2b579071a694d6812df42e5e71ddf21d"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

@@ -1,37 +1,40 @@
-import {sites,districts,scale} from '../world/layout.mjs';
+import {fieldLocation as resolveFieldLocation} from './field-presentation.mjs';
 import {bindMovement,keyLabel,movementChoices,movementDefaults,normalizePreferences} from './presentation-settings.mjs';
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
 export const sectionTitle=text=>el('h3',text,'section-title');
 const field=(label,input,hint)=>{const row=el('div',undefined,'setting-field'),title=el('label',label);title.htmlFor=input.id;row.append(title,input);if(hint){const p=el('p',hint,'hint');p.id=input.id+'-hint';input.setAttribute('aria-describedby',p.id);row.append(p);}return row;};
 const option=(value,label)=>{const o=el('option',label);o.value=value;return o;};
 export function renderSettings(content,preferences,{update,reset,compatibility=false}){
- content.append(el('p','Changes apply immediately. Preferences are stored on this browser, separately from your saved game.','hint'),sectionTitle('Graphics & camera'));
- const quality=el('select');quality.id='setting-quality';quality.append(option('auto','Adaptive (recommended)'),option('low','Low (reduced resolution)'),option('high','High'));quality.value=preferences.quality;
- quality.onchange=()=>update({...preferences,quality:quality.value});
- content.append(field('Graphics quality',quality,compatibility?'2D compatibility mode is active; this setting applies to native 3D when available.':'Adaptive preserves display-pixel clarity within GPU limits and adjusts scene detail. Low reduces resolution; High may enable directional shadows.'));
+ const grid=el('div',undefined,'field-settings-grid'),settings=el('section',undefined,'field-settings-column'),controls=el('section',undefined,'field-settings-column');grid.append(settings,controls);content.append(grid);
+ settings.append(sectionTitle('Settings'));
+ const quality=el('fieldset',undefined,'setting-field quality-field');quality.id='setting-quality';quality.append(el('legend','Graphics quality'));
+ const segments=el('div',undefined,'field-segments');for(const [value,label] of [['auto','Adaptive'],['low','Low'],['high','High']]){
+  const choice=el('label',undefined,'field-segment'),radio=el('input');radio.type='radio';radio.name='setting-quality';radio.id='setting-quality-'+value;radio.value=value;radio.checked=preferences.quality===value;radio.onchange=()=>{if(radio.checked)update({...preferences,quality:value});};choice.append(radio,el('span',label));segments.append(choice);
+ }quality.append(segments);settings.append(quality,el('p',compatibility?'2D compatibility mode is active; these settings apply to native 3D.':'Adaptive retains display-pixel clarity within GPU limits. Low reduces resolution; High may enable shadows.','hint'));
  const sensitivity=el('input');sensitivity.id='setting-sensitivity';sensitivity.type='range';sensitivity.min='.5';sensitivity.max='2';sensitivity.step='.1';sensitivity.value=preferences.sensitivity;
- const readout=el('output',preferences.sensitivity.toFixed(1)+'×');readout.htmlFor=sensitivity.id;sensitivity.oninput=()=>readout.textContent=Number(sensitivity.value).toFixed(1)+'×';sensitivity.onchange=()=>update({...preferences,sensitivity:Number(sensitivity.value)});
- const sensitivityField=field('Mouse sensitivity',sensitivity,'Changes mouse-look speed, not player movement or simulation.');sensitivityField.append(readout);content.append(sensitivityField);
- const motion=el('input');motion.type='checkbox';motion.id='setting-motion';motion.checked=preferences.reducedMotion;motion.onchange=()=>update({...preferences,reducedMotion:motion.checked});
- content.append(field('Reduced motion',motion,'Disables UI transitions and vertical camera damping. World simulation continues normally.'),sectionTitle('Movement bindings'));
+ const readout=el('output',preferences.sensitivity.toFixed(2));readout.htmlFor=sensitivity.id;sensitivity.oninput=()=>readout.textContent=Number(sensitivity.value).toFixed(2);sensitivity.onchange=()=>update({...preferences,sensitivity:Number(sensitivity.value)});
+ const sensitivityField=field('Mouse sensitivity',sensitivity,'Mouse-look speed, not movement or simulation.');sensitivityField.append(readout);settings.append(sensitivityField);
+ const motion=el('input');motion.type='checkbox';motion.id='setting-motion';motion.setAttribute('aria-label','Reduced motion');motion.checked=preferences.reducedMotion;motion.onchange=()=>update({...preferences,reducedMotion:motion.checked});
+ const toggle=el('label',undefined,'field-motion');toggle.id='setting-motion-control';toggle.append(motion,el('span','Off'),el('span','On'));const motionField=field('Reduced motion',toggle,'Minimize UI transitions and vertical camera damping.');motionField.firstChild.htmlFor=motion.id;motion.setAttribute('aria-describedby','setting-motion-control-hint');settings.append(motionField);
+ const restore=el('button','Reset preferences');restore.type='button';restore.onclick=reset;restore.className='field-reset';settings.append(restore,el('p','Preferences apply immediately and are stored separately from your saved game.','hint'));
+ controls.append(sectionTitle('Controls'),el('h4','Movement key bindings','field-subheading'));
  for(const [action,label] of Object.entries({KeyW:'Move forward',KeyS:'Move backward',KeyA:'Strafe left',KeyD:'Strafe right'})){
-  const select=el('select');select.id='binding-'+action;for(const code of movementChoices){const o=option(code,keyLabel(code));o.disabled=Object.keys(movementDefaults).some(k=>k!==action&&preferences.bindings[k]===code);select.append(o);}select.value=preferences.bindings[action];
-  select.onchange=()=>{const p=bindMovement(preferences,action,select.value);if(p)update(p);};content.append(field(label,select));
+  const select=el('select');select.id='binding-'+action;for(const code of movementChoices){const o=option(code,keyLabel(code));o.disabled=Object.keys(movementDefaults).some(k=>k!==action&&preferences.bindings[k]===code);select.append(o);}select.value=preferences.bindings[action];select.onchange=()=>{const p=bindMovement(preferences,action,select.value);if(p)update(p);};controls.append(field(label,select));
  }
- content.append(el('p','Arrow Up / Down also move; Left / Right turn. Interaction and safety controls keep their fixed keys.','hint'),sectionTitle('Controls'));
- const list=el('dl',undefined,'controls-list');for(const [key,action] of [['Shift','Sprint'],['C','Crouch'],['Mouse','Look (click world to capture)'],['E','Interact'],['R','Search / hold to rest away from loot'],['Q','Melee'],['F / L','Flashlight / portable lighting'],['I / B','Inventory / wearable storage'],['H / T','Medical / tool mechanics'],['P / K','Power / kitchen control where available'],['M / Esc','Map / pause']]){list.append(el('dt',key),el('dd',action));}content.append(list);
- const restore=el('button','Reset preferences');restore.type='button';restore.onclick=reset;content.append(restore,el('p','Desktop keyboard and mouse required for gameplay. Touch controls are not implemented.','hint'));
+ controls.append(el('h4','Control reference','field-subheading'));
+ const list=el('dl',undefined,'controls-list');for(const [key,action] of [['Shift','Sprint'],['C','Crouch'],['Mouse','Look · click world to capture'],['E','Interact'],['R','Search / hold to rest away from loot'],['Q','Melee'],['F / L','Flashlight / portable lighting'],['I / B','Inventory / wearable storage'],['H / T','Medical / tool mechanics'],['P / K','Power / kitchen control where available'],['M / Esc','Map / pause'],['↑ ↓ / ← →','Additional movement / turn']]){list.append(el('dt',key),el('dd',action));}controls.append(list);
+ content.append(el('p','Desktop keyboard and mouse required for gameplay. Touch controls are not implemented.','field-device-note'));
 }
 export function createPanelNavigation({overlay,menu,hud,heading,content}){
  let lastKey=null,returnFocus=null,revision=0;
- const controls=()=>[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[href],[tabindex="0"]')].filter(n=>!n.hidden&&n.getClientRects().length);
+ const controls=()=>[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[href],[tabindex="0"]')].filter(n=>!n.hidden&&n.getClientRects().length&&(n.type!=='radio'||n.checked));
  function begin(key){
-  const active=document.activeElement,same=!overlay.hidden&&key===lastKey,prior=controls(),index=same?prior.indexOf(active):-1,scroll=same?content.scrollTop:0;
+  const active=document.activeElement,same=!overlay.hidden&&key===lastKey,prior=controls(),index=same?prior.indexOf(active):-1,focusKey=same&&(active?.dataset?.focusKey??active?.id),scroll=same?content.scrollTop:0;
   if(overlay.hidden)returnFocus=active;
-  lastKey=key;const id=++revision;overlay.hidden=false;menu.inert=true;hud.inert=true;
-  queueMicrotask(()=>{if(id!==revision||overlay.hidden)return;content.scrollTop=scroll;const next=controls();(index>=0?next[Math.min(index,next.length-1)]??heading:heading).focus({preventScroll:true});});
+  lastKey=key;overlay.dataset.panel=key.split(':')[0];overlay.dataset.origin=key.startsWith('settings:')?key.slice(9):'game';const id=++revision;overlay.hidden=false;menu.inert=true;hud.inert=true;
+  queueMicrotask(()=>{if(id!==revision||overlay.hidden)return;content.scrollTop=scroll;const next=controls();(focusKey&&next.find(n=>(n.dataset.focusKey??n.id)===focusKey)|| (index>=0?next[Math.min(index,next.length-1)]??heading:heading)).focus({preventScroll:true});});
  }
- function end({restore=true}={}){++revision;overlay.hidden=true;menu.inert=false;hud.inert=false;lastKey=null;if(restore&&returnFocus?.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus({preventScroll:true});returnFocus=null;}
+ function end({restore=true}={}){++revision;overlay.hidden=true;delete overlay.dataset.panel;delete overlay.dataset.origin;menu.inert=false;hud.inert=false;lastKey=null;if(restore&&returnFocus?.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus({preventScroll:true});returnFocus=null;}
  function trap(event){
   if(overlay.hidden||event.key!=='Tab'||overlay.inert)return;
   const all=controls();if(!all.length){event.preventDefault();heading.focus();return;}
@@ -49,13 +52,7 @@ export function createVitals(root){
 
 // Resolve labels from the canonical logical map, not the decorative UI art.
 export function fieldLocation(position){
- const valid=Array.isArray(position)&&position.length===3&&position.every(Number.isFinite);
- if(!valid)return {id:'',name:'Hillview'};
- const x=position[0]/scale,z=position[2]/scale,contains=b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
- const district=districts.find(d=>contains(d.bounds));
- if(!district)return {id:'',name:'Hillview'};
- const site=sites.find(s=>s.district===district.id&&contains(s.bounds));
- return {id:site?.id??district.id,name:district.name};
+ const {id,name}=resolveFieldLocation(position);return {id,name};
 }
 export function createFieldLocation(root){
  const doc=root.ownerDocument,code=doc.createElement('span'),name=doc.createElement('span'),time=doc.createElement('small');

@@ -23,12 +23,14 @@
  </section>
 </main>
 <section id="hud" hidden aria-label="Survival status" aria-live="off"><div id="stats"></div><div id="place"></div><div id="render-mode" hidden></div><button id="pause" class="small" aria-label="Pause" title="Pause (Esc)"><span aria-hidden="true">Ⅱ</span></button><div id="crosshair" aria-hidden="true"></div><div id="prompt"></div></section>
-<section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><span class="eyebrow">PROJECT Z / FIELD INTERFACE</span><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
+<section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><div class="field-brand"><img src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="Project Z — Hillview" decoding="async"><span>EXPLORE. SCAVENGE. SURVIVE.</span></div><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
 <section id="session-loading" hidden tabindex="-1" role="region" aria-labelledby="session-loading-heading">
  <img id="session-loading-art" data-src="assets/ui/loading-initial.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low">
  <img id="session-loading-native-art" data-src="assets/ui/loading-native-assets.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
- <div class="session-loading-brand"><span class="title-sr-only">Project Z — Hillview</span><img id="session-loading-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="session-loading-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>
- <div id="session-loading-info"><h2 id="session-loading-heading">Initializing Hillview</h2><div id="session-loading-progress-slot"></div><div id="session-loading-status-slot"></div></div>
+ <img id="session-loading-world-art" class="session-stage-art" data-src="assets/ui/loading-world-streaming.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
+ <img id="session-loading-continue-art" class="session-stage-art" data-src="assets/ui/loading-continue.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
+ <div class="session-loading-brand"><span class="title-sr-only">Project Z — Hillview</span><img id="session-loading-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="session-loading-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span><p class="loading-tagline">EXPLORE. SCAVENGE. SURVIVE.</p></div>
+ <div id="session-loading-info"><h2 id="session-loading-heading">Initializing Hillview</h2><div id="session-loading-progress-slot"></div><div id="session-loading-status-slot"></div></div><p id="session-loading-location" hidden></p>
 </section>
 <dialog id="new-game-confirmation" aria-labelledby="new-survival-heading" aria-describedby="new-survival-warning">
  <div class="survival-confirmation-content">
@@ -39,6 +41,11 @@
   <div class="confirmation-divider confirmation-divider-lower" aria-hidden="true"></div>
   <div class="confirmation-actions"><button type="button" id="confirm-new-game">Start new game</button><span aria-hidden="true" class="confirmation-separator"></span><button type="button" id="cancel-new-game" autofocus>Cancel</button></div>
  </div>
+</dialog>
+<dialog id="save-recovery-confirmation" aria-labelledby="save-recovery-title" aria-describedby="save-recovery-description">
+ <div class="recovery-content"><img class="recovery-brand" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="Project Z — Hillview"><p class="field-tagline">EXPLORE. SCAVENGE. SURVIVE.</p>
+ <div class="recovery-notice"><span class="recovery-icon" aria-hidden="true">⚠</span><div><h2 id="save-recovery-title">Previous valid save recovered</h2><p id="save-recovery-description">The current save could not be loaded. A previous valid save is available. Continue this snapshot? A successful manual save is required to persist recovered progress.</p>
+ <div class="recovery-actions"><button id="confirm-save-recovery" type="button">Confirm recovery</button><button id="cancel-save-recovery" type="button" autofocus>Cancel</button></div></div></div></div>
 </dialog>
 <script type="module" src="game/src/host/title-intro.mjs"></script>
 <script type="module" src="game/src/host/game.mjs"></script></body></html>

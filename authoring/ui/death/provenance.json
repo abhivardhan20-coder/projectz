@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-019",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-019 · Death screen(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 2514449,
+    "sha256": "8d6ffd649d15f5cf6800eb1747497e49909d2617fe42ba3c786dd0690d097448",
+    "parts": [
+      {
+        "path": "authoring/ui/death/PZ-UI-019.png.part-00",
+        "bytes": 1671168,
+        "sha256": "c2777b943a5f4aeb9b4285f286c6686b3e884f5605603b30dd318a666074fff9"
+      },
+      {
+        "path": "authoring/ui/death/PZ-UI-019.png.part-01",
+        "bytes": 843281,
+        "sha256": "b93fb35e6116a03e0ec7961a1ff209d3f8dbb804a209a58301e9d4a3dd32a82d"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": null,
+  "presentation": "Live canvas and existing shared approved assets; reference is authoring-only."
+}

@@ -17,8 +17,8 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
  const {createWaterSystem}=await import('../../game/src/systems/water/water-system.mjs');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const base='http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&weather=clear&quality=low&dressing=off&infected=off'+(renderer==='2d'?'&renderer=2d':'');
- const names=(process.env.PZ_GAMEPLAY_CASES??'death,unsupported,rest,market,swim').split(',');
- assert.ok(names.length&&names.every(n=>['death','unsupported','rest','market','swim'].includes(n)),'Unknown gameplay case');
+ const names=(process.env.PZ_GAMEPLAY_CASES??'death,death-continue,unsupported,rest,market,swim').split(',');
+ assert.ok(names.length&&names.every(n=>['death','death-continue','unsupported','rest','market','swim'].includes(n)),'Unknown gameplay case');
  try{
   browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   async function run(name,state,work,{environment=false,expectedError=false}={}){
@@ -49,7 +49,7 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    }catch(e){row.error=e.stack??String(e);row.ui=await page.evaluate(()=>({title:document.querySelector('#overlay-title')?.textContent,hidden:document.querySelector('#overlay')?.hidden,menu:document.querySelector('#menu')?.hidden,content:document.querySelector('#overlay-content')?.innerText,styles:[...document.querySelectorAll('#overlay,#overlay .panel,#overlay-content,#overlay-content p')].map(e=>({tag:e.tagName,id:e.id,hidden:e.hidden,css:[getComputedStyle(e).display,getComputedStyle(e).visibility,getComputedStyle(e).height,getComputedStyle(e).overflow],rect:e.getBoundingClientRect().toJSON()})),status:document.querySelector('#status')?.textContent,player:window.hillviewEnvironmentDiagnostics?.()?.player})).catch(()=>null);process.exitCode=1;}
    finally{await context.close();console.log(JSON.stringify(row));if(process.env.PZ_GAMEPLAY_REPORT)await fs.writeFile(process.env.PZ_GAMEPLAY_REPORT,JSON.stringify(report,null,2)+'\n');}
   }
-  const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=0;
+  const street=[154,heightAt(154,125),125],dead=newGame(street);dead.player.health=.01;dead.player.bleeding=100;
   await run('death',dead,async({page,panel,diag,save,read})=>{
    await panel('You died');for(const key of ['KeyI','KeyM','Escape','KeyE','KeyB','KeyQ']){await page.keyboard.press(key);await panel('You died');}
    assert.ok(await page.locator('#close').isHidden());assert.equal(await page.getByRole('button',{name:'Save game',exact:true}).count(),0);
@@ -60,6 +60,13 @@ assert.ok(Number.isSafeInteger(timeout)&&timeout>=5000);
    await newButton.click({timeout});await page.locator('#new-game-confirmation').waitFor({state:'visible',timeout});await page.locator('#confirm-new-game').click({timeout});
    await page.waitForFunction(()=>document.querySelector('#menu').hidden&&document.querySelector('#overlay').hidden&&window.hillviewEnvironmentDiagnostics().health===100,null,{timeout});
    assert.deepEqual(await read(),savedBefore);const s=await save();assert.equal(s.player.health,100);assert.deepEqual(s.player.inventory,{water:1,beans:1,bandage:1});return {deathLocked:true,restartHealth:s.player.health,inventory:s.player.inventory};
+  });
+  const dying=newGame(street);dying.player.health=.01;dying.player.bleeding=100;
+  await run('death-continue',dying,async({page,panel,diag,read})=>{
+   await panel('You died');assert.equal((await diag()).health,0);
+   const healthy=newGame(street);healthy.player.inventory.water=3;
+   await page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.inspect();await store.save(state);}finally{await store.close();}},healthy);
+   const resume=page.locator('#overlay-content').getByRole('button',{name:'Continue',exact:true});await resume.click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden&&document.querySelector('#overlay').hidden&&!document.querySelector('#hud').hidden&&window.hillviewEnvironmentDiagnostics().health===100,null,{timeout});assert.deepEqual(await read(),healthy);assert.deepEqual((await diag()).position,healthy.player.position);return {restored:true,unchangedSave:true};
   });
   await run('unsupported',newGame([154,999,125]),async({read})=>{const s=await read();assert.deepEqual(s.player.position,[154,999,125]);return {savePreserved:true};},{expectedError:true});
   const resting=newGame(street);resting.player.stamina=20;resting.player.fatigue=50;
