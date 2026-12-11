@@ -76,3 +76,15 @@ test('existing powered bench charging stops when the survivor is no longer viabl
  assert.equal(state.world.portableLights[id].visual.charge,52);assert.equal(state.world.portableLights[id].visual.charging,false);
  assert.equal(chargedPercent(99,2),100);assert.equal(chargedPercent(52,-1),52);
 });
+
+test('actual Hillview estuary contact and canonical carried water are distinct authorities',async()=>{
+ const {createWaterSystem}=await import('../game/src/systems/water/water-system.mjs');
+ const water=createWaterSystem(),s=newGame([280,0,75]);s.player.thirst=40;
+ try{
+  const old=structuredClone(s);
+  const wet=water.sample(280,75),dry=water.sample(260,75);
+  assert.equal(wet.bodyId,'I:estuary');assert.equal(wet.wet,true);assert.equal(dry.wet,false);assert.deepEqual(s,old);
+  assert.equal(consume(s,'water'),true);assert.equal(s.player.thirst,68);assert.equal(consumptionAvailability(s,'water').ok,false);
+  water.sample(280,75);assert.equal(validateSave(s).player.inventory.water,undefined);
+ }finally{water.dispose();}
+});
