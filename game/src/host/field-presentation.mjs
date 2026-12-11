@@ -39,6 +39,6 @@ export function bindTransferSelection({container,carried,take,put,selection={},r
  }
  for(const kind of ['take','put']){
   for(const r of entries(kind))r.querySelector('[data-transfer-select]').onclick=()=>select(kind,r.dataset.transferKey);
-  buttons[kind].onclick=()=>{const r=entries(kind).find(x=>x.dataset.transferKey===selection[kind]);if(r?.isConnected&&!buttons[kind].disabled&&!action(r)?.disabled)action(r)?.click();};select(kind,selection[kind]);
+  buttons[kind].onclick=()=>{const r=entries(kind).find(x=>x.dataset.transferKey===selection[kind]);const trigger=r&&action(r);if(r?.isConnected&&trigger&&!buttons[kind].disabled&&!trigger.disabled&&trigger.dataset.transferUnavailable!=='true')trigger.click();};select(kind,selection[kind]);
  }
 }
