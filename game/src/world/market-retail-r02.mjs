@@ -18,6 +18,26 @@ const coll=(a,b,zone,owner)=>{const [x,y,z]=point(a,b.center),[w,h,d]=b.size;ret
 export const retailDefinitionIds=Object.freeze(Object.keys(ASSET_REGISTRY));
 export function makeMarketRetail(m){
  const shelfFactory=new RetailShelvingFactory({seed:m.cfg.seed}),factory=new SupermarketInteriorAssetFactory({seed:m.cfg.seed,quality:'balanced',retailFactory:shelfFactory}),root=new T.Group();root.name='D01 R02.1 equipment';const assets=[],sections=new Map(),rows=[],replaced=new Set(),containers=new Map();
+ // Keep the original colour wear, label atlases and fittings. The fine
+ // relief of a powder coat depends on finish and wear, not its pigment.
+ // The R02 resources own every map, including the shared pair.
+ const relief=new Map(),resources=factory.res.r;
+ const surface=resources.surface.bind(resources);
+ resources.surface=(type,wear,tint)=>{
+  const material=surface(type,wear,tint);
+  if(!material.bumpMap||!material.roughnessMap)return material;
+  const key=material.name;
+  const prior=relief.get(key);
+  if(!prior)relief.set(key,material);
+  else if(prior.bumpMap!==material.bumpMap){
+   for(const channel of ['bumpMap','roughnessMap']){
+    const obsolete=material[channel],i=resources.maps.indexOf(obsolete);
+    if(i<0)continue;
+    resources.maps.splice(i,1);obsolete.dispose();material[channel]=prior[channel];
+   }
+  }
+  return material;
+ };
  // Batch along the length of each aisle strip. Keep transverse culling
  // and rebuild only the affected strip when a fixture changes LOD.
  function section(zone,x,shelf){const key=zone==='Aisles'&&shelf?zone+':'+Math.floor((x+10)/8):zone;if(!sections.has(key)){const group=new T.Group(),structure=new T.Group(),stock=new T.Group();group.name=key;group.add(structure,stock);root.add(group);sections.set(key,{zone,group,structure,stock,assets:[],stockRows:[],structureDirty:true,stockDirty:true});}return sections.get(key);}

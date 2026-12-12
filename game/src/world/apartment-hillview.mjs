@@ -142,6 +142,10 @@ function finishApartments(m){
     if(end>start){
      const x=.5*(start+end);
      m.box('toeKick',x,h+.083,z-side*.095,end-start,.16,.046);
+     // Recessed wainscot and narrow floor edging reuse the floor kit.
+     const finish=(f+(m.cfg.seed%3)+Number(side>0))%3;
+     m.box(['wood','concrete','metal'][finish],x,h+.527,z-side*.077,end-start,.723,.012);
+     m.box('toeKick',x,h+.006,z-side*.173,end-start,.009,.09);
      m.box('wood',x,h+.971,z-side*.101,end-start,.093,.055);
      // Capped handrail with recessed clips, ending at each jamb.
      m.box('wood',x,h+1.033,z-side*.115,end-start,.027,.078);
@@ -169,13 +173,72 @@ function finishApartments(m){
    if(!entry)continue;
    const x=entry.x+Math.sign(entry.x)*1.38;
    m.box('wood',x,h+1.595,s*1.074,.908,.063,.21);
+   if(unit.condition!=='looted'){
+    m.box('wood',x,h+1.989,s*1.055,.55,.421,.032);
+    m.box(f%2?'paper':'book',x,h+1.989,s*1.073,.46,.326,.013);
+   }
    if(unit.condition!=='looted')for(let i=0;i<6;i++){
-    const height=.147+.031*((i+f)%4);
-    m.box(i%3?'book':'paper',x-.318+i*.055,h+1.627+height*.5,s*1.087,.048,height,.144,{lod:1});
+    const height=.126+.031*((i+f+unit.id.charCodeAt(unit.id.length-1))%5);
+    if(unit.condition==='barricaded'&&i>2)continue;
+    m.box(i%3?'book':'paper',x+(front?1:-1)*(-.318+i*.055),h+1.627+height*.5,s*1.087,.048,height,.144,{lod:1});
    }
   }
  }
  m.zone=zone;m.floor=floor;
+}
+// Keep donor cutaway zones and floor leases separate. A common opaque
+// finish can carry linear paint tints in its existing vertex colours.
+// Repack the three cumulative index prefixes, never dropping an LOD.
+export function joinApartmentPaint(instance){
+ const groups=new Map(),retired=new Set();
+ for(const mesh of instance.meshes){
+  const m=mesh.material;
+  if(!mesh.userData.lodCounts||!mesh.geometry.index||!m.vertexColors||m.transparent||
+     m.map||m.normalMap||m.bumpMap||m.roughnessMap||m.metalnessMap||m.emissive.getHex()||
+     m.roughness!==.92||m.metalness!==0||!mesh.castShadow||!mesh.receiveShadow||
+     m.color.r*m.color.g*m.color.b===0)continue;
+  const key=mesh.parent.id+'|'+m.side;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(mesh);
+ }
+ for(const list of groups.values()){
+  if(list.length<2)continue;
+  const first=list[0],geo=new T.BufferGeometry(),base=first.material.color;
+  const total=list.reduce((n,m)=>n+m.geometry.attributes.position.count,0);
+  for(const [name,attr] of Object.entries(first.geometry.attributes)){
+   const data=new Float32Array(total*attr.itemSize);
+   let offset=0;
+   for(const m of list){
+    const a=m.geometry.attributes[name].array;
+    data.set(a,offset);
+    if(name==='color'){
+     const t=m.material.color;
+     for(let i=offset;i<offset+a.length;i+=3){data[i]*=t.r/base.r;data[i+1]*=t.g/base.g;data[i+2]*=t.b/base.b;}
+    }
+    offset+=a.length;
+   }
+   geo.setAttribute(name,new T.BufferAttribute(data,attr.itemSize));
+  }
+  const counts=[],indices=[];
+  for(let tier=2;tier>=0;tier--){
+   let baseVertex=0;
+   for(const m of list){
+    const c=m.userData.lodCounts;
+    for(let i=c[tier+1]??0;i<c[tier];i++)indices.push(m.geometry.index.getX(i)+baseVertex);
+    baseVertex+=m.geometry.attributes.position.count;
+   }
+   counts[tier]=indices.length;
+  }
+  geo.setIndex(indices);geo.computeBoundingSphere();geo.computeBoundingBox();
+  for(const m of list){
+   m.geometry.dispose();
+   if(m!==first){m.removeFromParent();retired.add(m);}
+  }
+  first.geometry=geo;first.userData.lodCounts=counts;
+ }
+ instance.meshes=instance.meshes.filter(m=>!retired.has(m));
+ instance.refreshVisibility();
+ return instance;
 }
 export function prepareHillviewApartment(spec,seed){
  const m=new HillviewApartmentModel({floors:spec.storeys,seed,quality:'low',vegetation:0}).build();
@@ -197,7 +260,7 @@ function snapshotItem(it){return {motions:Object.fromEntries(Object.entries(it.m
 export function registerHillviewApartment(factory,model,id){
  const parts=model.parts,items=model.furnitureItems;
  model.parts=parts.filter(p=>p.zone!=='furniture');model.furnitureItems=[];
- let shell;try{shell=ownApartmentTemplates(factory.register(model,false,id));}finally{model.parts=parts;model.furnitureItems=items;}
+ let shell;try{shell=joinApartmentPaint(ownApartmentTemplates(factory.register(model,false,id)));}finally{model.parts=parts;model.furnitureItems=items;}
  // The animated leaf's original top/bottom bars also intersect the
  // side bars. Correct their local X length after every native matrix update,
  // without replacing the donor's hinge, sliding, collision or save logic.

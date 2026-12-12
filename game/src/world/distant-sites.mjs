@@ -57,6 +57,7 @@ function exterior(s,mat){
   block(x,y-.065,edge,w+.21,.072,.19,ivory);
   block(x,y+h,edge,w+.17,.083,.16,0x615a4f);
   block(x,y,edge,.062,h,.054,rim);
+  block(x,y+h*.65,edge,w,.052,.06,ivory);
   for(const sign of [-1,1])block(x+sign*(w/2+.035),y,edge,.072,h,.12,ivory);
  }
  let dz=0;
@@ -90,6 +91,8 @@ function exterior(s,mat){
     for(const x of [-13,-9,-5,5,9,13]){
      // Keep all panes on one material. The centre piers break up long runs.
      block(x,i*3+1.03,side*7.88,1.83,1.46,.13,glass);
+     // The soffit and rebated header read at street distance.
+     block(x,i*3+2.49,side*7.99,2.06,.109,.318,0x66594d);
      block(x,i*3+.93,side*7.97,2.05,.1,.24,ivory);
      block(x,i*3+1.03,side*7.971,.084,1.46,.084,ivory);
     }

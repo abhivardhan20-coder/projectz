@@ -218,7 +218,8 @@ export async function createFarm(nativeLibrary){
   const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute([0,0,0,-.075,.10,.07,-.09,.20,.19,0,.31,.28,.09,.20,.19,.075,.10,.07,0,.16,.13],3));geometry.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);geometry.computeVertexNormals();
   const cropMat=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,side:T.DoubleSide,emissive:0x26341b,emissiveIntensity:.08}),leaves=new T.InstancedMesh(geometry,cropMat,G01_CULTIVATED_BEDS.reduce((n,bed)=>n+bed.rows.length*7*5,0)),dummy=new T.Object3D(),color=new T.Color();let leaf=0;
   for(const [i,bed] of G01_CULTIVATED_BEDS.entries())for(const [j,row] of bed.rows.entries())for(let k=0;k<7;k++)for(let l=0;l<5;l++){
-   dummy.position.set(row.x,.135,7.65+k*.60);dummy.rotation.y=l*2.399+(i*13+j*7+k)*.47;dummy.scale.setScalar(.77+.23*Math.sin((i*23+j*11+k*7+l)*3.41));dummy.updateMatrix();leaves.setMatrixAt(leaf,dummy.matrix);color.setHex([0x5b743a,0x708e45,0x3d632c,0x8a9c58][(i+j+k+l)%4]);leaves.setColorAt(leaf++,color);
+   dummy.position.set(row.x,.135,7.65+k*.60);dummy.rotation.y=l*2.399+(i*13+j*7+k)*.47;const size=.77+.23*Math.sin((i*23+j*11+k*7+l)*3.41);
+   dummy.scale.set(size*(.89+.11*Math.sin(i*2+j)),size*(.87+.25*Math.sin(i*3+k*.76)),size);dummy.updateMatrix();leaves.setMatrixAt(leaf,dummy.matrix);color.setHex([0x5b743a,0x708e45,0x3d632c,0x8a9c58][(i+j+k+l)%4]);leaves.setColorAt(leaf++,color);
   }
   leaves.name='Cultivated crop leaves';leaves.instanceMatrix.needsUpdate=true;if(leaves.instanceColor)leaves.instanceColor.needsUpdate=true;leaves.computeBoundingSphere();group.add(leaves);resources.push(()=>{leaves.removeFromParent();leaves.dispose();geometry.dispose();cropMat.dispose();});
   const {createResourceAssetKit}=await import('../assets/equipment/resources.mjs'),res=createResourceAssetKit({THREE:T});resources.push(()=>res.dispose());

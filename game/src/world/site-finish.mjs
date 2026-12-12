@@ -41,6 +41,19 @@ export function siteFinish(site){
    block(x,y-.072,z+.147*side,a.width+.23,.069,.183,cream);
    block(x,y+a.height+.045,z+.142*side,a.width+.18,.056,.153,bronze);
   }
+  // Recessed sash returns on the lateral facades facing the street.
+  const shutter=['A02','A05','A06','G01-HOUSE'].includes(site.id)?0x465447:0x695644;
+  for(const a of root.userData.anchors){
+   if(!house.interactions.get(a.id)?.type.startsWith('W')||Math.abs(a.direction[0])<.99)continue;
+   const [x,y,z]=a.position,s=a.direction[0];
+   block(x+.143*s,y-.067,z,.20,.069,a.width+.21,cream);
+   block(x+.13*s,y+a.height+.026,z,.158,.062,a.width+.23,bronze);
+   for(const k of [-1,1]){
+    const q=z+k*(a.width*.5+.111);
+    block(x+.119*s,y,q,.063,a.height,.18,shutter);
+    for(const t of [.08,.81])block(x+.153*s,y+t*a.height,q,.026,.067,.186,bronze);
+   }
+  }
   const front=-c.depth/2;
   sign(site.id==='G01-HOUSE'?'G01':site.id,-.87,1.71,front-.038,.32,.137);
   // Half-round eaves with a dark inner lip, outside the door sweep.
@@ -133,6 +146,46 @@ export function siteFinish(site){
    block(3.711,.89,4.55,.049,.51,.341,0x8d9995);
    inset(2.285,.308,-2.424,.653,1.906,0x55473b,0x74604a);
    inset(1.555,.308,1.777,.49,1.533,0x565548,0x9c886f);
+   // The installed sofa faces local +Z. Round the front of each cushion
+   // around its existing foam core, within the clearance-tested footprint.
+   const installed=key=>site.furnishings?.find(f=>f.asset===key);
+   const sofa=installed('FUR19');
+   if(sofa){
+    const [cx,,cz]=sofa.collider.center;
+    for(let j=-1;j<=1;j++){
+     const x=cx+j*.493;
+     const rows=[[.674,.331],[.726,.367],[.773,.351],[.797,.302],[.804,.12],[.784,-.064],[.827,-.091],[.993,-.113],[1.121,-.158],[1.145,-.211]];
+     for(let i=1;i<rows.length;i++)for(const s of [-1,1]){
+      const p=(r,k)=>[x+k*.233,rows[r][0]-(k?.011:0),cz+rows[r][1]-(k?.012:0)];
+      const quad=[p(i-1,0),p(i-1,s),p(i,s),p(i,0)];
+      b.face([0x645f52,0x797866,0x878572,0x95917c,0x888570,0x615f50,0x716d5d,0x797765,0x827e6c,0x898674][i],...(s<0?quad.reverse():quad));
+     }
+     block(x,.755,cz+.357,.461,.009,.009,0xb0a689);
+    }
+    // A tasseled wool throw folded over the armrest.
+    for(let i=0;i<11;i++){
+     const x=cx+.695+i*.021,z=cz+.409+.009*Math.cos(2.5*i),color=i%4?0x824333:0xc7a577;
+     block(x,.995,cz+.145,.021,.017,.527,color);
+     block(x,.608+.013*Math.sin(i),z,.021,.401,.019,color);
+    }
+   }
+   const table=installed('FUR22');
+   if(table){
+    const [x,,z]=table.collider.center;
+    for(const k of [-1,1]){
+     block(x,.624,z+k*.215,.866,.066,.036,0x68432a);
+     block(x+k*.416,.432,z,.045,.048,.397,0x77543a);
+    }
+    for(let j=0;j<3;j++)block(x-.212+j*.011,.762+.024*j,z,.262,.023,.165,[0x454f4b,cream,0x864d3c][j]);
+   }
+   // Dry storage over the range. Keep alternate cabinet skins, switches
+   // and moving doors independent of the fixed hood and task-light bezel.
+   if(installed('FUR01')){
+    block(-6.013,2.06,1.126,.704,.108,.436,steel);
+    block(-6.013,2.164,1.051,.388,.694,.268,0x908d83);
+    for(let i=0;i<6;i++)block(-6.013,2.052,1.014+.049*i,.533,.012,.019,bronze);
+    block(-6.013,2.07,1.349,.435,.034,.01,cream);
+   }
    // A low pile runner, woven field rug and border under the original
    // seating. No changes to floor height or searchable furniture IDs.
    inset(-5.45,.308,-2.44,3.64,2.15,0x47372b,0x895345);
@@ -242,6 +295,30 @@ export function siteFinish(site){
   block(6.074,.892,-2.194,.417,.027,.14,bronze);
   for(let i=0;i<4;i++)block(6.746,.89+.023*i,-2.413+i*.014,.354,.022,.245,i===2?0x97846a:cream);
   for(let i=0;i<7;i++)block(6.746,.983,-2.434+i*.024,.211,.002,.004,steel);
+  // Wall-mounted diagnostic rails, vacuum ports, tubing and task heads.
+  // Each set sits behind its own bed, above the adjustable backrest.
+  for(const [i,x] of [7.3,2.65,-1.7,-6.2].entries()){
+   block(x,1.565,4.647,1.62,.223,.091,teal);
+   block(x,1.60,4.592,1.54,.144,.039,cream);
+   for(let j=0;j<3;j++){
+    const u=x-.46+j*.19;
+    block(u,1.625,4.565,.084,.087,.031,[0x466c60,0xb69746,steel][j]);
+    block(u,1.646,4.531,.033,.047,.043,bronze);
+   }
+   block(x+.478,1.426,4.522,.394,.479,.147,0x979d94);
+   block(x+.478,1.501,4.439,.352,.349,.021,0x293732);
+   for(let k=0;k<3;k++)block(x+.368+.084*k,1.448,4.437,.056,.023,.02,k===i?teal:cream);
+  }
+  // Wall files, a hand-rub dispenser and chart trays above the chair line.
+  for(const x of [-7.94,-4.39,2.83]){
+   block(x,1.345,-4.648,.281,.451,.126,0xbcbcaf);
+   block(x,1.451,-4.581,.135,.264,.023,teal);
+   block(x,1.299,-4.582,.089,.07,.118,steel);
+  }
+  for(let i=0;i<3;i++){
+   block(7.01,.895+i*.074,-2.204,.157,.014,.133,teal);
+   block(7.078,.895+i*.074,-2.204,.022,.079,.133,steel);
+  }
   // Wayfinding and examination room chart rails on fixed partitions.
   sign('CHECK IN',5.15,1.818,.02,1.01,.258,'#375751');
   for(const [x,z] of [[-8,.27],[-3.33,.27],[1.16,.27],[4.58,.27]]){
@@ -293,6 +370,20 @@ export function siteFinish(site){
    block(x,1.927+i*.01,11.301,.092,.071,.066,steel);
    block(x,1.45+i*.031,11.306,.062,.175,.052,i%2?0x973a26:0xb88c3b);
   }
+  // Socket rack, slotted brackets and hooked wrench heads.
+  for(let i=0;i<7;i++){
+   const x=9.513+i*.233;
+   for(const s of [-1,1])block(x+s*.035,1.982+i*.01,11.298,.024,.068,.067,steel);
+   block(x,1.314,11.233,.116,.084+.012*i,.105,0x6c726f);
+  }
+  block(10.25,1.263,11.256,2.06,.049,.207,bronze);
+  for(const x of [1.6,6.9]){
+   block(x,1.15,11.332,1.79,.81,.093,0x494c48);
+   for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+    block(x-.644+i*.432,1.19+j*.24,11.249,.407,.207,.125,j===1?0x834330:0x626b67);
+    block(x-.644+i*.432,1.29+j*.24,11.176,.133,.036,.04,steel);
+   }
+  }
   block(10.25,2.461,11.22,2.136,.069,.31,steel);
   for(const x of [-12.8,-3.05,5.1,13.4]){
    block(x,.166,11.318,.174,3.452,.076,steel);
@@ -308,6 +399,15 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='F01'){
+  // Insulated drops between the overhead service heads. Model sag on
+  // the rear support line, never across the gate or equipment approach.
+  for(const [a,c,y,h] of [[-5,-1.5,2.93,2.93],[-1.5,4.5,2.93,3.44]]){
+   for(const offset of [-.57,0,.57])for(let i=0;i<9;i++){
+    const v=(k,t)=>[a+(c-a)*k/9+offset,y+(h-y)*k/9-.29*Math.sin(Math.PI*k/9)+t,6.924];
+    const quad=[v(i,0),v(i+1,0),v(i+1,.026),v(i,.026)];
+    b.face(0x292c2b,...quad);b.face(0x292c2b,...quad.reverse());
+   }
+  }
   // Shallow cable-trench covers cast into the existing service pad.
   // The closed plates sit flush under the back row, clear of gate travel.
   for(let i=0;i<14;i++){
@@ -341,6 +441,19 @@ export function siteFinish(site){
   sign('HILLVIEW  UTILITIES',4,1.36,-13.081,1.96,.45);
   sign('AUTHORIZED STAFF',-3.8,1.3,-13.081,1.39,.34,'#883926');
  }else if(site.id==='D01'){
+  // Fixed canopy returns and vertical rainscreen seams.
+  for(let i=0;i<13;i++){
+   const x=-16.33+1.97*i;
+   block(x,3.937,-12.473,.081,.816,.123,steel);
+   block(x,4.612,-12.317,1.94,.089,.686,i%3?0x844336:0x6c4035);
+  }
+  for(const f of root.model.fixtures){
+   if(!f.id.includes('_ENDCAP_FRONT'))continue;
+   for(const side of [-1,1]){
+    block(f.x+side*(f.w/2-.018),.216,f.z-.237,.034,1.596,.041,steel);
+    for(let j=0;j<4;j++)block(f.x+side*.28,.492+.361*j,f.z-.235,.142,.036,.018,j%3?cream:0xb98643);
+   }
+  }
   // Folded sheet-metal hood above the existing storefront. It stops
   // short of the high lettering and never follows the sliding leaves.
   block(-4.5,3.872,-12.602,24.94,.126,1.25,0x5e5247);
@@ -415,11 +528,18 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='G01'){
+  // Straw windrows catch along the inner fence. The ground slab top
+  // is at 35.5 mm, so blades must start above that receiving plane.
+  for(let j=0;j<200;j++){
+   const side=j%2?1:-1,x=side*(7.18+.54*Math.sin(j*1.618)),z=5.65*Math.cos(j*2.38);
+   const d=.117+.063*Math.sin(j*8.43);
+   b.face(j%4?0x927844:0xc6a76a,[x-d,.039,z-.059],[x,.057,z+.072],[x+d,.042,z+.05]);
+  }
   // Loose straw under the rail, kept off the gate passage and crop beds.
   for(let i=0;i<95;i++){
    const x=(i%2?1:-1)*(7.1+.73*Math.sin(i*11.1)),z=5.28*Math.cos(i*2.399);
    const u=.118*Math.cos(i*5.14),v=.118*Math.sin(i*5.14);
-   b.face(i%3?0x937647:0xb3945a,[x-u,.017,z-v],[x-v*.064,.029,z+u*.064],[x+u,.023,z+v]);
+   b.face(i%3?0x937647:0xb3945a,[x-u,.041,z-v],[x-v*.064,.052,z+u*.064],[x+u,.044,z+v]);
   }
   // Chicken-wire tension rails, leaving the two-metre opening clear.
   for(const side of [-1,1]){

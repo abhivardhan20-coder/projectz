@@ -226,7 +226,7 @@ function reviewBoot(host){
       ['walk-a',7,['KeyS']],['walk-b',6,['KeyS']],['walk-c',6,['KeyS']],
       ['turning',9,['ArrowLeft']],['walk-forward',8,['KeyW']],
       ['sprint-a',7,['KeyW','ShiftLeft']],['sprint-b',6,['KeyW','ShiftLeft']],
-      ['crouch',10,['KeyC']]]){
+      ['crouch',10,['KeyC']],['lateral-left',10,['KeyA']],['lateral-right',10,['KeyD']]]){
       await take(id,ticks,held,[0,.92,0],1.24,3.6,33);
      }
      lens=camera;subject={frames};
