@@ -1,37 +1,106 @@
 import * as T from '../vendor/three.mjs';
-// Apply the same anatomical finish to both live rigs without modifying
-// the clothing donor. Thumb rings share the wrist binding of the fingers.
+// Civilian fittings are generated on the resident clothing skeleton, in
+// metres. Keep the original bone hierarchy, garment masks and bind matrices.
+const gauss=(v,r)=>Math.exp(-((v/r)**2));
+const tau=2*Math.PI;
+function skinWriter(part,bone,rgb){
+ const put=(x,y,z,v=1,red=0)=>{
+  const i=part.position.length/3;
+  part.position.push(x,y,z);part.uv.push(x,y);
+  part.color.push(rgb[0]*v+red,rgb[1]*v,rgb[2]*v);
+  part.skinIndex.push(bone,0,0,0);part.skinWeight.push(1,0,0,0);return i;
+ };
+ function loft(rows,n,shape){
+  for(const [r,row] of rows.entries())for(let j=0;j<n;j++){
+   const k=put(...shape(row,tau*j/n,r)),next=j===n-1?k+1-n:k+1;
+   if(r)part.index.push(k-n,next-n,k,k,next-n,next);
+  }
+ }
+ return {put,loft};
+}
+// Cross-sections follow the jaw hinge, zygoma, orbital rim and cranium.
+// Width, front and rear depth vary independently. Share the SAME surface
+// equation with the lids, lips and brows so profile views show no air gap.
+const head=[
+ [-48,15,56,16],[-40,33,68,23],[-32,44,77,33],[-24,51,82,42],
+ [-12,59,85,58],[-3,63,85,69],[5,65,86,74],[13,67,86,79],
+ [20,69,84,84],[27,71,84,89],[33,73,84,91],[40,76,84,94],
+ [47,77,85,95],[54,77,86,97],[59,77,86,98],[65,78,86,99],
+ [73,79,87,100],[80,80,87,101],[92,80,86,103],[108,78,82,102],
+ [123,73,76,96],[138,62,64,87],[151,47,49,71],[161,27,25,51],[165,2,-6,15]
+];
+function profile(x,y,front,side){
+ const d=Math.abs(x),eye=gauss(d-32,17);
+ const nose=gauss(x,9.5)*(13*gauss(y-42,25)+11*gauss(y-33,8));
+ const ala=6.8*gauss(d-10,5)*gauss(y-30,5);
+ const cheek=4.6*gauss(d-43,17)*gauss(y-40,13);
+ const brow=eye*(4.1*gauss(y-74,7)-4.7*gauss(y-59,8));
+ const muzzle=gauss(x,27)*(2.8*gauss(y-8,11)+3*gauss(y+21,9)-1.5*gauss(y+6,4));
+ return front*side+(nose+ala+cheek+brow+muzzle)*Math.min(1,side*2);
+}
+function surface(x,y){
+ const i=Math.max(1,head.findIndex(row=>row[0]>=y)),a=head[i-1],b=head[i],t=(y-a[0])/(b[0]-a[0]);
+ return profile(x,y,a[2]+(b[2]-a[2])*t,Math.sqrt(Math.max(0,1-(x/(a[1]+(b[1]-a[1])*t))**2)));
+}
+function sculptHead(part,rgb,variant){
+ const {loft}=skinWriter(part,4,rgb);
+ loft(head,variant?32:48,([y,w,f,b],a)=>{
+  // Put more samples through the centre of the face.
+  const theta=a-.38*Math.sin(a),side=Math.cos(theta),x=w*Math.sin(theta);
+  const z=side>0?profile(x,y,f,side):side*b;
+  const eye=side>0?gauss(Math.abs(x)-32,18)*gauss(y-58,11):0;
+  const beard=side>0?gauss(y+14,19)*Math.min(1,Math.abs(x*.044)+.41):0;
+  const freckles=Math.sin(x*7.1+y)*Math.sin(y*3.71-x*.81);
+  const tint=1-.26*eye-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
+  return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)];
+ });
+ for(const s of [-1,1]){
+  loft([[13,3,3],[17,7,7],[28,9,12],[42,10,14],[58,9,13],[67,6,8],[69,1,2]],12,([y,w,d],a)=>
+   [s*(.075+y*.00013)+.001*w*Math.sin(a),1.585+y*.001,-.003+.001*d*Math.cos(a)-y*.00010,.93,.023]);
+ }
+}
+function hand(part,rgb,s){
+ const {loft}=skinWriter(part,s<0?7:10,rgb);
+ const section=([y,x,z,w,d,t=1],a)=>[s*x*.001+w*.001*Math.sin(a),y*.001,z*.001+d*.001*Math.cos(a),t];
+ // Palm faces the thigh. Carpal arch, thumb pad and metacarpals.
+ loft([[866,269,21,6,18],[872,270,19,12,31],[884,271,17,16,36],
+  [897,270,16,18,36],[917,269,13,20,32],[940,267,12,21,25],
+  [952,267,11,25,25],[962,267,10,27,26]],16,section);
+ for(let j=0;j<4;j++){
+  const base=881+(j===3?6:0),len=[69,74,67,54][j],spread=28-j*18,r=8.1-j*.43;
+  const rings=[[1,.18],[.97,.69],[.89,.88],[.74,.84],[.67,.95],[.56,.89],[.43,1],[.36,1.05],[.24,.93],[0,1.17]];
+  loft(rings,8,([t,v],a)=>{
+   const curl=4*t+(14+j*2.3)*t*t;
+   const row=[base-len*t+curl*.26,271-curl,17+spread*(1+.07*t),r*v,r*v*1.04];
+   const nail=t>=.74&&s*Math.sin(a)>.62;
+   return section([...row,nail?1.24:1-.14*gauss(t-.43,.07)],a);
+  });
+ }
+ loft([[852,245,53,2,2],[857,245,54,8,7],[871,244,55,9,9],[879,245,53,10,9],
+  [896,247,45,12,12],[911,254,38,14,13],[924,260,29,12,10],[933,266,21,6,5]],10,section);
+}
 export function finishBody(skin,variant=0){
- const part=skin.parts.skin;
- const rgb=variant?[.355,.304,.238]:[.48,.255,.152];
- for(let i=0;i<part.position.length;i+=3){
-  const x=part.position[i],y=part.position[i+1],z=part.position[i+2];
-  const face=y>1.53&&z>0;
+ const p=skin.parts.skin,rgb=variant?[.355,.304,.238]:[.48,.255,.152];
+ // Replace only fitting-head and hand surfaces, keeping the wrist seam.
+ const map=new Map(),result={position:[],color:[],uv:[],skinIndex:[],skinWeight:[],index:[]};
+ for(let i=0;i<p.position.length/3;i++){
+  const bone=p.skinIndex[i*4],x=p.position[i*3],y=p.position[i*3+1],z=p.position[i*3+2];
+  if(bone===4||([7,10].includes(bone)&&y<.95))continue;
+  map.set(i,result.position.length/3);
+  const s=Math.sign(x),leg=y<.65,shin=gauss(y-.303,.084),knee=gauss(y-.48,.039);
+  const nx=leg?x+(x-s*.105)*(.075*shin-.059*gauss(y-.22,.073))-.003*s*shin:x;
+  const nz=leg?z+.007*knee*gauss(z-.054,.03)-.008*shin*gauss(z+.054,.04):z;
+  result.position.push(nx,y,nz);
   const patch=Math.sin(61*x+11*y)*Math.sin(57*y+7*z);
-  const socket=face?Math.exp(-(((Math.abs(x)-.032)/.021)**2+((y-1.644)/.016)**2)):0;
-  const chin=face&&y<1.594?.083:0;
-  const weathering=variant?(1+.16*patch+.067*Math.sin(27*y+variant)):(.99+.036*patch);
-  const value=(1-.23*socket-chin)*weathering;
-  for(let k=0;k<3;k++)part.color[i+k]=rgb[k]*value;
-  if(face){
-   const brow=Math.exp(-(((Math.abs(x)-.033)/.025)**2+((y-1.661)/.009)**2));
-   const cheek=Math.exp(-(((Math.abs(x)-.041)/.024)**2+((y-1.623)/.018)**2));
-   part.position[i+2]+=(.003*brow+.004*cheek-.002*socket)*Math.min(1,z/.057);
-  }
+  const tone=variant?1+.16*patch+.067*Math.sin(27*y+variant):.99+.046*patch;
+  for(const c of rgb)result.color.push(c*tone);
+  for(const [key,n] of [['uv',2],['skinWeight',4],['skinIndex',4]])result[key].push(...p[key].slice(n*i,n*(i+1)));
  }
- for(const sign of [-1,1]){
-  let prev;
-  for(const [x,y,z,r] of [[.251,.932,.018,.011],[.241,.918,.029,.012],[.233,.899,.04,.009],[.235,.885,.045,.008],[.235,.88,.045,.001]]){
-   const start=part.position.length/3;
-   for(let j=0;j<8;j++){
-    const angle=j*Math.PI/4;
-    part.position.push(sign*x+r*Math.sin(angle),y,z+r*Math.cos(angle));
-    part.uv.push(0,0);part.color.push(...rgb);part.skinIndex.push(sign<0?7:10,0,0,0);part.skinWeight.push(1,0,0,0);
-    if(prev!==undefined){const k=(j+1)%8;part.index.push(prev+j,start+j,prev+k,prev+k,start+j,start+k);}
-   }
-   prev=start;
-  }
+ for(let j=0;j<p.index.length;j+=3){
+  const tri=p.index.slice(j,j+3);if(tri.every(k=>map.has(k)))result.index.push(...tri.map(k=>map.get(k)));
  }
+ sculptHead(result,rgb,variant);for(const side of [-1,1])hand(result,rgb,side);
+ skin.parts.skin=result;skin.triangles=result.index.length/3;
 }
 // Joint 4 is the clothing rig's head, in metres. One indexed batch for
 // the hairline, layered locks, brows, eyes and lips. +Z is the face.
@@ -51,16 +120,16 @@ export function civilianFeatures(rig,variant=0){
  }
  // Overlapping tapered ribbons sweep away from the crown. Their curl,
  // length and direction vary, while the roots stay attached to the scalp.
- const count=variant?55:119;
+ const count=variant?46:134;
  for(let i=0;i<count;i++){
   const phi=i*2.39996+variant,depth=(i*17%count)/count,side=Math.cos(phi);
   const start=.08+depth*(.95-.49*side),length=(variant?.63:.82)+.12*Math.sin(13*i);
   const shade=.64+.63*(.5+.5*Math.cos(i*37));
   for(let j=0;j<=5;j++){
-   const u=j/5,t=start+length*u,a=phi+.22*Math.sin(u*4+i)+.25*u;
+   const u=j/5,t=start+length*u,a=phi+.29*Math.sin(u*5+i)+.33*u+.065*Math.cos(u*9+phi);
    const r=Math.sin(t)*(.093+.014*Math.sin(u*Math.PI)+.008*Math.cos(i*4));
-   const y=.075+.107*Math.cos(t)-.016*u*u+.011*Math.sin(5*u+i);
-   const width=.016*(1-u*u)+.0003;
+   const y=.075+.107*Math.cos(t)-.009*u*u+.014*Math.sin(6*u+i);
+   const width=(.0105+.003*Math.cos(i*13))*(1-u*u)+.00022;
    for(const side of [-1,0,1]){
     const edge=width*side,depth=r-.005*side*side;
     const k=vertex(Math.sin(a)*depth+edge*Math.cos(a),y,-.012+1.14*Math.cos(a)*depth-edge*Math.sin(a),dye,shade*(side===0?1.16:.77));
@@ -68,29 +137,42 @@ export function civilianFeatures(rig,variant=0){
    }
   }
  }
- function arc(x,y,z,w,h,tint,slant=0){
-  for(let j=-4;j<=4;j++){
-   const u=j/4,v=h*(1-u*u);
-   for(const s of [-1,1]){
-    const k=vertex(x+w*u,y+s*v+slant*u,z-.003*u*u-.006*Math.sign(x)*u,tint);
-    if(j>-4&&s>0)join(k-3,k-2,k,k-1);
+ // Every facial strip follows the underlying skin surface. Dimensions in mm.
+ function strip(x,y,w,tint,section){
+  const n=16;
+  for(let j=0;j<=n;j++){
+   const u=j*2/n-1,px=x+w*u;
+   for(const sign of [-1,1]){
+    const [v,h]=section(u,sign),py=y+v;
+    const k=vertex(px*.001,py*.001,(surface(px,py)+h)*.001,tint);
+    if(j&&sign===1)join(k-3,k-1,k,k-2);
    }
   }
  }
  for(const s of [-1,1]){
-  const tilt=s*(variant?.0025:.0012);
-  arc(s*.033,.055,.0805,.019,.006,variant?0x634a42:0x95644d,tilt);
-  arc(s*.032,.059,.082,.015,.0051,0x402b24,tilt);
-  arc(s*.032,.059,.0826,.013,.0038,variant?0xab9c7f:0xc3ab93,tilt);
-  arc(s*.032,.059,.083,.0048,.004,0x413125);
-  arc(s*.032,.059,.0836,.0025,.0033,0x16110e);
-  arc(s*.032+.001,.060,.084,.0011,.0011,0xd2c5a4);
-  arc(s*.034,.074,.083,.023,.0036,dye,s*(variant?.005:.002));
-  arc(s*.008,.028,.100,.004,.0017,0x5b342b);
+  const angle=u=>s*u*(variant?1.9:.94);
+  // Rim, sclera, iris and a recessed upper eyelid.
+  strip(s*32,59,16,variant?0x56382e:0x86543a,(u,v)=>[angle(u)-1+v*(1-u*u)*6,1.3]);
+  strip(s*32,59,14,0xb79d82,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?3.4:4.6),2.0+1.1*(1-u*u)]);
+  strip(s*32,59,4.7,0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
+  strip(s*32,59,2.3,0x171610,(u,v)=>[v*Math.sqrt(1-u*u)*2.9,4.8]);
+  strip(s*32,59,15,0x422a20,(u,v)=>[angle(u)+(4.5+v*.91)*(1-u*u),4]);
+  strip(s*32,59,15,variant?0x895c47:0xb97d5d,(u,v)=>[angle(u)+(-4.4+v*.94)*(1-u*u),2.9]);
+  strip(s*33,71,22,dye,(u,v)=>[3.6*(1-u*u)+angle(u)+v*(2.4-1.6*s*u)*Math.sqrt(1-u*u),1.75]);
+  strip(s*8,27,3.9,0x5c3628,(u,v)=>[v*(1-u*u)*1.42-s*u*.7,1.4]);
+  // The helix folds around a warmer, shallow inner ear.
+  for(let j=0;j<=16;j++){
+   const a=j*Math.PI/8;
+   for(const r of [.59,.88,1]){
+    const k=vertex(s*(.09+.003*Math.sin(a)-.007*(r-.88)**2),.042+.020*r*Math.sin(a),-.008+.011*r*Math.cos(a),r<.6?0x754536:variant?0x916956:0xbe8464);
+    if(j&&r>.6)join(k-4,k-3,k,k-1);
+   }
+  }
  }
- arc(0,.007,.091,.023,variant?.005:.0028,0x683b31);
- arc(0,.004,.0914,.017,.0021,variant?0x50352a:0x9f604b);
- arc(0,.008,.0918,.02,.0009,0x321b17);
+ const lip=u=>(1-u*u)*(1-.27*gauss(u,.22));
+ strip(0,6,22,variant?0x704039:0x95523e,(u,v)=>[lip(u)*(v>0?4.6:-.55),1.6+1.5*lip(u)]);
+ strip(0,6,21,variant?0x71423d:0xb3725e,(u,v)=>[(1-u*u)*(v>0?0:-5.5),1.7+1.6*lip(u)]);
+ strip(0,6,22,0x4a2921,(u,v)=>[(1-u*u)*(v*(variant?1.7:.75)-.4),3.8]);
  const g=new T.BufferGeometry();
  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
  g.setIndex(ix);g.computeVertexNormals();

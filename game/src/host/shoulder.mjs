@@ -56,6 +56,61 @@ export function drapeSurvivorHoodie(hoodie){
  }
  return hoodie;
 }
+// Construction pieces are appended to the existing skin batches in bind
+// space. None of these surfaces is a separate item or an extra draw.
+export function tailor(outfit){
+ const [hood,cargo,shoe]=outfit.garments;
+ const pigment=new T.Color();
+ function seam(part,bone,rows,hex,n=8){
+  for(const [r,[x,y,z,w,d,shade=1]] of rows.entries()){
+   pigment.setHex(hex).multiplyScalar(shade);
+   const base=part.position.length/3;
+   for(let j=0;j<n;j++){
+    const a=j*2*Math.PI/n,k=base+j,h=base+(j+1)%n;
+    part.position.push(x+Math.sin(a)*w,y,z+Math.cos(a)*d);
+    part.color.push(pigment.r,pigment.g,pigment.b);
+    part.uv.push(j/n,y+z);part.skinIndex.push(bone,0,0,0);part.skinWeight.push(1,0,0,0);
+    if(r)part.index.push(k-n,h-n,k,k,h-n,h);
+   }
+  }
+ }
+ // Fleece is gathered at wrists and elbows. Shape each duplicate seam
+ // vertex from the same bind coordinate to avoid cracks when it bends.
+ for(const part of Object.values(hood.parts))for(let i=0;i<part.position.length;i+=3){
+  const [x,y,z]=part.position.slice(i,i+3),s=Math.sign(x);
+  const ax=Math.abs(x),u=T.MathUtils.smoothstep(ax,.17,.259);
+  const center=.266-.044*T.MathUtils.smoothstep(y,1.08,1.42);
+  const band=(h,spread)=>Math.exp(-(((y-h)/spread)**2));
+  const fullness=.054*band(1.3,.075)-.19*band(.966,.047)-.085*band(1.14,.044);
+  part.position[i]+=(x-s*center)*u*fullness-s*.016*band(1.384,.097)*u;
+  part.position[i+2]+=u*(z-.007)*fullness;
+  const waist=band(1.02,.14)*(1-u);
+  part.position[i]*=1-.044*waist;
+  part.position[i+2]+=.006*waist*Math.sin(59*y+12*x)*Math.sign(z);
+ }
+ for(const side of [-1,1]){
+  const arm=side<0?6:9,thigh=side<0?11:14,ankle=side<0?13:16;
+  const a=side*.267,x=side*.106;
+  seam(hood.parts.trim,arm,[[a,.951,.010,.033,.032],[a,.956,.010,.039,.038],[a,.974,.010,.041,.040],[a,.983,.010,.045,.043]],0x4b4943,18);
+  for(let j=0;j<18;j++){
+   const t=j*Math.PI/9;
+   seam(hood.parts.trim,arm,[[a+.039*Math.sin(t),.956,.01+.038*Math.cos(t),.0015,.0015],[a+.043*Math.sin(t),.979,.01+.042*Math.cos(t),.0015,.0015]],0x666259,4);
+  }
+  // Gusseted bellows pocket with a nested turned edge and closure tab.
+  seam(cargo.parts.panel,thigh,[[side*.177,.602,-.003,.006,.045],[side*.182,.614,-.003,.019,.058],[side*.185,.675,-.003,.023,.059],[side*.183,.718,-.003,.018,.056],[side*.179,.72,-.003,.011,.052]],0x655a46,12);
+  seam(cargo.parts.panel,thigh,[[side*.202,.678,-.003,.008,.054],[side*.202,.683,-.003,.009,.061],[side*.190,.72,-.003,.015,.061],[side*.182,.727,-.003,.010,.057]],0x7c705a,12);
+  for(const offset of [-.035,.035])seam(cargo.parts.trim,thigh,[[side*.211,.683,offset,.003,.009],[side*.212,.70,offset,.003,.009]],0x443b2c,6);
+  // Worn rubber welt, padded collar, divided lacing over the instep.
+  seam(shoe.parts.sole,ankle,[[x,.018,.046,.057,.135],[x,.024,.046,.058,.136],[x,.036,.046,.057,.135],[x,.041,.046,.054,.131]],0x968972,20);
+  seam(shoe.parts.trim,ankle,[[x,.106,-.012,.046,.057],[x,.126,-.012,.047,.058],[x,.138,-.012,.043,.055],[x,.139,-.012,.035,.046]],0x8d826c,16);
+  for(let j=0;j<5;j++)for(const s of [-1,1]){
+   const z=.036+j*.016,y=.134-j*.006;
+   seam(shoe.parts.thread,ankle,[[x-s*.031,y-.009,z,.002,.002],[x,y+.003,z+.008,.0026,.0026],[x+s*.031,y-.013,z+.016,.002,.002]],0xb3a382,5);
+  }
+ }
+ for(const g of outfit.garments)g.triangles=Object.values(g.parts).reduce((n,p)=>n+p.index.length/3,0);
+}
+
 export function createSurvivor(world,state){
  const rig=createRig(T),pool=createMaterialPool(T),root=rig.group,parts=[];
  root.name='Hillview survivor';
@@ -63,7 +118,7 @@ export function createSurvivor(world,state){
   const outfit=buildOutfit([{id:'HD-01',color:'#555551',hood:'down'},{id:'SH-02',color:'#60594b'},{id:'SN-02',color:'#685f50'}],{lod:1,condition:{dirt:.24,wear:.28}});
   const skin=generateMannequin(outfit.garments);
   finishBody(skin);
-  drapeSurvivorHoodie(outfit.garments[0]);
+  drapeSurvivorHoodie(outfit.garments[0]);tailor(outfit);
   for(const m of [skin,...outfit.garments.map(batchGarment)])parts.push(createSkinnedAsset(T,m,rig,pool));
   parts.push(civilianFeatures(rig));
   const pack=world.wearables?.survivorPack(rig);if(pack)parts.push(pack);
@@ -86,21 +141,25 @@ export function createSurvivor(world,state){
    const recoil=Math.sin(hit*Math.PI),action=Math.sin(use*Math.PI),s=Math.sin(phase);
    const direction=forward/Math.max(.01,speed),lateral=side/Math.max(.01,speed);
    const swing=stride*(sprinting?.71:.47),breath=Math.sin(clock*2.25);
-   b[0].position.y=.87+.023*Math.abs(s)*stride+.003*breath-.36*duck+.21*swim;
-   b[0].rotation.set(.81*swim,.09*s*stride,.034*s*stride);
+   const transfer=stride*Math.cos(phase)*(1-swim);
+   b[0].position.set(.022*transfer,.87-.019*s*s*stride+.003*breath-.355*duck+.21*swim,-.057*duck);
+   b[0].rotation.set(.81*swim,.09*s*stride,-.043*transfer);
    b[1].rotation.x=.09+.14*stride+.39*duck-.23*recoil;
    b[2].rotation.set(.017*breath,-.20*s*stride+.45*action-.032*turn,.055*lateral*stride-.015*turn);
    b[4].rotation.set(-.06-.15*stride-.25*duck+.11*recoil,.065*s*stride+.055*turn,.016*breath);
    for(const [k,u,sign] of [[5,11,-1],[8,14,1]]){
     const wave=sign*s,lift=Math.max(0,sign*Math.cos(phase))*stride;
-    b[u].rotation.set(-wave*swing*direction-.95*duck,0,wave*swing*lateral);
-    b[u+1].rotation.x=.07+.76*lift+1.76*duck;
-    b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.78;
+    const flex=lift*(sprinting?1.08:.68)*(1-.67*duck);
+    const push=Math.max(0,-wave)*stride*(1-duck)*(1-swim);
+    b[u].rotation.set(-wave*swing*direction-.95*duck-.48*flex,0,wave*swing*lateral);
+    b[u+1].rotation.x=.065+flex+1.76*duck;
+    b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.87+.18*push;
+    b[sign<0?17:18].rotation.x=-.24*push;
     b[k].rotation.set(wave*swing*.80*direction-.105-.03*breath*sign-.15*duck-(k===5?action*1.08:0)-swim*(1.2+.81*wave),0,sign*(.025+.05*stride+.22*swim));
-    b[k+1].rotation.x=-.19-stride*(sprinting?.79:.23)-.23*duck-.055*wave*stride;
+    b[k+1].rotation.x=-.18-stride*(sprinting?.74:.21)-.23*duck-.13*wave*stride-(k===5?.27*action:0);
     b[k+2].rotation.set(.09*wave*stride,.11*sign,-.095*sign);
    }
-   pack?.sync();
+   pack?.sync(transfer,duck,swim);
   }
   function place(position,yaw,height){
    eye.copy(position);root.position.copy(eye);root.position.y-=height;root.rotation.y=yaw+Math.PI;

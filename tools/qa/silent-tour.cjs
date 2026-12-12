@@ -5,6 +5,9 @@ const {createHash}=require('node:crypto'),{createServer}=require('node:http'),{e
 const {servePublic,headers}=require('./public-http.cjs'),{scenarios}=require('./district-tour.cjs');
 const {chromium}=require('playwright');
 const plans=[
+ ['motion','infected-road',-.11],
+ ['concrete','clinic',-.32,[208,154,211,131]],
+ ['hero-clinic','clinic',-.064,[201.5,147,212,133]],
  ['crossing','residential-street',-.11,[148.8,170,151,127]],
  ['street','residential-street',-.11],['porch','residential-street',-.06,[64.5,97,64.5,75]],
  ['kitchen','residential-kitchen',-.43],['court','apartment-courtyard',.06],
@@ -45,7 +48,7 @@ async function appendReview(host,source){
  source=source.replace(/(oakQA|adventurerQA)\?\(await import\([^\n]+?\)\)\.[^(?:]+(?:\(T\))?:null/g,'null');
  const result=await minify(source,{nameCache,module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
  assert.ok(result.code===host,'Public host does not match source and locked compiler');
- const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting'.split(' ');
+ const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting keys simulate meleeIntent crouched'.split(' ');
  const ref=id=>nameCache.vars.props['$'+id]??id;
  const props=bindings.map(id=>'get '+id+'(){return '+ref(id)+'}');
  for(const id of ['pitch','paused'])props.push('set '+id+'(value){'+ref(id)+'=value}');
@@ -131,6 +134,59 @@ function reviewBoot(host){
      subject={position:p,yaw:actor.rotation.y,angle:a};
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
     }
+    if(name==='concrete'){
+     const a=site('C01');
+     aim(a.localToWorld([1.3,.75,-6.19]),a.localToWorld([.87,.14,-5.41]),43);
+    }
+    if(name==='motion'){
+     // Capture the real equipped actor, with the same fixed-step simulation,
+     // melee controller and accepted displacement as the public host.
+     const actor=adventurer.root,gl=renderer.getContext();
+     let skin;actor.traverse(o=>{if(o.isSkinnedMesh)skin=o;});
+     const b=skin.skeleton.bones,frames=[];
+     async function take(id,ticks,held,point,azimuth,distance,angle){
+      for(const code of held)host.keys.press(code,code);
+      if(id==='strike')host.meleeIntent.request();
+      for(let i=0;i<ticks;i++)host.simulate(FIXED);
+      for(const code of held)host.keys.release(code);
+      const height=host.crouched?1.07:1.62;
+      const p=state.player;
+      camera.position.fromArray(p.position);camera.position.y+=height;
+      adventurer.place(camera.position,p.yaw,height);
+      adventurer.project(camera,-.07,p.yaw,0);actor.updateMatrixWorld(true);
+      infected?.render(0);
+      if(!actor.visible)throw Error('Survivor hidden in '+id);
+      const focus=typeof point==='number'?b[point].getWorldPosition(new T.Vector3()):
+       actor.localToWorld(new T.Vector3(...point));
+      if(point===4)focus.y+=.046;
+      if(point===10)focus.y-=.05;
+      const yaw=actor.rotation.y+azimuth;
+      aim([focus.x+distance*Math.sin(yaw),focus.y+.022,focus.z+distance*Math.cos(yaw)],focus.toArray(),angle);
+      const t=performance.now();renderer.render(scene,lens);
+      const shot=canvas.toDataURL('image/png');
+      if(gl.isContextLost()||gl.drawingBufferWidth!==1920||gl.drawingBufferHeight!==1080)throw Error('Invalid study');
+      const meta={name:id,simulationSteps:ticks,held,seconds:state.world.time,position:p.position.slice(),yaw:p.yaw,
+       view:lens.matrixWorld.toArray(),projection:lens.projectionMatrix.toArray(),draws:renderer.info.render.calls,
+       triangles:renderer.info.render.triangles,ms:performance.now()-t,meleeCooldown:p.meleeCooldown,
+       crouch:host.crouched,joints:b.map(j=>[j.name,...j.getWorldPosition(new T.Vector3()).toArray()])};
+      frames.push(meta);await window.writeStudy(shot,meta);
+     }
+     await take('face',0,[],4,.33,.65,28);
+     await take('hand',0,[],10,1.29,.48,29);
+     await take('cargo',0,[],[0,.78,0],1.1,.99,29);
+     await take('shoes',0,[],[0,.096,.05],.83,.73,29);
+     await take('pack',0,[],[0,1.26,-.14],3.48,1.19,34);
+     await take('strike',5,[],[0,.92,0],.82,3.6,33);
+     await take('recover',12,[],[0,.92,0],.82,3.6,33);
+     for(const [id,ticks,held] of [
+      ['walk-a',7,['KeyS']],['walk-b',6,['KeyS']],['walk-c',6,['KeyS']],
+      ['turning',9,['ArrowLeft']],['walk-forward',8,['KeyW']],
+      ['sprint-a',7,['KeyW','ShiftLeft']],['sprint-b',6,['KeyW','ShiftLeft']],
+      ['crouch',10,['KeyC']]]){
+      await take(id,ticks,held,[0,.92,0],1.24,3.6,33);
+     }
+     lens=camera;subject={frames};
+    }
     if(name==='trees'){
      const tree=scene.getObjectByName('Hillview Pine V1 C1-02');
      if(!tree)throw Error('No native pine');
@@ -198,6 +254,13 @@ async function run(){
    page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
    try{
+    if(name==='motion')await page.exposeFunction('writeStudy',async(image,data)=>{
+     const bytes=Buffer.from(image.split(',')[1],'base64');
+     const stem=path.join(out,'motion-'+data.name);
+     await fs.writeFile(stem+'.png',bytes);
+     await fs.writeFile(stem+'.json',JSON.stringify({...data,revision,hostSHA256:digest(raw),tourSHA256:digest(await fs.readFile(__filename)),sha256:digest(bytes)},null,2)+'\n');
+     console.log('Study',data.name,data.draws,data.triangles);
+    });
     await page.addInitScript(()=>{
      window.reviewLongTasks=[];
      new PerformanceObserver(l=>window.reviewLongTasks.push(...l.getEntries().map(e=>[Math.round(e.startTime),Math.round(e.duration)]))).observe({type:'longtask',buffered:true});

@@ -16,6 +16,17 @@ export function makeInfectedModel(variant,pool){
  if(!Number.isInteger(variant)||!outfits[variant])throw new RangeError('Unknown infected outfit');
  const outfit=buildOutfit(outfits[variant],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
  finishBody(body,variant+1);
+ // Keep the six authored outfits and textile maps. Differential wear is
+ // concentrated at cuffs, shoulder creases, hem, knees and boots.
+ for(const g of outfit.garments)for(const p of Object.values(g.parts)){
+  for(let i=0;i<p.position.length;i+=3){
+   const [x,y,z]=p.position.slice(i,i+3),fray=Math.sin(y*113+variant)*Math.cos(x*98-z*53);
+   const hem=Math.exp(-(((y-(g.coverage.hem??0))/.048)**2));
+   const soil=Math.max(0,1-y/.38),wear=1-.32*soil-.18*hem+.054*fray;
+   if(y>1&&Math.abs(x)>.169)p.position[i+1]-=.012*(x<0?1:.35);
+   for(let j=0;j<3;j++)p.color[i+j]*=wear;
+  }
+ }
  const leases=[];
  try{for(const data of [body,...outfit.garments])leases.push(createSkinnedAsset(T,data,rig,pool));}
  catch(error){const errors=[error];for(const h of leases.reverse())try{h.dispose();}catch(e){errors.push(e);}try{rig.skeleton.dispose();}catch(e){errors.push(e);}rig.group.clear();if(errors.length>1)throw new AggregateError(errors,'Infected outfit rollback failed');throw error;}
@@ -24,12 +35,21 @@ export function makeInfectedModel(variant,pool){
  function pose(a){
   const b=rig.bones,walk=['walk','chase','investigate'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t+.17*Math.sin(t*.5+variant)),stride=(running?.50:.29)*Math.min(1,.32+Math.max(0,a.elapsed??0)*3.5);
   for(const j of b)j.rotation.set(0,0,0);
-  b[0].position.set(0,.87+(walk?.018*Math.abs(s):.004*Math.sin(t)),0);
+  const weight=walk?Math.cos(t):0;
+  b[0].position.set(.021*weight,.87+(walk?-.024*s*s:.004*Math.sin(t)),0);
+  b[0].rotation.set(0,.067*s,.039*weight);
   const limp=.5+.5*Math.sin(t*.73+variant*1.72);
   b[1].rotation.x=.12+.09*limp;b[2].rotation.z=.043*Math.sin(t*.57)+.053*limp;
   b[2].rotation.y=(walk?.14*s:.032*Math.sin(t*.43))-.08*limp;
   b[4].rotation.set(.08+.10*limp,.11*Math.sin(t*.43+variant),.07+.041*Math.sin(t*.62));
-  for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){b[u].rotation.x=walk?sign*s*stride*(sign>0?1:.71+.24*limp):0;b[u+1].rotation.x=walk?Math.max(0,-sign*s)*.5:0;b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.6;b[k].rotation.x=-(running?.73:.32)+sign*(.12*limp+(walk?s*.16:0));b[k].rotation.z=sign*(.067+.05*limp);b[k+1].rotation.x=-.22-.11*Math.sin(t*.51+sign);b[k+2].rotation.x=.24+.12*limp;}
+  for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){
+   const bend=walk?Math.max(0,sign*weight)*(running?.96:.57)*(sign<0?.74:1):0;
+   b[u].rotation.x=(walk?-sign*s*stride*(sign>0?1:.71+.24*limp):0)-bend*.42;
+   b[u+1].rotation.x=bend;b[u+2].rotation.x=-b[u].rotation.x-bend*.78;
+   b[k].rotation.x=-(running?.73:.32)+sign*(.12*limp+(walk?s*.21:0));
+   b[k].rotation.z=sign*(.067+.05*limp);b[k+1].rotation.x=-.22-.11*Math.sin(t*.51+sign);
+   b[k+2].rotation.set(.24+.12*limp,.08*weight,sign*.14*limp);
+  }
   if(a.mode==='strike'){const swing=infectedStrikePose(a.elapsed);b[5].rotation.x=-.65-swing*.9;b[8].rotation.x=-.72-swing*.8;b[1].rotation.x=.12+swing*.23;}
   if(a.mode==='stagger')b[1].rotation.x=-.18*Math.sin(Math.PI*Math.min(1,a.elapsed/.55));
   root.position.fromArray(a.position);root.rotation.set(0,a.yaw,0);

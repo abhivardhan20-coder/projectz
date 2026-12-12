@@ -13,6 +13,59 @@ const finite=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const attrs=['position','normal','uv','color'];
 /* Merge source mesh parts by material, preserving the fabric-tone attribute.
  * The source kit retains ownership of all original geometry and materials. */
+// The cosmetic copy alone receives these fittings. Axes are the pack's
+// own (+Z faces out), before the existing chest socket transform.
+function fitDaypack(batch){
+ for(const m of batch.group.children){
+  const g=m.geometry,p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const z=p.getZ(i),y=p.getY(i),x=p.getX(i);
+   const free=T.MathUtils.smoothstep(z,-.075,0);
+   const bulge=.034+.013*Math.sin(y*9.6)+.0028*Math.sin(y*67+x*23);
+   p.setZ(i,z+free*(bulge-.013*(x/.12)**2));
+  }
+  p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
+ }
+ const color=new T.Color(),xyz=[],rgb=[],index=[];
+ function strap(path,w,d,tint){
+  for(const [j,[x,y,z]] of path.entries()){
+   const v=xyz.length/3;
+   color.setHex(tint);
+   for(const [dx,dz] of [[-w,-d],[w,-d],[w,d],[-w,d]]){
+    xyz.push(x+dx,y,z+dz);rgb.push(color.r,color.g,color.b);
+   }
+   if(j)for(let k=0;k<4;k++){
+    const a=v+k,b=v+(k+1)%4;
+    index.push(a-4,a,b,b,b-4,a-4);
+   }
+   if(!j||j===path.length-1)index.push(v,v+1,v+2,v,v+2,v+3);
+  }
+ }
+ for(const s of [-1,1]){
+  // Over-shoulder padding with a continuous return along the rib cage.
+  strap([[s*.082,.044,-.064],[s*.151,.06,-.137],[s*.163,.123,-.262],
+   [s*.147,.28,-.325],[s*.136,.357,-.266],[s*.119,.377,-.197],
+   [s*.104,.357,-.13],[s*.081,.29,-.052]],.02,.008,0x63583c);
+  const x=s*.078;
+  strap([[x,.027,.051],[x,.07,.072],[x,.145,.073],[x,.181,.055],[x,.247,.049],[x,.299,.032]],.011,.0035,0x867852);
+  strap([[x,.114,.076],[x,.144,.076]],.015,.005,0x2e3026);
+  strap([[x,.124,.082],[x,.131,.082]],.010,.002,0x998a69);
+  // Contrasting side piping follows the rounded outer zip.
+  strap([[s*.092,.016,.034],[s*.113,.047,.039],[s*.114,.239,.038],[s*.107,.276,.035],[s*.078,.306,.031],[0,.312,.033]],.003,.004,0x403b2b);
+  for(let j=0;j<4;j++){
+   const y=.17+j*.021;
+   strap([[s*.108,y,.033],[s*.05,y+.002,.054],[0,y,.052]],.002,.005,0x716442);
+  }
+ }
+ strap([[.054,.254,.055],[.048,.29,.047],[.036,.298,.04]],.004,.003,0xaba28b);
+ const g=new T.BufferGeometry(),m=new T.MeshStandardMaterial({roughness:.8,vertexColors:true,side:T.DoubleSide});
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+ g.setIndex(index);g.computeVertexNormals();
+ const mesh=new T.Mesh(g,m);mesh.name='Daypack webbing';mesh.receiveShadow=true;batch.group.add(mesh);
+ const original=batch.release;
+ batch.release=()=>{mesh.removeFromParent();m.dispose();g.dispose();original();};
+}
+
 export function batchWearable(handle,materialFor=null){
  const root=handle.root,g=new T.Group(),sets=new Map();
  const source=root.getObjectByName('visual');
@@ -169,10 +222,16 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
   const cosmetic=initialBagState(requireBag('BAG_SmallCivilianBackpack'),{instanceId:'survivor:daypack',seed:35,fullness:.26,mount:'rear',wear:.32,durability:79});
   const anchors=new Map();
   for(const bone of rig.bones)anchors.set(bone.name,bone.matrixWorld.clone().invert());
-  function sync(){
+  function sync(transfer=0,duck=0,swim=0){
    const equipped=state&&equippedWearable(state),visual=equipped?.[1].visual??cosmetic;
    const next=visual.instanceId+':'+visual.mount+':'+visual.revision;
-   if(next===key)return;
+   if(next===key){
+    if(current&&visual===cosmetic){
+     current.root.rotation.z=transfer*.026;
+     current.root.rotation.x=.025*duck+.028*swim+.014*Math.abs(transfer);
+    }
+    return;
+   }
    clear();key=next;
    if(visual.mount==='hand')return;
    const name=['waist','leftHip','rightHip'].includes(visual.mount)?'hips':'chest';
@@ -186,7 +245,7 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
    // Only the cosmetic survivor copy uses the reference's olive ripstop;
    // actual acquired packs retain their definition's original dye.
    const dye=visual===cosmetic?k=>k==='charcoal'||k==='charcoalDark'?getKit().material(k==='charcoal'?'olive':'oliveDark',visual.wear):null:null;
-   pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot,dye);bone.add(pivot);
+   pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot,dye);if(visual===cosmetic)fitDaypack(current.batch);bone.add(pivot);
   }
   sync();return {sync,dispose:clear};
  }
