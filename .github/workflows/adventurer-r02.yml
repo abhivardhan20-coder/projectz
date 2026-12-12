@@ -1,0 +1,50 @@
+name: Adventurer R02 development acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'authoring/characters/adventurer-r02/**'
+      - 'game/src/assets/characters/adventurer-r02/**'
+      - 'tools/conversion/extract-adventurer-r02.mjs'
+      - 'tools/qa/adventurer-r02-browser.cjs'
+      - 'tests/adventurer-r02.test.mjs'
+      - '.github/workflows/adventurer-r02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node tools/extraction/check-adventurer-r02-source.mjs
+      - run: node --test tests/adventurer-r02.test.mjs
+      - name: Convert isolated authoring native payload
+        run: node tools/conversion/extract-adventurer-r02.mjs
+      - name: Confirm public build does not include unapproved character
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build:public
+          npm run audit:public
+          node tools/validation/check-public-budget.mjs
+          test ! -e dist/assets/adventurer-r02
+          test ! -e dist/game/src/assets/characters/adventurer-r02
+      - run: npm run build:dev -- --adventurer
+      - run: bash tools/ci/install-chromium.sh
+      - run: node tools/qa/adventurer-r02-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: adventurer-native-evidence
+          path: qa-artifacts/adventurer-r02/
+          if-no-files-found: warn
+          retention-days: 14

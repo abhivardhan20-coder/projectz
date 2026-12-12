@@ -70,6 +70,11 @@ export async function publicFileMap(root,{oakQA=false}={}){
    let source=bytes.toString('utf8');
    if(!oakQA&&file==='game/src/host/game.mjs')source=source.replace(
     "oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null","null");
+   if(file==='game/src/host/game.mjs'){
+    const characterLoader="adventurerQA?(await import('../assets/characters/adventurer-r02/index.mjs')).createPlayableAdventurer:null";
+    if(source.split(characterLoader).length!==2)throw Error('Adventurer QA isolation anchor changed');
+    source=source.replace(characterLoader,'null');
+   }
    const result=await minify(source,{module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
    bytes=Buffer.from(result.code);
   }

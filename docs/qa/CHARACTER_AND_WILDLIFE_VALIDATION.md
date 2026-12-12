@@ -1,3 +1,5 @@
 # Character and wildlife validation
 
 **25/25 passed** across hillview-infected, hillview-wildlife-native-audit, hillview-estuary-wildlife and clothing-r01-integration. Evidence includes independent infected rigs, authored road spawning and saved actor compatibility after realignment, native wildlife source/runtime parity within fixture scope, and clothing schema/geometry validation. Historical [estuary capture](DISTRICT_VISUAL_VERIFICATION.md) confirms one software browser viewpoint only. Live player rig/gear/body cross-product, full requested animation range, commercial rights per original and physical GPU tests are open.
+
+Adventurer R02: source SHA-256 and geometry inventory checked; focused native pose, rig isolation, shader source and animation transition tests are included in the Node suite. A separate loopback development browser gate exercises native Full HD startup, actual player movement, save/Continue and session retirement. These tests do not certify source-vs-runtime images, every equipment attachment, lower LODs or the physical RTX 2050. Public release remains unchanged.
