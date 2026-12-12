@@ -113,7 +113,31 @@ test('actual runtime road sectors render authored paint through one mipmapped at
   roads=createModularRoadSystem({renderer:{capabilities:{getMaxAnisotropy:()=>16}}});
   const s=roads.stats();assert.equal(s.paintAtlas.mode,'mipmapped-coverage');assert.equal(s.paintAtlas.modules,s.modules);assert.ok(s.paintAtlas.patterns<s.modules&&s.paintAtlas.partialTexels>0);assert.ok(s.paintAtlas.bytes<=16*1024*1024);assert.ok(s.paintCoverage>.97&&s.paintCoverage<1.03);assert.ok(s.triangles<180000&&s.draws<350);
   let asphalt=0;
-  roads.root.traverse(o=>{if(!o.isMesh)return;assert.ok(!['Modular road yellow2','Modular road white2'].includes(o.name));if(!['Modular road asphalt2','Modular road gutter'].includes(o.name))return;asphalt++;const a=o.geometry.getAttribute('roadPaintUV');assert.equal(a.count,o.geometry.attributes.position.count);assert.ok([...a.array].every(v=>Number.isFinite(v)&&v>=0&&v<=1));const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};o.material.onBeforeCompile(shader);assert.equal(shader.uniforms.pzRoadPaint.value.name,'Hillview road paint coverage atlas');assert.match(shader.fragmentShader,/texture2D\(pzRoadPaint,vRoadPaintUV\)/);});
+  roads.root.traverse(o=>{if(!o.isMesh)return;assert.ok(!['Modular road yellow2','Modular road white2'].includes(o.name));if(!['Modular road asphalt2','Modular road gutter'].includes(o.name))return;asphalt++;const a=o.geometry.getAttribute('roadPaintUV');assert.equal(a.count,o.geometry.attributes.position.count);assert.equal(a.itemSize,3);
+   assert.ok(a.array.every((v,i)=>i%3===2?Number.isInteger(v)&&v>=0&&v<s.paintAtlas.patterns:Number.isFinite(v)&&v>=0&&v<=1));
+   const idx=o.geometry.index.array;
+   for(let i=0;i<idx.length;i+=3){
+    assert.equal(a.getZ(idx[i]),a.getZ(idx[i+1]));
+    assert.equal(a.getZ(idx[i]),a.getZ(idx[i+2]));
+   }
+   const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};o.material.onBeforeCompile(shader);assert.equal(shader.uniforms.pzRoadPaint.value.name,'Hillview road paint coverage atlas');assert.match(shader.fragmentShader,/uniform highp sampler2DArray pzRoadPaint;/);assert.match(shader.fragmentShader,/texture\(pzRoadPaint,vRoadPaintUV\)/);});
   assert.ok(asphalt>0);console.log('Coverage filtered Hillview roads',JSON.stringify(s));
  }finally{roads?.dispose();reset();}
+});
+
+test('independent road mip chains keep a blank pattern clear next to solid paint',()=>{
+ const full=[[0,0,1,0,1,1],[0,0,1,1,0,1]],blank={yellow:[],white:[]};
+ const atlas=createRoadPaintAtlas([{id:'paint',...blank,yellow:full},{id:'clear',...blank},{id:'other',...blank}]);
+ try{
+  const {data,width,height,depth}=atlas.texture.image;
+  assert.ok(atlas.texture.isDataArrayTexture&&atlas.texture.generateMipmaps);
+  assert.equal(depth,2);
+  assert.deepEqual(atlas.uv('clear',1,1),atlas.uv('other',1,1));
+  for(const [name,expected] of [['paint',255],['clear',0]]){
+   const layer=atlas.uv(name,0,0)[2],start=layer*width*height*4;
+   let sum=0;
+   for(let i=start+3;i<start+width*height*4;i+=4)sum+=data[i];
+   assert.equal(sum/(width*height),expected);
+  }
+ }finally{atlas.dispose();}
 });

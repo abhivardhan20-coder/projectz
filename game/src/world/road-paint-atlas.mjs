@@ -39,7 +39,6 @@ export function rasterPaintCoverage(triangles,size=CORE){
 }
 const srgb=v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;};
 const yellow=[190,146,42].map(srgb),white=[195,191,176].map(srgb);
-const power2=n=>2**Math.ceil(Math.log2(Math.max(1,n)));
 export function createRoadPaintAtlas(records,maxAnisotropy=1){
  const patterns=new Map(),regions=new Map();
  for(const record of records){
@@ -48,23 +47,25 @@ export function createRoadPaintAtlas(records,maxAnisotropy=1){
   regions.set(record.id,pattern.index);
  }
  if(!patterns.size||patterns.size>64)throw Error('Unexpected road paint atlas pattern count '+patterns.size);
- const cols=power2(Math.ceil(Math.sqrt(patterns.size))),rows=power2(Math.ceil(patterns.size/cols)),width=cols*CELL,height=rows*CELL,bytes=new Uint8Array(width*height*4);
+ // The final mip of a packed atlas averages all patterns, even with padding.
+ // A single WebGL2 array texture filters each pattern independently to 1x1.
+ const width=CELL,height=CELL,depth=patterns.size,bytes=new Uint8Array(width*height*depth*4);
  let partialTexels=0,coveredTexels=0;
  for(const pattern of patterns.values()){
-  const Y=rasterPaintCoverage(pattern.yellow),W=rasterPaintCoverage(pattern.white),ox=(pattern.index%cols)*CELL,oy=Math.floor(pattern.index/cols)*CELL;
+  const Y=rasterPaintCoverage(pattern.yellow),W=rasterPaintCoverage(pattern.white),oy=pattern.index*CELL;
   for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++){
    // Replicate edge texels into the gutter so adjacent modules can share
    // continuous lines without atlas bleeding at their common port.
-   const sx=clamp(x-PAD,0,CORE-1),sy=clamp(y-PAD,0,CORE-1),i=sy*CORE+sx,nw=popcount(W[i]),ny=popcount(Y[i]&~W[i]),n=nw+ny,k=((oy+y)*width+ox+x)*4;
+   const sx=clamp(x-PAD,0,CORE-1),sy=clamp(y-PAD,0,CORE-1),i=sy*CORE+sx,nw=popcount(W[i]),ny=popcount(Y[i]&~W[i]),n=nw+ny,k=((oy+y)*width+x)*4;
    if(x>=PAD&&x<CELL-PAD&&y>=PAD&&y<CELL-PAD){if(n>0)coveredTexels++;if(n>0&&n<16)partialTexels++;}
    for(let c=0;c<3;c++)bytes[k+c]=Math.round((ny*yellow[c]+nw*white[c])*255/16);
    bytes[k+3]=Math.round(n*255/16);
   }
  }
- const texture=new T.DataTexture(bytes,width,height,T.RGBAFormat,T.UnsignedByteType);
+ const texture=new T.DataArrayTexture(bytes,width,height,depth);
  texture.name='Hillview road paint coverage atlas';texture.colorSpace=T.NoColorSpace;texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.generateMipmaps=true;texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;texture.anisotropy=clamp(maxAnisotropy,1,16);texture.needsUpdate=true;
- function uv(id,u,v){const slot=regions.get(id);if(slot===undefined)throw Error('Missing road paint atlas region '+id);return [((slot%cols)*CELL+PAD+u*CORE)/width,(Math.floor(slot/cols)*CELL+PAD+v*CORE)/height];}
- return {texture,uv,stats:()=>({mode:'mipmapped-coverage',patterns:patterns.size,modules:regions.size,width,height,bytes:bytes.byteLength,partialTexels,coveredTexels,anisotropy:texture.anisotropy}),dispose:()=>texture.dispose()};
+ function uv(id,u,v){const slot=regions.get(id);if(slot===undefined)throw Error('Missing road paint atlas region '+id);return [(PAD+u*CORE)/width,(PAD+v*CORE)/height,slot];}
+ return {texture,uv,stats:()=>({mode:'mipmapped-coverage',patterns:patterns.size,modules:regions.size,width,height,depth,bytes:bytes.byteLength,partialTexels,coveredTexels,anisotropy:texture.anisotropy}),dispose:()=>texture.dispose()};
 }
 export function installRoadPaintLayer(material,atlas){
  const donor=material.onBeforeCompile;
@@ -73,10 +74,10 @@ export function installRoadPaintLayer(material,atlas){
  material.onBeforeCompile=(shader,renderer)=>{
   donor.call(material,shader,renderer);
   shader.uniforms.pzRoadPaint={value:atlas.texture};
-  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 roadPaintUV; varying vec2 vRoadPaintUV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRoadPaintUV=roadPaintUV;');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D pzRoadPaint; varying vec2 vRoadPaintUV;').replace('#include <map_fragment>','#include <map_fragment>\nvec4 pzPaint=texture2D(pzRoadPaint,vRoadPaintUV); diffuseColor.rgb=diffuseColor.rgb*(1.0-pzPaint.a)+pzPaint.rgb;');
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 roadPaintUV; varying vec3 vRoadPaintUV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRoadPaintUV=roadPaintUV;');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform highp sampler2DArray pzRoadPaint; varying vec3 vRoadPaintUV;').replace('#include <map_fragment>','#include <map_fragment>\nvec4 pzPaint=texture(pzRoadPaint,vRoadPaintUV); diffuseColor.rgb=diffuseColor.rgb*(1.0-pzPaint.a)+pzPaint.rgb;');
  };
- material.customProgramCacheKey=()=> 'hillview-road-coverage-v1';material.needsUpdate=true;
+ material.customProgramCacheKey=()=> 'hillview-road-coverage-layers-v2';material.needsUpdate=true;
 }
 // Horizontal surfaces use metric XZ; vertical faces must use horizontal
 // distance and elevation rather than a collapsed horizontal-only UV.

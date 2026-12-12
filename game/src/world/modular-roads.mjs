@@ -99,7 +99,7 @@ function geometry(b){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setIndex(b.i);g.computeVertexNormals();const n=g.attributes.normal,uv=[];
  for(let i=0;i<n.count;i++)uv.push(...roadSurfaceUV(b.p[i*3],b.p[i*3+1],b.p[i*3+2],n.getX(i),n.getY(i),n.getZ(i)));
  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('uv1',new T.Float32BufferAttribute(uv,2));
- if(b.paintUV)g.setAttribute('roadPaintUV',new T.Float32BufferAttribute(b.paintUV,2));
+ if(b.paintUV)g.setAttribute('roadPaintUV',new T.Float32BufferAttribute(b.paintUV,3));
  g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
 const tops=new Set(['asphalt2','gutter','curb','concrete','joint','repair','iron','grateTexture','tactile','tactileDome']);
@@ -209,8 +209,8 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
    yield {message:'Filtering authored road markings…'};
    paintAtlas=createRoadPaintAtlas(paintModules,library.maxAniso);
    for(const record of paintModules)for(const {dst,first,count} of record.surfaces){
-    dst.paintUV??=new Array(dst.p.length/3*2);
-    for(let i=first;i<first+count;i++){const [u,v]=roadPaintUV(record.q,dst.p[i*3],dst.p[i*3+2]);const mapped=paintAtlas.uv(record.id,u,v);dst.paintUV[i*2]=mapped[0];dst.paintUV[i*2+1]=mapped[1];}
+    dst.paintUV??=new Float32Array(dst.p.length).fill(NaN);
+    for(let i=first;i<first+count;i++){const [u,v]=roadPaintUV(record.q,dst.p[i*3],dst.p[i*3+2]);const mapped=paintAtlas.uv(record.id,u,v);dst.paintUV.set(mapped,i*3);}
    }
    for(const k of ['asphalt2','gutter'])installRoadPaintLayer(mats.get(k),paintAtlas);
    paintModules.length=0;
