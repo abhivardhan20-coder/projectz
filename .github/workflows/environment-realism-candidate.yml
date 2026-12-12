@@ -1,0 +1,121 @@
+name: Environment realism candidate
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/environment-realism-candidate.yml', 'tools/validation/prepare-environment-realism.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hillview-environment-realism
+  cancel-in-progress: false
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:public
+      - run: bash tools/ci/install-chromium.sh
+      - name: Capture actual unmodified environment baseline
+        shell: bash
+        run: |
+          mkdir -p qa-artifacts
+          code=0
+          node tools/qa/run-release-gates.mjs district-environment || code=$?
+          echo "$code" > qa-artifacts/baseline-exit-code.txt
+          echo "Baseline exit $code (not a candidate pass)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: environment-baseline
+          path: qa-artifacts/
+          if-no-files-found: warn
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prepare native replacement and verify original gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-artifacts
+          node tools/validation/prepare-environment-realism.mjs
+          node --test tests/environment-realism-overhaul.test.mjs tests/conifer-r03-integration.test.mjs tests/shrubs-r02-integration.test.mjs tests/hillview-interactive-vegetation.test.mjs tests/hillview-water.test.mjs tests/hillview-environment-host.test.mjs tests/environment-time.test.mjs | tee qa-artifacts/environment-focused.log
+          npm run validate:provenance
+          npm run validate:assets
+          npm run registry
+          node tools/validation/forge-world.mjs --check
+          npm test | tee qa-artifacts/environment-all-tests.log
+          npm run build:dev
+          npm run build:public
+          npm run audit:public
+          node tools/validation/check-public-budget.mjs
+          git add game/src/assets/environment/vegetation/conifer-r02/pine-v1.generated.mjs game/src/assets/environment/vegetation/conifer-r02/pine-v1-hosted.mjs game/src/assets/environment/vegetation/shrubs-r02/hosted-realism.mjs game/src/assets/environment/vegetation/shrubs-r02/chunk.mjs game/src/assets/native/hillview-wave-library.mjs game/src/world/hillview-terrain-dressing.mjs game/data/public-runtime-files.json tests/environment-realism-overhaul.test.mjs
+          git diff --cached --check
+          git diff --cached --binary > qa-artifacts/environment-candidate.patch
+          git diff --cached --stat
+          git rev-parse HEAD > qa-artifacts/environment-base.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: environment-candidate-evidence
+          path: qa-artifacts/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: environment-candidate-public
+          path: dist/
+          if-no-files-found: error
+  browser:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [startup, road-clarity, district-utility, district-built, district-market, district-environment, recovery, persistence, gameplay, presentation, performance]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: environment-candidate-evidence
+          path: candidate-evidence
+      - run: git apply --index candidate-evidence/environment-candidate.patch
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: environment-candidate-public
+          path: dist
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: bash tools/ci/install-chromium.sh
+      - name: Existing unmodified release gate
+        env:
+          PZ_GATE: ${{ matrix.gate }}
+        run: node tools/qa/run-release-gates.mjs "$PZ_GATE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: environment-browser-${{ matrix.gate }}
+          path: qa-artifacts/
+          if-no-files-found: warn
