@@ -1,3 +1,4 @@
+import {verifyPublicImports} from './public-imports.mjs';
 import {minify} from 'terser';
 import {binary,verifyArtifacts} from '../wasm/policy.mjs';
 import fs from 'node:fs/promises';
@@ -65,7 +66,11 @@ export async function publicFileMap(root,{oakQA=false}={}){
   // Preserve ES module boundaries, exported names and profiler labels.
   // Only the host is compacted. All asset and vendor bytes stay verbatim.
   if(file.startsWith('game/src/host/')&&file.endsWith('.mjs')){
-   const result=await minify(bytes.toString('utf8'),{module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
+   // The isolated Oak authoring build has its own approved file set.
+   let source=bytes.toString('utf8');
+   if(!oakQA&&file==='game/src/host/game.mjs')source=source.replace(
+    "oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null","null");
+   const result=await minify(source,{module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
    bytes=Buffer.from(result.code);
   }
   files.set(file,bytes);
@@ -83,6 +88,7 @@ export async function publicFileMap(root,{oakQA=false}={}){
  }
  files.set('game/data/native-registry.json',oakQA?Buffer.from(JSON.stringify({...registry,oakKitchenQA:true})):registryBytes);
  files.set('ATTRIBUTION.txt',await regularFile(root,'public/ATTRIBUTION.txt'));
+ verifyPublicImports(files);
  return {entries,files};
 }
 export async function auditFileMap(directory,expected){
