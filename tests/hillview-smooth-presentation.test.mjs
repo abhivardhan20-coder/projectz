@@ -37,3 +37,27 @@ test('road sampling remains 16x when supported and clamps after renderer replace
  const policy=(max,rebind=false)=>createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>max}},{rebind});
  try{policy(16).tune(root);assert.equal(road.anisotropy,16);assert.equal(other.anisotropy,8);policy(4,true).tune(root);assert.equal(road.anisotropy,4);assert.equal(other.anisotropy,4);policy(16,true).tune(root);assert.equal(road.anisotropy,16);assert.equal(other.anisotropy,8);}finally{geometry.dispose();a.dispose();b.dispose();road.dispose();other.dispose();}
 });
+
+test('renderer replacement retunes shared road and terrain uniforms without replacing or double disposing them',async()=>{
+ const {createRoadPaintAtlas,installRoadPaintLayer}=await import('../game/src/world/road-paint-atlas.mjs');
+ const {createFoundryGround}=await import('../game/src/world/foundry-render.mjs');
+ const renderer=max=>({capabilities:{getMaxAnisotropy:()=>max}});
+ const ground=createFoundryGround({size:32,renderer:renderer(16)});
+ const atlas=createRoadPaintAtlas([{id:'blank',yellow:[],white:[]}],16);
+ const root=new T.Group(),geometry=new T.BoxGeometry(),materials=[new T.MeshStandardMaterial(),new T.MeshStandardMaterial()];
+ let disposed=0;
+ atlas.texture.addEventListener('dispose',()=>disposed++);
+ try{
+  root.add(new T.Mesh(geometry,ground.material));
+  for(const m of materials){installRoadPaintLayer(m,atlas);root.add(new T.Mesh(geometry,m));}
+  for(const max of [2,16,1]){
+   const policy=createSamplingPolicy(renderer(max),{rebind:true});
+   policy.tune(root);policy.tune(root);
+   assert.equal(atlas.texture.anisotropy,max);
+   assert.equal(ground.stats().anisotropy,Math.min(8,max));
+   assert.equal(policy.stats().filtered,4);
+   assert.equal(disposed,0);
+  }
+ }finally{for(const m of materials)m.dispose();geometry.dispose();atlas.dispose();ground.dispose();}
+ assert.equal(disposed,1);
+});

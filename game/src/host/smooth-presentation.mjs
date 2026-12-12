@@ -30,8 +30,10 @@ export function createSamplingPolicy(renderer,{rebind=false}={}){
    for(const mat of Array.isArray(o.material)?o.material:[o.material]){
     if(!mat||materials.has(mat))continue;materials.add(mat);
     if(mat.alphaTest>0&&!mat.transparent){if(coverage){if(!mat.alphaToCoverage){mat.alphaToCoverage=true;mat.needsUpdate=true;}cutouts++;}else if(rebind&&mat.alphaToCoverage){mat.alphaToCoverage=false;mat.needsUpdate=true;}}
-    for(const key of ['map','normalMap','roughnessMap','aoMap','bumpMap','alphaMap']){
-     const t=mat[key];if(!t?.isTexture||textures.has(t))continue;textures.add(t);
+    // Shader-only maps are borrowed from their owning libraries. Avoid
+    // userData (serialized on clone) and leave interaction uniforms alone.
+    for(const t of [mat.map,mat.normalMap,mat.roughnessMap,mat.aoMap,mat.bumpMap,mat.alphaMap,...(mat.hillviewSamplingMaps??[])]){
+     if(!t?.isTexture||textures.has(t))continue;textures.add(t);
      // Do not touch data/interaction textures, nearest-neighbor atlases
      // without mipmaps, or render targets.
      if(!t.generateMipmaps||!mip.has(t.minFilter)||t.isRenderTargetTexture)continue;

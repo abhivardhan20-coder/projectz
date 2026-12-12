@@ -40,14 +40,14 @@ export function portableTerrainFragment(fragment){
 
 export function createFoundryGround({size=128,seed=482917,renderer=null}={}){
  const generator=new TerrainTextureGenerator(),library=new TerrainMaterialLibrary(generator),atlas=library.useAtlas(size,seed),material=library.terrain;
- const aniso=Math.min(8,renderer?.capabilities?.getMaxAnisotropy?.()??4);for(const t of [atlas.color,atlas.packed,atlas.normal]){t.anisotropy=aniso;t.needsUpdate=true;}
+ const aniso=Math.min(8,renderer?.capabilities?.getMaxAnisotropy?.()??4);material.hillviewSamplingMaps=[atlas.color,atlas.packed,atlas.normal];for(const t of material.hillviewSamplingMaps){t.anisotropy=aniso;t.needsUpdate=true;}
  library.uniforms.uDetail.value=.65;material.name='Terrain Foundry shared PBR';
  // Differentiate position before applying the discrete atlas frequency.
  const donor=material.onBeforeCompile;
  material.onBeforeCompile=(shader,renderer)=>{donor(shader,renderer);shader.vertexShader=shader.vertexShader.replace(/\bmat0\b/g,'terrainMat0').replace(/\bmat1\b/g,'terrainMat1').replace(/\bmat2\b/g,'terrainMat2');
   shader.fragmentShader=portableTerrainFragment(shader.fragmentShader);
  };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v4-portable';
- return {material,stats:()=>({atlasBytes:atlas.bytes,textureSize:atlas.size,materials:1,textureChannels:3,fieldCells:cache.size,anisotropy:aniso}),setDetail(q){library.uniforms.uDetail.value=q==='low'?.35:q==='high'?1:.65;},dispose(){library.dispose();cache.clear();}};
+ return {material,stats:()=>({atlasBytes:atlas.bytes,textureSize:atlas.size,materials:1,textureChannels:3,fieldCells:cache.size,anisotropy:atlas.color.anisotropy}),setDetail(q){library.uniforms.uDetail.value=q==='low'?.35:q==='high'?1:.65;},dispose(){library.dispose();cache.clear();}};
 }
 export function createFoundryGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));for(const [name,v] of Object.entries(foundryAttributes(d)))g.setAttribute(name,new T.BufferAttribute(v,4));g.setIndex(new T.BufferAttribute(d.index,1));g.computeBoundingBox();g.computeBoundingSphere();return g;}
 const natural=new Set(['grass','forest','slope','dry','vacant','transition','backyard']);

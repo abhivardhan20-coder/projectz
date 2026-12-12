@@ -68,6 +68,8 @@ export function createRoadPaintAtlas(records,maxAnisotropy=1){
 }
 export function installRoadPaintLayer(material,atlas){
  const donor=material.onBeforeCompile;
+ atlas.texture.userData.hillviewRoadSampling=true;
+ material.hillviewSamplingMaps=[atlas.texture];
  material.onBeforeCompile=(shader,renderer)=>{
   donor.call(material,shader,renderer);
   shader.uniforms.pzRoadPaint={value:atlas.texture};
