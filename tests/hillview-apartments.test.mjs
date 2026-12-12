@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {makeSiteLibrary,prepareApartment} from '../game/src/world/native-sites.mjs';
 import {Model} from '../game/src/assets/architecture/apartment.mjs';
+import * as T from '../game/src/vendor/three.mjs';
 import {sites,scale} from '../game/src/world/layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from '../game/src/world/district-b-exterior.mjs';
 import {movePlayer,canOccupy,nearestDoor,groundAt} from '../game/src/player/navigation.mjs';
@@ -62,4 +63,41 @@ test('host collision flood reaches every room and balcony of all 28 apartments',
 });
 test('legacy rear window and retired roof component migration do not discard the remaining building states',()=>{
  const reset=installCanvasDouble(),l=makeSiteLibrary({textureSize:64});try{const a=l.instantiate('B01'),g=a.group;g.restoreApartmentComponents([{id:'ROOF_ACCESS',kind:'door',state:'closed'},{id:'F00_AP03_WIN01',kind:'window',state:'boarded'},{id:'MAIN_ENTRY',kind:'door',state:'open'}]);assert.equal(g.getComponent('F00_AP03_BALCONY').state,'barricaded');assert.equal(g.getComponent('MAIN_ENTRY').state,'open');a.dispose();}finally{l.dispose();reset();}
+});
+
+test('apartment exterior frame, trim and rail geometry has clean coplanar joins',()=>{
+ const faceGroups=new Map(),duplicateKeys=new Set();
+ for(const spec of apartmentSpecs){
+  const model=prepareApartment(spec,48291+sites.indexOf(spec)*7919);faceGroups.clear();duplicateKeys.clear();
+  for(const p of model.parts){
+   if(!['front','rear','left','right','balcony','roof','entry','base','slab','service'].includes(p.zone)||p.shape!=='box'||p.lightId||p.furnitureId)continue;
+   const key=[p.floor,p.zone,p.mat,...['x','y','z','w','h','d','rx','ry','rz'].map(k=>Math.round((p[k]??0)*1e6)),p.order??'XYZ'].join('|');
+   assert.ok(!duplicateKeys.has(key),'Duplicate exterior part '+key);duplicateKeys.add(key);
+   const side={front:[2,-1],rear:[2,1],left:[0,-1],right:[0,1]}[p.zone];if(!side||Math.abs(p.rz||0)>1e-7||Math.abs(p.rx||0)>1e-7)continue;
+   const k=Math.round(p.ry/(Math.PI/2));if(Math.abs(p.ry-k*Math.PI/2)>1e-7)continue;
+   const center=[p.x,p.y,p.z],half=[(k%2?p.d:p.w)/2,p.h/2,(k%2?p.w:p.d)/2],[axis,sign]=side,other=2-axis;
+   const plane=[p.zone,Math.round((center[axis]+sign*half[axis])*1e6)].join(':');
+   const f={p,lo:center[other]-half[other],hi:center[other]+half[other],bottom:p.y-half[1],top:p.y+half[1]};
+   if(!faceGroups.has(plane))faceGroups.set(plane,[]);faceGroups.get(plane).push(f);
+  }
+  for(const [plane,list] of faceGroups)for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+   const a=list[i],b=list[j],w=Math.min(a.hi,b.hi)-Math.max(a.lo,b.lo),h=Math.min(a.top,b.top)-Math.max(a.bottom,b.bottom);
+   assert.ok(w<=1e-6||h<=1e-6,spec.id+' outward coplanar overlap '+plane+' '+a.p.mat+' / '+b.p.mat);
+  }
+  assert.deepEqual(model.validate().errors,[]);
+ }
+});
+
+test('moving glazed leaf frame keeps butt joints through actual native component synchronization',()=>{
+ const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64});let a;
+ try{
+  a=lib.instantiate('B01');const g=a.group,c=g.model.components.find(c=>c.kind==='window'&&c.style==='standard');
+  assert.ok(c);const m=new T.Matrix4(),width=s=>{s.mesh.getMatrixAt(s.index,m);return Math.hypot(m.elements[0],m.elements[1],m.elements[2]);};
+  for(const angle of [0,.4,1]){
+   c.state='closed';c.angle=angle;g.syncComponent(c);
+   const top=c._slots.find(s=>s.spec.style==='borderT'),bottom=c._slots.find(s=>s.spec.style==='borderB'),pane=c._slots.find(s=>s.spec.style==='pane');
+   assert.ok(Math.abs(width(top)-(width(pane)-.03))<1e-5);assert.ok(Math.abs(width(bottom)-width(top))<1e-5);
+  }
+  c.state='broken';g.syncComponent(c);assert.ok(width(c._slots.find(s=>s.spec.style==='borderT'))<.00001);
+ }finally{a?.dispose();lib.dispose();reset();}
 });

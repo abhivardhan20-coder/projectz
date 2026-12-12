@@ -1,6 +1,7 @@
 /* Host adaptation of the original Apartment Kit V1.6. The donor factory is
  * untouched. Blueprint four-unit floors use a common, central switchback core. */
 import {Model} from '../assets/architecture/apartment.mjs';
+import * as T from '../vendor/three.mjs';
 const pad=n=>String(n).padStart(2,'0');
 const core=Object.freeze({dx:-13.61,dz:3.65,x0:-2.01,x1:2.01,z0:2.15,z1:5.15});
 export const apartmentCore=core;
@@ -8,8 +9,55 @@ const conditions=['occupied','abandoned','looted','barricaded'];
 // Host-radius room-flood audit (18cm grid) corrected these donor walk points.
 const auditedWalkPoints={B01:{F00_AP03_BED1:[-10.35,6.03],F02_AP03_BED1:[-10.35,6.03]},B02:{F02_AP02_BED1:[10.35,-6.03]}};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const facadeSides=new Set(['front','rear','left','right']);
+const exteriorZones=new Set([...facadeSides,'balcony','roof','entry','base','slab','service']);
+const rounded=v=>Math.round((v??0)*1e6);
+// Identical static parts at connected railing ends are one visible post,
+// even when the two rail calls assign different LODs. Keep the earliest
+// visible detail level. Collision descriptors are deliberately not edited.
+export function uniqueExteriorParts(parts){
+ const seen=new Map(),out=[];
+ for(const p of parts){
+  if(!exteriorZones.has(p.zone)||p.shape!=='box'||p.lightId||p.furnitureId){out.push(p);continue;}
+  const key=[p.floor,p.zone,p.mat,...['x','y','z','w','h','d','rx','ry','rz'].map(k=>rounded(p[k])),p.order??'XYZ'].join('|');
+  if(seen.has(key)){const i=seen.get(key);if(p.lod<out[i].lod)out[i]={...out[i],lod:p.lod};continue;}
+  seen.set(key,out.length);out.push(p);
+ }
+ return out;
+}
+function finishFacadeJoins(model){
+ // The donor door surround and ground-floor plinth both have an outer
+ // surface at 8.065 / 16.065 m. Extend the non-colliding surround by
+ // 8 mm along its actual facade normal; preserve the original back face.
+ for(const p of model.parts){
+  if(p.floor!==0||!facadeSides.has(p.zone)||p.mat!=='concrete'||Math.abs(p.w-.11)>1e-7||Math.abs(p.d-.10)>1e-7||p.h<1)continue;
+  const axis=p.zone==='front'||p.zone==='rear'?'z':'x',sign=p.zone==='front'||p.zone==='left'?-1:1;
+  p[axis]+=sign*.004;p.d+=.008;
+ }
+ model.parts=uniqueExteriorParts(model.parts);
+}
+
 export class HillviewApartmentModel extends Model{
  constructor(options={}){super({...options,unitsPerFloor:4,roofAccess:false});}
+ // Butt-jointed frame rails, rather than four overlapping full-width
+ // rectangular bars. The clear opening, thickness and component ID stay fixed.
+ frame(x,y,z,w,h,ry,mat,win){
+  const f=.055;for(const s of [-1,1])this.local(mat,x,y,z,s*(w/2-f/2),h/2,0,f,h,.16,ry);
+  this.local(mat,x,y,z,0,h-f/2,0,w-2*f,f,.16,ry);
+  if(win)this.local(mat,x,y,z,0,f/2,0,w-2*f,f,.16,ry);
+ }
+ facadeWall(axis,c,...args){
+  const start=this.parts.length,result=super.facadeWall(axis,c,...args);
+  for(let i=start;i<this.parts.length;i++){
+   const p=this.parts[i];if(p.mat!=='revealPaint')continue;
+   // Join to the frame at local depth .08 rather than overlapping it.
+   const normalAxis=axis==='x'?'z':'x',sign=Math.sign(p[normalAxis]-c);
+   p[normalAxis]=c+sign*.121;p.d=.082;
+   // The header fits exactly between the two 18 mm reveal jambs.
+   if(Math.abs(p.h-.018)<1e-7)p.w-=.006;
+  }
+  return result;
+ }
  stairHole(){return {x0:core.x0,x1:core.x1,z0:core.z0,z1:core.z1};}
  floorSlab(y,holes,mat){return super.floorSlab(y,holes.length?[this.stairHole()]:[],mat);}
  floorPlan(level){super.floorPlan(level);this.floors.at(-1).holes=level>0?[this.stairHole()]:[];}
@@ -52,6 +100,7 @@ export function prepareHillviewApartment(spec,seed){
  m.parts=m.parts.filter(p=>{const it=itemById.get(p.furnitureId);if(!it||it.condition!=='looted'||p.lod<1)return true;return !['book','paper','cardboard','throwFabric'].includes(p.mat);});
  for(const u of m.units){if(u.condition==='barricaded'){m.setState(u.entry,'barricaded');const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'boarded');}else if(u.condition==='looted'){const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'broken');}}
  for(const [key,[x,z]] of Object.entries(auditedWalkPoints[spec.id]??{})){const room=m.rooms.find(r=>r.id===key),node=m.nodes.find(n=>n.id===key);if(!room||!node)throw Error('Missing audited walk point '+key);room.walkPoint=[x,node.y,z];node.x=x;node.z=z;}
+ finishFacadeJoins(m);
  return m;
 }
 function snapshotItem(it){return {motions:Object.fromEntries(Object.entries(it.motions??{}).map(([k,v])=>[k,[v.value,v.target]])),functions:Object.fromEntries(Object.entries(it.functions??{}).map(([k,v])=>[k,!!v.value])),sim:Object.fromEntries(Object.entries(it.sim??{}).filter(([,v])=>typeof v==='boolean'||Number.isFinite(v)))};}
@@ -61,6 +110,20 @@ export function registerHillviewApartment(factory,model,id){
  const parts=model.parts,items=model.furnitureItems;
  model.parts=parts.filter(p=>p.zone!=='furniture');model.furnitureItems=[];
  let shell;try{shell=factory.register(model,false,id);}finally{model.parts=parts;model.furnitureItems=items;}
+ // The animated leaf's original top/bottom bars also intersect the
+ // side bars. Correct their local X length after every native matrix update,
+ // without replacing the donor's hinge, sliding, collision or save logic.
+ const sync=shell.syncComponent.bind(shell),matrix=new T.Matrix4();
+ shell.syncComponent=c=>{
+  sync(c);
+  for(const slot of c._slots??[]){
+   if(slot.spec.style!=='borderT'&&slot.spec.style!=='borderB')continue;
+   slot.mesh.getMatrixAt(slot.index,matrix);const e=matrix.elements,w=Math.hypot(e[0],e[1],e[2]);
+   if(w<=.10)continue;const k=(w-.10)/w;e[0]*=k;e[1]*=k;e[2]*=k;
+   slot.mesh.setMatrixAt(slot.index,matrix);slot.mesh.instanceMatrix.needsUpdate=true;
+  }
+ };
+ for(const c of model.components)shell.syncComponent(c);
  const floors=new Map(),baseline=new Map(items.map(it=>[it.id,JSON.stringify(snapshotItem(it))]));let wanted=[],active=-1,disposed=false,lastBuildMs=0,maxBuildMs=0;
  const oldAnimate=shell.animate.bind(shell),oldRefresh=shell.refreshVisibility.bind(shell),oldDispose=shell.dispose.bind(shell),oldActive=shell.setActiveFloor.bind(shell),originalCollision=shell.getCollision.bind(shell),oldOperate=shell.operateFurniture.bind(shell),oldDoor=shell.setDoorState.bind(shell),oldWindow=shell.setWindowState.bind(shell);
  const staticByFloor=new Map(),partsByFloor=new Map(),itemsByFloor=new Map(),componentsByFloor=new Map();const index=(map,array)=>{for(const v of array){const f=v.floor??-1;if(!map.has(f))map.set(f,[]);map.get(f).push(v);}};index(staticByFloor,model.solids);index(partsByFloor,parts.filter(p=>p.zone==='furniture'));index(itemsByFloor,items);index(componentsByFloor,model.components);
