@@ -161,6 +161,29 @@ if(params.get('envDiagnostics')==='1')window.hillviewWildlifeCapture=(id)=>{
  cam.up.set(0,0,-1);cam.position.set(c.x,100,c.z);cam.lookAt(c.x,0,c.z);
  try{renderer.render(scene,cam);return canvas.toDataURL('image/jpeg',.72);}finally{renderer.render(scene,camera);}
 };
+// Restricted loopback QA. Supplemental ablations never replace acceptance
+// captures; the simulation and camera stay frozen and visibility is restored.
+if(params.get('envDiagnostics')==='1')window.hillviewPresentationProbe=()=>{
+ if(!paused||loading||graphicsContextLost||!world||!state||renderMode!=='webgl2')throw Error('A paused, valid native session is required');
+ const selectors={
+  'contact-shading':o=>o.name==='Ground contact shading',
+  'vista':o=>o.name==='Native woodland skyline',
+  'town-detail':o=>o.name.startsWith('Town detail:'),
+  'local-vegetation':o=>o.name==='Hillview shrubs R02 chunk'||o.name.startsWith('Hillview grass ')||['woodland-r03','conifer-r02','bamboo-r01','grassland','shrubs-r02'].includes(o.userData.hillviewAsset?.key)
+ };
+ const take=()=>{renderer.render(scene,camera);assertFullHD(renderer);return canvas.toDataURL('image/jpeg',.76);};
+ const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
+ const before=take(),rows=[];
+ try{
+  for(const [layer,match] of Object.entries(selectors)){
+   const selected=[];world.root.traverse(o=>{if(match(o)&&visible(o))selected.push(o);});
+   if(!selected.length){rows.push({layer,count:0,image:null});continue;}
+   try{for(const o of selected)o.visible=false;rows.push({layer,count:selected.length,image:take()});}
+   finally{for(const o of selected)o.visible=true;}
+  }
+ }finally{framePolicy.invalidate();}
+ return {rows,before,restored:take()};
+};
 const startingSite=sites.find(s=>s.id==='A01'),start=[startingSite.center[0]*scale,0,startingSite.center[1]*scale];
 function fail(error){console.error(error);status.textContent=error.message||String(error);status.classList.add('danger');}
 function installRenderer(selection,{recovering=false}={}){

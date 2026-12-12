@@ -21,6 +21,14 @@ for(const expected of baseline.cases){
  assert.equal(row.capture.height,1080,'Full-HD eye capture height '+row.district);
  const comparison=compareVisualSignature(row.capture.signature,visual,row.district,row.name,{captureSize:[1920,1080]});
  console.log(row.district,'visual delta',comparison.mean.toFixed(3),comparison.p90.toFixed(3));
+ if(row.visualProbe){
+  assert.equal(row.visualProbe.restored,true);
+  for(const v of row.visualProbe.layers){
+   if(!v.signature)continue;
+   const diagnostic=compareVisualSignature(v.signature,visual,row.district,row.name,{captureSize:[1920,1080]});
+   console.log('DIAGNOSTIC ONLY',row.district,v.layer,'objects',v.count,'mean',diagnostic.mean.toFixed(3),'p90',diagnostic.p90.toFixed(3),'normal mean',comparison.mean.toFixed(3));
+  }
+ }
  if(!comparison.passed)visualFailures.push({district:row.district,mean:comparison.mean,p90:comparison.p90});
  if(row.district==='E')assert.ok(row.capture.mean>=budgets.nightWorkshop.minMean&&row.capture.mean<=budgets.nightWorkshop.maxMean,'Workshop night readability regression');
 }

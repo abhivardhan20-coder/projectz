@@ -46,6 +46,20 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
     },image);row.capture.bytes=imageBytes.length;row.capture.signature=await page.evaluate(captureSignature,image);
     assert.equal(row.capture.width,1920);assert.equal(row.capture.height,1080);assert.ok(row.capture.mean>2&&row.capture.deviation>.75,'Blank or unreadable eye-camera capture');
     const captured=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.renderer=captured.renderer;row.camera=captured.cameraPosition;
+    if(process.env.PZ_PRESENTATION_PROBES==='1'&&['F','G','H'].includes(district)){
+     const probe=await page.evaluate(()=>window.hillviewPresentationProbe());
+     assert.equal(probe.before,probe.restored,'Diagnostic capture did not restore the frozen frame');
+     row.visualProbe={restored:true,layers:[]};
+     for(const v of probe.rows){
+      const detail={layer:v.layer,count:v.count};row.visualProbe.layers.push(detail);
+      if(!v.image)continue;
+      assert.ok(v.image.startsWith('data:image/jpeg;base64,'));
+      const name=district+'-diagnostic-without-'+v.layer+'.jpg';
+      await fs.writeFile(path.join(out,name),Buffer.from(v.image.split(',')[1],'base64'));
+      detail.file=name;detail.signature=await page.evaluate(captureSignature,v.image);
+      assert.equal(detail.signature.width,1920);assert.equal(detail.signature.height,1080);
+     }
+    }
     await page.locator('#close').click({timeout});
     if(district==='A'){await page.keyboard.press('KeyI');await page.locator('#overlay-title').getByText('Inventory',{exact:true}).waitFor({timeout});await page.screenshot({path:path.join(out,'inventory.png'),timeout});}
     assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);row.pass=true;
