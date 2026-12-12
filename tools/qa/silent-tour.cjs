@@ -5,11 +5,14 @@ const {createHash}=require('node:crypto'),{createServer}=require('node:http'),{e
 const {servePublic,headers}=require('./public-http.cjs'),{scenarios}=require('./district-tour.cjs');
 const {chromium}=require('playwright');
 const plans=[
+ ['crossing','residential-street',-.11,[148.8,170,151,127]],
  ['motion','infected-road',-.11],
  ['concrete','clinic',-.32,[208,154,211,131]],
  ['clinic-apron','clinic',-.064,[201.5,147,212,133]],
  ['hero-clinic','residential-street',-.045,[196,159,211.5,135.4]],
- ['crossing','residential-street',-.11,[148.8,170,151,127]],
+ ['stair','apartment-b01-floor-1',-.065],
+ ['wading','estuary-wildlife',-.27,[276.5,140,287,141]],
+ ['serving','residential-kitchen',-.33],
  ['street','residential-street',-.11],['porch','residential-street',-.06,[64.5,97,64.5,75]],
  ['kitchen','residential-kitchen',-.43],['court','apartment-courtyard',.06],
  ['landing','apartment-b01-floor-1',-.15],['reception','clinic',-.19],
@@ -49,7 +52,7 @@ async function appendReview(host,source){
  source=source.replace(/(oakQA|adventurerQA)\?\(await import\([^\n]+?\)\)\.[^(?:]+(?:\(T\))?:null/g,'null');
  const result=await minify(source,{nameCache,module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
  assert.ok(result.code===host,'Public host does not match source and locked compiler');
- const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting keys simulate meleeIntent crouched'.split(' ');
+ const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting keys simulate meleeIntent crouched consume locomotion'.split(' ');
  const ref=id=>nameCache.vars.props['$'+id]??id;
  const props=bindings.map(id=>'get '+id+'(){return '+ref(id)+'}');
  for(const id of ['pitch','paused'])props.push('set '+id+'(value){'+ref(id)+'=value}');
@@ -134,6 +137,28 @@ function reviewBoot(host){
      const p=actor.position.toArray(),h=turn?.91:view===0?1.48:.9;
      subject={position:p,yaw:actor.rotation.y,angle:a};
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
+    }
+    if(name==='stair'||name==='wading'){
+     const p=state.player,start=p.position.slice(),frames=[];
+     host.keys.press('KeyW','KeyW');
+     try{
+      for(let i=0;i<Math.round(.76/FIXED);i++){
+       host.simulate(FIXED);
+       frames.push({position:p.position.slice(),mode:host.locomotion.mode});
+      }
+     }finally{host.keys.release('KeyW');}
+     camera.position.fromArray(p.position);camera.position.y+=1.62;
+     adventurer.place(camera.position,p.yaw,1.62);
+     adventurer.project(camera,angle,p.yaw,0);
+     subject={start,frames};
+     if(name==='stair'&&p.position[1]-start[1]<.28)throw Error('Did not ascend '+JSON.stringify(subject));
+     if(name==='wading'&&p.position[0]-start[0]<.2)throw Error('No displacement in shallows');
+    }
+    if(name==='serving'){
+     const before=state.player.inventory.beans;
+     if(!host.consume(state,'beans')||!await world.interiors.showConsumed('beans',camera))throw Error('Serving unavailable');
+     world.interiors.tickConsumed(.12);
+     subject={item:'beans',before,after:state.player.inventory.beans??0};
     }
     if(name==='concrete'){
      const a=site('C01');
@@ -250,6 +275,11 @@ async function run(){
    const shot=['turn','infected-study','trees'].includes(name)?name+'-'+view:name;
    const seed=seeds.find(s=>s.name===fixture),state=structuredClone(seed.state);state.world.time=Math.round(hour*3600);
    if(point){const [x,z,a,b]=point;state.player.position=[x,heightAt(x,z),z];state.player.yaw=Math.atan2(x-a,z-b);}
+   if(name==='stair'){
+    // Same lower B01 flight used by the bidirectional navigation test.
+    state.player.position=[183.14999990463258,2.908695652173913,67.78];state.player.yaw=Math.PI;
+   }
+   if(name==='serving')state.player.hunger=56;
    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'}),errors=[];
    page.setDefaultTimeout(150000);console.log('Starting',name,new Date().toISOString());
    page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});

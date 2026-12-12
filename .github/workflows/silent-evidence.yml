@@ -26,6 +26,8 @@ jobs:
           - {group: water, shots: 'bank calm gusts squall shallows outflow wildlife'}
           - {group: weather, shots: 'morning noon overcast rain night'}
           - {group: actors, shots: 'encounter infected-study power service'}
+          - {group: movement, shots: 'motion stair wading serving'}
+          - {group: approach, shots: 'concrete clinic-apron hero-clinic'}
           - {group: survivor, shots: 'turn'}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -50,6 +52,7 @@ jobs:
           sparse-checkout-cone-mode: false
           path: driver
       - name: Register frozen gameplay and diagnostic views at native Full HD
+        if: inputs.revision == 'current' || (matrix.group != 'movement' && matrix.group != 'approach')
         env:
           SHOTS: ${{ matrix.shots }}
           PZ_REPORT: qa-artifacts/silent
@@ -63,7 +66,7 @@ jobs:
             read -ra names <<< "$SHOTS"
             node tools/qa/silent-tour.cjs "${names[@]}"
           fi
-      - if: always()
+      - if: always() && (inputs.revision == 'current' || (matrix.group != 'movement' && matrix.group != 'approach'))
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: silent-${{ inputs.revision }}-${{ matrix.group }}
