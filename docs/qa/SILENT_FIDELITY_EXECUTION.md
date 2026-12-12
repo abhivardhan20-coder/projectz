@@ -250,3 +250,14 @@ The utility slab now has muted wheel wear through the gate and uneven runoff aro
 | F01 utility yard | `6240a66a41e98da4df51d935fbe23573ee296611c1137d18f0f96c10387faa52` | `382b0d34c9e38d72831ca9cfd0840a2bbd8877cf1d25ee766b38122c9a5f51c6` | 500 / 317,425 |
 
 Both views retained the same gameplay, camera, weather, texture counts and geometry and used one additional shader program. This exact candidate passed 809 tests, the public artifact audit (450 files / 31,194,471 bytes, manifest `7d27950ffa4339b29988d03f762890c9ed2125cf0463adba68cc58cd3d659ec8`), and all nine pinned Low software render-work checks (profile SHA-256 `0f35a07a727ae56222500da6ecbc76674949e242de2d0aeae83ee7c5c9bc04ea`). The software trace shows stalls; it is workload evidence and does not certify the target GPU. No claim of REF015/016 parity.
+
+## Phase VIII: G01 run soil and fence verge
+
+Retained the original soil map and one existing enclosure surface. Its visual finish now separates worn walking soil from less-trampled margins, with 37 deterministic short native grass clumps in a single existing-style yard batch at the fence. Roots sit on the original run and avoid its passage. No fence sections, door or crop transforms, collision, navigation, animal behavior, egg counts or saved resources changed.
+
+| Native 1920×1080 High view | Before PNG SHA-256 | After PNG SHA-256 | Draws / submitted triangles |
+| --- | --- | --- | ---: |
+| Hen run | `085415c1b05de568b848d0032355b9709cc094cbf30b8a03fbb13cb2792964d2` | `8d06c325e4eb4758193a06acf864403ac33ddb952752d8fac49be0126ab654f4` | 202 → 203 / 116,236 → 116,458 |
+| Homestead | `9ec120c4dd232107444a0ff196495c2adac154a80dfb161fd5cace5490f0229c` | `572adbf22dd67f8bf5ecc5e4ed6d131e60d97d27790ae7878980f15131b03ef4` | 494 → 495 / 251,907 → 252,129 |
+
+Both camera pairs kept actor and flock states, weather and active sites identical. The separate route, ownership and flock regressions passed, along with the full 811-test suite. Public audit: 450 files / 31,198,954 bytes, manifest `8cf64fca30683b31178a9e4cd132b5fce12017128358445e1222c543342be603`. The limited fence treatment does not resolve the broader REF017 homestead landscaping or qualify physical GPU performance.

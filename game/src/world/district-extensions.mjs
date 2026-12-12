@@ -221,6 +221,32 @@ export async function createClinic(){
   return a.finalize({entryPos:[0,.14,-d/2-.1]});
  }catch(error){a.dispose();throw error;}
 }
+// Visual soil only: the fenced run, shelter and navigation keep their
+// original geometry and persistent state. Coordinates are metres at the pad.
+function weatherHenRun(material){
+ material.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 henRunPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   henRunPosition=position;
+  `);
+  shader.fragmentShader='varying vec3 henRunPosition;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   vec2 p=henRunPosition.xz;
+   float nearFence=min(7.9-abs(p.x),5.9-abs(p.y));
+   float grain=.5+.22*sin(dot(p,vec2(1.96,1.17)))+.17*cos(dot(p,vec2(3.45,-.83)))+.11*sin(dot(p,vec2(-2.61,4.23)));
+   float verge=(1.-smoothstep(.15,1.67,nearFence+.73*grain))*smoothstep(.19,.61,grain);
+   float path=1.-smoothstep(.37,1.28,abs(p.x+2.- .48*sin(p.y*.53+.95)-.11*(p.y+5.9)));
+   float dry=smoothstep(.38,.78,grain)*(1.-.57*path);
+   float shoulder=max(0.,1.-1.28*path);
+   float surface=smoothstep(.008,.017,henRunPosition.y);
+   vec3 soil=diffuseColor.rgb*mix(.80,1.12,dry);
+   // Broken green ground cover remains on low-traffic edges; the clear
+   // passage stays dark compacted soil rather than the middle of a lawn.
+   soil=mix(soil,vec3(.111,.120,.050),.76*verge*shoulder);
+   diffuseColor.rgb=mix(diffuseColor.rgb,soil,surface);
+  `);
+ };
+}
 export async function createFarm(nativeLibrary){
  const a=assembly('G01'),{mat,box,group,addProp,resources,surfaces,leases,textured}=a;
  try{
@@ -233,6 +259,7 @@ export async function createFarm(nativeLibrary){
   for(const x of [-6,-2,2,6]){fence(x,6,0,4);if(x!==-2)fence(x,-6,0,4);else{fence(-3.5,-6,0,1);fence(-.5,-6,0,1);}}
   for(const x of [-8,8])for(const z of [-4,0,4])fence(x,z,Math.PI/2,4);
   const runSoil=textured('compacted chicken run','soil',[10,8]),bedSoil=textured('cultivated loam','soil',[2,4],0xd0c6ad);
+  weatherHenRun(runSoil);
   box('chicken run',[0,.018,0],[15.8,.035,11.8],runSoil);
   for(const bed of G01_CULTIVATED_BEDS){box('garden bed',[bed.x,.035,bed.z],[bed.width,.07,bed.depth],bedSoil);for(const row of bed.rows)box('garden furrow',[row.x,.083,bed.z],[.32,.10,4.2],bedSoil);}
   // New procedural crop foliage where no compatible crop model is supplied.

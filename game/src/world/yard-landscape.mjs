@@ -1,6 +1,7 @@
 /* Deterministic native parcel landscaping, avoiding the building and door access. */
 import {sites,scale} from './layout.mjs';
 import {heightAt,surfaceAt,terrainAllowsVegetation} from './civil-mesh.mjs';
+import {HEN_GROUND,inHenRun} from '../gameplay/hen-state.mjs';
 function seeded(s){let a=2166136261;for(const c of s)a=Math.imul(a^c.charCodeAt(0),16777619);return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296;};}
 export function yardPointAllowed(site,x,z,pad=.65){
  const spec=sites.find(s=>s.id===site.id),b=site.bounds;
@@ -16,7 +17,27 @@ export function yardPointAllowed(site,x,z,pad=.65){
  }
  return ['grass','woodland'].includes(surfaceAt(x,z))&&terrainAllowsVegetation(x,z)&&heightAt(x,z)>.2;
 }
+// Sparse roots on the existing pad inside the fixed fence. No authored
+// crop, terrain surface or simulation state is added by this visual batch.
+function henRunGrass(site,limit,clear){
+ const run=site.group?.getObjectByName('chicken run');
+ if(!run||!site.localToWorld)return [];
+ const {width,depth}=run.geometry.parameters,r=seeded('G01:hen-run-verge'),points=[];
+ for(const [axis,sign,mid] of [[0,-1,-3.9],[0,-1,1.8],[0,1,-1.7],[0,1,3.8],[1,-1,-5.3],[1,-1,4.35],[1,1,-4.1],[1,1,3.3]]){
+  for(let i=0;i<7&&points.length<Math.min(limit,40);i++){
+   const edge=(axis?depth:width)*.5-(.24+r()*.64),along=mid+(r()-.5)*2.25;
+   const [x,z]=axis?[along,sign*edge]:[sign*edge,along];
+   if(!inHenRun(x,z)||z< -4.7&&Math.abs(x+2)<1.7)continue;
+   const [wx,y,wz]=site.localToWorld([x,HEN_GROUND-.003,z]);
+   if(!clear({x:wx,z:wz})||points.some(p=>Math.hypot(p.x-wx,p.z-wz)<.28))continue;
+   points.push({x:wx,y,z:wz,yaw:2*Math.PI*r(),size:.53+.31*r(),tint:.72+.21*r()});
+  }
+ }
+ if(!points.length)return [];
+ return [{key:'grass-batch',id:'G2-04',points,x:site.group.position.x,z:site.group.position.z,pad:0,yaw:0,identity:'yard-grass:G01:hen-run'}];
+}
 export function yardGrassPlan(site,{limit=320,clear=()=>true,frontageDrifts=true}={}){
+ if(site.id==='G01')return henRunGrass(site,limit,clear);
  const spec=sites.find(s=>s.id===site.id);if(!spec||spec.family!=='house'||!site.bounds)return [];
  const [x0,z0,x1,z1]=spec.bounds.map(v=>v*scale),b=site.bounds,r=seeded(site.id+':native-gardens');
  const types=['G2-04','G5-02','G8-01','G3-02'],points=new Map(types.map(id=>[id,[]]));let count=0;

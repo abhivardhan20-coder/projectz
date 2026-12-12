@@ -37,3 +37,24 @@ test('residential front drifts move only decorative instances using the same act
   assert.deepEqual(movedBySite,{A01:9,A02:39,A03:35,A04:22,A05:18,A06:10,"G01-HOUSE":0});
  }finally{lib.dispose();restore();}
 });
+
+test('G01 native fence-edge grass is deterministic, grounded and leaves the run entrance open',async()=>{
+ const {createFarm}=await import('../game/src/world/district-extensions.mjs');
+ const {HEN_GROUND,inHenRun}=await import('../game/src/gameplay/hen-state.mjs');
+ const reset=installCanvasDouble();let farm;
+ try{
+  farm=await createFarm();
+  const rows=yardGrassPlan(farm);
+  assert.deepEqual(rows,yardGrassPlan(farm));
+  assert.equal(rows.length,1);assert.equal(rows[0].id,'G2-04');
+  assert.ok(rows[0].points.length>=20&&rows[0].points.length<=40);
+  assert.deepEqual(yardGrassPlan(farm,{clear:()=>false}),[]);
+  for(const p of rows[0].points){
+   const [x,y,z]=farm.worldToLocal([p.x,p.y,p.z]);
+   assert.ok(inHenRun(x,z));
+   assert.ok(Math.abs(y-HEN_GROUND+.003)<1e-7);
+   assert.ok(Math.abs(x)>6.9||Math.abs(z)>4.9);
+   assert.ok(z>=-4.7||Math.abs(x+2)>=1.7);
+  }
+ }finally{farm?.dispose();reset();}
+});

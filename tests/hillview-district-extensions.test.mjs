@@ -75,3 +75,24 @@ test('C01 concrete top follows the navigation plane and the whole entry swings o
   }
  }finally{clinic.dispose();}
 });
+
+test('G01 hen-run weathering stays visual and local to the original enclosure',async()=>{
+ const reset=installCanvasDouble();let farm;
+ try{
+  farm=await createFarm();
+  const run=farm.group.getObjectByName('chicken run'),bed=farm.group.getObjectByName('garden bed');
+  assert.deepEqual(run.position.toArray(),[0,.018,0]);
+  assert.deepEqual([run.geometry.parameters.width,run.geometry.parameters.height,run.geometry.parameters.depth],[15.8,.035,11.8]);
+  assert.ok(run.material.map);
+  assert.notEqual(run.material,bed.material);
+  const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <map_fragment>'};
+  run.material.onBeforeCompile(shader);
+  assert.match(shader.vertexShader,/henRunPosition=position/);
+  assert.match(shader.fragmentShader,/nearFence/);
+  assert.match(shader.fragmentShader,/#include <map_fragment>/);
+  assert.ok(!farm.collision().some(c=>c.id==='chicken run'));
+  assert.equal(farm.furnishings.find(f=>f.id==='G01:coop').loot.egg,4);
+  let disposals=0;run.material.addEventListener('dispose',()=>disposals++);
+  farm.dispose();farm=null;assert.equal(disposals,1);
+ }finally{farm?.dispose();reset();}
+});
