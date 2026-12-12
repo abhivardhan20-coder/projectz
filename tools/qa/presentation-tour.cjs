@@ -25,9 +25,14 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
     if(district==='D')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout});
     if(district==='I')await page.waitForFunction(()=>!!window.hillviewEnvironmentDiagnostics().water,null,{timeout});
     if(district==='B')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.find(s=>s.id==='B01')?.apartment?.resident.length>0,null,{timeout});
-    if(district==='H')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().vista?.trees>15,null,{timeout});
+    // The utility fence, farm and woodland all look through the streamed
+    // tree line. Exclude transient empty backgrounds from visual evidence.
+    if(['F','G','H'].includes(district))await page.waitForFunction(()=>{
+     const v=window.hillviewEnvironmentDiagnostics().vista;
+     return v?.trees>15&&v.draws>0;
+    },null,{timeout});
     await page.waitForTimeout(1200);
-    const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.renderer=d.renderer;row.camera=d.cameraPosition;row.renderMode=d.renderMode;row.activeSites=d.activeSites.map(s=>s.id);row.budget=d.renderBudget;
+    const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());row.vista=d.vista;row.renderer=d.renderer;row.camera=d.cameraPosition;row.renderMode=d.renderMode;row.activeSites=d.activeSites.map(s=>s.id);row.budget=d.renderBudget;
     // Freeze through the ordinary pause control. Use the existing live eye-camera
     // capture to avoid compositor timeouts under software rendering.
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent==='Paused',null,{timeout});
