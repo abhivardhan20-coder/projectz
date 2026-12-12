@@ -261,3 +261,26 @@ Retained the original soil map and one existing enclosure surface. Its visual fi
 | Homestead | `9ec120c4dd232107444a0ff196495c2adac154a80dfb161fd5cace5490f0229c` | `572adbf22dd67f8bf5ecc5e4ed6d131e60d97d27790ae7878980f15131b03ef4` | 494 → 495 / 251,907 → 252,129 |
 
 Both camera pairs kept actor and flock states, weather and active sites identical. The separate route, ownership and flock regressions passed, along with the full 811-test suite. Public audit: 450 files / 31,198,954 bytes, manifest `8cf64fca30683b31178a9e4cd132b5fce12017128358445e1222c543342be603`. The limited fence treatment does not resolve the broader REF017 homestead landscaping or qualify physical GPU performance.
+
+## Phase VIII: locked nine-camera release comparison at `a457182`
+
+All nine pinned eye cameras retained their positions, time of day, full-HD 1920×1080 WebGL2 output, draw-call and triangle ceilings. All nine fail the historical spatial RGB guard (mean ≤3 and P90 ≤8). This guard records compatibility with an earlier hosted look, not agreement with the newer authoring references; a deliberate visual improvement is not grounds for silently changing it. The acceptance data and thresholds are unchanged.
+
+| District | Mean / P90 | District | Mean / P90 | District | Mean / P90 |
+| --- | ---: | --- | ---: | --- | ---: |
+| A | 35.583 / 75.667 | D | 20.931 / 54.333 | G | 38.264 / 100.333 |
+| B | 13.873 / 33.333 | E | 12.854 / 19.667 | H | 39.238 / 121.333 |
+| C | 31.028 / 68.333 | F | 20.632 / 46.000 | I | 53.972 / 154.333 |
+
+Report SHA-256: `3b9deffae4ea13a09f2f2c7814490ee20c8b2b145f56b573c9234b63f3a9e512`. In the diagnostic-only H probe, hiding distant vista vegetation lowered mean RGB deviation from 39.238 to 30.780, still ten times the acceptance ceiling. These visibility probes were restored and do not justify removing trees, changing canonical placement, or gating visual quality by the fixture. The historical visual gate remains red; physical RTX 2050 validation is still separate and open.
+
+## Phase VIII: E01 workbench surface close-up
+
+The existing E01 board now reads as perforated hardboard rather than uniform sheet timber. The worktop finish keeps the donor texture and uses a restrained wear pass near the work edge. The finishes are factory-owned, reuse the same source map across LOD rebuilds, and do not change the workbench or tooling geometry, condition, storage, bench anchor, torch optics or lighting state.
+
+| Native High 1920×1080 | Before PNG SHA-256 at `a457182` | After PNG SHA-256 | Draws / triangles |
+| --- | --- | --- | ---: |
+| Steel desk detail | `507bf0b185d1b3d20d244f501c105adbb5d68f6f7bef7185f1d2969c011042ac` | `d4c345bbc2b40d975891256ff7711e5b00b37167da7bdb7e5cce0fa2b470b613` | 267 → 269 / 201,902 |
+| Handheld torch at 01:00 | `ae6a86f1ce01fe6ccbfce427ab50fb445a0559653eeddd32f38a91d8796ffa28` | `eda99eca29e686f4080d4ba6b05a05de00f33678c9a144ef53a2fb52712a69ca` | 551 → 553 / 320,448 |
+
+The two material splits add two draw calls without adding textures or triangles; both views preserve the sampled camera, scene, gameplay state and lights. All 812 tests and the asset, provenance and Forge checks passed. Public audit: 450 files / 31,200,790 bytes, manifest `8210f44e8766b7778dfd3f82cba7d64c3a298426211ff84808cfe65c9a09b752`. Tool material separation remains limited in low light; this is not a nighttime-lighting or hardware sign-off.

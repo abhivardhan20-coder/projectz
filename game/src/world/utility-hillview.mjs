@@ -15,6 +15,37 @@ export const UTILITY_SITE_PLAN=Object.freeze({
  F01:{width:20,depth:26,gateWidth:4.8,front:'S',enclosure:[4.5,.06,6.5],cabinets:[[-5,.06,6.5],[-1.5,.06,6.5]]},
  G01:{referenceLogical:[33.5158,88.4048],shed:[13.7856,.035,-13.4526],width:3.6,depth:4.2,front:'W'}
 });
+function workshopSurface(c,source,profile){
+ const cache=c.f.hillviewBenchMaterials??=new Map(),variants=cache.get(source)??new Map();
+ if(variants.has(profile))return variants.get(profile);
+ const m=source.clone(),peg=profile==='pegboard';
+ m.name=peg?'E01 perforated hardboard':'E01 worn bench timber';
+ m.roughness=peg?.94:.88;
+ m.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec2 pzWorkshopUV;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   pzWorkshopUV=uv;
+  `);
+  shader.fragmentShader='varying vec2 pzWorkshopUV;\n'+shader.fragmentShader.replace('#include <map_fragment>',peg?`
+   #include <map_fragment>
+   vec2 pattern=pzWorkshopUV/.032;
+   float width=clamp(max(fwidth(pattern.x),fwidth(pattern.y)),.018,.24);
+   float hole=(1.-smoothstep(.098-width*.30,.106+width*.30,length(fract(pattern)-.5)))*
+     (1.-smoothstep(.3,.75,width));
+   vec3 fiber=mix(diffuseColor.rgb,vec3(.304,.239,.171),.52);
+   diffuseColor.rgb=fiber*(1.-.72*hole);
+  `:`
+   #include <map_fragment>
+   vec2 wood=pzWorkshopUV;
+   float edge=(1.-smoothstep(.012,.073,min(wood.y,abs(.70-wood.y))));
+   float wear=smoothstep(.33,.77,.5+.24*sin(wood.x*8.1+wood.y*12.4)+.17*cos(wood.x*3.3-wood.y*9.4));
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.279,.202,.125),.12+.19*wear);
+   diffuseColor.rgb*=1.+.12*edge*(.42+.58*wear);
+  `);
+ };
+ m.customProgramCacheKey=()=>`workshop-worn-surface-v1:${profile}`;
+ variants.set(profile,m);cache.set(source,variants);return m;
+}
 // Only opt-in host recipes are custom. All default source assemblies are unchanged.
 function hostBuilder(c,id){
  if(id==='UTIL_U02'&&c.o.hillviewComponent){
@@ -62,14 +93,20 @@ function hostBuilder(c,id){
  // rack IDs derive from the native loot-anchor sequence, not arbitrary random IDs.
  // The R03 native toolbox owns this visual; keep the bench, vise and
  // authored crafting/loot anchors. Suppress only the old host placeholder.
- const nativeBox=c.box;c.box=function(...args){if(args[1]==='Toolbox')return null;return nativeBox.apply(this,args);};
+ const nativeBox=c.box;c.box=function(...args){
+  if(args[1]==='Toolbox')return null;
+  const part=nativeBox.apply(this,args);
+  if(args[1]==='Workbench surface')part.material=workshopSurface(this,part.material,'timber');
+  return part;
+ };
  try{parts.bench(c,office,10.25,f,10.55,2.65,.70);}finally{c.box=nativeBox;}
  parts.shelf(c,office,5.8,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,1.9,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,-2.1,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,-6.0,f,10.62,2.1,.56,2.0);
  parts.shelf(c,office,-10.8,f,10.60,2.35,.65,2.2);
- c.box(office,'Repair pegboard',2.4,.80,.06,10.25,f+1.43,11.21,'wood');
+ const board=c.box(office,'Repair pegboard',2.4,.80,.06,10.25,f+1.43,11.21,'wood');
+ board.material=workshopSurface(c,board.material,'pegboard');
  for(const x of [8.4,2.35]){if(c.collect)c.vehicles.push({id:'REPAIR_'+(x===8.4?'01':'02'),localPosition:[x,f,-4.8],maxWidth:3.5,maxLength:8.5});}
  // Exact furniture sockets for the original native office and tools kits.
  c.anchor('OFFICE_DESK',office,[-11.5,f,-4.43],'prop-socket',{width:2.15,depth:.95});
@@ -82,7 +119,7 @@ function hostBuilder(c,id){
  if(c.collect)c.utility.push({id:'WORKSHOP_POWER',localPosition:[w/2+.15,1.36,d*.2],type:'fictional-power'});
  return true;
 }
-export function makeUtilityFactory(quality='balanced',opts={}){const provider=createUtilityPropProvider(),f=new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,propProvider:provider.provide,...opts}),dispose=f.dispose.bind(f);f.dispose=()=>{dispose();for(const m of f.hillviewCladding?.values()??[])m.dispose();f.hillviewCladding?.clear();provider.dispose();};return f;}
+export function makeUtilityFactory(quality='balanced',opts={}){const provider=createUtilityPropProvider(),f=new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,propProvider:provider.provide,...opts}),dispose=f.dispose.bind(f);f.dispose=()=>{dispose();for(const m of f.hillviewCladding?.values()??[])m.dispose();f.hillviewCladding?.clear();for(const profiles of f.hillviewBenchMaterials?.values()??[])for(const m of profiles.values())m.dispose();f.hillviewBenchMaterials?.clear();provider.dispose();};return f;}
 const position=(root,p)=>{root.position.fromArray(p);root.updateMatrix();};
 const transform=(root,p)=>new T.Vector3(...p).applyMatrix4(root.matrix).toArray();
 const aabb=(box)=>({center:box.getCenter(new T.Vector3()).toArray(),size:box.getSize(new T.Vector3()).toArray()});

@@ -64,3 +64,20 @@ test('F01 service slab owns only its finish, not the foundation texture maps',()
   b.dispose();b=null;assert.deepEqual([paint,texture,shared],[1,0,1]);
  }finally{a?.dispose();b?.dispose();f.dispose();reset();}
 });
+
+test('E01 work surfaces retain source textures and do not change crafting anchors',()=>{
+ const reset=installCanvasDouble(),f=makeUtilityFactory('mobile');let room;
+ try{
+  room=createHillviewUtility(f,'E01',{seed:12021});
+  const shell=room.utilityRecords.find(r=>r.key==='shell').asset;
+  const origin=shell.getMetadata().craftingAnchors.find(a=>a.id==='REPAIR_BENCH').localPosition;
+  const materials=()=>{const out=new Map();shell.traverse(o=>{if(o.isMesh)out.set(o.material.name,o.material);});return out;};
+  const before=materials(),board=before.get('E01 perforated hardboard'),timber=before.get('E01 worn bench timber');
+  assert.ok(board?.map&&timber?.map);assert.equal(board.map,timber.map);
+  assert.notEqual(board.customProgramCacheKey(),timber.customProgramCacheKey());
+  assert.deepEqual(origin,[10.25,1.06,10.55]);
+  shell.setLOD(2);const after=materials();
+  assert.equal(after.get(board.name),board);assert.equal(after.get(timber.name),timber);
+  assert.deepEqual(shell.getMetadata().craftingAnchors.find(a=>a.id==='REPAIR_BENCH').localPosition,origin);
+ }finally{room?.dispose();f.dispose();reset();}
+});
