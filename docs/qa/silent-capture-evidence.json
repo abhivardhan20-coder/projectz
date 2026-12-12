@@ -5616,6 +5616,306 @@
         "modules": 156
       },
       "notes": "Both images isolate the verge delta on the starting runtime, not later art changes. Whole-scene streaming differed; only the static road layer costs are comparable."
+    },
+    {
+      "id": "phase-v-mid-planted-strip",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_026"
+      ],
+      "reproduction": {
+        "spawnXZ": [
+          148.8,
+          192
+        ],
+        "aimXZ": [
+          157.8,
+          145
+        ],
+        "seconds": 58500,
+        "profile": "auto",
+        "quality": "low",
+        "infected": "off",
+        "control": "Continue a disposable save at the stated pose. Let native vista publish, pause, and capture the existing shoulder viewport at 1920×1080. Original hero registration is unchanged."
+      },
+      "diagnosticDriverSHA256": "e7189c4658246ad8dac759b2c7d9976b02d26563b529b456a6e1148c52350ed3",
+      "before": {
+        "revision": "1749dbf90b17d8c73533314799c3c868174599ec",
+        "quality": "low",
+        "buildManifestSHA256": "749d4a2d49bbb9d755d63aa603cba944b51994bf0223c4c30573ffce37059003",
+        "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+        "vistaSHA256": "5db83d589f765bbbd8d82b9f0a31beab073e34b9b37d830aebc2dcabea0055a7",
+        "browser": "141.0.7390.37",
+        "bytes": 2888980,
+        "sha256": "5027a8713bc5c453dbf620d106252ead2b37aa801edcd8865d55af693b614177",
+        "position": [
+          148.8,
+          3.779956677422097,
+          192
+        ],
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9821551918921463,
+            0,
+            0.18807227078785782,
+            0,
+            0.018775897369279294,
+            0.9950041652780257,
+            -0.09805190848401411,
+            0,
+            -0.18713269280721528,
+            0.09983341664682817,
+            0.9772485068821243,
+            0,
+            148.8572783856467,
+            5.532169687550643,
+            194.6784583077753,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "renderMode": "webgl2",
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "road": {
+          "modules": 156,
+          "assets": [
+            "R03",
+            "R02",
+            "R01",
+            "R09"
+          ],
+          "junctions": 11,
+          "corners": 4,
+          "sectors": 15,
+          "triangles": 134519,
+          "draws": 184,
+          "plants": 3839,
+          "features": {
+            "manhole": 22,
+            "pothole": 145,
+            "storm-drain": 76,
+            "stop-bar": 6
+          },
+          "connected": 156,
+          "materialMaps": true,
+          "roadSampling": {
+            "asphaltSize": 512,
+            "asphaltMetres": 3.2,
+            "asphaltTexelsPerMetre": 160,
+            "anisotropy": 16,
+            "paintOpaque": true
+          },
+          "culledDetailDraws": 37,
+          "paintCoverage": 0.9999999998831146,
+          "paintAtlas": {
+            "mode": "mipmapped-coverage",
+            "patterns": 14,
+            "modules": 156,
+            "width": 256,
+            "height": 256,
+            "depth": 14,
+            "bytes": 3670016,
+            "partialTexels": 13727,
+            "coveredTexels": 73492,
+            "anisotropy": 16
+          },
+          "wet": false
+        },
+        "render": {
+          "geometries": 133,
+          "textures": 65,
+          "programs": 25,
+          "calls": 142,
+          "triangles": 136507
+        },
+        "errors": []
+      },
+      "after": {
+        "checkoutParent": "1749dbf90b17d8c73533314799c3c868174599ec",
+        "sourceFileSHA256": {
+          "game/src/host/game.mjs": "4bff15f03591a98d54b256222c00ae226776ff9d74238f9524f438270b781843",
+          "game/src/world/native-vista.mjs": "4f13027ceb98f4ce2abf87e047ef2d8e158e6c8dcda3ca0603699965232f70e9"
+        },
+        "quality": "low",
+        "buildManifestSHA256": "c32ff4e52815c4114be131ab6d0a98a4420356ba96aac14f4f9d97c3489882cd",
+        "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+        "vistaSHA256": "4f13027ceb98f4ce2abf87e047ef2d8e158e6c8dcda3ca0603699965232f70e9",
+        "browser": "141.0.7390.37",
+        "bytes": 3084254,
+        "sha256": "2e2b9ded1b705e8d60e24a3bd8306ff327310c8d1ba2799c0914c20d0a425923",
+        "position": [
+          148.8,
+          3.779956677422097,
+          192
+        ],
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9821551918921463,
+            0,
+            0.18807227078785782,
+            0,
+            0.018775897369279294,
+            0.9950041652780257,
+            -0.09805190848401411,
+            0,
+            -0.18713269280721528,
+            0.09983341664682817,
+            0.9772485068821243,
+            0,
+            148.8572783856467,
+            5.532169687550643,
+            194.6784583077753,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "renderMode": "webgl2",
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "road": {
+          "modules": 156,
+          "assets": [
+            "R03",
+            "R02",
+            "R01",
+            "R09"
+          ],
+          "junctions": 11,
+          "corners": 4,
+          "sectors": 15,
+          "triangles": 134519,
+          "draws": 184,
+          "plants": 3839,
+          "features": {
+            "manhole": 22,
+            "pothole": 145,
+            "storm-drain": 76,
+            "stop-bar": 6
+          },
+          "connected": 156,
+          "materialMaps": true,
+          "roadSampling": {
+            "asphaltSize": 512,
+            "asphaltMetres": 3.2,
+            "asphaltTexelsPerMetre": 160,
+            "anisotropy": 16,
+            "paintOpaque": true
+          },
+          "culledDetailDraws": 37,
+          "paintCoverage": 0.9999999998831146,
+          "paintAtlas": {
+            "mode": "mipmapped-coverage",
+            "patterns": 14,
+            "modules": 156,
+            "width": 256,
+            "height": 256,
+            "depth": 14,
+            "bytes": 3670016,
+            "partialTexels": 13727,
+            "coveredTexels": 73492,
+            "anisotropy": 16
+          },
+          "wet": false
+        },
+        "render": {
+          "geometries": 133,
+          "textures": 65,
+          "programs": 25,
+          "calls": 142,
+          "triangles": 136507
+        },
+        "errors": []
+      },
+      "restoreFromLegacyRoot": {
+        "legacyPosition": [
+          161.75,
+          3.3147811469943713,
+          170
+        ],
+        "from": [
+          162.68403149515666,
+          3.2893063580643513,
+          170
+        ],
+        "to": [
+          162.68403149515666,
+          3.2831101133929095,
+          169.13333333333355
+        ],
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "errors": []
+      },
+      "notes": "This normal-play A/B has identical saved position and camera matrices. Weather is the same auto seed and save time, not a sampled atmospheric measurement. Render counters were sampled just before the forced screenshot, so are not a matched submission or performance benchmark. The underlying established high reference lens and all release gates are unchanged."
     }
   ],
   "supplementalViews": [

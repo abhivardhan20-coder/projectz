@@ -4,12 +4,15 @@
  */
 import * as T from '../vendor/three.mjs';
 import {sites,roads,scale,physicalRoadBounds} from './layout.mjs';
-import {heightAt,surfaceAt} from './civil-mesh.mjs';
+import {heightAt,surfaceAt,terrainAllowsVegetation} from './civil-mesh.mjs';
 import {dressingPlan} from './hillview-terrain-dressing.mjs';
 import {townPlan} from './town-dressing.mjs';
 import {createDiscIndex,vistaObstructs} from './disc-index.mjs';
 const envelopes=sites.map(s=>s.bounds.map(v=>v*scale)).concat(roads.map(physicalRoadBounds));
 const ids=['T3-04','T4-01','T4-09'];
+// The blueprint shows a planted island on the south-east MID approach.
+// Use its dry interior, not the opposite parking apron or the road verge.
+const midBirch=Object.freeze({identity:'vista:MID-SE:birch',id:'T3-04',x:161.75,z:170,yaw:.1,scale:.9});
 const overlaps=(x,z,p,b)=>x+p>b[0]&&x-p<b[2]&&z+p>b[1]&&z-p<b[3];
 function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
 function overlapsFootprint(index,x,z,pad,margin){
@@ -17,8 +20,15 @@ function overlapsFootprint(index,x,z,pad,margin){
  return false;
 }
 export function vistaPlan(specs){
- const existing=createDiscIndex({extent:'pad'}),placed=createDiscIndex({extent:'pad'});
- for(let x=0;x<10;x++)for(let z=0;z<10;z++){const id=x+':'+z;for(const p of dressingPlan(id))if(p.key!=='grassland')existing.add(p);for(const p of townPlan(id))if(!p.road)existing.add(p);}
+ const existing=createDiscIndex({extent:'pad'}),placed=createDiscIndex({extent:'pad'}),props=[],trees=[];
+ for(let x=0;x<10;x++)for(let z=0;z<10;z++){
+  const id=x+':'+z;
+  for(const p of dressingPlan(id)){
+   if(p.key!=='grassland')existing.add(p);
+   if(['woodland-r03','conifer-r02','bamboo-r01'].includes(p.key))trees.push(p);
+  }
+  for(const p of townPlan(id))if(!p.road){existing.add(p);props.push(p);}
+ }
  const rand=rng(953921),out=[],ordered=specs.filter(s=>s.pad>0&&s.pad<10);
  if(!ordered.length)return out;
  // Woodland belt is deliberately denser; town trees fill green strips, never paved lanes.
@@ -30,7 +40,20 @@ export function vistaPlan(specs){
    if(x-pad<0||z-pad<0||x+pad>=300||z+pad>=300||y<.25||!['grass','woodland'].includes(surfaceAt(x,z))||envelopes.some(b=>overlaps(x,z,pad,b))||overlapsFootprint(existing,x,z,pad,.4)||overlapsFootprint(placed,x,z,pad,1.0))continue;
    const row={id:spec.id,x,y,z,pad,scale:factor,yaw:rand()*Math.PI*2,radius:spec.radius*factor,height:spec.height*factor};out.push(row);placed.add(row);count++;
   }
- }return out;
+ }
+ // Add the surveyed row after the seeded population. This cannot move or
+ // replace existing trees and shares their batch and collision publication.
+ const spec=ordered.find(s=>s.id===midBirch.id);
+ if(spec){
+  const {x,z,scale:factor}=midBirch,y=heightAt(x,z),pad=spec.pad*factor+.25,radius=spec.radius*factor,root=radius+.55;
+  const clear=(rows,margin)=>rows.every(p=>Math.hypot(p.x-x,p.z-z)>=pad+p.pad+margin);
+  if(envelopes.every(b=>!overlaps(x,z,pad,b))&&
+   [-root,0,root].every(dx=>[-root,0,root].every(dz=>terrainAllowsVegetation(x+dx,z+dz)&&Math.abs(heightAt(x+dx,z+dz)-y)<.16))&&
+   !overlapsFootprint(placed,x,z,pad,1)&&clear(trees,1)&&
+   clear(props,.2)&&!overlapsFootprint(existing,x,z,root,.2))
+   out.push({...midBirch,y,pad,radius,height:spec.height*factor});
+ }
+ return out;
 }
 // Keep one draw per native species part. The original matrices and collision
 // index never change. Before Three uploads the instance buffer, compact just
@@ -98,5 +121,19 @@ export function createVista({parent,onError=()=>{}}={}){
  }
  function tick(){if(!closed&&!job)job=build().catch(error=>onError('vista','woodland',error));}
  function obstructs(p,config){return vistaObstructs(collisionIndex,p,config);}
- return {tick,obstructs,prepareCamera:camera=>cull?.(camera),placements:()=>plan,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;cull=null;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];collisionIndex.clear();group.removeFromParent();group.clear();}};
+ // Legacy saves could stand where this particular tree did not exist.
+ // Only repair overlap with the new root, before the first playable frame.
+ function nearbyRoadsideRoot(p){return Math.hypot(p[0]-midBirch.x,p[2]-midBirch.z)<1;}
+ async function restoreRoadsidePosition(p,yaw,supported){
+  tick();await job;
+  const row=plan.find(p=>p.identity===midBirch.identity);
+  if(!row||Math.abs(p[1]-row.y)>.20||Math.hypot(p[0]-row.x,p[2]-row.z)>=row.radius+.23)return null;
+  const distance=row.radius+.70;
+  for(const offset of [0,Math.PI,Math.PI*.5,-Math.PI*.5,Math.PI*.25,-Math.PI*.25]){
+   const a=yaw+offset,x=row.x+Math.cos(a)*distance,z=row.z-Math.sin(a)*distance,y=heightAt(x,z);
+   if(terrainAllowsVegetation(x,z)&&Math.hypot(x-p[0],z-p[2])<=1.45&&Math.abs(y-p[1])<=.20&&supported([x,y,z]))return [x,y,z];
+  }
+  return null;
+ }
+ return {tick,obstructs,nearbyRoadsideRoot,restoreRoadsidePosition,prepareCamera:camera=>cull?.(camera),placements:()=>plan,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;cull=null;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];collisionIndex.clear();group.removeFromParent();group.clear();}};
 }
