@@ -34,6 +34,28 @@ export function batchGarment(data){
  }
  return {...data,parts};
 }
+// Shape the canonical fleece in its bind pose, before batching and normal
+// generation. The same continuous field moves panels, folds and seam copies
+// together; existing vertex weights and UVs still drive the original rig.
+export function drapeSurvivorHoodie(hoodie){
+ const band=(y,center,width)=>Math.exp(-(((y-center)/width)**2));
+ const smooth=T.MathUtils.smoothstep;
+ for(const part of Object.values(hoodie.parts))for(let i=0;i<part.position.length;i+=3){
+  const x=part.position[i],y=part.position[i+1],z=part.position[i+2],side=Math.sign(x),ax=Math.abs(x);
+  const arm=smooth(ax,.185,.289),back=smooth(-z,.035,.107),front=smooth(z,.04,.112);
+  const elbow=band(y,1.148,.071),cuff=band(y,.996,.031),hem=band(y,.936,.073);
+  const crease=elbow*Math.sin(106*(y+.31*z)+2.2*side)+cuff*.38*Math.sin(146*y+7*x);
+  const hang=hem*(Math.sin(79*y+18*x)+.39*Math.sin(51*y-31*x+.6));
+  const shoulder=band(y,1.391,.075)*band(ax,.197,.085);
+  const tension=back*band(y,1.242,.12)*Math.sin(71*x+13*y);
+  part.position[i]+=side*(.0025*arm*crease-.0045*shoulder);
+  part.position[i+1]-=.009*shoulder;
+  part.position[i+2]+=Math.tanh(z*34)*(.0044*arm*crease+.0032*(1-arm)*hang+.0024*tension);
+  const tone=1+.11*arm*crease+.085*(1-arm)*hang+.065*tension-.045*front*hem;
+  for(let k=0;k<3;k++)part.color[i+k]*=tone;
+ }
+ return hoodie;
+}
 export function createSurvivor(world,state){
  const rig=createRig(T),pool=createMaterialPool(T),root=rig.group,parts=[];
  root.name='Hillview survivor';
@@ -41,18 +63,7 @@ export function createSurvivor(world,state){
   const outfit=buildOutfit([{id:'HD-01',color:'#555551',hood:'down'},{id:'SH-02',color:'#60594b'},{id:'SN-02',color:'#685f50'}],{lod:1,condition:{dirt:.24,wear:.28}});
   const skin=generateMannequin(outfit.garments);
   finishBody(skin);
-  // Break up the broad fleece panels with shallow compression folds
-  // around the hem and elbow. Retain the original UVs and bind weights.
-  for(const part of Object.values(outfit.garments[0].parts)){
-   for(let i=0;i<part.position.length;i+=3){
-    const [x,y,z]=part.position.slice(i,i+3);
-    const arm=Math.abs(x)>.215;
-    const mask=Math.exp(-(((y-(arm?1.16:1.02))/.105)**2));
-    const wave=Math.sin(101*y+12*x+5*z)*mask;
-    part.position[i+2]+=wave*.0044*Math.tanh(z*25);
-    for(let k=0;k<3;k++)part.color[i+k]*=1+.16*wave;
-   }
-  }
+  drapeSurvivorHoodie(outfit.garments[0]);
   for(const m of [skin,...outfit.garments.map(batchGarment)])parts.push(createSkinnedAsset(T,m,rig,pool));
   parts.push(civilianFeatures(rig));
   const pack=world.wearables?.survivorPack(rig);if(pack)parts.push(pack);

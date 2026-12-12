@@ -13,13 +13,15 @@ const finite=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 const attrs=['position','normal','uv','color'];
 /* Merge source mesh parts by material, preserving the fabric-tone attribute.
  * The source kit retains ownership of all original geometry and materials. */
-export function batchWearable(handle){
+export function batchWearable(handle,materialFor=null){
  const root=handle.root,g=new T.Group(),sets=new Map();
  const source=root.getObjectByName('visual');
+ const surfaces=materialFor?new Map(handle.model.parts.map(p=>[p.name,p.mat])):null;
  if(!source)throw Error('Wearable visual missing');
  for(const m of source.children){
   if(!m.isMesh||Array.isArray(m.material))continue;
-  const k=m.material.uuid;let row=sets.get(k);if(!row)sets.set(k,row={mat:m.material,meshes:[]});
+  const mat=materialFor?.(surfaces.get(m.name))??m.material,k=mat.uuid;
+  let row=sets.get(k);if(!row)sets.set(k,row={mat,meshes:[]});
   row.meshes.push(m);
  }
  for(const {mat,meshes} of sets.values()){
@@ -69,9 +71,9 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
    marker.add(gear.root);x.gear=gear;
   }).catch(e=>report(r.visual.instanceId+':rope',e));
  }
- function createVisual(r,lod,root){
+ function createVisual(r,lod,root,materialFor=null){
   const h=getKit().create(r.visual.assetId,{state:r.visual,lod});
-  try{const batch=batchWearable(h);root.add(h.root);const x={handle:h,batch,root,revision:r.visual.revision,lod,cancelled:false,gear:null};addRope(x,r,lod);return x;}
+  try{const batch=batchWearable(h,materialFor);root.add(h.root);const x={handle:h,batch,root,revision:r.visual.revision,lod,cancelled:false,gear:null};addRope(x,r,lod);return x;}
   catch(e){h.release();throw e;}
  }
  function floorParent(site){return site.group.floorFurniture?site.group.floorFurniture(0):site.group;}
@@ -180,7 +182,11 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
     pivot.scale.set(1.16,1.13,1.04);
     pivot.position.y-=.03;pivot.position.z+=.026;
    }
-   pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot);bone.add(pivot);
+   // Keep the canonical daypack, mounts, topology and wearable inventory.
+   // Only the cosmetic survivor copy uses the reference's olive ripstop;
+   // actual acquired packs retain their definition's original dye.
+   const dye=visual===cosmetic?k=>k==='charcoal'||k==='charcoalDark'?getKit().material(k==='charcoal'?'olive':'oliveDark',visual.wear):null:null;
+   pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot,dye);bone.add(pivot);
   }
   sync();return {sync,dispose:clear};
  }

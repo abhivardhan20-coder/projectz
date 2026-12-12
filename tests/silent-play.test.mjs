@@ -19,10 +19,20 @@ test('Shoulder camera sweeps to an obstruction, releases smoothly and never move
  const copy=structuredClone(state),v=createSurvivor(world,state);
  try{
   scene.add(v.root);
+  const hoodie=v.root.getObjectByName('HD-01'),deformed=new T.Vector3(),poses=new Set();
+  assert.ok(hoodie?.children.every(mesh=>mesh.isSkinnedMesh));
   for(const options of [{},{sprinting:true},{crouched:true},{swimming:true},{melee:true}]){
    v.step(state.player,{...options,velocity:[1,0,-2],dt:1/30});v.place(eye,0,1.62);v.project(camera,0,0,.016);
    v.root.updateMatrixWorld(true);v.root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
+   const pose=[];
+   for(const mesh of hoodie.children)for(let i=0;i<mesh.geometry.attributes.position.count;i+=7){
+    mesh.getVertexPosition(i,deformed);
+    assert.ok(deformed.toArray().every(Number.isFinite)&&deformed.length()<2.10);
+    pose.push(deformed.x,deformed.y,deformed.z);
+   }
+   poses.add(JSON.stringify(pose));
   }
+  assert.equal(poses.size,5);
   assert.deepEqual(state,copy);assert.equal(camera.fov,shoulderFov(16/9));
   assert.ok(Math.abs(2*Math.atan(Math.tan(camera.fov*Math.PI/360)*16/9)*180/Math.PI-70)<.001);
   assert.ok(v.root.visible&&camera.position.x>eye.x);
@@ -85,4 +95,44 @@ test('Canonical garment batching preserves every joint, normal seam and labelled
   }
  }
  assert.equal(saved,7);
+});
+
+test('Survivor fleece drapes at anatomical landmarks without changing joins or the skinning contract',async()=>{
+ const {drapeSurvivorHoodie}=await import('../game/src/host/shoulder.mjs');
+ const {buildOutfit,validateSkinnedData}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const make=()=>buildOutfit(['HD-01'],{lod:1}).garments[0];
+ const source=make(),finished=drapeSurvivorHoodie(make()),seen=new Map();let changed=0;
+ assert.deepEqual(validateSkinnedData(finished),validateSkinnedData(source));
+ for(const [id,data] of Object.entries(source.parts)){
+  const t=finished.parts[id];
+  for(const k of ['index','uv','skinWeight','skinIndex'])assert.deepEqual(t[k],data[k]);
+  for(let i=0;i<data.position.length;i+=3){
+   const point=data.position.slice(i,i+3),moved=t.position.slice(i,i+3);
+   const displacement=Math.hypot(...point.map((n,k)=>n-moved[k]));
+   assert.ok(displacement<.02&&moved.every(Number.isFinite));
+   if(displacement>.004)changed++;
+   const key=point.join(':');
+   if(seen.has(key))assert.deepEqual(moved,seen.get(key),'Coincident seam moved apart');
+   else seen.set(key,moved);
+  }
+ }
+ assert.ok(changed>50);
+});
+
+test('The cosmetic olive daypack uses shared native materials without changing the stock bag or state',async()=>{
+ const {createRig}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const {createWearableStorageKit,bagColor}=await import('../game/src/assets/equipment/wearable.mjs');
+ const state=newGame([148,3.83,170]),snapshot=structuredClone(state),scene=new T.Group();
+ const w=createWearableWorld({parent:scene}),rig=createRig(T),kit=createWearableStorageKit(T);
+ w.bindState(state);
+ const pack=w.survivorPack(rig),stock=kit.create('BAG_SmallCivilianBackpack',{mount:'rear',wear:.32,lod:1});
+ try{
+  const read=part=>new T.Color().setRGB(...bagColor(part,.375),T.SRGBColorSpace);
+  const material=o=>o.isMesh?o.material.color:null;
+  const body=stock.root.getObjectByName('visual'),cosmetic=rig.group.getObjectByName('survivor:daypack');
+  assert.ok(body.children.some(o=>material(o)?.equals(read('charcoal'))));
+  assert.ok(cosmetic.children.some(o=>o!==cosmetic.getObjectByName('visual')&&o.children.some(m=>material(m)?.equals(read('olive')))));
+  assert.deepEqual(state,snapshot);
+ }finally{pack.dispose();rig.skeleton.dispose();kit.dispose();await w.close();}
+ assert.ok(!rig.group.getObjectByName('survivor:daypack'));
 });

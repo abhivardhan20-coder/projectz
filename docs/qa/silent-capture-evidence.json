@@ -5237,6 +5237,312 @@
       },
       "afterInheritsMatchedFieldsFromBefore": true,
       "notes": "Local precommit native 1080p capture. Candidate identity is bound by the exact two changed runtime source hashes and the audited public manifest; this is not a hosted artifact, a hardware benchmark or artistic approval."
+    },
+    {
+      "id": "phase-iv-survivor-fit",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_022",
+        "PZ_REF_026"
+      ],
+      "simulationSeed": {
+        "x": 148.8,
+        "z": 176,
+        "aimXZ": [
+          149.6,
+          116
+        ],
+        "seconds": 58500,
+        "profile": "auto",
+        "quality": "low",
+        "infected": "off"
+      },
+      "before": {
+        "revision": "050c6ad0212b640cbaa23000b008489859500415",
+        "browser": "141.0.7390.37",
+        "bytes": 3137268,
+        "sha256": "65b4406241929fb0681c306f99ee1c91d27984e459e90b9b1416644a16fd5d48",
+        "position": [
+          148.8,
+          3.7799566774220974,
+          176
+        ],
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9999111229612074,
+            0,
+            0.013332148306149148,
+            0,
+            0.0013309939166450922,
+            0.9950041652780258,
+            -0.09982454374838404,
+            0,
+            -0.013265543096722779,
+            0.09983341664682815,
+            0.9949157322542296,
+            0,
+            149.3250214767357,
+            5.532169687550644,
+            178.6271224122448,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "renderMode": "webgl2",
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "render": {
+          "geometries": 202,
+          "textures": 118,
+          "programs": 34,
+          "calls": 217,
+          "triangles": 167547
+        },
+        "errors": []
+      },
+      "after": {
+        "checkoutParent": "050c6ad0212b640cbaa23000b008489859500415",
+        "buildManifestSHA256": "7e66e06944487a65ab8affdcf48e4a79133f75cf5c9f6af39d3e622b16bd37e8",
+        "sourceFileSHA256": {
+          "game/src/host/shoulder.mjs": "be969cd3ae524305b24112843af02edb0999e8dbb2c77f46f61ff0a601299071",
+          "game/src/world/wearable-world.mjs": "4c1c45a414ef13ca92bfb67150dc2e6ecf0254c82e7c121974294bad5535c0d7"
+        },
+        "browser": "141.0.7390.37",
+        "bytes": 3142031,
+        "sha256": "80618443068ce41265fb4515cff2b87ef17368e6273e99f285fb5975af848666",
+        "position": [
+          148.8,
+          3.7799566774220974,
+          176
+        ],
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9999111229612074,
+            0,
+            0.013332148306149148,
+            0,
+            0.0013309939166450922,
+            0.9950041652780258,
+            -0.09982454374838404,
+            0,
+            -0.013265543096722779,
+            0.09983341664682815,
+            0.9949157322542296,
+            0,
+            149.3250214767357,
+            5.532169687550644,
+            178.6271224122448,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "renderMode": "webgl2",
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "render": {
+          "geometries": 201,
+          "textures": 120,
+          "programs": 34,
+          "calls": 235,
+          "triangles": 169113
+        },
+        "errors": []
+      },
+      "walk": {
+        "from": [
+          148.8,
+          3.7799566774220974,
+          176
+        ],
+        "to": [
+          148.8103990756788,
+          3.7796220073705227,
+          175.22006932409022
+        ],
+        "framebuffer": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "errors": []
+      },
+      "isolatedActorCost": {
+        "before": {
+          "meshes": 22,
+          "triangles": 22759,
+          "maps": 20
+        },
+        "after": {
+          "meshes": 22,
+          "triangles": 22759,
+          "maps": 22
+        }
+      },
+      "notes": "Same registered camera and save seed, not a matched world-residency workload. Candidate identity uses exact changed source and audited manifest hashes; not hosted capture or artistic approval."
+    }
+  ],
+  "supplementalViews": [
+    {
+      "id": "phase-iv-hero-clinic",
+      "references": [
+        "PZ_REF_011",
+        "PZ_REF_026"
+      ],
+      "status": "verified_local_capture_not_parity",
+      "reproduction": {
+        "use": "Use the existing hero shoulder fixture and add a supplemental pose; leave the registered hero checkpoints unchanged.",
+        "spawnXZ": [
+          196,
+          159
+        ],
+        "aimXZ": [
+          211.5,
+          135.4
+        ],
+        "pitch": -0.045
+      },
+      "revision": "050c6ad0212b640cbaa23000b008489859500415",
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "tourSHA256": "297baeaa0f9fdb3fa5a157ca780a314c965bc4302ee6434b3b8d5f8072a07e3f",
+      "sha256": "7ee1c2fabedb1db9583a3fefb638527c6dbe3cae86c173c7adafbd2e2498788e",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "cameraKind": "gameplay-shoulder",
+      "horizontalFov": 70,
+      "position": [
+        195.03456432044047,
+        4.188774977788313,
+        161.49005356273528
+      ],
+      "rotation": [
+        -0.14500000000000002,
+        -0.5811264840217594,
+        0,
+        "YXZ"
+      ],
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "weather": {
+        "profile": "auto",
+        "visualOvercast": 0,
+        "cloudCover": 0.43066118409203025,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048,
+        "rain": 0,
+        "wetness": 0.3296361477761389
+      },
+      "subject": {
+        "site": "C01",
+        "sign": "clinic sign backing",
+        "projection": [
+          -0.02539851715850058,
+          0.4205979333509352,
+          0.9914329948448395
+        ],
+        "firstHit": "Parcel trim C01"
+      },
+      "renderer": {
+        "geometries": 619,
+        "textures": 232,
+        "programs": 61,
+        "calls": 466,
+        "triangles": 146441
+      },
+      "sites": [
+        "C01",
+        "E01",
+        "F01"
+      ],
+      "bytes": 3067221,
+      "hour": 16.25,
+      "quality": "high",
+      "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader"
     }
   ]
 }
