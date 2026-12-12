@@ -1,0 +1,5142 @@
+{
+  "approvalStatus": "pending",
+  "artifactRetentionDays": 60,
+  "captureDriver": "tools/qa/silent-tour.cjs",
+  "captures": {
+    "aisle": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3306624,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "supermarket",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/aisle.json",
+      "position": [
+        92.96000000000001,
+        7.744634074493683,
+        219.29522097751183
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 443,
+        "geometries": 413,
+        "programs": 70,
+        "textures": 327,
+        "triangles": 514323
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.22,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/aisle.png",
+      "seconds": 58500,
+      "sha256": "4ecbdfc249448e792b3b8f48fa0a7b2c398b9e33dd4d669b7ad9467bb21a8166",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "arrival": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3377432,
+      "cameraKind": "diagnostic",
+      "fixture": "market-exterior",
+      "horizontalFov": 75.40803043455593,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/arrival.json",
+      "position": [
+        116,
+        9,
+        236
+      ],
+      "profile": "auto",
+      "projection": [
+        1.2936614328203944,
+        0,
+        0,
+        0,
+        0,
+        2.2998425472362567,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 475,
+        "geometries": 518,
+        "programs": 75,
+        "textures": 423,
+        "triangles": 285566
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.0665681637758238,
+        1.1062612086151578,
+        0.059531568890134764,
+        "XYZ"
+      ],
+      "screenshot": "silent/arrival.png",
+      "seconds": 58500,
+      "sha256": "beb952185e5d86ec4ff6a173891a673843ebbb2d78c79bcfe3e846d73fa484d6",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "asphalt": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3776354,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 62.94476672485322,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/asphalt.json",
+      "position": [
+        53,
+        7.463768115942029,
+        100.5
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6336186186926502,
+        0,
+        0,
+        0,
+        0,
+        2.9042108776758226,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 196,
+        "geometries": 397,
+        "programs": 52,
+        "textures": 162,
+        "triangles": 169201
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -2.5003488773055,
+        -0.8457688314795433,
+        -2.6320751738513812,
+        "XYZ"
+      ],
+      "screenshot": "silent/asphalt.png",
+      "seconds": 58500,
+      "sha256": "65707f57c16519aa90388ddc67a49bd58d1e8e2ef576b6b6f3769b43fe1ebe9c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "bank": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3423146,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/bank.json",
+      "position": [
+        269.50215467163804,
+        2.541874332846833,
+        150.56
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 34,
+        "geometries": 72,
+        "programs": 17,
+        "textures": 37,
+        "triangles": 81893
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.36,
+        -1.5707963267948966,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/bank.png",
+      "seconds": 58500,
+      "sha256": "9c3015cbdd186cdc58e8da1d18ed95eb0674d13428b8cab4302d883957bdefcd",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "calm": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3507645,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/calm.json",
+      "position": [
+        269.50215467163804,
+        2.541874332846833,
+        150.56
+      ],
+      "profile": "clear",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 34,
+        "geometries": 50,
+        "programs": 17,
+        "textures": 37,
+        "triangles": 81893
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.36,
+        -1.5707963267948966,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/calm.png",
+      "seconds": 43200,
+      "sha256": "cfd31813414050e71d93a70e6024ec8c01e1c10e4e6cd591233f2f64b15bd55d",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0,
+        "profile": "clear",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942
+      }
+    },
+    "clinic": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2905004,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "clinic",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/clinic.json",
+      "position": [
+        208.21846779085192,
+        3.90614622761091,
+        156.65478131190613
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 469,
+        "geometries": 628,
+        "programs": 58,
+        "textures": 218,
+        "triangles": 186891
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.17,
+        -0.1297025371559121,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/clinic.png",
+      "seconds": 58500,
+      "sha256": "661028d2921343905f64139cd1219196840fe77d695daf4c2c34eca74ef323ae",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "court": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3458084,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "apartment-courtyard",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/court.json",
+      "position": [
+        214.12310289289601,
+        3.4613213698900065,
+        69.94
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 609,
+        "geometries": 764,
+        "programs": 56,
+        "textures": 238,
+        "triangles": 281855
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.04000000000000001,
+        1.5707963267948966,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/court.png",
+      "seconds": 58500,
+      "sha256": "a42e0590d5785d8c5212dbd134691cf99c650e6e65e2becaaca1d2d7b186f2bf",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "crossing": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3866311,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/crossing.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 506,
+        "geometries": 432,
+        "programs": 76,
+        "textures": 234,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/crossing.png",
+      "seconds": 58500,
+      "sha256": "89ad20be762a4b9a3b4eb76dc932b8ae6c937b0e1d2e3e5c92d7cceed3215b88",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "desk": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1887155,
+      "cameraKind": "diagnostic",
+      "fixture": "clinic",
+      "horizontalFov": 80.59298965179563,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/desk.json",
+      "position": [
+        209.3,
+        3.5395652173913046,
+        133.74
+      ],
+      "profile": "auto",
+      "projection": [
+        1.1793057744870983,
+        0,
+        0,
+        0,
+        0,
+        2.0965435990881747,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 257,
+        "geometries": 586,
+        "programs": 60,
+        "textures": 139,
+        "triangles": 207523
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.5280744484263566,
+        1.343265108829069,
+        0.5167834525323807,
+        "XYZ"
+      ],
+      "screenshot": "silent/desk.png",
+      "seconds": 58500,
+      "sha256": "91d991baa6cb9a5105c277a8ff204deea38b76ed6c5d6d4bf30660a9ff2156ba",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "encounter": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 4158839,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "infected-road",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/encounter.json",
+      "position": [
+        148.24,
+        6.032963751474996,
+        120.9792434662643
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 558,
+        "geometries": 481,
+        "programs": 60,
+        "textures": 169,
+        "triangles": 241680
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.33,
+        -3.141592653589793,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/encounter.png",
+      "seconds": 58500,
+      "sha256": "bf8c3aaaa3d07dc9d8114cff853fbcc71252c4016b4bc6ff52f54a50afa6c768",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "estate": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3488430,
+      "cameraKind": "diagnostic",
+      "fixture": "apartment-courtyard",
+      "horizontalFov": 92.64105714982273,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/estate.json",
+      "position": [
+        210,
+        5.2,
+        98
+      ],
+      "profile": "auto",
+      "projection": [
+        0.9549355046209254,
+        0,
+        0,
+        0,
+        0,
+        1.6976631193260894,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 931,
+        "geometries": 911,
+        "programs": 70,
+        "textures": 214,
+        "triangles": 283543
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        0.010344458591079549,
+        -0.03446725824451541,
+        0.0003564872350297782,
+        "XYZ"
+      ],
+      "screenshot": "silent/estate.png",
+      "seconds": 58500,
+      "sha256": "287ab5ed3f0a86aaff19f83e5ef6b1ddb3b9edb5555a744699b9383d42ec0817",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "farm": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3739533,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "farm",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/farm.json",
+      "position": [
+        108.4664005890851,
+        6.991102437309722,
+        279.57527954738254
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 206,
+        "geometries": 262,
+        "programs": 52,
+        "textures": 134,
+        "triangles": 109898
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.31,
+        -1.5687129964756392,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/farm.png",
+      "seconds": 58500,
+      "sha256": "32778862e16131ca23c1ade9d7e594ce6af82bcee65b508e812b2cfd1944ec91",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "floor-plan": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3821807,
+      "cameraKind": "diagnostic",
+      "fixture": "apartment-b01-floor-1",
+      "horizontalFov": null,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/floor-plan.json",
+      "position": [
+        185.97499990463257,
+        380,
+        70.5
+      ],
+      "profile": "auto",
+      "projection": [
+        0.056249999999999994,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        -0.00222246916324036,
+        0,
+        0,
+        0,
+        -1.000222246916324,
+        1
+      ],
+      "renderer": {
+        "calls": 214,
+        "geometries": 910,
+        "programs": 57,
+        "textures": 129,
+        "triangles": 419590
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -1.5707963267948966,
+        0,
+        -1.5707963267948966,
+        "XYZ"
+      ],
+      "screenshot": "silent/floor-plan.png",
+      "seconds": 58500,
+      "sha256": "ac270b29ce31856e5023587416fc2381e0b494b78a05ab52874279fb0e6acc06",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "forest": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3875277,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "woodland",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/forest.json",
+      "position": [
+        15.829342233907935,
+        9.682767053777157,
+        144.50211356918737
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 269,
+        "geometries": 308,
+        "programs": 73,
+        "textures": 192,
+        "triangles": 372485
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.24000000000000002,
+        0.10598435798959989,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/forest.png",
+      "seconds": 58500,
+      "sha256": "699a2ab03e62ad00f421b3b87e75657258490592c7595f1ab59b9a552558efbc",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "garage": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3226346,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "utility-workshop",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/garage.json",
+      "position": [
+        184.16,
+        4.649677552754551,
+        217.0952211682467
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 577,
+        "geometries": 699,
+        "programs": 56,
+        "textures": 264,
+        "triangles": 291743
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.22,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/garage.png",
+      "seconds": 58500,
+      "sha256": "fc1a2eef8d3669bb0d0b84de815c4a88e00b9297b02bc271b872a6437ee4e1ab",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "gate": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3532640,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "utility-compound",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/gate.json",
+      "position": [
+        239.06,
+        3.0741062760123175,
+        226.30740275235416
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 336,
+        "geometries": 367,
+        "programs": 74,
+        "textures": 176,
+        "triangles": 209462
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.19,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/gate.png",
+      "seconds": 58500,
+      "sha256": "fb6f823c937584a2a2a2d1bc1f6d3b8f8fa3f5805d5bd90d48761a2ce101c453",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "gusts": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3644778,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/gusts.json",
+      "position": [
+        269.50215467163804,
+        2.541874332846833,
+        150.56
+      ],
+      "profile": "wind",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 34,
+        "geometries": 50,
+        "programs": 17,
+        "textures": 37,
+        "triangles": 81893
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.36,
+        -1.5707963267948966,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/gusts.png",
+      "seconds": 43200,
+      "sha256": "fd3be01c1c068d598067489e0a8a5f8612b4267b274adc8e0409ae88429808b0",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0,
+        "profile": "wind",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0,
+        "wind": [
+          5.253891282174875,
+          1.3116428617363478
+        ],
+        "windSpeed": 5.41514363629046
+      }
+    },
+    "hero": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3758910,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/hero.json",
+      "position": [
+        149.3252972286413,
+        5.661114727000669,
+        178.6064410193265
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 643,
+        "geometries": 485,
+        "programs": 81,
+        "textures": 283,
+        "triangles": 318517
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.185,
+        -0.013332543294145394,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/hero.png",
+      "seconds": 58500,
+      "sha256": "ac4d17e7f6caef86dc29697fd84237b12e95f822cf9e38bb5e6253bf6df2da01",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "homestead": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3189585,
+      "cameraKind": "diagnostic",
+      "fixture": "farm",
+      "horizontalFov": 76.7244737832658,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/homestead.json",
+      "position": [
+        123,
+        10.1,
+        294
+      ],
+      "profile": "auto",
+      "projection": [
+        1.2633956853211215,
+        0,
+        0,
+        0,
+        0,
+        2.246036773904216,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 494,
+        "geometries": 463,
+        "programs": 74,
+        "textures": 302,
+        "triangles": 243280
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.16685516039978904,
+        1.079378432451308,
+        0.14741372209527104,
+        "XYZ"
+      ],
+      "screenshot": "silent/homestead.png",
+      "seconds": 58500,
+      "sha256": "e360a98994d225d8602eae95ae31bc817e8738d6a54707b38a713857466da811",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "house-plan": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 4128316,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-kitchen",
+      "horizontalFov": null,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/house-plan.json",
+      "position": [
+        64.5,
+        380,
+        74.92500019073486
+      ],
+      "profile": "auto",
+      "projection": [
+        0.0703125,
+        0,
+        0,
+        0,
+        0,
+        0.125,
+        0,
+        0,
+        0,
+        0,
+        -0.00222246916324036,
+        0,
+        0,
+        0,
+        -1.000222246916324,
+        1
+      ],
+      "renderer": {
+        "calls": 1178,
+        "geometries": 688,
+        "programs": 156,
+        "textures": 267,
+        "triangles": 634012
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -1.5707963267948963,
+        0,
+        -3.141592653589793,
+        "XYZ"
+      ],
+      "screenshot": "silent/house-plan.png",
+      "seconds": 58500,
+      "sha256": "afe3b3b5afac31eb9eb8947773cf7db37483c85f9eb5f698f3be48cd2dace062",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "infected-study-0": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3264296,
+      "cameraKind": "diagnostic",
+      "fixture": "infected-road",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/infected-study-0.json",
+      "position": [
+        149.08369939839488,
+        5.2269565217391305,
+        125.91712302956059
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 324,
+        "geometries": 546,
+        "programs": 59,
+        "textures": 216,
+        "triangles": 163464
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.06532887794428537,
+        0.2993976480129605,
+        0.019293470818720005,
+        "XYZ"
+      ],
+      "screenshot": "silent/infected-study-0.png",
+      "seconds": 58500,
+      "sha256": "1a2127894680319c4e6a6ad7a13448e38ea6c8336e07b4a962eea304ce883ef9",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "infected-study-1": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3250812,
+      "cameraKind": "diagnostic",
+      "fixture": "infected-road",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/infected-study-1.json",
+      "position": [
+        150.21035360477165,
+        4.7399566774220965,
+        121.59656193134369
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 517,
+        "geometries": 506,
+        "programs": 72,
+        "textures": 229,
+        "triangles": 222036
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -3.1214843384464324,
+        0.44151453760125864,
+        3.1329992376431743,
+        "XYZ"
+      ],
+      "screenshot": "silent/infected-study-1.png",
+      "seconds": 58500,
+      "sha256": "b1f7bfd0739dca9a7bd93e30d529622d98b42f68b527b04049b08a49e4d1b07a",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "infected-study-2": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3121077,
+      "cameraKind": "diagnostic",
+      "fixture": "infected-road",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/infected-study-2.json",
+      "position": [
+        148.93721618602987,
+        4.7399566774220965,
+        121.28285400409816
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 604,
+        "geometries": 480,
+        "programs": 61,
+        "textures": 182,
+        "triangles": 224595
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -3.12339710557067,
+        0.041585776509910154,
+        3.140836112324952,
+        "XYZ"
+      ],
+      "screenshot": "silent/infected-study-2.png",
+      "seconds": 58500,
+      "sha256": "619ad60d3db276f9cb3e0b1bb2e5d9bc8df503b2efbdd0fdf9597e3a24fd871c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "kitchen": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2458571,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-kitchen",
+      "horizontalFov": 75.10553328325896,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/kitchen.json",
+      "position": [
+        66.08067220680346,
+        8.942862124763055,
+        72.38871472236565
+      ],
+      "profile": "auto",
+      "projection": [
+        1.3007432586495935,
+        0,
+        0,
+        0,
+        0,
+        2.3124324598214994,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 445,
+        "geometries": 647,
+        "programs": 77,
+        "textures": 222,
+        "triangles": 384546
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.53,
+        -1.562393163365091,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/kitchen.png",
+      "seconds": 58500,
+      "sha256": "fc836d4bef2dbe3028d79f58c2553c36e772db733db36732d4f75afb4266d33d",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "landing": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 895084,
+      "cameraKind": "gameplay-eye",
+      "fixture": "apartment-b01-floor-1",
+      "horizontalFov": 98.20347844532297,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/landing.json",
+      "position": [
+        185.97499990463257,
+        7.528695652173913,
+        70.5
+      ],
+      "profile": "auto",
+      "projection": [
+        0.8661740421457028,
+        0,
+        0,
+        0,
+        0,
+        1.5398649638145827,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 703,
+        "geometries": 959,
+        "programs": 62,
+        "textures": 179,
+        "triangles": 725683
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.15,
+        0.8034467448753784,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/landing.png",
+      "seconds": 58500,
+      "sha256": "644ae43c968d4ff2cf162d1b18fc314b691d59cc45e5d83a6e8f2cceb8cd8498",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "living": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2553199,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-kitchen",
+      "horizontalFov": 89.15957277247843,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/living.json",
+      "position": [
+        66.6,
+        7.775434782496936,
+        75.22500019073486
+      ],
+      "profile": "auto",
+      "projection": [
+        1.0147768623401758,
+        0,
+        0,
+        0,
+        0,
+        1.8040477552714236,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 724,
+        "geometries": 862,
+        "programs": 79,
+        "textures": 272,
+        "triangles": 502631
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -2.9408836532483025,
+        -0.973398254587526,
+        -2.974941333949214,
+        "XYZ"
+      ],
+      "screenshot": "silent/living.png",
+      "seconds": 58500,
+      "sha256": "88c5358380c9565ec30cf44202004bdba08bd85f2f301b9507ddcab687309031",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "morning": {
+      "artifactId": 16616058824,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3461317,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/morning.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "clear",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 506,
+        "geometries": 475,
+        "programs": 78,
+        "textures": 234,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/morning.png",
+      "seconds": 23760,
+      "sha256": "4d41dba334c2338bfaa7d001912a19e68593984c752d44243e42f9d2cf27b6d4",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0,
+        "profile": "clear",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0,
+        "wind": [
+          0.23927902910548782,
+          0.577478693061755
+        ],
+        "windSpeed": 0.6250888694497587
+      }
+    },
+    "night": {
+      "artifactId": 16616058824,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2511815,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": false,
+        "shaderProfile": "standard",
+        "shadowMapSize": 0
+      },
+      "metadata": "silent/night.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "clear",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 506,
+        "geometries": 345,
+        "programs": 67,
+        "textures": 230,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/night.png",
+      "seconds": 79200,
+      "sha256": "b426eeb1a09c5e145cb8c8f5bcb885aecd39b29fa7fb17ac3d0d8573647c6c5c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0,
+        "profile": "clear",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0,
+        "wind": [
+          0.4789378836345961,
+          0.6454364075739976
+        ],
+        "windSpeed": 0.8037223728392867
+      }
+    },
+    "noon": {
+      "artifactId": 16616058824,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 4033766,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/noon.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "clear",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 506,
+        "geometries": 393,
+        "programs": 76,
+        "textures": 232,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/noon.png",
+      "seconds": 43200,
+      "sha256": "a4c5e86e5c0f5b066ba64be0d779748519764030d9078793eda1af295f957fa6",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0,
+        "profile": "clear",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942
+      }
+    },
+    "oak": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1590146,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-kitchen",
+      "horizontalFov": 54.022206703631944,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/oak.json",
+      "position": [
+        68.5,
+        7.785434782496937,
+        72.47500019073486
+      ],
+      "profile": "auto",
+      "projection": [
+        1.9616706246605113,
+        0,
+        0,
+        0,
+        0,
+        3.487414443840909,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 525,
+        "geometries": 726,
+        "programs": 74,
+        "textures": 237,
+        "triangles": 389050
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -2.727085779005007,
+        -1.2319620628114736,
+        -2.7482371442859104,
+        "XYZ"
+      ],
+      "screenshot": "silent/oak.png",
+      "seconds": 58500,
+      "sha256": "102286ea9690c7f750f202ba365474d32883258b066eb3a61ea9d0947cfb4674",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "outflow": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3180978,
+      "cameraKind": "diagnostic",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 72.734351410049,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/outflow.json",
+      "position": [
+        282,
+        1.38,
+        167
+      ],
+      "profile": "rain",
+      "projection": [
+        1.357995128834866,
+        0,
+        0,
+        0,
+        0,
+        2.414213562373095,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 265,
+        "geometries": 295,
+        "programs": 53,
+        "textures": 126,
+        "triangles": 267534
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.3492839555779024,
+        0.9830973460505272,
+        0.29430609171279637,
+        "XYZ"
+      ],
+      "screenshot": "silent/outflow.png",
+      "seconds": 58500,
+      "sha256": "8e2611c2b0a3a36455e4dfba8f9bb4d718a697f8c7bc6dfbbb9f6ce214ebf93c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.9,
+        "profile": "rain",
+        "rain": 0.5,
+        "visualOvercast": 0.5,
+        "wetness": 0.825,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "overcast": {
+      "artifactId": 16616058824,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3714770,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/overcast.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 506,
+        "geometries": 390,
+        "programs": 76,
+        "textures": 232,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/overcast.png",
+      "seconds": 36900,
+      "sha256": "f675bd6d46359f694059a72d1b3c424c29008f2974139fd27ee7541de894795b",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.9468564000242787,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.6848286221497781,
+        "wind": [
+          1.4686346578749847,
+          0.955218530902873
+        ],
+        "windSpeed": 1.7519503988674499
+      }
+    },
+    "overview": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1474121,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 85.56559011236283,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/overview.json",
+      "position": [
+        150,
+        392,
+        358
+      ],
+      "profile": "auto",
+      "projection": [
+        1.080552446421281,
+        0,
+        0,
+        0,
+        0,
+        1.920982126971166,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 1468,
+        "geometries": 940,
+        "programs": 110,
+        "textures": 554,
+        "triangles": 662144
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -1.105109984635024,
+        0,
+        0,
+        "XYZ"
+      ],
+      "screenshot": "silent/overview.png",
+      "seconds": 58500,
+      "sha256": "caf62970e8e42cf27df695fa11afade97126b7232f04ad768a85e3c746cf5c20",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "parking": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3034358,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "market-exterior",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/parking.json",
+      "position": [
+        99.06,
+        7.45687086529207,
+        228.4542256039469
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 457,
+        "geometries": 445,
+        "programs": 74,
+        "textures": 375,
+        "triangles": 336501
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.17,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/parking.png",
+      "seconds": 58500,
+      "sha256": "c6159dd52a60206b71e9efe282693644491a47a1fc29d7734986d222000a0f4d",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "plan": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2267545,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": null,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/plan.json",
+      "position": [
+        150,
+        380,
+        150
+      ],
+      "profile": "auto",
+      "projection": [
+        0.0036290322580645163,
+        0,
+        0,
+        0,
+        0,
+        0.0064516129032258064,
+        0,
+        0,
+        0,
+        0,
+        -0.00222246916324036,
+        0,
+        0,
+        0,
+        -1.000222246916324,
+        1
+      ],
+      "renderer": {
+        "calls": 1468,
+        "geometries": 940,
+        "programs": 110,
+        "textures": 554,
+        "triangles": 662144
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -1.5707963267948963,
+        0,
+        0,
+        "XYZ"
+      ],
+      "screenshot": "silent/plan.png",
+      "seconds": 58500,
+      "sha256": "d86ac7aed0879f46c73260468a65b2abb795563eedfa124732d2f4172f4e6101",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "porch": {
+      "artifactId": 16615837513,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3344186,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/porch.json",
+      "position": [
+        65.06,
+        8.04203133041642,
+        99.60724684930399
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 279,
+        "geometries": 360,
+        "programs": 60,
+        "textures": 210,
+        "triangles": 188675
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.16,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/porch.png",
+      "seconds": 58500,
+      "sha256": "b4fd58c9cfd10d1a180925af6df33d08863e519b57f7a661cb16a48139081aa7",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "power": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3318248,
+      "cameraKind": "diagnostic",
+      "fixture": "utility-compound",
+      "horizontalFov": 80.59298965179563,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/power.json",
+      "position": [
+        249,
+        5.7,
+        231
+      ],
+      "profile": "auto",
+      "projection": [
+        1.1793057744870983,
+        0,
+        0,
+        0,
+        0,
+        2.0965435990881747,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 496,
+        "geometries": 508,
+        "programs": 76,
+        "textures": 306,
+        "triangles": 280288
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.11202896242598791,
+        0.4273853316684011,
+        0.046596679153955385,
+        "XYZ"
+      ],
+      "screenshot": "silent/power.png",
+      "seconds": 58500,
+      "sha256": "009292f49da74b6c6c71ce07354fbf27884048a9d87fa48f3fd4ccbf851baec3",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "rain": {
+      "artifactId": 16616058824,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3442135,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/rain.json",
+      "position": [
+        149.22695342879734,
+        5.725977440421772,
+        172.6147719287434
+      ],
+      "profile": "rain",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 507,
+        "geometries": 433,
+        "programs": 77,
+        "textures": 234,
+        "triangles": 315848
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -0.051118218908678,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/rain.png",
+      "seconds": 58500,
+      "sha256": "7afacf109767bc31fcff9634cc61f1565ad64dc834c292b35b723f85f3144924",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.9,
+        "profile": "rain",
+        "rain": 0.5,
+        "visualOvercast": 0.5,
+        "wetness": 0.825,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "reception": {
+      "artifactId": 16616257195,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1516793,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "clinic",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/reception.json",
+      "position": [
+        208.98230402488446,
+        4.254188343349323,
+        133.89260744751675
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 402,
+        "geometries": 521,
+        "programs": 68,
+        "textures": 168,
+        "triangles": 117015
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.29000000000000004,
+        -1.5223966547735686,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/reception.png",
+      "seconds": 58500,
+      "sha256": "dcb854332706cd668910e42b86114d55eca940918b09a26a21414c12f7c089c0",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "residences": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 4143223,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 81.8558194680877,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/residences.json",
+      "position": [
+        96,
+        72,
+        164
+      ],
+      "profile": "auto",
+      "projection": [
+        1.153295910888354,
+        0,
+        0,
+        0,
+        0,
+        2.050303841579296,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 879,
+        "geometries": 775,
+        "programs": 101,
+        "textures": 343,
+        "triangles": 554123
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.8139618212362082,
+        0,
+        0,
+        "XYZ"
+      ],
+      "screenshot": "silent/residences.png",
+      "seconds": 58500,
+      "sha256": "238e2a361b1657de981e6e941079bde105eb58a1373cb8797f7c3af24f332200",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "service": {
+      "artifactId": 16616048765,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3172879,
+      "cameraKind": "diagnostic",
+      "fixture": "utility-workshop",
+      "horizontalFov": 83.10546161151409,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/service.json",
+      "position": [
+        178,
+        5.35,
+        230
+      ],
+      "profile": "auto",
+      "projection": [
+        1.128200460895699,
+        0,
+        0,
+        0,
+        0,
+        2.00568970825902,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 948,
+        "geometries": 836,
+        "programs": 75,
+        "textures": 402,
+        "triangles": 297493
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.07294725560851277,
+        -0.8210902909548787,
+        -0.05343330090752785,
+        "XYZ"
+      ],
+      "screenshot": "silent/service.png",
+      "seconds": 58500,
+      "sha256": "5ac53d2e52d792c9075e4058229650eafe60b67289d09e37d483645a03d4d9f4",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "shallows": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3348002,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/shallows.json",
+      "position": [
+        275.50781257799866,
+        2.224116931073442,
+        140.2865364728173
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 36,
+        "geometries": 50,
+        "programs": 17,
+        "textures": 38,
+        "triangles": 51351
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.42000000000000004,
+        -1.6814535479687924,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/shallows.png",
+      "seconds": 58500,
+      "sha256": "332259dedc4f1ca2d2227501ab7c6908af75fdff5e9c7b65c7560150c32b4616",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "shelves": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3381300,
+      "cameraKind": "diagnostic",
+      "fixture": "supermarket",
+      "horizontalFov": 44.629664765822795,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/shelves.json",
+      "position": [
+        92.96000000000001,
+        7.82197888885925,
+        219.28071286885012
+      ],
+      "profile": "auto",
+      "projection": [
+        2.4364551792848377,
+        0,
+        0,
+        0,
+        0,
+        4.3314758742841555,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 282,
+        "geometries": 387,
+        "programs": 64,
+        "textures": 306,
+        "triangles": 344775
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.25,
+        0,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/shelves.png",
+      "seconds": 58500,
+      "sha256": "b7f45d3a135665cc29123317fcb51dd1d698d1d9f6b689f1a90eb8b93b4b241c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "squall": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3295917,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/squall.json",
+      "position": [
+        269.50215467163804,
+        2.541874332846833,
+        150.56
+      ],
+      "profile": "rain",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 35,
+        "geometries": 73,
+        "programs": 18,
+        "textures": 37,
+        "triangles": 81893
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.36,
+        -1.5707963267948966,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/squall.png",
+      "seconds": 58500,
+      "sha256": "c2e889a809bd2a9d7758d8a90c3e34eb06ee5226627c9af0f9a36d4438243c49",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.9,
+        "profile": "rain",
+        "rain": 0.5,
+        "visualOvercast": 0.5,
+        "wetness": 0.825,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "steel": {
+      "artifactId": 16615623377,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1467035,
+      "cameraKind": "diagnostic",
+      "fixture": "workshop-night",
+      "horizontalFov": 84.34201635064858,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/steel.json",
+      "position": [
+        181.75,
+        4.034782608695652,
+        198.81
+      ],
+      "profile": "auto",
+      "projection": [
+        1.1039684093466473,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 266,
+        "geometries": 706,
+        "programs": 62,
+        "textures": 163,
+        "triangles": 195865
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.5001610537476756,
+        0,
+        0,
+        "XYZ"
+      ],
+      "screenshot": "silent/steel.png",
+      "seconds": 58500,
+      "sha256": "e040f4844eb7b495292264d6459654d7e4ddb62e894fbd4e5b97b8da8982b0ee",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "street": {
+      "artifactId": 16615814384,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3873170,
+      "cameraKind": "gameplay-shoulder",
+      "fixture": "residential-street",
+      "horizontalFov": 70,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/street.json",
+      "position": [
+        50.39003528849379,
+        8.50278903462467,
+        100.95541813138989
+      ],
+      "profile": "auto",
+      "projection": [
+        1.4281480067421146,
+        0,
+        0,
+        0,
+        0,
+        2.5389297897637593,
+        0,
+        0,
+        0,
+        0,
+        -1.001305199042854,
+        -1,
+        0,
+        0,
+        -0.3001957798564281,
+        0
+      ],
+      "renderer": {
+        "calls": 411,
+        "geometries": 472,
+        "programs": 63,
+        "textures": 205,
+        "triangles": 268812
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.21000000000000002,
+        -1.6110185243599717,
+        0,
+        "YXZ"
+      ],
+      "screenshot": "silent/street.png",
+      "seconds": 58500,
+      "sha256": "2f59a98a57d0736750cb776cc89c545dbe9dc3f06d9c518ea110b0e8aeba0db5",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "trees-0": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 1891129,
+      "cameraKind": "diagnostic",
+      "fixture": "woodland",
+      "horizontalFov": 89.15957277247843,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/trees-0.json",
+      "position": [
+        14.241552988514304,
+        9.30402486411717,
+        136.12597406608984
+      ],
+      "profile": "auto",
+      "projection": [
+        1.0147768623401758,
+        0,
+        0,
+        0,
+        0,
+        1.8040477552714236,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 249,
+        "geometries": 310,
+        "programs": 75,
+        "textures": 219,
+        "triangles": 476145
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        0.45695874554713317,
+        0.0776182880366908,
+        -0.038105563467948134,
+        "XYZ"
+      ],
+      "screenshot": "silent/trees-0.png",
+      "seconds": 58500,
+      "sha256": "a821ec4a4d49aefda0e9bbf674d60ed9bacc9a57cc6d2657b9003456154c58e8",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "trees-1": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2877408,
+      "cameraKind": "diagnostic",
+      "fixture": "woodland",
+      "horizontalFov": 89.15957277247843,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/trees-1.json",
+      "position": [
+        14.241552988514304,
+        9.30402486411717,
+        145.12597406608984
+      ],
+      "profile": "auto",
+      "projection": [
+        1.0147768623401758,
+        0,
+        0,
+        0,
+        0,
+        1.8040477552714236,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 361,
+        "geometries": 394,
+        "programs": 77,
+        "textures": 252,
+        "triangles": 386396
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        0.19418838675384298,
+        0.03400198345429725,
+        -0.0066856686830816265,
+        "XYZ"
+      ],
+      "screenshot": "silent/trees-1.png",
+      "seconds": 58500,
+      "sha256": "bad1d11c87c27082a145b20bb98b927dae4414c7e7f7374bfe02cb962df8d8f0",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "trees-2": {
+      "artifactId": 16616222172,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2853292,
+      "cameraKind": "diagnostic",
+      "fixture": "woodland",
+      "horizontalFov": 89.15957277247843,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/trees-2.json",
+      "position": [
+        14.241552988514304,
+        9.30402486411717,
+        157.12597406608984
+      ],
+      "profile": "auto",
+      "projection": [
+        1.0147768623401758,
+        0,
+        0,
+        0,
+        0,
+        1.8040477552714236,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 451,
+        "geometries": 458,
+        "programs": 77,
+        "textures": 267,
+        "triangles": 398926
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        0.10882758304474935,
+        0.019142985123679422,
+        -0.0020914175849841253,
+        "XYZ"
+      ],
+      "screenshot": "silent/trees-2.png",
+      "seconds": 58500,
+      "sha256": "dd81c86fe5f823d21dbe8efec971e2815d5d1b9aabc7e4f9a5517f175179d215",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-0": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3181914,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-0.json",
+      "position": [
+        148.9583974735722,
+        4.65695652173913,
+        166.90404938017966
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 228,
+        "geometries": 402,
+        "programs": 61,
+        "textures": 156,
+        "triangles": 145347
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -3.122214925307935,
+        0.051108638561686806,
+        3.1406025917775127,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-0.png",
+      "seconds": 58500,
+      "sha256": "c8e773800549f077dd1fb4f1d18a89be827aa48c32a48df0aa124904a4efe792",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-1": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3014241,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-1.json",
+      "position": [
+        146.72283625019207,
+        4.65695652173913,
+        167.69882839482062
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 386,
+        "geometries": 483,
+        "programs": 67,
+        "textures": 272,
+        "triangles": 157170
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -3.1155248850330652,
+        -0.734110933195868,
+        -3.1241269618481042,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-1.png",
+      "seconds": 58500,
+      "sha256": "27f058a4cf051c2290356b8533b48dcb9f769422e5d0f840493998fdc70c658a",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-2": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2680532,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-2.json",
+      "position": [
+        145.70404938017967,
+        4.65695652173913,
+        169.8416025264278
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 277,
+        "geometries": 439,
+        "programs": 65,
+        "textures": 257,
+        "triangles": 143501
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -2.779499962353928,
+        -1.516140473676725,
+        -2.7799947162047327,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-2.png",
+      "seconds": 58500,
+      "sha256": "2ce125a26910cf79fcec193769fb9e05b48168680314b62532890b4b0f131d5e",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-3": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 2858439,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-3.json",
+      "position": [
+        146.49882839482063,
+        4.65695652173913,
+        172.07716374980794
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 352,
+        "geometries": 372,
+        "programs": 65,
+        "textures": 156,
+        "triangles": 236483
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.02887751187859739,
+        -0.8363089599804925,
+        -0.02143482679029956,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-3.png",
+      "seconds": 58500,
+      "sha256": "fe80b5a4d48324f77c9b4f6477b9cf6a09729c6ced1230a42a5fc940bee2f1a8",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-4": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3157397,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-4.json",
+      "position": [
+        148.64160252642782,
+        4.65695652173913,
+        173.09595061982034
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 505,
+        "geometries": 423,
+        "programs": 74,
+        "textures": 228,
+        "triangles": 312508
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.01937772828185814,
+        -0.051108638561686806,
+        -0.0009900618122805087,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-4.png",
+      "seconds": 58500,
+      "sha256": "4a9b8fdaf9c1c94d261dff8065349729a6cd9ab5918fbaca0ba3a3cb2b97f71f",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-5": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3526043,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-5.json",
+      "position": [
+        150.87716374980795,
+        4.65695652173913,
+        172.30117160517938
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 580,
+        "geometries": 559,
+        "programs": 80,
+        "textures": 296,
+        "triangles": 285011
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.026067768556728096,
+        0.734110933195868,
+        0.017465691741689097,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-5.png",
+      "seconds": 58500,
+      "sha256": "77a859ce3b1b74be7bdcd38b2ff91803a0db35a69828fec0da539d924478da4c",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-6": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3506306,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-6.json",
+      "position": [
+        151.89595061982035,
+        4.65695652173913,
+        170.1583974735722
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 436,
+        "geometries": 509,
+        "programs": 78,
+        "textures": 338,
+        "triangles": 224618
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.36209269123586874,
+        1.516140473676725,
+        0.3615979373850642,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-6.png",
+      "seconds": 58500,
+      "sha256": "0c4e2f444fdc78121b6ee9c7b0e7d8a1cde1acb795055a1c0e8a4a2178108046",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "turn-7": {
+      "artifactId": 16616144088,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3583125,
+      "cameraKind": "diagnostic",
+      "fixture": "residential-street",
+      "horizontalFov": 61.491421189116195,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/turn-7.json",
+      "position": [
+        151.1011716051794,
+        4.65695652173913,
+        167.92283625019206
+      ],
+      "profile": "auto",
+      "projection": [
+        1.6811352915428777,
+        0,
+        0,
+        0,
+        0,
+        2.988684962742893,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 343,
+        "geometries": 459,
+        "programs": 70,
+        "textures": 269,
+        "triangles": 208171
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -3.112715141711196,
+        0.8363089599804925,
+        3.1201578267994936,
+        "XYZ"
+      ],
+      "screenshot": "silent/turn-7.png",
+      "seconds": 58500,
+      "sha256": "a567466b380aac381cb0288d2c8dbeaa7dfbaa8cdb99c738791e47a7ff01ca63",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    },
+    "wildlife": {
+      "artifactId": 16615582903,
+      "buildManifestSHA256": "b96d79fc5db2c905b1e69f5f0d6e6179fb270dcbf7f0e4f9884c18ee012cd2fb",
+      "bytes": 3060504,
+      "cameraKind": "diagnostic",
+      "fixture": "estuary-wildlife",
+      "horizontalFov": 70.00597827789981,
+      "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+      "lighting": {
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "directionalShadows": true,
+        "shaderProfile": "standard",
+        "shadowMapSize": 1024
+      },
+      "metadata": "silent/wildlife.json",
+      "position": [
+        276,
+        4,
+        157
+      ],
+      "profile": "auto",
+      "projection": [
+        1.427989441311173,
+        0,
+        0,
+        0,
+        0,
+        2.5386478956643073,
+        0,
+        0,
+        0,
+        0,
+        -1.000056001568044,
+        -1,
+        0,
+        0,
+        -0.07000196005488155,
+        0
+      ],
+      "renderer": {
+        "calls": 17,
+        "geometries": 77,
+        "programs": 16,
+        "textures": 37,
+        "triangles": 67102
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "rotation": [
+        -0.4636476090008061,
+        -0.7297276562269661,
+        -0.3217505543966421,
+        "XYZ"
+      ],
+      "screenshot": "silent/wildlife.png",
+      "seconds": 58500,
+      "sha256": "6675843ca8366c83b5a695b380a974dc7075765f735f9d246e961153163f9914",
+      "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+      "weather": {
+        "cloudCover": 0.43066118409203025,
+        "profile": "auto",
+        "rain": 0,
+        "visualOvercast": 0,
+        "wetness": 0.3296361477761389,
+        "wind": [
+          2.236271949599895,
+          -0.035671397487664305
+        ],
+        "windSpeed": 2.2365564337092048
+      }
+    }
+  },
+  "historicalSamples": {
+    "343327a02f60040dd2090b2cfd9fd064fd8f3176": {
+      "captures": {
+        "bank": {
+          "artifactId": 16614978425,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 2211729,
+          "cameraKind": "gameplay-eye",
+          "fixture": "estuary-wildlife",
+          "horizontalFov": 98.20347844532297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/bank.json",
+          "position": [
+            272,
+            1.7405824287442289,
+            150
+          ],
+          "profile": "auto",
+          "projection": [
+            0.8661740421457028,
+            0,
+            0,
+            0,
+            0,
+            1.5398649638145827,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 28,
+            "geometries": 51,
+            "programs": 15,
+            "textures": 28,
+            "triangles": 76055
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.26,
+            -1.5707963267948966,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/bank.png",
+          "seconds": 58500,
+          "sha256": "90e6ca28df2ba2bf4523d20347d539e269fda55089d2b8eb8daffb2f40e49b78",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "clinic": {
+          "artifactId": 16615445413,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 2237678,
+          "cameraKind": "gameplay-eye",
+          "fixture": "clinic",
+          "horizontalFov": 98.20347844532297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/clinic.json",
+          "position": [
+            208,
+            3.591014492753623,
+            154
+          ],
+          "profile": "auto",
+          "projection": [
+            0.8661740421457028,
+            0,
+            0,
+            0,
+            0,
+            1.5398649638145827,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 445,
+            "geometries": 603,
+            "programs": 53,
+            "textures": 201,
+            "triangles": 172719
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.07,
+            -0.1297025371559121,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/clinic.png",
+          "seconds": 58500,
+          "sha256": "b8dc01e31f3a9d008c301f67551ebfd6a773cf6b39111a2e78650c60262aa4d1",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "crossing": {
+          "artifactId": 16615630738,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 2968917,
+          "cameraKind": "gameplay-eye",
+          "fixture": "residential-street",
+          "horizontalFov": 98.20347844532297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/crossing.json",
+          "position": [
+            148.8,
+            5.306956521739131,
+            170
+          ],
+          "profile": "auto",
+          "projection": [
+            0.8661740421457028,
+            0,
+            0,
+            0,
+            0,
+            1.5398649638145827,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 649,
+            "geometries": 468,
+            "programs": 70,
+            "textures": 258,
+            "triangles": 342818
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.11,
+            -0.051118218908678,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/crossing.png",
+          "seconds": 58500,
+          "sha256": "7f60aa358b8239db5729a93f50b0a22a700b26553f34da472856403d451ee50e",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "forest": {
+          "artifactId": 16615007931,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 3082034,
+          "cameraKind": "gameplay-eye",
+          "fixture": "woodland",
+          "horizontalFov": 98.20347844532297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/forest.json",
+          "position": [
+            15,
+            9.186260109268828,
+            142
+          ],
+          "profile": "auto",
+          "projection": [
+            0.8661740421457028,
+            0,
+            0,
+            0,
+            0,
+            1.5398649638145827,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 341,
+            "geometries": 350,
+            "programs": 65,
+            "textures": 230,
+            "triangles": 205635
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.14,
+            0.10598435798959989,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/forest.png",
+          "seconds": 58500,
+          "sha256": "ff45984b1cd2e3db5213008663f53ead9809c7e5dc711caaf379c3d48bb16edd",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "hero": {
+          "artifactId": 16615630738,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 2926880,
+          "cameraKind": "gameplay-eye",
+          "fixture": "residential-street",
+          "horizontalFov": 98.20347844532297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/hero.json",
+          "position": [
+            148.8,
+            5.306956521739131,
+            176
+          ],
+          "profile": "auto",
+          "projection": [
+            0.8661740421457028,
+            0,
+            0,
+            0,
+            0,
+            1.5398649638145827,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 739,
+            "geometries": 516,
+            "programs": 70,
+            "textures": 277,
+            "triangles": 335415
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.085,
+            -0.013332543294145394,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/hero.png",
+          "seconds": 58500,
+          "sha256": "7dda11c9f76fc1a482b6733e416c7945ca6910ddbee944a3ca0bef5880f9d82f",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "overview": {
+          "artifactId": 16615630738,
+          "buildManifestSHA256": "3f54ce5b28721c736590cfcbcc222ceea5e7326bf48617773424873492490c38",
+          "bytes": 1537876,
+          "cameraKind": "diagnostic",
+          "fixture": "residential-street",
+          "horizontalFov": 78.02739954037297,
+          "hostSHA256": "a03880a6f411b62dd5affc79f972f0a8b55ea6b58b60d313a40abf62ccd4e943",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/overview.json",
+          "position": [
+            150,
+            338,
+            346
+          ],
+          "profile": "auto",
+          "projection": [
+            1.234293598780334,
+            0,
+            0,
+            0,
+            0,
+            2.194299731165038,
+            0,
+            0,
+            0,
+            0,
+            -1.000056001568044,
+            -1,
+            0,
+            0,
+            -0.07000196005488155,
+            0
+          ],
+          "renderer": {
+            "calls": 1398,
+            "geometries": 871,
+            "programs": 92,
+            "textures": 527,
+            "triangles": 516498
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -1.0021550657123792,
+            0,
+            0,
+            "XYZ"
+          ],
+          "screenshot": "silent/overview.png",
+          "seconds": 58500,
+          "sha256": "201ce79173b9feb5501bb26fe788a3f7fac2ccf7e68b94a9c5553e728b53f778",
+          "tourSHA256": "3d17f712f1668a05f2fca800b044c19e54b6701a89290ea69103c7347cd3d232",
+          "weather": {
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        }
+      },
+      "runId": 48970428865
+    },
+    "3add7d126a89aee3c56632894278e6312f42e8c4": {
+      "captures": {
+        "bank": {
+          "artifactId": 16615621182,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 3409717,
+          "cameraKind": "gameplay-shoulder",
+          "fixture": "estuary-wildlife",
+          "horizontalFov": 70,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/bank.json",
+          "position": [
+            269.50215467163804,
+            2.541874332846833,
+            150.56
+          ],
+          "profile": "auto",
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 56,
+            "geometries": 87,
+            "programs": 23,
+            "textures": 50,
+            "triangles": 141418
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.36,
+            -1.5707963267948966,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/bank.png",
+          "seconds": 58500,
+          "sha256": "212a65ec202191ff81108307776220610ed145eebbf2a09826af384496189bc3",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "clinic": {
+          "artifactId": 16615970968,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 2866088,
+          "cameraKind": "gameplay-shoulder",
+          "fixture": "clinic",
+          "horizontalFov": 70,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/clinic.json",
+          "position": [
+            208.21846779085192,
+            3.90614622761091,
+            156.65478131190613
+          ],
+          "profile": "auto",
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 477,
+            "geometries": 635,
+            "programs": 59,
+            "textures": 218,
+            "triangles": 228918
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.17,
+            -0.1297025371559121,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/clinic.png",
+          "seconds": 58500,
+          "sha256": "01fa5f43e45059007ec97a10a0528b4fb7be408afe356159d04b9456ce31ae1c",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "crossing": {
+          "artifactId": 16615637322,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 3788603,
+          "cameraKind": "gameplay-shoulder",
+          "fixture": "residential-street",
+          "horizontalFov": 70,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/crossing.json",
+          "position": [
+            149.22695342879734,
+            5.725977440421772,
+            172.6147719287434
+          ],
+          "profile": "auto",
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 513,
+            "geometries": 438,
+            "programs": 76,
+            "textures": 234,
+            "triangles": 349671
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.21000000000000002,
+            -0.051118218908678,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/crossing.png",
+          "seconds": 58500,
+          "sha256": "45c37f45e1757aa8a9002b0ae9447904ac0f74559a280bdb9fd3b2e97f88a6f0",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "forest": {
+          "artifactId": 16615741051,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 3851898,
+          "cameraKind": "gameplay-shoulder",
+          "fixture": "woodland",
+          "horizontalFov": 70,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/forest.json",
+          "position": [
+            15.829342233907935,
+            9.682767053777157,
+            144.50211356918737
+          ],
+          "profile": "auto",
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 276,
+            "geometries": 314,
+            "programs": 73,
+            "textures": 192,
+            "triangles": 421379
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.24000000000000002,
+            0.10598435798959989,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/forest.png",
+          "seconds": 58500,
+          "sha256": "bb502a9cc5ff0798124fc841899b69f231727615baec9a3a6c88a055e413dbdf",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "hero": {
+          "artifactId": 16615637322,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 3681079,
+          "cameraKind": "gameplay-shoulder",
+          "fixture": "residential-street",
+          "horizontalFov": 70,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/hero.json",
+          "position": [
+            149.3252972286413,
+            5.661114727000669,
+            178.6064410193265
+          ],
+          "profile": "auto",
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ],
+          "renderer": {
+            "calls": 656,
+            "geometries": 499,
+            "programs": 81,
+            "textures": 283,
+            "triangles": 359522
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -0.185,
+            -0.013332543294145394,
+            0,
+            "YXZ"
+          ],
+          "screenshot": "silent/hero.png",
+          "seconds": 58500,
+          "sha256": "a99e6db0e64dc2dc40dfbab16eb4f9783a63565cd9082a99036dda6fd3ea5d89",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        },
+        "overview": {
+          "artifactId": 16615637322,
+          "buildManifestSHA256": "bdf4626b53304f3c7b73988d9960d0b1b69319b48d87a716619f5d20e0ce1f42",
+          "bytes": 1529669,
+          "cameraKind": "diagnostic",
+          "fixture": "residential-street",
+          "horizontalFov": 85.56559011236283,
+          "hostSHA256": "7d9bd1b36d529fc26b95d223ae7ff7ecb897037678d366eadc5f797249bca330",
+          "lighting": {
+            "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "directionalShadows": true,
+            "shaderProfile": "standard",
+            "shadowMapSize": 1024
+          },
+          "metadata": "silent/overview.json",
+          "position": [
+            150,
+            392,
+            358
+          ],
+          "profile": "auto",
+          "projection": [
+            1.080552446421281,
+            0,
+            0,
+            0,
+            0,
+            1.920982126971166,
+            0,
+            0,
+            0,
+            0,
+            -1.000056001568044,
+            -1,
+            0,
+            0,
+            -0.07000196005488155,
+            0
+          ],
+          "renderer": {
+            "calls": 1468,
+            "geometries": 947,
+            "programs": 111,
+            "textures": 554,
+            "triangles": 659816
+          },
+          "resolution": [
+            1920,
+            1080
+          ],
+          "rotation": [
+            -1.105109984635024,
+            0,
+            0,
+            "XYZ"
+          ],
+          "screenshot": "silent/overview.png",
+          "seconds": 58500,
+          "sha256": "fde669616d09688864fbaa601cccb5181163e65ed6e0710bbbe6feae7ebb2cc9",
+          "tourSHA256": "0289c462501d0880de1b266189ba18469ba2e033afcfb660fb3dfee86694ac54",
+          "weather": {
+            "cloudCover": 0.43066118409203025,
+            "profile": "auto",
+            "rain": 0,
+            "visualOvercast": 0,
+            "wetness": 0.3296361477761389,
+            "wind": [
+              2.236271949599895,
+              -0.035671397487664305
+            ],
+            "windSpeed": 2.2365564337092048
+          }
+        }
+      },
+      "runId": 48971222859
+    }
+  },
+  "notes": [
+    "All listed PNG bytes, lengths, native dimensions and metadata checksums were verified. Captures are evidence, not reference or release acceptance. Diagnostic lenses are not ordinary gameplay.",
+    "Earlier archive run 48970428865 shipped no public survivor; its survivor group is an explicit unavailable sentinel.",
+    "Reproduce with the recorded revision and matching driver; keep viewport, seed, quality, pose and weather matched for comparisons."
+  ],
+  "performanceAcceptance": "see release workflow; software capture is not RTX 2050 acceptance",
+  "publicRuntime": true,
+  "reproduction": [
+    "Use the recorded revision with the matching Node and Chromium versions.",
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm run build:public",
+    "npm run audit:public",
+    "bash tools/ci/install-chromium.sh",
+    "PZ_REPORT=qa-artifacts/silent node tools/qa/silent-tour.cjs <checkpoint> (use unnumbered turn, trees or infected-study to reproduce a multi-angle set)"
+  ],
+  "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+  "runId": 48972396391,
+  "schemaVersion": 1,
+  "workflow": ".github/workflows/silent-evidence.yml"
+}

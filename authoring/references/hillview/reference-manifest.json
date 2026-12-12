@@ -67,8 +67,19 @@
     ],
     "implementationStatus": "existing_partial",
     "visualVerificationStatus": "pending_comparison",
-    "runtimeEvidence": [],
-    "knownDeviations": []
+    "runtimeEvidence": [
+      {
+        "indexPath": "docs/qa/silent-capture-evidence.json",
+        "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+        "captureIds": [
+          "plan"
+        ],
+        "status": "verified_capture_not_parity"
+      }
+    ],
+    "knownDeviations": [
+      "Plan capture is a diagnostic aerial view; the archived parcel overlay is approximate and does not certify all interior routes or exact raster coordinates."
+    ]
   },
   "images": [
     {
@@ -109,7 +120,17 @@
         "street"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "overview",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -173,7 +194,17 @@
         "farm"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "overview",
+            "plan"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -231,7 +262,17 @@
         "crossing"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "crossing",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -272,7 +313,17 @@
         "street"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "asphalt",
+            "street"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -328,7 +379,16 @@
         "street"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "residences"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -374,7 +434,16 @@
         "porch"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "porch"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -418,7 +487,17 @@
         "kitchen"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "living",
+            "kitchen"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -463,7 +542,16 @@
         "kitchen"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "house-plan"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -509,7 +597,17 @@
         "court"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "estate",
+            "court"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -555,7 +653,17 @@
         "landing"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "floor-plan",
+            "landing"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -598,8 +706,19 @@
         "clinic"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "clinic"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "The current clinic has the cross, entry accents and apartment backdrop. Its approach remains grass-dominant, and the facade reads flatter than the glazed vestibule and planted forecourt treatment. Keep the approved footprint, entrance and accessible route."
+      ]
     },
     {
       "id": "PZ_REF_012",
@@ -642,7 +761,17 @@
         "reception"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "reception",
+            "desk"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -686,7 +815,17 @@
         "parking"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "arrival",
+            "parking"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -731,7 +870,17 @@
         "aisle"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "aisle",
+            "shelves"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -775,7 +924,18 @@
         "garage"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "service",
+            "garage",
+            "steel"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -819,7 +979,17 @@
         "gate"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "power",
+            "gate"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -866,7 +1036,17 @@
         "farm"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "farm",
+            "homestead"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -909,8 +1089,19 @@
         "forest"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "forest"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "The sampled runtime frame shows an open brown clearing and dark, fairly continuous foliage on the left. The reference calls for a layered near canopy, richer understory and dappled shade; close-range foliage remains a separate review from the passing software budget."
+      ]
     },
     {
       "id": "PZ_REF_019",
@@ -958,7 +1149,18 @@
         "bank"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "trees-0",
+            "trees-1",
+            "trees-2"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -1001,8 +1203,20 @@
         "bank"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "bank",
+            "wildlife"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "The runtime shows the crocodile, sedges and a shallow-water gradient. The shoreline appears straighter and the tufts more repetitive than the reference; the shot does not certify bathymetry or hydraulic behavior."
+      ]
     },
     {
       "id": "PZ_REF_021",
@@ -1045,7 +1259,21 @@
         "bank"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "calm",
+            "gusts",
+            "squall",
+            "shallows",
+            "outflow",
+            "wildlife"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -1086,8 +1314,26 @@
         "street"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "turn-0",
+            "turn-1",
+            "turn-2",
+            "turn-3",
+            "turn-4",
+            "turn-5",
+            "turn-6",
+            "turn-7"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "Eight diagnostic turnaround views show the intended hoodie, shorts, sneakers and backpack. Arms and shoulders read boxy, folds and hair/facial forms are less articulated, and straps and fabric response remain simpler than the reference. Static views do not verify gait, hands or combat deformation."
+      ]
     },
     {
       "id": "PZ_REF_023",
@@ -1127,7 +1373,19 @@
         "encounter"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "encounter",
+            "infected-study-0",
+            "infected-study-1",
+            "infected-study-2"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -1188,8 +1446,24 @@
         "night"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "morning",
+            "noon",
+            "crossing",
+            "overcast",
+            "rain",
+            "night"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "In the captured c65e5b4 overcast panel rain was zero and cloud cover .947, but retained wetness was .685. The corrected capture fixture chooses a dry front and checks actual rain, cloud cover and wetness. Re-capture this panel on the corrected driver before accepting."
+      ]
     },
     {
       "id": "PZ_REF_025",
@@ -1230,7 +1504,18 @@
         "garage"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "asphalt",
+            "oak",
+            "steel"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
       "knownDeviations": []
     },
     {
@@ -1290,8 +1575,23 @@
         "crossing"
       ],
       "visualVerificationStatus": "pending_comparison",
-      "runtimeEvidence": [],
-      "knownDeviations": []
+      "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
+          "captureIds": [
+            "hero",
+            "street",
+            "crossing"
+          ],
+          "status": "verified_capture_not_parity"
+        }
+      ],
+      "knownDeviations": [
+        "Current gameplay uses the intended 70-degree shoulder lens, with the survivor, crosswalk and apartment silhouettes visible. Archive camera was eye-height and survivor-free; this is not a like-for-like image signature.",
+        "Current verges lack the reference canopy overhang and layering. Near-surface wetness reads in broader gray patches, lighting is cooler and flatter, and the survivor bag and garment shapes remain simpler. Do not change canonical positions to force composition.",
+        "C01 is not identifiable in the registered hero frame. The clinic is shown in its separate exterior study; test a neighboring canonical shoulder bearing rather than moving any site to recreate the art."
+      ]
     }
   ],
   "baselineRevision": "343327a02f60040dd2090b2cfd9fd064fd8f3176"

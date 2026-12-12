@@ -17,7 +17,9 @@ const plans=[
  ['night','residential-street',-.11,[148.8,170,151,127],22,'clear'],
  ['morning','residential-street',-.11,[148.8,170,151,127],6.6,'clear'],
  ['noon','residential-street',-.11,[148.8,170,151,127],12,'clear'],
- ['overcast','residential-street',-.11,[148.8,170,151,127],10.25,'auto'],
+ // Day four, 13:35: a naturally dry front. The previous 10:15 view
+ // had no rain but retained more moisture than the post-rain comparison.
+ ['overcast','residential-street',-.11,[148.8,170,151,127],85+35/60,'auto'],
  ['overview','residential-street',-.11,[148.8,170,151,127]],
  ['plan','residential-street',-.11,[148.8,170,151,127]],
  ['house-plan','residential-kitchen',-.22],['floor-plan','apartment-b01-floor-1',-.15],
@@ -209,6 +211,9 @@ async function run(){
     const {png,...data}=await page.evaluate(a=>window.reviewScene(a),{angle,name,view});
     const bytes=Buffer.from(png.split(',')[1],'base64');
     assert.equal(data.quality,'high');assert.deepEqual(data.resolution,[1920,1080]);assert.ok(data.renderer.calls>0&&data.renderer.triangles>0);
+    if(name==='overcast')assert.ok(data.weather.cloudCover>=.85&&data.weather.rain===0&&data.weather.wetness<=.15,'Expected a dry overcast front: '+JSON.stringify(data.weather));
+    if(name==='crossing')assert.ok(data.weather.rain===0&&data.weather.wetness>=.2&&data.weather.cloudCover<.65,'Expected partly cloudy post-rain conditions: '+JSON.stringify(data.weather));
+    if(name==='rain')assert.ok(data.weather.rain>=.45&&data.weather.wetness>=.75,'Expected sustained rainfall: '+JSON.stringify(data.weather));
     if(name==='turn'||name==='hero')assert.ok(data.survivor?.visible||!data.survivor&&name==='hero');
     if(name==='trees')assert.ok(data.subject.parts.every(p=>p[1]>0));
     if(fixture==='estuary-wildlife')assert.ok(data.water&&data.wildlife>0);
