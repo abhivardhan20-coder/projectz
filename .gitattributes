@@ -9,3 +9,4 @@ game/src/assets/retail/checkout.mjs whitespace=-blank-at-eol
 # Preserve the exact donor byte streams even with core.autocrlf enabled.
 authoring/*/source/*.html -text
 authoring/wearable-r05/source/wearable.original.mjs -text
+game/src/wasm/*.wasm binary

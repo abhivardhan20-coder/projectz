@@ -1,0 +1,12 @@
+[package]
+name = "pz-wasm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pz-core = { path = "../pz-core" }
+wasm-bindgen = "=0.2.106"

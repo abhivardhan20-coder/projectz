@@ -7,3 +7,4 @@ dist-oak-qa/
 /node_modules/
 /qa-artifacts/
 /.public-build-*/
+/rust/target/
