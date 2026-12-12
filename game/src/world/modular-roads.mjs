@@ -6,7 +6,7 @@ import {RK as JunctionKit} from '../assets/infrastructure/road-junction-core.mjs
 import {roads,roadNodes,roadSection,scale} from './layout.mjs';
 import {meshHeightAt} from './civil-mesh.mjs';
 import {stopBarPlan} from './traffic-dressing.mjs';
-import {roadPaintUV,appendPaintTriangles,createRoadPaintAtlas,installRoadPaintLayer,roadSurfaceUV} from './road-paint-atlas.mjs';
+import {roadPaintUV,appendPaintTriangles,buildRoadPaintAtlas,installRoadPaintLayer,roadSurfaceUV} from './road-paint-atlas.mjs';
 const HALF=roadSection.total/2,ASPHALT=roadSection.asphalt/2,VERGE=ASPHALT+roadSection.verge;
 const BOUNDARY=new Set(['NR','SR']),EPS=1e-6,OFFSET=.055;
 const pos=id=>roadNodes[id].map(v=>v*scale);
@@ -116,10 +116,10 @@ export function addHeightTriangles(index,p,ids,paintIndex=null){
 // between vertices. This is presentation-only and does not alter heightAt.
 const crossXZ=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const paintLift=.008;
-export function drapeRoadPaint(buffer,index){
+export function drapeRoadPaint(buffer,index,{coverageOnly=false}={}){
  const out={p:[],c:[],uv:[],i:[]};let sourceArea=0,coveredArea=0;
  for(let i=0;i<buffer.i.length;i+=3){
-  const tri=buffer.i.slice(i,i+3).map(k=>[buffer.p[3*k],buffer.p[3*k+2],...buffer.c.slice(3*k,3*k+3)]);
+  const tri=buffer.i.slice(i,i+3).map(k=>[buffer.p[3*k],buffer.p[3*k+2],...(coverageOnly?[]:buffer.c.slice(3*k,3*k+3))]);
   const area=Math.abs(crossXZ(...tri))*.5;if(area<1e-9)continue;sourceArea+=area;
   const minX=Math.floor(Math.min(...tri.map(v=>v[0]))/3),maxX=Math.floor(Math.max(...tri.map(v=>v[0]))/3),minZ=Math.floor(Math.min(...tri.map(v=>v[1]))/3),maxZ=Math.floor(Math.max(...tri.map(v=>v[1]))/3),candidates=new Set();
   for(let z=minZ;z<=maxZ;z++)for(let x=minX;x<=maxX;x++)for(const t of index.get(x+':'+z)??[])candidates.add(t);
@@ -142,6 +142,9 @@ export function drapeRoadPaint(buffer,index){
     const verts=[polygon[0],polygon[j],polygon[j+1]],signed=crossXZ(...verts);
     if(Math.abs(signed)<2e-9)continue;
     coveredArea+=Math.abs(signed)*.5;
+    // The shader path consumes coverage only. Do not allocate discarded
+    // decal vertices, colours, indices or UVs for the same triangles.
+    if(coverageOnly)continue;
     if(signed>0)[verts[1],verts[2]]=[verts[2],verts[1]];
     for(const [x,z,r,g,bColor] of verts){
      const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den;
@@ -209,7 +212,7 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
   }
   if(library){
    yield {message:'Filtering authored road markings…'};
-   paintAtlas=createRoadPaintAtlas(paintModules,library.maxAniso);
+   paintAtlas=yield* buildRoadPaintAtlas(paintModules,library.maxAniso);
    for(const record of paintModules)for(const {dst,first,count} of record.surfaces){
     dst.paintUV??=new Float32Array(dst.p.length).fill(NaN);
     for(let i=first;i<first+count;i++){const [u,v]=roadPaintUV(record.q,dst.p[i*3],dst.p[i*3+2]);const mapped=paintAtlas.uv(record.id,u,v);dst.paintUV.set(mapped,i*3);}
@@ -217,14 +220,17 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
    for(const k of ['asphalt2','gutter'])installRoadPaintLayer(mats.get(k),paintAtlas);
    paintModules.length=0;
   }
+  let assembled=0;
   for(const s of sectors.values()){for(const [k,original] of s.buffers){
-   const paint=k==='yellow2'||k==='white2',b=paint?drapeRoadPaint(original,paintIndex):original;
+   const paint=k==='yellow2'||k==='white2',b=paint?drapeRoadPaint(original,paintIndex,{coverageOnly:!!paintAtlas}):original;
    if(paint){paintSourceArea+=b.sourceArea;paintCoveredArea+=b.coveredArea;}
    if(!b.i.length||(paint&&paintAtlas))continue;
    if(b.paintUV&&b.paintUV.some(v=>!Number.isFinite(v)))throw Error('Incomplete road paint UVs '+k);
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
    const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
-  }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);}
+  }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);
+   yield {message:'Assembling road sectors…',measurement:{label:'Road sectors',completed:++assembled,total:sectors.size}};
+  }
   paintIndex.clear();
   published=true;
  }finally{if(!published)dispose();}

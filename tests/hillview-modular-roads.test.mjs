@@ -65,6 +65,10 @@ test('lane paint conforms to every actual pavement plane across a grade break',(
  addHeightTriangles(index,p,[0,1,2,2,1,3,2,3,4,4,3,5]);
  const original={p:[.2,.004,.2,.2,.004,.8,1.8,.804,.2,1.8,.804,.8],c:Array(12).fill(1),i:[0,1,2,2,1,3]};
  const b=drapeRoadPaint(original,index);
+ const measured=drapeRoadPaint(original,index,{coverageOnly:true});
+ assert.equal(measured.sourceArea,b.sourceArea);
+ assert.equal(measured.coveredArea,b.coveredArea);
+ assert.equal(measured.i.length+measured.p.length+measured.c.length+measured.uv.length,0);
  assert.ok(Math.abs(b.sourceArea-.96)<1e-8);
  assert.ok(Math.abs(b.coveredArea-b.sourceArea)<1e-8);
  assert.ok(b.i.length>original.i.length);

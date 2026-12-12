@@ -39,7 +39,13 @@ export function rasterPaintCoverage(triangles,size=CORE){
 }
 const srgb=v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;};
 const yellow=[190,146,42].map(srgb),white=[195,191,176].map(srgb);
-export function createRoadPaintAtlas(records,maxAnisotropy=1){
+export function createRoadPaintAtlas(...args){
+ const jobs=buildRoadPaintAtlas(...args);
+ let step;
+ do{step=jobs.next();}while(!step.done);
+ return step.value;
+}
+export function* buildRoadPaintAtlas(records,maxAnisotropy=1){
  const patterns=new Map(),regions=new Map();
  for(const record of records){
   const key=JSON.stringify([record.yellow,record.white]);
@@ -61,6 +67,7 @@ export function createRoadPaintAtlas(records,maxAnisotropy=1){
    for(let c=0;c<3;c++)bytes[k+c]=Math.round((ny*yellow[c]+nw*white[c])*255/16);
    bytes[k+3]=Math.round(n*255/16);
   }
+  yield {message:'Filtering authored road markings…',measurement:{label:'Paint patterns',completed:pattern.index+1,total:patterns.size}};
  }
  const texture=new T.DataArrayTexture(bytes,width,height,depth);
  texture.name='Hillview road paint coverage atlas';texture.colorSpace=T.NoColorSpace;texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.generateMipmaps=true;texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;texture.anisotropy=clamp(maxAnisotropy,1,16);texture.needsUpdate=true;

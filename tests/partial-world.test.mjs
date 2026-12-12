@@ -35,3 +35,23 @@ test('cancellation inside terrain and road delegation releases unfinished geomet
   assert.throws(()=>failed.next(),/Civil materials/);assert.equal(parent.children.length,0);
  }finally{T.BufferGeometry.prototype.dispose=original;mat.dispose();}
 });
+
+test('road loading counts each real module, paint pattern and assembled sector through handoff',async()=>{
+ const {installCanvasDouble}=await import('./fixtures/canvas-double.mjs');
+ const reset=installCanvasDouble(),jobs=buildRoads(),finished=new Map();let system;
+ try{
+  for(;;){
+   const job=jobs.next();
+   if(job.done){system=job.value;break;}
+   const q=job.value.measurement;
+   if(!q)continue;
+   assert.equal(q.completed,(finished.get(q.label)??(q.label==='Road modules'?-1:0))+1);
+   assert.ok(q.completed<=q.total);
+   finished.set(q.label,q.completed);
+  }
+  const stats=system.stats();
+  assert.equal(finished.get('Road modules'),stats.modules);
+  assert.equal(finished.get('Paint patterns'),stats.paintAtlas.patterns);
+  assert.equal(finished.get('Road sectors'),stats.sectors);
+ }finally{jobs.return();system?.dispose();reset();}
+});
