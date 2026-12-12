@@ -48,11 +48,15 @@ export function createWaterSurface(parent){
    vec3 refracted=refract(-normalize(vViewPosition),normal,1./1.333);
    float attenuation=1.-exp(-column*1.45/max(.25,abs(dot(normal,refracted))));
    float bedNoise=.5+.25*cos(dot(xy,vec2(13.2,8.3))+swell*1.9)+.25*sin(dot(xy,vec2(-7.1,21.3))+ripple);
-   float sediment=(1.-smoothstep(.08,1.1,column))*bedNoise;
+   // Bed deposits are fixed in world space. Only the fine suspended
+   // component follows the waves, and neither term creates foam.
+   float bars=.5+.27*sin(xy.x*3.6+sin(xy.y*2.7)+.91*cos(xy.y*.93))+.23*cos(xy.x*8.23-xy.y*4.17);
+   float sediment=(1.-smoothstep(.055,.79,column))*(.71*bars+.29*bedNoise);
+   vec3 deposit=mix(vec3(.024,.042,.028),vec3(.168,.111,.048),bars);
    float lace=smoothstep(.06,.68,foamMass*(1.5+bedNoise*2.4));
    float horizon=smoothstep(-.02,.22,reflected.y);
    vec3 sky=mix(vec3(.085,.122,.096),vec3(.65,.74,.81),horizon)*skyLight;
-   outgoingLight=mix(outgoingLight+skyLight*vec3(.094,.069,.036)*sediment,sky,pzFresnel);
+   outgoingLight=mix(outgoingLight+skyLight*deposit*sediment,sky,pzFresnel);
    outgoingLight=mix(outgoingLight,skyLight*vec3(.72,.79,.73),lace*.69);
    diffuseColor.a=mix(.22,.87,attenuation)+pzFresnel*(.66-.56*attenuation);
    diffuseColor.a=mix(diffuseColor.a,.98,lace)*smoothstep(.001,.075,column);

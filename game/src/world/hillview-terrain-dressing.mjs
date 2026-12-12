@@ -91,10 +91,11 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   }c.loaded=true;
   // Yield before building one cell.
   current=(async()=>{if(!await yieldTask(c.controller.signal))return;
+   const base=dressingPlan(c.tile.id);
    if(naturalClutter&&c.tile.group?.isObject3D){
-    c.edge=undergrowth(c.tile);
+    c.edge=undergrowth(c.tile,base);
    }
-   const base=dressingPlan(c.tile.id),trees=c.trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
+   const trees=c.trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
    for(const p of base){
     // Generic clutter anchors are reserved, not rendered twice.
     if(naturalClutter&&library.groundClutterBatch&&p.key==='ground-clutter')continue;
