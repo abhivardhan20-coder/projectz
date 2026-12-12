@@ -113,11 +113,14 @@ test('The far bank stays outside the solver, unloads and retires with native wat
  const bank=root.getObjectByName('Beyond the east bank'),p=bank.geometry.attributes.position;
  for(let i=0;i<p.count;i++)assert.ok(p.getX(i)>=300);
  assert.ok(bank.geometry.index.count/3<17000);
+ assert.equal(bank.geometry.attributes.uv.count,p.count);
+ assert.ok(bank.material.map.generateMipmaps&&bank.material.alphaTest>0);
+ let maps=0;bank.material.map.addEventListener('dispose',()=>maps++);
  let disposed=0;bank.geometry.addEventListener('dispose',()=>disposed++);
  tick(120);assert.equal(bank.visible,false);
  tick(276);assert.equal(root.getObjectByName(bank.name),bank);
  assert.ok(bank.visible);water.dispose();water.dispose();
- assert.equal(disposed,1);assert.equal(bank.parent,null);
+ assert.equal(disposed,1);assert.equal(maps,1);assert.equal(bank.parent,null);
 });
 
 test('High views retain the complete estuary at the same geographic observer',async()=>{

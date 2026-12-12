@@ -7,7 +7,7 @@ import {finishBatch} from './distant-sites.mjs';
 
 // One metre-scaled, mip-filtered albedo multiplier. Soft clumps survive the
 // horizon LOD without adding per-leaf meshes or an alpha overdraw pass.
-function crownDetail(){
+export function crownDetail(){
  const n=64,bytes=new Uint8Array(n*n*4);
  const mix=(a,b,t)=>a+(b-a)*t;
  function value(x,y,period){return ((Math.imul(x%period,217645177)^Math.imul(y%period,99661339)^0x1534a750)>>>0)%1021/1020;}
