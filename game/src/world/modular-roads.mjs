@@ -163,10 +163,12 @@ export function createModularRoadSystem(...args){
 }
 export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
- const root=new T.Group();root.name='Native modular Hillview roads';parent?.add(root);
+ const root=new T.Group();root.name='Native modular Hillview roads';
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
  const sectors=new Map(),heightIndex=new Map(),paintIndex=new Map(),features={},details=[],paintModules=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0,paintSourceArea=0,paintCoveredArea=0,paintAtlas=null;
+ let published=false;
  try{
+  parent?.add(root);
   const message='Preparing road geometry…',label='Road modules',total=plan.length;
   let completed=0;
   yield {message,measurement:{completed,total,label}};
@@ -224,7 +226,8 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
    const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
   }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);}
   paintIndex.clear();
- }catch(error){dispose();throw error;}
+  published=true;
+ }finally{if(!published)dispose();}
  function heightAt(x,z){
   let best=null;for(const {p,a,b,c,den} of heightIndex.get(binKey(x,z))??[]){const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den,w=1-u-v;if(u>=-1e-5&&v>=-1e-5&&w>=-1e-5){const y=u*p[a+1]+v*p[b+1]+w*p[c+1];if(best===null||y>best)best=y;}}return best;
  }

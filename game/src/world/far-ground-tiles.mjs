@@ -19,6 +19,14 @@ export function* buildFarGround(materials,{span=2,foundry=null}={}){
  const group=new T.Group();group.name='Spatial distant terrain';const tiles=[];let disposed=false,coarseCells=0,savedTriangles=0,maxSampleError=0;
  const total=Math.ceil(count/span)**2;
  const message='Building distant terrain…',label='Terrain tiles';
+ let published=false;
+ function dispose(){
+  if(disposed)return;
+  disposed=true;
+  for(const t of tiles)t.mesh.geometry.dispose();
+  group.removeFromParent();group.clear();tiles.length=0;
+ }
+ try{
  yield {message,measurement:{completed:0,total,label}};
  for(let z=0;z<count;z+=span)for(let x=0;x<count;x+=span){
   const p=[],n=[],uv=[],cells=[],fields={terrainMat0:[],terrainMat1:[],terrainMat2:[],terrainAux:[]};
@@ -50,6 +58,7 @@ export function* buildFarGround(materials,{span=2,foundry=null}={}){
    if(foundry&&cursor)geo.addGroup(0,cursor,0);geo.setDrawRange(0,cursor);index.needsUpdate=true;mesh.visible=cursor>0;tile.triangles=cursor/3;
   }
  }
- setActiveCells([]);
- return {group,setActiveCells,stats:()=>({tiles:tiles.length,coarseCells,savedTriangles,maxSampleError,visibleTiles:tiles.filter(t=>t.mesh.visible).length,triangles:tiles.reduce((n,t)=>n+t.triangles,0)}),dispose(){if(disposed)return;disposed=true;for(const t of tiles)t.mesh.geometry.dispose();group.removeFromParent();group.clear();tiles.length=0;}};
+ setActiveCells([]);published=true;
+ return {group,setActiveCells,stats:()=>({tiles:tiles.length,coarseCells,savedTriangles,maxSampleError,visibleTiles:tiles.filter(t=>t.mesh.visible).length,triangles:tiles.reduce((n,t)=>n+t.triangles,0)}),dispose};
+ }finally{if(!published)dispose();}
 }

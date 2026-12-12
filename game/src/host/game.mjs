@@ -83,6 +83,7 @@ const environmentEnabled=params.get('environment')!=='off';
 const meleeIntent=createMeleeIntent();
 let atmosphere=null,lighting=null,flashlightView=null,water=null,waterLoading=null,wildlife=null,wildlifeLoading=null,infected=null,infectedLoading=null,locomotion=createWaterLocomotion(),environmentWeather={wind:[0,0],rain:0};
 async function releaseSession(){
+ gpuGate?.reset();
  acceleration.dispose();
  // Detach the old ownership graph before disposal, and invalidate pending
  // imports through the existing runId/state checks. Always attempt every
@@ -335,7 +336,7 @@ async function startGame(saved,graphicsOptions={},continuation=null){
  const construction=buildNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});
  // Coalesce cheap adjacent steps. Never use elapsed time as a work count.
  let checkpoint=performance.now(),lastMessage='';
- for(;;){
+ try{for(;;){
   const job=construction.next();
   if(job.done){world=job.value;break;}
   const {message,measurement=null}=job.value;
@@ -345,9 +346,10 @@ async function startGame(saved,graphicsOptions={},continuation=null){
   }
   if(overBudget){
    await yieldLoadingPaint(document);
+   checkStartup(id);
    checkpoint=performance.now();
   }
- }
+ }}finally{construction.return();}
  checkStartup(id);
  if(saved)loadingPresentation.screen(id,'continue','Restoring saved world state…');
  else loadingPresentation.stage(id,'Creating survival session…');
