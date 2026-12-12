@@ -1,3 +1,4 @@
+import {acceleration} from '../wasm/runtime.mjs';
 /* Deterministic civil surface mesh. All public positions here are physical metres. */
 import {size,scale,chunkSize,sites,roads} from './layout.mjs';
 import {foundryRelief,foundryFieldAt,terrainTypeFor,fieldTraversal,terrainRegions} from './terrain-regions.mjs';
@@ -82,13 +83,52 @@ export function terrainSampleAt(x,z,{water=null,roads=null}={}){
  return {terrainType:terrainTypeAt(x,z),height:Number.isFinite(paved)?Math.max(heightAt(x,z),paved):heightAt(x,z),normal,...fieldTraversal(field,slope,waterDepth),vegetation:field.veg};
 }
 export function terrainAllowsVegetation(x,z){const surface=surfaceAt(x,z),type=terrainTypeAt(x,z);return ['grass','woodland','verge'].includes(surface)&&!['parking','sidewalk','road','gravel','mud','ditch','drainage','dirt'].includes(type);}
-export function terrainHeightfield(i,j,resolution=32){if(!Number.isInteger(resolution)||resolution<1||resolution>256||!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=size/chunkSize||j>=size/chunkSize)throw Error('Invalid terrain heightfield');const origin=[i*CELL_METRES,j*CELL_METRES],spacing=CELL_METRES/resolution,values=new Float32Array((resolution+1)**2);for(let z=0;z<=resolution;z++)for(let x=0;x<=resolution;x++)values[z*(resolution+1)+x]=heightAt(origin[0]+x*spacing,origin[1]+z*spacing);return {origin,spacing,resolution,values};}
+// Transfer a small window of the authoritative lattice. Include the next
+// cut at an exact boundary to preserve heightAt's right-hand tie breaking.
+function terrainBatch(op,xs,zs,consume){
+ const r=op===3?.03:0;
+ const window=(axis,t)=>{
+  const start=bracket(axis,Math.max(0,t[0]-r));
+  const end=bracket(axis,Math.min(WORLD_METRES,t.at(-1)+r))+2;
+  return [start,end-start];
+ };
+ const [i,w]=window(X,xs),[j,h]=window(Z,zs);
+ const len=4+w+h+w*h+xs.length+zs.length;
+ return acceleration.batch(op,len,xs.length*zs.length*(op===3?3:1),data=>{
+  data.set([w,h,xs.length,zs.length]);let k=4;
+  for(let a=0;a<w;a++)data[k++]=X[i+a];
+  for(let b=0;b<h;b++)data[k++]=Z[j+b];
+  for(let b=0;b<h;b++)for(let a=0;a<w;a++)data[k++]=node(i+a,j+b);
+  data.set(xs,k);data.set(zs,k+xs.length);
+ },consume);
+}
+export function terrainHeightfield(i,j,resolution=32){
+ if(!Number.isInteger(resolution)||resolution<1||resolution>256||!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=size/chunkSize||j>=size/chunkSize)throw Error('Invalid terrain heightfield');
+ const origin=[i*CELL_METRES,j*CELL_METRES],spacing=CELL_METRES/resolution,values=new Float32Array((resolution+1)**2);
+ let filled=false;
+ if(acceleration.enabled(4)){
+  const axis=start=>Float64Array.from({length:resolution+1},(_,k)=>start+k*spacing);
+  filled=terrainBatch(4,axis(origin[0]),axis(origin[1]),(data,k)=>{
+   values.set(data.subarray(k,k+values.length));return true;
+  });
+ }
+ if(!filled)for(let z=0;z<=resolution;z++)for(let x=0;x<=resolution;x++)values[z*(resolution+1)+x]=heightAt(origin[0]+x*spacing,origin[1]+z*spacing);
+ return {origin,spacing,resolution,values};
+}
 export function makeCivilChunk(i,j){
   const count=size/chunkSize;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=count||j>=count)throw Error('Invalid civil chunk');
   const x0=i*CELL_METRES,z0=j*CELL_METRES,x1=x0+CELL_METRES,z1=z0+CELL_METRES;
   const xs=X.filter(x=>x>=x0&&x<=x1),zs=Z.filter(z=>z>=z0&&z<=z1),w=xs.length;
   const position=new Float32Array(w*zs.length*3),normal=new Float32Array(position.length),uv=new Float32Array(w*zs.length*2);
-  for(let j=0;j<zs.length;j++)for(let i=0;i<w;i++){const k=j*w+i,x=xs[i],z=zs[j];position.set([x,heightAt(x,z),z],k*3);normal.set(normalAt(x,z),k*3);uv.set([x/4,z/4],k*2);}
+  const filled=acceleration.enabled(3)&&terrainBatch(3,xs,zs,(data,offset)=>{
+   for(let j=0;j<zs.length;j++)for(let i=0;i<w;i++){
+    const k=j*w+i,x=xs[i],z=zs[j],p=offset+k*3;
+    const dx=data[p+1],dz=data[p+2],n=Math.hypot(dx,1,dz);
+    position.set([x,data[p],z],k*3);normal.set([-dx/n,1/n,-dz/n],k*3);uv.set([x/4,z/4],k*2);
+   }
+   return true;
+  });
+  if(!filled)for(let j=0;j<zs.length;j++)for(let i=0;i<w;i++){const k=j*w+i,x=xs[i],z=zs[j];position.set([x,heightAt(x,z),z],k*3);normal.set(normalAt(x,z),k*3);uv.set([x/4,z/4],k*2);}
   const batches=MATERIALS.map(()=>[]);
   for(let j=0;j<zs.length-1;j++)for(let i=0;i<w-1;i++){
     const a=j*w+i,b=a+1,c=a+w,d=c+1,mat=MATERIALS.indexOf(surfaceAt((xs[i]+xs[i+1])/2,(zs[j]+zs[j+1])/2));

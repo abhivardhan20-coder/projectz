@@ -1,3 +1,6 @@
+import {enable} from './node-loader.mjs';
+import assert from 'node:assert/strict';
+import {acceleration} from '../../game/src/wasm/runtime.mjs';
 // Deterministic single-thread workloads. Times include input packing and validation.
 import {installCanvasDouble} from '../../tests/fixtures/canvas-double.mjs';
 import {makeSiteLibrary} from '../../game/src/world/native-sites.mjs';
@@ -44,5 +47,12 @@ function run(){
  }
  return results;
 }
-try{console.log(JSON.stringify({node:process.version,colliders:site.collision().length,js:run()}));}
+try{
+ const js=run();
+ assert.ok(await enable());
+ const wasm=run();
+ for(const key of Object.keys(js))assert.equal(js[key].sum,wasm[key].sum,key);
+ assert.equal(acceleration.stats().state,'ready');
+ console.log(JSON.stringify({node:process.version,colliders:site.collision().length,js,wasm,memory:acceleration.stats()}));
+}
 finally{site.dispose();lib.dispose();reset();}

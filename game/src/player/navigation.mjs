@@ -1,3 +1,4 @@
+import {acceleration} from '../wasm/runtime.mjs';
 /* Movement against the authored collision descriptors. Positions are metres, +Y up. */
 import {heightAt} from '../world/civil-mesh.mjs';
 import {cellAt,scale,size} from '../world/layout.mjs';
@@ -10,12 +11,41 @@ const CONTACT_EPS=1e-7,SWEEP_STEP=.12,MAX_SWEEP_DISTANCE=Math.SQRT2*size*scale;
 const floorCache=new WeakMap();
 function walkableSurfaces(site){if(!floorCache.has(site))floorCache.set(site,site.navigation()?.surfaces??[]);return floorCache.get(site);}
 export function collisionShape(c){if(c.center&&c.size)return {center:c.center,half:c.size.map(n=>n/2),yaw:c.yaw??0};if(c.center&&c.halfSize){const q=c.quaternion??[0,0,0,1];return {center:c.center,half:c.halfSize,yaw:Math.atan2(2*(q[3]*q[1]+q[0]*q[2]),1-2*(q[1]**2+q[2]**2))};}if([c.x,c.y,c.z,c.w,c.h,c.d].every(Number.isFinite))return {center:[c.x,c.y,c.z],half:[c.w/2,c.h/2,c.d/2],yaw:c.ry??0};return null;}
+// Never retain a site snapshot. Doors, loaded cells and fixtures may change
+// between any two probes, even when both belong to one fixed step.
+export function boxBatch(rows,from,to,radius,height){
+ const op=to?2:1;
+ if(!acceleration.enabled(op)||!Array.isArray(rows)||rows.length<2||rows.length>4096)return null;
+ return acceleration.batch(op,6+8*rows.length,1,data=>{
+  data.set(from);
+  if(to)data.set(to,3);
+  else{data[3]=radius;data[4]=height;data[5]=0;}
+  let k=6;
+  for(const row of rows){
+   if(row.walkable||row.blocksMovement===false)continue;
+   const shape=collisionShape(row);
+   if(!shape)continue;
+   const {center,half,yaw}=shape;
+   if(center.length!==3||half.length!==3)return false;
+   data.set(center,k);data.set(half,k+3);
+   data[k+6]=Math.cos(yaw);data[k+7]=Math.sin(yaw);k+=8;
+  }
+  return k;
+ },(data,k)=>{
+  if(data[k]!==0&&data[k]!==1)throw Error('Invalid overlap flag');
+  return data[k]===1;
+ });
+}
 function polygonContains(x,z,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[2]>z)!==(b[2]>z)&&x<(b[0]-a[0])*(z-a[2])/(b[2]-a[2])+a[0])hit=!hit;}return hit;}
 export function groundAt(world,x,z,feetY,maxRise=.32){let best=heightAt(x,z);const paved=world.modularRoads?.heightAt(x,z);if(Number.isFinite(paved))best=Math.max(best,paved);const wasteFloor=world.waste?.groundAt(x,z);if(Number.isFinite(wasteFloor)&&wasteFloor<=feetY+maxRise)best=Math.max(best,wasteFloor);for(const site of world.stream.activeBuildings()){if(!inside(x,z,site.bounds,1))continue;const q=site.worldToLocal([x,feetY,z]);for(const s of walkableSurfaces(site)){let y;if(s.polygon){if(!polygonContains(q[0],q[2],s.polygon))continue;y=s.height??s.polygon[0][1];}else{if(q[0]<s.x0-.02||q[0]>s.x1+.02||q[2]<s.z0-.02||q[2]>s.z1+.02)continue;y=s.ramp?s.ramp.y0+(s.ramp.y1-s.ramp.y0)*clamp((q[2]-s.ramp.start)/(s.ramp.end-s.ramp.start),0,1):s.axis&&Number.isFinite(s.rise)&&Math.abs(s.end-s.start)>1e-9?s.y+s.rise*clamp(((s.axis==='x'?q[0]:q[2])-s.start)/(s.end-s.start),0,1):s.y;}if(Number.isFinite(y)){const wy=site.localToWorld([q[0],y,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}}
  // Some furnished markets expose their navigation floor as nodes, not a surface list.
  if(site.id==='D01'&&Math.abs(q[0])<=17.7&&Math.abs(q[2])<=11.7){const wy=site.localToWorld([q[0],.15,q[2]])[1];if(wy<=feetY+maxRise)best=Math.max(best,wy);}
  }return best;}
-export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(p?.length!==3||!p.every(Number.isFinite)||!Number.isFinite(radius)||radius<0||!Number.isFinite(height)||height<=0||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);for(const c of (site.group?.collisionCandidates?.(q,radius)??site.group?.collisionNear?.(q[1],height)??site.collision())){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy-CONTACT_EPS||q[1]+height<=y-hy+CONTACT_EPS)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius-CONTACT_EPS&&Math.abs(oz)<hz+radius-CONTACT_EPS)return false;}}return true;}
+export function canOccupy(world,p,{radius=.23,height=1.68,from=null}={}){if(p?.length!==3||!p.every(Number.isFinite)||!Number.isFinite(radius)||radius<0||!Number.isFinite(height)||height<=0||p[0]<radius||p[0]>300-radius||p[2]<radius||p[2]>300-radius)return false;const cell=cellAt(p[0]/scale,p[2]/scale);if(!cell||!world.stream.canEnterCell(cell)||world.obstructs?.(p,{radius,height,from}))return false;for(const site of world.stream.activeBuildings()){if(!inside(p[0],p[2],site.bounds,radius+.1))continue;const q=site.worldToLocal(p);const candidates=site.group?.collisionCandidates?.(q,radius)??site.group?.collisionNear?.(q[1],height)??site.collision();
+ const hit=boxBatch(candidates,q,null,radius,height);
+ if(hit===true)return false;
+ if(hit===false)continue;
+ for(const c of candidates){if(c.walkable||c.blocksMovement===false)continue;const s=collisionShape(c);if(!s)continue;const [x,y,z]=s.center,[hx,hy,hz]=s.half;if(q[1]+.025>=y+hy-CONTACT_EPS||q[1]+height<=y-hy+CONTACT_EPS)continue;const dx=q[0]-x,dz=q[2]-z,co=Math.cos(s.yaw),si=Math.sin(s.yaw);const ox=co*dx-si*dz,oz=si*dx+co*dz;if(Math.abs(ox)<hx+radius-CONTACT_EPS&&Math.abs(oz)<hz+radius-CONTACT_EPS)return false;}}return true;}
 /* A collision-free capsule can still be hundreds of metres above terrain.
  * Validate restored feet against the real support, not only overlap.
  * Existing saves may be mid-step or mid-buoyancy transition. */

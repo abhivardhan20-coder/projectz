@@ -2,7 +2,7 @@ import {hasRepairTool} from './workshop-state.mjs';
 /* Lightweight native infected gameplay, independent of model construction.
  * The roads are authored Hillview positions, not a second navigation world. */
 import {heightAt,surfaceAt} from '../world/civil-mesh.mjs';
-import {movePlayer,collisionShape} from '../player/navigation.mjs';
+import {movePlayer,collisionShape,boxBatch} from '../player/navigation.mjs';
 import {cellAt,scale,roads,roadNodes} from '../world/layout.mjs';
 import {damage} from './player-vitals.mjs';
 // Stable ID order and legacy saved anchors. Spawn axes come from the same
@@ -100,7 +100,10 @@ export function clearSight(world,from,to){
  for(const site of world.stream.activeBuildings()){
   const box=site.bounds;if(!box||Math.max(a[0],b[0])<box.min.x-.1||Math.min(a[0],b[0])>box.max.x+.1||Math.max(a[2],b[2])<box.min.z-.1||Math.min(a[2],b[2])>box.max.z+.1)continue;
   const p=site.worldToLocal(a),q=site.worldToLocal(b);
-  for(const c of site.collision()){if(c.walkable||c.blocksMovement===false)continue;const shape=collisionShape(c);if(shape&&intersectsBox(p,q,shape))return false;}
+  const candidates=site.collision(),hit=boxBatch(candidates,p,q);
+  if(hit===true)return false;
+  if(hit===false)continue;
+  for(const c of candidates){if(c.walkable||c.blocksMovement===false)continue;const shape=collisionShape(c);if(shape&&intersectsBox(p,q,shape))return false;}
  }
  // Environmental obstacles are not in building collision arrays. Sample them
  // with a short interval, and never see through terrain cells that are not ready.

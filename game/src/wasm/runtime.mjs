@@ -77,7 +77,12 @@ export function createRuntime(){
   busy=true;
   try{
    const memory=scratch();
-   if(pack(memory)===false||token!==generation)return null;
+   const packed=pack(memory);
+   if(packed===false||token!==generation)return null;
+   if(packed!==undefined){
+    if(!Number.isSafeInteger(packed)||packed<=0||packed>len)return null;
+    len=packed;
+   }
    const written=api.execute(op,len);
    if(token!==generation)return null;
    if(!written)return null; // Rust declined this input.

@@ -1,3 +1,4 @@
+import {acceleration} from '../../wasm/runtime.mjs';
 /** Bind V100's conservative 65×65 LandFlow grid to one authored 32m zone. */
 import {createPhysicsCore} from './donor-v100.mjs';
 const {LandFlow,landN:N,landDx:DX,landArea:A}=createPhysicsCore();
@@ -30,7 +31,16 @@ export function createFloodDomain({id,center,terrain,foundation=()=>false,pervio
   // V100's source/soil policy was demo-specific. Apply precipitation and
   // infiltration to authored exposed cells and leave its face solver intact.
   const deposited=rain*dt/3600000,capacity=infiltration*dt/3600000;
-  for(let i=0;i<land.depth.length;i++){
+  const n=land.depth.length;
+  const applied=!land.sedimentActive&&acceleration.enabled(5)&&acceleration.batch(5,4+n*3,n+2,data=>{
+   data.set([land.added,land.infiltrated,deposited,capacity]);
+   data.set(land.depth,4);data.set(blocked,4+n);data.set(soakMask,4+2*n);
+  },(data,k)=>{
+   for(let i=0;i<n;i++)if(data[k+i]<0||data[k+i]>5000||(blocked[i]&&data[k+i]!==0))return false;
+   if(data[k+n]<land.added||data[k+n+1]<land.infiltrated)return false;
+   land.depth.set(data.subarray(k,k+n));land.added=data[k+n];land.infiltrated=data[k+n+1];return true;
+  });
+  if(!applied)for(let i=0;i<land.depth.length;i++){
    if(blocked[i])continue;
    const soak=soakMask[i]?Math.min(land.depth[i]+deposited,capacity):0;
    land.depth[i]+=deposited;land.removeSediment(i,soak,true);land.depth[i]-=soak;
