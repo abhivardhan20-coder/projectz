@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "scope": "authoring_only",
+  "world": "Hillview Alpha",
+  "logicalWorldSize": [
+    100,
+    100
+  ],
+  "metresPerLogicalUnit": 3,
+  "visualIdentity": "Silent Civilization: Grounded Atmospheric Naturalism",
+  "runtimeBundled": false,
+  "blueprint": {
+    "path": "blueprint/Hillview_Alpha_World_Placement_Blueprint.png",
+    "originalFilename": "download(1).png",
+    "origin": "exact_owner_supplied_bytes",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 3820929,
+    "sha256": "61d278793ea4796ff3476b2c766f348634e699e233d47c4fa193302479a1f9cb"
+  },
+  "images": [
+    {
+      "id": "PZ_REF_001",
+      "filename": "PZ_REF_001_Silent_Civilization_Visual_Identity.png",
+      "title": "Silent Civilization Visual Identity",
+      "intendedDistricts": [],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Mood composition; bearing unspecified"
+      },
+      "associatedAssetIds": [],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "1.png",
+      "interpretationNotes": "Visual identity only; do not derive geography from this image.",
+      "path": "visual-identity/PZ_REF_001_Silent_Civilization_Visual_Identity.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 4163632,
+      "sha256": "3c397fc0ef15960b381e94d0f01f9bdca925e8f7480d796bcf6db064803e1bc4"
+    },
+    {
+      "id": "PZ_REF_002",
+      "filename": "PZ_REF_002_Hillview_World_Overview.png",
+      "title": "Hillview World Overview",
+      "intendedDistricts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Aerial plan, north up"
+      },
+      "associatedAssetIds": [
+        "H04",
+        "H03",
+        "H05",
+        "H01",
+        "H02",
+        "H06",
+        "APARTMENT",
+        "CLINIC",
+        "MARKET",
+        "UTIL_U06",
+        "UTIL_U04",
+        "CHICKEN_HABITAT"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "2.png",
+      "interpretationNotes": "Oblique/aerial source art is not a survey. Use the original blueprint for geometry.",
+      "path": "world/PZ_REF_002_Hillview_World_Overview.png",
+      "width": 1258,
+      "height": 1250,
+      "bytes": 4198932,
+      "sha256": "d37161ce56c50e5845515dbd195433429e5f978e9b1bd582f714cba5b3d140f0"
+    },
+    {
+      "id": "PZ_REF_003",
+      "filename": "PZ_REF_003_Central_Intersection.png",
+      "title": "Central Intersection",
+      "intendedDistricts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "siteIds": [
+        "A06",
+        "B01",
+        "B02",
+        "C01"
+      ],
+      "camera": {
+        "orientation": "Shoulder at central crossing, generally north/northeast",
+        "worldAnchor": "MID",
+        "anchorLogicalXZ": [
+          49.6,
+          53
+        ]
+      },
+      "associatedAssetIds": [
+        "H06",
+        "APARTMENT",
+        "CLINIC"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "3.png",
+      "interpretationNotes": "Do not reproduce any illustrative storefronts north of MID; use the blueprint.",
+      "path": "world/PZ_REF_003_Central_Intersection.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3506223,
+      "sha256": "8d04a2d7cdf4b7a9a54b3dc3887f4ea4de7e9f37efc37e5f46cecc06d543d525"
+    },
+    {
+      "id": "PZ_REF_004",
+      "filename": "PZ_REF_004_Street_And_Road_Materials.png",
+      "title": "Street And Road Materials",
+      "intendedDistricts": [
+        "A",
+        "H"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Shoulder along a residential road; exact bearing not inferred"
+      },
+      "associatedAssetIds": [],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "4.png",
+      "path": "world/PZ_REF_004_Street_And_Road_Materials.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3659658,
+      "sha256": "65238f9a731a123e4a0db4ed7e55ba8f82ca53cef50074c6ef51d5e896955716"
+    },
+    {
+      "id": "PZ_REF_005",
+      "filename": "PZ_REF_005_Residential_District.png",
+      "title": "Residential District",
+      "intendedDistricts": [
+        "A"
+      ],
+      "siteIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "camera": {
+        "orientation": "Elevated look across residential street; exact bearing not inferred"
+      },
+      "associatedAssetIds": [
+        "H04",
+        "H03",
+        "H05",
+        "H01",
+        "H02",
+        "H06"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "5.png",
+      "interpretationNotes": "Roof labels are reference annotations, not world signage.",
+      "path": "residential/PZ_REF_005_Residential_District.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3760777,
+      "sha256": "24b7ef7ec47e0d8e75cdca640ad885000b3d63877ea02ecb99ad2eeb7a0bdf4f"
+    },
+    {
+      "id": "PZ_REF_006",
+      "filename": "PZ_REF_006_A01_House_Exterior.png",
+      "title": "A01 House Exterior",
+      "intendedDistricts": [
+        "A"
+      ],
+      "siteIds": [
+        "A01"
+      ],
+      "camera": {
+        "orientation": "From south street toward front entry"
+      },
+      "associatedAssetIds": [
+        "H04"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "6.png",
+      "interpretationNotes": "Source art may include overlay graphics; not an approved UI reference.",
+      "path": "residential/PZ_REF_006_A01_House_Exterior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3737213,
+      "sha256": "dc40c9cabb93e33cd7b013f19523be99f62c603b5b06549cce39f12a946cbe8e"
+    },
+    {
+      "id": "PZ_REF_007",
+      "filename": "PZ_REF_007_A01_Living_Interior.png",
+      "title": "A01 Living Interior",
+      "intendedDistricts": [
+        "A"
+      ],
+      "siteIds": [
+        "A01"
+      ],
+      "camera": {
+        "orientation": "Shoulder from living space toward kitchen"
+      },
+      "associatedAssetIds": [
+        "H04"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "7.png",
+      "path": "residential/PZ_REF_007_A01_Living_Interior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2815725,
+      "sha256": "7555a80ec315e9f31e1926ce393b09c30e777be3263843d7297efdc4837ffa71"
+    },
+    {
+      "id": "PZ_REF_008",
+      "filename": "PZ_REF_008_A01_House_Cutaway.png",
+      "title": "A01 House Cutaway",
+      "intendedDistricts": [
+        "A"
+      ],
+      "siteIds": [
+        "A01"
+      ],
+      "camera": {
+        "orientation": "Elevated roof-off overview; plan-relative"
+      },
+      "associatedAssetIds": [
+        "H04"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "8.png",
+      "interpretationNotes": "Use the original A01 plan for room count and partitions; do not adopt illustrative extra rooms.",
+      "path": "residential/PZ_REF_008_A01_House_Cutaway.png",
+      "width": 1870,
+      "height": 841,
+      "bytes": 3705942,
+      "sha256": "7f612033b3ade7f75f4466581d1a10fe5c6952bc283cc90c4ddc08d5caebddce"
+    },
+    {
+      "id": "PZ_REF_009",
+      "filename": "PZ_REF_009_B01_B02_Apartment_Courtyard.png",
+      "title": "B01 B02 Apartment Courtyard",
+      "intendedDistricts": [
+        "B"
+      ],
+      "siteIds": [
+        "B01",
+        "B02"
+      ],
+      "camera": {
+        "orientation": "From courtyard approach toward the common garden"
+      },
+      "associatedAssetIds": [
+        "APARTMENT",
+        "architecture.apartment.factory"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "owner_supplied",
+      "originalFilename": "9.png",
+      "interpretationNotes": "Use the blueprint and approved floor counts, not the perspective in this image, for massing.",
+      "path": "apartments/PZ_REF_009_B01_B02_Apartment_Courtyard.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3778368,
+      "sha256": "70a27e73e1a3db150fb111ec502f00f5ecc560a4ef8dede5756deae26ec87de3"
+    },
+    {
+      "id": "PZ_REF_010",
+      "filename": "PZ_REF_010_B01_Typical_Floor.png",
+      "title": "Apartment interior and circulation",
+      "intendedDistricts": [
+        "B"
+      ],
+      "siteIds": [
+        "B01"
+      ],
+      "camera": {
+        "orientation": "Roof-off near-orthographic; plan page top is stair side"
+      },
+      "associatedAssetIds": [
+        "APARTMENT",
+        "architecture.apartment.factory"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "The plan page top holds the shared stairs. Use the blueprint, not the illustration, for wall dimensions, exact doors and plumbing.",
+      "revision": 2,
+      "path": "apartments/PZ_REF_010_B01_Typical_Floor.png",
+      "width": 1983,
+      "height": 793,
+      "bytes": 2835665,
+      "sha256": "d536cde21f34791977669ff10f307657a201df7713da624077d1423c3da76a9a"
+    },
+    {
+      "id": "PZ_REF_011",
+      "filename": "PZ_REF_011_C01_Clinic_Exterior.png",
+      "title": "C01 clinic exterior",
+      "intendedDistricts": [
+        "C"
+      ],
+      "siteIds": [
+        "C01"
+      ],
+      "camera": {
+        "orientation": "From south/front access toward clinic"
+      },
+      "associatedAssetIds": [
+        "CLINIC"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Reference for facade and outdoor materials. Do not infer tenant signage, sustained power or exact ramp dimensions from art.",
+      "path": "medical/PZ_REF_011_C01_Clinic_Exterior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3310971,
+      "sha256": "8ea2dc18651fb71dcc3c483cea8a8867efb01d0032339852f759d3a021eafbf0"
+    },
+    {
+      "id": "PZ_REF_012",
+      "filename": "PZ_REF_012_C01_Clinic_Interior.png",
+      "title": "C01 clinic interior",
+      "intendedDistricts": [
+        "C"
+      ],
+      "siteIds": [
+        "C01"
+      ],
+      "camera": {
+        "orientation": "From entry across waiting area toward reception and exam rooms"
+      },
+      "associatedAssetIds": [
+        "CLINIC"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Fixture placement and powered lighting are illustrative; C01 blueprint and approved power rules win.",
+      "path": "medical/PZ_REF_012_C01_Clinic_Interior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2700667,
+      "sha256": "1a817d219f8294dcd9bfa7415e568dbdee9f5b910e4ba6017f23374ca9842f16"
+    },
+    {
+      "id": "PZ_REF_013",
+      "filename": "PZ_REF_013_D01_Supermarket_Exterior.png",
+      "title": "D01 supermarket exterior",
+      "intendedDistricts": [
+        "D"
+      ],
+      "siteIds": [
+        "D01"
+      ],
+      "camera": {
+        "orientation": "From southeast customer parking toward south entrance"
+      },
+      "associatedAssetIds": [
+        "MARKET",
+        "retail.market.factory"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Marketing signage and storefront materials only; D01 blueprint controls apron, east parking and loading geometry.",
+      "path": "commercial/PZ_REF_013_D01_Supermarket_Exterior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3320051,
+      "sha256": "c329ac65099b984a3e51f92f3b3a21d983e05103d666b8b9a43b4d8cfcf5f583"
+    },
+    {
+      "id": "PZ_REF_014",
+      "filename": "PZ_REF_014_D01_Supermarket_Interior.png",
+      "title": "D01 supermarket interior",
+      "intendedDistricts": [
+        "D"
+      ],
+      "siteIds": [
+        "D01"
+      ],
+      "camera": {
+        "orientation": "From south/customer entry toward rear freezer wall"
+      },
+      "associatedAssetIds": [
+        "MARKET",
+        "retail.market.factory"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Use the D01 drawing for lanes and navigation. Do not infer powered displays or real loot contents from art.",
+      "path": "commercial/PZ_REF_014_D01_Supermarket_Interior.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2845708,
+      "sha256": "de0383f8bd94a534948a19c122429c581dc536e471fa20708485c2d600e0b385"
+    },
+    {
+      "id": "PZ_REF_015",
+      "filename": "PZ_REF_015_E01_Maintenance_Workshop.png",
+      "title": "E01 maintenance workshop exterior and interior",
+      "intendedDistricts": [
+        "E"
+      ],
+      "siteIds": [
+        "E01"
+      ],
+      "camera": {
+        "orientation": "South garage threshold facing into workshop"
+      },
+      "associatedAssetIds": [
+        "UTIL_U06"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Reference for garage threshold materials and furnishing. Use E01 drawing for aisle and service bay locations.",
+      "path": "workshop/PZ_REF_015_E01_Maintenance_Workshop.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3332403,
+      "sha256": "1ddb4debcf2f2fbd910664e500de485a2d167f6f788eaa3a4fcab72071a9ab66"
+    },
+    {
+      "id": "PZ_REF_016",
+      "filename": "PZ_REF_016_F01_Utility_Compound.png",
+      "title": "F01 utility infrastructure",
+      "intendedDistricts": [
+        "F"
+      ],
+      "siteIds": [
+        "F01"
+      ],
+      "camera": {
+        "orientation": "From south service-gate approach toward equipment"
+      },
+      "associatedAssetIds": [
+        "UTIL_U04"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Visual equipment spacing is illustrative; not electrical or service-clearance design evidence.",
+      "path": "utilities/PZ_REF_016_F01_Utility_Compound.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3642884,
+      "sha256": "0fb5b8394843ada4668c51cb349ab8e863e57b67b6746a5fdd6e1c7e6f2517fc"
+    },
+    {
+      "id": "PZ_REF_017",
+      "filename": "PZ_REF_017_G01_Rural_Property.png",
+      "title": "G01 farmhouse and chicken habitat",
+      "intendedDistricts": [
+        "G"
+      ],
+      "siteIds": [
+        "G01-HOUSE",
+        "G01"
+      ],
+      "camera": {
+        "orientation": "From south-side approach, west farmhouse left/east beds right"
+      },
+      "associatedAssetIds": [
+        "H03",
+        "CHICKEN_HABITAT",
+        "animals.poultry.chicken-r08"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Official farm, coop and plot boundaries come from the blueprint; chicken pose is illustrative.",
+      "path": "rural/PZ_REF_017_G01_Rural_Property.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3554564,
+      "sha256": "26ff4f6e6ca7f6b7718ebd718ea66491f08b0abd52dd3821995cac0839d6c7b4"
+    },
+    {
+      "id": "PZ_REF_018",
+      "filename": "PZ_REF_018_H01_Woodland.png",
+      "title": "H01 realistic woodland environment",
+      "intendedDistricts": [
+        "H"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "From west wooded slope generally east toward town"
+      },
+      "associatedAssetIds": [
+        "G34",
+        "G35"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Native asset art target, not permission to erase or reposition approved vegetation.",
+      "path": "woodland/PZ_REF_018_H01_Woodland.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3643731,
+      "sha256": "6f3367c6cf03f22c6496a74e45d5c6fac37dc578d50a250243956698ae5a7a9e"
+    },
+    {
+      "id": "PZ_REF_019",
+      "filename": "PZ_REF_019_Vegetation_Visual_Standards.png",
+      "title": "Vegetation system realism sheet",
+      "intendedDistricts": [
+        "H",
+        "I"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Multiple specimen and detail views"
+      },
+      "associatedAssetIds": [
+        "G33",
+        "G34",
+        "G35",
+        "wave2.bamboo-r01.b1-01",
+        "wave2.climbing-r02.cv-01-01"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Specimens and LOD silhouettes are illustrative; confirm species and all points of integration in canonical data.",
+      "path": "woodland/PZ_REF_019_Vegetation_Visual_Standards.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3200191,
+      "sha256": "b58f25eadc784d0c7bd74b1495dc4270eac84105edd531ed6ffecfefc82a2834"
+    },
+    {
+      "id": "PZ_REF_020",
+      "filename": "PZ_REF_020_I01_Estuary.png",
+      "title": "I01 estuary shoreline",
+      "intendedDistricts": [
+        "I"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Along north–south bank, town west and water east"
+      },
+      "associatedAssetIds": [
+        "animals.crocodile.factory",
+        "L63"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Blueprint controls bank shape and drainage locations. A render does not establish depth, hazard or species behavior.",
+      "path": "estuary/PZ_REF_020_I01_Estuary.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3442001,
+      "sha256": "70146d3eff18802aed8fd6cccdc35655158e930f2afc5613e2188a8ad2c0957a"
+    },
+    {
+      "id": "PZ_REF_021",
+      "filename": "PZ_REF_021_Water_Physics_Standards.png",
+      "title": "Water physics visual benchmark",
+      "intendedDistricts": [
+        "I"
+      ],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Six surface-study viewpoints"
+      },
+      "associatedAssetIds": [
+        "L63",
+        "H42"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Static illustration; no physical hydrodynamics, verified shoreline depths or frame-rate claims.",
+      "path": "estuary/PZ_REF_021_Water_Physics_Standards.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3418006,
+      "sha256": "e534a138200dd1480cffd7eb80ad8b64094a1a23296ae3e857df3a0627ac8fbf"
+    },
+    {
+      "id": "PZ_REF_022",
+      "filename": "PZ_REF_022_Player_Character.png",
+      "title": "Canonical player character",
+      "intendedDistricts": [],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Front, rear, left, right and three-quarter views"
+      },
+      "associatedAssetIds": [
+        "H42"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Character look target only; no approval of a new rig, collision or runtime replacement.",
+      "path": "characters/PZ_REF_022_Player_Character.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2520445,
+      "sha256": "7dcb897fff403444af54180506ea3ec6e5d3a33ec62d41899498197172464564"
+    },
+    {
+      "id": "PZ_REF_023",
+      "filename": "PZ_REF_023_Infected_Character.png",
+      "title": "Infected character visual standard",
+      "intendedDistricts": [],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Front, rear, profile, three-quarter and movement poses"
+      },
+      "associatedAssetIds": [
+        "I46",
+        "I48"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Fictional infected character look and poses only; no rig or medical claims.",
+      "revision": 2,
+      "path": "characters/PZ_REF_023_Infected_Character.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2417330,
+      "sha256": "883a29a9148bdd0cf35cb75aed45e17587b6c8e69ba39312f1fcf9206f5be3b6"
+    },
+    {
+      "id": "PZ_REF_024",
+      "filename": "PZ_REF_024_Lighting_Weather_Consistency.png",
+      "title": "Official atmospheric consistency sheet",
+      "intendedDistricts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "siteIds": [
+        "A06",
+        "B01",
+        "B02",
+        "C01"
+      ],
+      "camera": {
+        "orientation": "Locked shoulder view at central intersection",
+        "worldAnchor": "MID",
+        "anchorLogicalXZ": [
+          49.6,
+          53
+        ]
+      },
+      "associatedAssetIds": [
+        "H06",
+        "APARTMENT",
+        "CLINIC",
+        "H42"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Revised to use the same central-intersection composition as image 26. Lighting and electrical state are illustrative; verify power availability and camera registration in runtime.",
+      "revision": 2,
+      "path": "weather/PZ_REF_024_Lighting_Weather_Consistency.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 3325438,
+      "sha256": "1d671863640918db88e07e5b1c1d08a31a3cc55bc85632a86bebf7c38e033c79"
+    },
+    {
+      "id": "PZ_REF_025",
+      "filename": "PZ_REF_025_Physical_Material_Standards.png",
+      "title": "PBR material realism reference",
+      "intendedDistricts": [],
+      "siteIds": [],
+      "camera": {
+        "orientation": "Neutral, angled light and contextual material views"
+      },
+      "associatedAssetIds": [
+        "L66"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Surface appearance reference, not baked albedo/normal/roughness maps.",
+      "path": "materials/PZ_REF_025_Physical_Material_Standards.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3829243,
+      "sha256": "5c84f8846b6fd85fe7d62da426fee564a2c9d3c5b1636c94c609687560f2bf56"
+    },
+    {
+      "id": "PZ_REF_026",
+      "filename": "PZ_REF_026_Definitive_Gameplay_Benchmark.png",
+      "title": "The definitive Project Z gameplay screenshot",
+      "intendedDistricts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "siteIds": [
+        "A06",
+        "B01",
+        "B02",
+        "C01"
+      ],
+      "camera": {
+        "orientation": "Shoulder near MID intersection, intended north/northeast",
+        "worldAnchor": "MID",
+        "anchorLogicalXZ": [
+          49.6,
+          53
+        ]
+      },
+      "associatedAssetIds": [
+        "H06",
+        "APARTMENT",
+        "CLINIC",
+        "H42",
+        "architecture.apartment.factory"
+      ],
+      "implementationStatus": "reference_only_not_implemented",
+      "origin": "generated_for_this_collection",
+      "interpretationNotes": "Generated art, not a gameplay capture. Use the blueprint for exact building and pole positions; validate a runtime camera independently.",
+      "revision": 2,
+      "path": "gameplay/PZ_REF_026_Definitive_Gameplay_Benchmark.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3490978,
+      "sha256": "0bcb39d64974734c110c7b713f084c3d1eb4e1090de1d2d653a8aba2ba35e4a7"
+    }
+  ]
+}
