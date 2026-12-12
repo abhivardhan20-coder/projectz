@@ -18,11 +18,11 @@ export function crownDetail(){
  }
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const i=(y*n+x)*4,cluster=field(x,y,5)*.52+field(x,y,12)*.31+field(x,y,24)*.17;
-  const k=Math.round(136+119*cluster);
+  const k=Math.round(98+157*cluster);
   bytes[i]=bytes[i+1]=bytes[i+2]=k;
   // Filter canopy openings along with the colour signal to reduce
   // distant sparkle. Stems and soil sample the opaque neutral texel.
-  bytes[i+3]=cluster<.352?0:255;
+  bytes[i+3]=cluster<.397?0:255;
  }
  // Non-foliage vertices use this neutral texel, with zero UV derivatives.
  bytes[0]=bytes[1]=bytes[2]=bytes[3]=255;
@@ -61,14 +61,14 @@ export function treeLine(parent){
   function ring(t,d,y,r,n,tint,k,angle){
    const start=p.length/3;
    for(let j=0;j<n;j++){
-    const a=angle+Math.PI*2*j/n,R=r*(.77+random()*.48);
-    point(t+R*Math.sin(a),d+R*Math.cos(a),y+r*(random()-.5)*.48,tint,k*(.72+random()*.45));
+    const a=angle+Math.PI*2*j/n,R=r*(.68+random()*.66);
+    point(t+R*Math.sin(a),d+R*Math.cos(a),y+r*(random()-.5)*(foliage?.72:.48),tint,k*(.72+random()*.45));
    }
    return start;
   }
   for(let layer=0;layer<2;layer++)for(let i=0;i<10;i++){
    const t=tile*60+i*6+random()*4,d=layer?36+random()*10:9+random()*7;
-   const h=(layer?20:9)+ridge(t)*.73+random()*6.6,w=3.2+random()*2.5;
+   const h=(layer?20:9)+ridge(t)*.73+random()*6.6,w=3.65+random()*2.85;
    const tint=(layer?[0x4a584d,0x3e4e40,0x566650]:[0x405233,0x4e5c32,0x6e7039,0x394e32])[Math.floor(random()*(layer?3:4))];
    const lean=random()*1.6-.8;
    foliage=false;
@@ -79,21 +79,21 @@ export function treeLine(parent){
    foliage=true;
    const a=ring(t+lean,d,h-(layer?8.0:5.7),w*(layer?.35:.43),8,tint,.48,.04);
    const b=ring(t+lean*.7,d,h-3.35,w,8,tint,.89,.27);
-   const e=ring(t-lean*.25,d,h-(layer?1.7:1.0),w*(layer?.76:.62),8,tint,1.18,.03);
+   const e=ring(t-lean*.25,d,h-(layer?1.7:1.0),w*(layer?.78:.58),8,tint,1.18,.03);
    join(a,b,8);join(b,e,8);
    const variation=random(),side=i%2?1:-1;
    function crownRim(t0,d0,y,r,n,theta,k,ripple){
     const start=p.length/3;
     for(let j=0;j<n;j++){
      const angle=theta+Math.PI*2*j/n;
-     const bulge=1+.11*Math.sin(3*angle+i)+.07*Math.cos(5*angle+layer);
+     const bulge=1+.21*Math.sin(3*angle+i)+.13*Math.cos(5*angle+layer);
      point(t0+r*bulge*Math.sin(angle),d0+r*bulge*Math.cos(angle),y+ripple*Math.sin(3*angle+i),tint,k*(.97+.08*Math.cos(angle)));
     }
     return start;
    }
    if(layer){
     // A scalloped, connected crest instead of detached top triangles.
-    const crest=crownRim(t-lean*.56,d-.14,h+.12+variation*.35,w*(.36+.12*variation),8,.22,1.27,.67);
+    const crest=crownRim(t-lean*.56,d-.14,h+.12+variation*.35,w*(.36+.12*variation),8,.22,1.27,1.03);
     join(e,crest,8);
     const top=point(t-lean*.48,d-.20,h+.66+variation*.35,tint,1.34);
     for(let j=0;j<8;j++)ix.push(crest+j,crest+(j+1)%8,top);

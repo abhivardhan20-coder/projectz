@@ -27,6 +27,14 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   const v=projectDaylight(hour,weather.rain??0,daylightScratch);sun.intensity=v.direct;sun.color.copy(neutral).lerp(warm,v.warm*.65).lerp(night,1-Math.min(1,v.day*6));hemi.intensity=v.ambient;
   const diffuseDay=Math.min(1,v.day*3),cloud=weather.cloudCover??weather.visualOvercast??0;
   hemi.groundColor?.setRGB(.22,.20,.16);
+  // Reuse the directional source for raking moonlight below twilight.
+  // Shield it with rain and cloud. No added light, exposure or shadows.
+  const lunar=T.MathUtils.smoothstep(-Math.sin(daylightAngle(hour)),.02,.39);
+  if(lunar){
+   v.sunDirection.set(v.sunDirection.x-.72*lunar,.12+.48*lunar,.42+.13*lunar).normalize();
+   sun.intensity+=.53*lunar*(1-.86*cloud)*(1-.72*(weather.rain??0));
+   hemi.groundColor.setRGB(.22-.073*lunar,.20-.033*lunar,.16+.056*lunar);
+  }
   // Restrained exposure compensation as daylight fades. Cloud extinguishes
   // direct light while increasing diffuse sky irradiance.
   const cover=T.MathUtils.smoothstep(cloud,.49,.98);
@@ -35,9 +43,9 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   // the entire image. The effect falls away at noon, night and under a front.
   const lowSun=(1-cover)*diffuseDay*(1-T.MathUtils.smoothstep(v.day,.26,.94));
   sun.color.lerp(warm,.27*lowSun);
-  sun.intensity*=1+.12*lowSun;
+  sun.intensity*=1+.24*lowSun;
   hemi.groundColor.lerp(daySky,.045*lowSun);
-  hemi.intensity*=1+diffuseDay*(.14+.19*cloud+.11*cover);
+  hemi.intensity*=1+diffuseDay*(.045+.24*cloud+.16*cover-.09*lowSun);
   renderer.toneMappingExposure=1.03+.22*(1-v.day)*diffuseDay+.07*cloud;
   hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
   // Real sunlight on devices with demonstrated headroom, not every software

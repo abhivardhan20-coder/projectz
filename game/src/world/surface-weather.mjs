@@ -46,10 +46,12 @@ export function createSurfaceWeather(){
     float tire=1.-smoothstep(.06,.24,abs(abs(curb-1.56)-.79));
     diffuseColor.rgb*=1.-.105*tire;
     // Grit concentrates against the kerb outside the lane markings.
-    float seam=smoothstep(2.92,3.23,curb);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.104,.077,.046),seam*.46*grain.g);
+    float seam=smoothstep(2.62,3.24,curb+.26*(grain.r-.5));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.104,.077,.046),seam*.59*grain.g);
     float aggregate=texture2D(pzRelief,pzP.xz*1.38).g;
-    diffuseColor.rgb*=.89+.22*aggregate;
+    float fines=smoothstep(.51,.72,.62*aggregate+.38*grain.b)*seam;
+    diffuseColor.rgb*=.75+.30*aggregate+.21*drift;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.18,.118,.062),fines*.64);
     // The gently crowned carriageway retains more water near the
     // kerb. Tyre paths shed the continuous film before the coarse mix dries.
     drainage=.065*smoothstep(2.04,3.14,curb)-.035*tire;`:'';
@@ -75,7 +77,7 @@ export function createSurfaceWeather(){
     `:`
     float film=smoothstep(.665,.774,pool+pzWet*.294)*smoothstep(.015,.27,pzWet)*${terrain?'clamp(vTer0.z+vTer1.x*.38,0.,1.)':'.44'};
     float retained=pzWet*${terrain?'.26':'.39'};
-    diffuseColor.rgb*=clamp(.83+drift*.34-retained-.21*film,.39,1.08);
+    diffuseColor.rgb*=clamp(.72+drift*.43+grain.g*.11-retained-.21*film,.39,1.08);
     roughnessFactor=mix(max(.29,roughnessFactor-retained*.6),.165,film);
     `}
     vec3 rainNormal=mat3(viewMatrix)*normalize(vec3((grain.g-.5)*.066,1.,(grain.b-.5)*.066));
@@ -90,7 +92,7 @@ export function createSurfaceWeather(){
     #include <opaque_fragment>
    `);
   };
-  material.customProgramCacheKey=()=>key+'-weather-4-'+kind;
+  material.customProgramCacheKey=()=>key+'-weather-5-'+kind;
   material.needsUpdate=true;
  }
  return {coat,update,dispose:()=>field.dispose()};

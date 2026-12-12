@@ -17,9 +17,10 @@ function oppositeBank(east){
  }
  for(let i=0;i<=204;i++){
   const z=i*2-54,h=crest(z);
+  const bar=.5+.5*Math.sin(.127*z+Math.cos(z*.32));
   const a=point(0,-1.55,z,0x403929,.58);
-  point(.12+rand()*.38,.06+rand()*.24,z,0x716852,.7+rand()*.44);
-  point(1.4+rand(),.32+.64*rand(),z,0x595b37,.65+rand()*.44);
+  point(.09+bar*1.12+rand()*.38,.04+rand()*.24,z,bar>.52?0x766b51:0x433e31,.7+rand()*.44);
+  point(1.62+bar+rand(),.27+.64*rand(),z,0x595b37,.65+rand()*.44);
   point(5+rand()*2,.8+h*.19,z,0x525f32,.72+rand()*.39);
   point(14,h,z,0x394d35,.8+rand()*.25);
   point(30,4.4+h*1.29+.7*Math.sin(z*.6),z,0x455c49,1);
@@ -29,19 +30,19 @@ function oppositeBank(east){
  for(let j=0;j<232;j++){
   const z=-50+400*rand(),far=j%3===0;
   const x=far?17+rand()*10:6+rand()*8,h=crest(z)*.7+(far?6:2.2)+rand()*(far?6:4);
-  const w=1.43+rand()*2.65,tint=palette[Math.floor(rand()*palette.length)];
+  const w=1.58+rand()*2.86,tint=palette[Math.floor(rand()*palette.length)];
   const sway=rand()*1.76-.88;
   // A low spreading willow profile alternates with taller narrow crowns.
   // All branches keep the original footprint outside the playable edge.
   const spread=.5+.5*Math.sin(j*2.39996),skirt=Math.min(h-1.05,1.9+spread*2.1);
   for(let k=0;k<5;k++){
-   const r=[.14,.095,w*(.38+.32*spread),w*(.71+.32*spread),w*.46][k];
-   const y=[.15,h-skirt-.08,h-skirt,h-.67,h+1.8-1.54*spread][k];
+   const r=[.14,.095,w*(.38+.32*spread),w*(.71+.32*spread),w*(.19+.35*spread)][k];
+   const y=[.15,h-skirt-.08,h-skirt,h-.67,h+2.44-2.09*spread][k];
    const base=xyz.length/3;
    for(let n=0;n<7;n++){
     const a=n*2*Math.PI/7+.23*k,l=r*(.66+.65*rand());
     const fold=.46*Math.cos(a*3.+j)+.29*Math.cos(a*2.-j);
-    const v=point(x+l*Math.cos(a),y+(k<2?0:rand()*.84+fold),z+l*Math.sin(a)+sway*k*.25,k<2?0x544536:tint,(.53+k*.163)*(.71+rand()*.62),k>=2);
+    const v=point(x+l*Math.cos(a),y+(k<2?0:rand()*.84+fold),z+l*Math.sin(a)+sway*k*.25,k<2?0x544536:tint,(.28+k*.219)*(.71+rand()*.62),k>=2);
     const next=base+(n+1)%7;
     if(k)index.push(v-7,v,next,next,next-7,v-7);
     if(k===4&&n>1)index.push(base,v,v-1);

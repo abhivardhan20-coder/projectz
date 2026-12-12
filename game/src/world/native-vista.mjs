@@ -86,6 +86,27 @@ export function vistaPlan(specs,groves=[]){
 import {createVistaCuller} from './undergrowth.mjs';
 export {createVistaCuller};
 
+// The woodland factory owns these per-lease quads. Open each spray at
+// its own attachment, holding the original perimeter and branch heights.
+// The solver and culler keep using the unmodified survey envelopes.
+export function spreadSprays(g,pad,tall){
+ const {position:p,color:c}=g.attributes;
+ g.computeBoundingBox();
+ const {min,max}=g.boundingBox;
+ for(let i=0;i<p.count;i+=4){
+  let x=0,y=0,z=0;
+  for(let j=i;j<i+4;j++){x+=p.getX(j)/4;y+=p.getY(j)/4;z+=p.getZ(j)/4;}
+  const level=(y-min.y)/(max.y-min.y),width=(tall?1.88:1.48)+.22*Math.cos(i*1.33);
+  const gain=.53+.39*level+.19*Math.min(1,Math.hypot(x,z)/pad);
+  for(let j=i;j<i+4;j++){
+   const a=x+(p.getX(j)-x)*width,b=z+(p.getZ(j)-z)*width;
+   const r=Math.min(1,pad/Math.max(.001,Math.hypot(a,b)));
+   p.setXYZ(j,a*r,T.MathUtils.clamp(y+(p.getY(j)-y)*(tall?1.54:1.26),min.y,max.y),b*r);
+   c.setXYZ(j,c.getX(j)*gain*1.07,c.getY(j)*gain,c.getZ(j)*gain*.95);
+  }
+ }
+ g.computeBoundingBox();g.computeBoundingSphere();
+}
 export function createVista({parent,onError=()=>{}}={}){
  let cull=null,closed=false,job=null,plan=[],leases=[],instanced=[],collisionIndex=createDiscIndex();const group=new T.Group();group.name='Native woodland skyline';parent?.add(group);
  async function build(){
@@ -104,7 +125,9 @@ export function createVista({parent,onError=()=>{}}={}){
    }
    if(closed)return;const next=vistaPlan(specs,strips),index=createDiscIndex();for(const row of next)index.add(row);
    for(const spec of specs){const rows=next.filter(p=>p.id===spec.id);if(!rows.length)continue;const dummy=new T.Object3D();
-    for(const src of spec.lease.group.children){if(!src.isMesh)continue;const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length);pendingMeshes.push(mesh);mesh.name='Vista '+spec.id+' '+src.name;mesh.receiveShadow=true;mesh.castShadow=false;for(const [i,p] of rows.entries()){dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}
+    for(const src of spec.lease.group.children){if(!src.isMesh)continue;
+     if(src.name==='VIS_Leaf_Crown')spreadSprays(src.geometry,spec.pad,spec.id==='T3-04');
+     const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length);pendingMeshes.push(mesh);mesh.name='Vista '+spec.id+' '+src.name;mesh.receiveShadow=true;mesh.castShadow=false;for(const [i,p] of rows.entries()){dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}
    }
    if(closed)return;
    const prepare=createVistaCuller(pendingMeshes);

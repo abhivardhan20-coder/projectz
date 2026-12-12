@@ -39,7 +39,7 @@ export function createAtmosphere(scene){
  const u={drift:{value:new T.Vector2()},cloudMap:{value:cloudMap},horizon:{value:new T.Color(0xc6d2d0)},zenith:{value:new T.Color(0x6799ba)},sunColor:{value:new T.Color(0xffd2a0)},sunDirection:{value:new T.Vector3(-.45,.65,-.28).normalize()},daylight:{value:.8},overcast:{value:0}};
  const material=new T.ShaderMaterial({uniforms:u,vertexShader:vertex,fragmentShader:fragment,side:T.BackSide,depthTest:false,depthWrite:false});
  const geo=new T.SphereGeometry(75,24,12),mesh=new T.Mesh(geo,material);mesh.name='Hillview atmosphere';mesh.renderOrder=-10000;mesh.frustumCulled=false;scene.add(mesh);
- const dayH=new T.Color(0xbfc9ca),dayZ=new T.Color(0x45678f),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
+ const dayH=new T.Color(0xb3c1cc),dayZ=new T.Color(0x3c638f),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
  const drops=createRain(scene);
  function update(camera,hour,weather={},seconds=0,active=[]){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);const veil=T.MathUtils.smoothstep(u.overcast.value,.48,.96);
   u.zenith.value.lerp(rainZ,day*veil*.81);
@@ -50,9 +50,9 @@ export function createAtmosphere(scene){
   drops.update(camera,weather,day,seconds,active);
   mesh.position.copy(camera.position);
   if(scene.fog){
-   scene.fog.color.copy(u.horizon.value).multiplyScalar(.73+.12*day);
+   scene.fog.color.copy(u.horizon.value).multiplyScalar(.70+.045*day);
    scene.fog.near=22-9*rain-5*veil;
-   scene.fog.far=252-87*rain-28*veil-29*(1-day);
+   scene.fog.far=252-87*rain-28*veil-29*(1-day)+43*day*(1-veil)*(1-rain);
   }}
  return {update,dispose(){drops.dispose();mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
 }

@@ -7,7 +7,8 @@ export function contactTexture(kind,n=64){
  const a=new Uint8Array(n*n*4);
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const u=(x+.5)/n*2-1,v=(y+.5)/n*2-1,d=kind==='rect'?Math.max(Math.abs(u),Math.abs(v)):Math.hypot(u,v);
-  const opacity=kind==='rect'?1-smooth((d-.58)/.42):Math.pow(Math.max(0,1-d*d),2);
+  const opacity=kind==='rect'?1-smooth((d-.58)/.42):(1-smooth((d-.29)/.71))*
+   (1-smooth(d*1.9)*(.19+.12*Math.sin(17*u+7*v)*Math.cos(15*v-11*u)+.07*Math.cos(35*v+5*u)));
   const i=(y*n+x)*4;a[i]=a[i+1]=a[i+2]=255;a[i+3]=Math.round(opacity*255);
  }
  const t=new T.DataTexture(a,n,n,T.RGBAFormat);t.magFilter=T.LinearFilter;t.minFilter=T.LinearFilter;t.needsUpdate=true;return t;
@@ -21,8 +22,8 @@ export function contactPlan(buildings,trees,hour=12){
  }
  for(const t of trees){
   if(!(t.pad>0)||!Number.isFinite(t.x+t.z))continue;
-  const forest=t.x<30,shift=forest?t.pad*.45:0;
-  out.push({kind:'ellipse',x:t.x+sun*shift,z:t.z+shift*.52,w:t.pad*1.7,d:t.pad*(forest?2:1.7),alpha:forest?.36:.23});
+  const forest=t.x<30,shift=forest?t.pad*.54:t.height>4?-t.pad*.46:0;
+  out.push({kind:'ellipse',x:t.x+sun*shift,z:t.z+shift*.52,w:t.pad*1.96,d:t.pad*2,alpha:forest?.54:.41});
   out.push({kind:'ellipse',x:t.x,z:t.z,w:Math.max(.55,t.radius*5),d:Math.max(.55,t.radius*5),alpha:.49});
  }
  return out;
@@ -49,13 +50,13 @@ export function localContactPlan(plan,position,quality='auto'){
 }
 export function createGroundShading(parent){
  const root=new T.Group();root.name='Ground contact shading';parent.add(root);
- const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x253025,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh,rows:[]};});
+ const layers=['rect','ellipse'].map(kind=>{const map=contactTexture(kind),material=new T.MeshBasicMaterial({map,color:0x141920,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});const mesh=new T.Mesh(buildContactGeometry([]),material);mesh.visible=false;mesh.renderOrder=2;root.add(mesh);return {kind,map,material,mesh,rows:[]};});
  let patches=0;
  // Rebuild only batches whose descriptors changed.
  const sameRows=(a,b)=>a.length===b.length&&a.every((r,i)=>['x','z','w','d','alpha'].every(k=>Object.is(r[k],b[i][k])));
  function update(buildings,trees,day=1,position=null,quality='auto',hour=12){
   const anchor=position?[Math.floor(position[0]/12)*12+6,position[1],Math.floor(position[2]/12)*12+6]:null;
-  const plan=localContactPlan(contactPlan(buildings,trees,hour),anchor,quality);patches=plan.length;
+  const plan=localContactPlan(contactPlan(buildings,trees,Math.round(hour*12)/12),anchor,quality);patches=plan.length;
   for(const l of layers){const rows=plan.filter(p=>p.kind===l.kind);if(sameRows(rows,l.rows))continue;
    const geometry=buildContactGeometry(rows),previous=l.mesh.geometry;l.mesh.geometry=geometry;l.mesh.visible=geometry.index.count>0;l.rows=rows;previous.dispose();
   }
