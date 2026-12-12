@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from repository root after hillview-plates.cjs. ImageMagick 6 / libwebp.
+# Run from repository root after hillview-plates.cjs. ImageMagick 7.1.1-43 / libwebp.
 set -eu
 out=public/assets/ui
 # Only the approved lettering. Transparent below the matte black point,

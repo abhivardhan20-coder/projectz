@@ -277,3 +277,11 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Hybrid engine evaluation (2026-12-12)
 
 **NO-GO for production.** The [Rust and WebAssembly evaluation](../rust-integration/FINAL_ACCEPTANCE_REPORT.md) adds reproducibility and browser parity gates. Public gameplay retains the JavaScript backend. The existing Phase 14 and Phase 15 blockers, hardware evidence and review requirements remain open. Preview verification cannot approve production.
+
+## 2026-12-12 · Cinematic presentation r2
+
+**Production remains blocked.** The [implementation report](../ui/CINEMATIC_R2.md) records the actual 4K Hillview captures, original reference archive, WebP derivatives, browser evidence and timing comparison. The six screens use the existing real host and one WebGL2 rendering lifecycle. All 700 Node tests, asset and provenance checks, world verification, WASM verification, dependency audit and repeated public build audit passed locally. The artifact contains 435 files and 30,998,788 bytes, with 293,255 bytes remaining under the existing limit.
+
+The public UI browser flow and eight test-only holds passed. The preceding [main evaluation](https://github.com/abhivardhan20-coder/projectz/actions/runs/48928041265) had failures in the built, market, environment, performance and presentation browser groups. In particular the hosted visual signature still requires 624 × 351 while current gameplay captures are 1920 × 1080. No signature, camera, renderer minimum, timeout, performance threshold or gameplay gate was relaxed to make the UI pass. The [current main evaluation](https://github.com/abhivardhan20-coder/projectz/actions/workflows/graphics-startup.yml?query=branch%3Amain) must be assessed separately. Existing manual acceptance, target device, endurance and rights requirements remain in force. Git deployments remain disabled.
+
+The paired local SwiftShader sample showed faster menu availability and more loading repaint opportunities, but New Game took 9,353 ms versus 6,609 ms and Continue took 12,586 ms versus 9,839 ms. These single samples are a regression signal requiring target-device investigation. No startup or frame-rate certification is granted.

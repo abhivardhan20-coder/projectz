@@ -1,0 +1,362 @@
+{
+  "bd64602": [
+    {
+      "mode": "cold",
+      "dom": 529,
+      "menu": 868,
+      "entry": null,
+      "paints": 0,
+      "maxGap": null,
+      "long": [
+        [
+          457,
+          73
+        ]
+      ],
+      "heap": 9710196,
+      "images": 882246,
+      "frameTimes": [],
+      "renderer": null,
+      "buffer": null,
+      "status": "Ready to initialize"
+    },
+    {
+      "mode": "warm",
+      "dom": 195,
+      "menu": 640,
+      "entry": null,
+      "paints": 0,
+      "maxGap": null,
+      "long": [
+        [
+          140,
+          55
+        ]
+      ],
+      "heap": 10924538,
+      "images": 0,
+      "frameTimes": [],
+      "renderer": null,
+      "buffer": null,
+      "status": "Ready to initialize"
+    },
+    {
+      "mode": "new",
+      "dom": 147,
+      "menu": 612,
+      "entry": 6609,
+      "paints": 9,
+      "maxGap": 2625,
+      "long": [
+        [
+          66,
+          81
+        ],
+        [
+          849,
+          1321
+        ],
+        [
+          2217,
+          2608
+        ],
+        [
+          4845,
+          775
+        ],
+        [
+          5621,
+          424
+        ],
+        [
+          6047,
+          1183
+        ]
+      ],
+      "heap": 150009913,
+      "images": 366738,
+      "frameTimes": [
+        7250,
+        12588,
+        15554,
+        17164,
+        18517,
+        19440
+      ],
+      "renderer": {
+        "geometries": 933,
+        "textures": 178,
+        "programs": 32,
+        "calls": 513,
+        "triangles": 252094
+      },
+      "buffer": {
+        "width": 1920,
+        "height": 1080,
+        "compliant": true
+      },
+      "status": "Playable development scene initialized"
+    },
+    {
+      "mode": "continue",
+      "dom": 41299,
+      "menu": 41645,
+      "entry": 9839,
+      "paints": 9,
+      "maxGap": 5011,
+      "long": [
+        [
+          13,
+          41076
+        ],
+        [
+          41152,
+          148
+        ],
+        [
+          41679,
+          153
+        ],
+        [
+          41849,
+          2906
+        ],
+        [
+          44765,
+          805
+        ],
+        [
+          45573,
+          910
+        ],
+        [
+          46484,
+          5009
+        ]
+      ],
+      "heap": 129416910,
+      "images": 134232,
+      "frameTimes": [
+        51495,
+        51951,
+        57104,
+        58323,
+        58737,
+        58825
+      ],
+      "renderer": {
+        "geometries": 426,
+        "textures": 140,
+        "programs": 35,
+        "calls": 128,
+        "triangles": 137011
+      },
+      "buffer": {
+        "width": 1920,
+        "height": 1080,
+        "compliant": true
+      },
+      "status": "Playable development scene initialized"
+    }
+  ],
+  "155face": [
+    {
+      "mode": "cold",
+      "dom": 565,
+      "menu": 565,
+      "entry": null,
+      "paints": 0,
+      "maxGap": null,
+      "long": [
+        [
+          500,
+          66
+        ]
+      ],
+      "heap": 10007490,
+      "images": 494688,
+      "frameTimes": [],
+      "renderer": null,
+      "buffer": null,
+      "status": ""
+    },
+    {
+      "mode": "warm",
+      "dom": 176,
+      "menu": 176,
+      "entry": null,
+      "paints": 0,
+      "maxGap": null,
+      "long": [
+        [
+          96,
+          81
+        ]
+      ],
+      "heap": 10957821,
+      "images": 0,
+      "frameTimes": [],
+      "renderer": null,
+      "buffer": null,
+      "status": ""
+    },
+    {
+      "mode": "new",
+      "dom": 197,
+      "menu": 196,
+      "entry": 9353,
+      "paints": 51,
+      "maxGap": 3469,
+      "long": [
+        [
+          91,
+          112
+        ],
+        [
+          491,
+          3464
+        ],
+        [
+          4175,
+          499
+        ],
+        [
+          4989,
+          1379
+        ],
+        [
+          6817,
+          85
+        ],
+        [
+          6904,
+          61
+        ],
+        [
+          6984,
+          538
+        ],
+        [
+          7548,
+          893
+        ],
+        [
+          8446,
+          268
+        ],
+        [
+          8716,
+          930
+        ]
+      ],
+      "heap": 175185548,
+      "images": 527676,
+      "frameTimes": [
+        9689,
+        11036,
+        18186,
+        19498,
+        21106,
+        22322
+      ],
+      "renderer": {
+        "geometries": 948,
+        "textures": 178,
+        "programs": 32,
+        "calls": 513,
+        "triangles": 252094
+      },
+      "buffer": {
+        "width": 1920,
+        "height": 1080,
+        "compliant": true
+      },
+      "status": "Playable development scene initialized"
+    },
+    {
+      "mode": "continue",
+      "dom": 39410,
+      "menu": 39410,
+      "entry": 12586,
+      "paints": 47,
+      "maxGap": 5041,
+      "long": [
+        [
+          48,
+          39029
+        ],
+        [
+          39102,
+          100
+        ],
+        [
+          39266,
+          149
+        ],
+        [
+          39644,
+          2556
+        ],
+        [
+          42246,
+          529
+        ],
+        [
+          43310,
+          1098
+        ],
+        [
+          44577,
+          50
+        ],
+        [
+          44743,
+          81
+        ],
+        [
+          44826,
+          81
+        ],
+        [
+          44916,
+          636
+        ],
+        [
+          45555,
+          971
+        ],
+        [
+          46537,
+          502
+        ],
+        [
+          47041,
+          5039
+        ]
+      ],
+      "heap": 155268474,
+      "images": 50158,
+      "frameTimes": [
+        52082,
+        52338,
+        54049,
+        54278,
+        59752,
+        60695
+      ],
+      "renderer": {
+        "geometries": 427,
+        "textures": 142,
+        "programs": 36,
+        "calls": 129,
+        "triangles": 137425
+      },
+      "buffer": {
+        "width": 1920,
+        "height": 1080,
+        "compliant": true
+      },
+      "status": "Playable development scene initialized"
+    }
+  ]
+}
