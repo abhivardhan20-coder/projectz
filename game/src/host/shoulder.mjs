@@ -48,10 +48,11 @@ export function drapeSurvivorHoodie(hoodie){
   const hang=hem*(Math.sin(79*y+18*x)+.39*Math.sin(51*y-31*x+.6));
   const shoulder=band(y,1.391,.075)*band(ax,.197,.085);
   const tension=back*band(y,1.242,.12)*Math.sin(71*x+13*y);
-  part.position[i]+=side*(.0025*arm*crease-.0045*shoulder);
+  const gather=shoulder*Math.sin(62*y-27*ax+11*z);
+  part.position[i]+=side*(.004*arm*crease-.0045*shoulder+.0045*gather);
   part.position[i+1]-=.009*shoulder;
-  part.position[i+2]+=Math.tanh(z*34)*(.0044*arm*crease+.0032*(1-arm)*hang+.0024*tension);
-  const tone=1+.11*arm*crease+.085*(1-arm)*hang+.065*tension-.045*front*hem;
+  part.position[i+2]+=Math.tanh(z*34)*(.0066*arm*crease+.0058*(1-arm)*hang+.0043*tension+.005*gather);
+  const tone=1+.19*arm*crease+.14*(1-arm)*hang+.10*tension+.11*gather-.045*front*hem;
   for(let k=0;k<3;k++)part.color[i+k]*=tone;
  }
  return hoodie;
@@ -106,6 +107,9 @@ export function tailor(outfit){
   // Gusseted bellows pocket with a nested turned edge and closure tab.
   seam(cargo.parts.panel,thigh,[[side*.177,.602,-.003,.006,.045],[side*.182,.614,-.003,.019,.058],[side*.185,.675,-.003,.023,.059],[side*.183,.718,-.003,.018,.056],[side*.179,.72,-.003,.011,.052]],0x655a46,12);
   seam(cargo.parts.panel,thigh,[[side*.202,.678,-.003,.008,.054],[side*.202,.683,-.003,.009,.061],[side*.190,.72,-.003,.015,.061],[side*.182,.727,-.003,.010,.057]],0x7c705a,12);
+  // Bound pocket lip and reinforced vertical gusset on each thigh.
+  seam(cargo.parts.trim,thigh,[[side*.207,.679,-.003,.004,.054],[side*.208,.684,-.003,.004,.055]],0x948263,10);
+  for(const z of [-.049,.043])seam(cargo.parts.trim,thigh,[[side*.193,.612,z,.003,.003],[side*.199,.644,z,.003,.003],[side*.198,.678,z,.003,.003]],0x867453,5);
   for(const offset of [-.035,.035])seam(cargo.parts.trim,thigh,[[side*.211,.683,offset,.003,.009],[side*.212,.70,offset,.003,.009]],0x443b2c,6);
   // Worn rubber welt, padded collar, divided lacing over the instep.
   // Tint the actual asymmetric last. A second elliptical welt intersected
@@ -117,6 +121,8 @@ export function tailor(outfit){
    const dust=.77+.065*Math.cos(w*169+u*83)-.09*Math.exp(-(((v-.035)/.004)**2));
    rim.color[i]*=dust;rim.color[i+1]*=dust*.95;rim.color[i+2]*=dust*.82;
   }
+  // Raised heel counter stitching stays clear of the plantar surface.
+  seam(shoe.parts.trim,ankle,[[x,.067,-.069,.033,.009],[x,.073,-.071,.032,.009],[x,.102,-.06,.031,.008]],0x574b3d,10);
   seam(shoe.parts.trim,ankle,[[x,.106,-.012,.046,.057],[x,.126,-.012,.047,.058],[x,.138,-.012,.043,.055],[x,.139,-.012,.035,.046]],0x8d826c,16);
   for(let j=0;j<5;j++)for(const s of [-1,1]){
    const z=.036+j*.016,y=.134-j*.006;

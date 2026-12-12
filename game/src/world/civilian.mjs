@@ -31,10 +31,10 @@ const head=[
 ];
 function profile(x,y,front,side,variant=0){
  const d=Math.abs(x),eye=gauss(d-32,17);
- const nose=gauss(x,9.5)*(13*gauss(y-42,25)+11*gauss(y-33,8));
+ const nose=gauss(x,9.5)*(14.3*gauss(y-42,25)+12*gauss(y-33,8));
  const ala=6.8*gauss(d-10,5)*gauss(y-30,5);
  const cheek=4.6*gauss(d-43,17)*gauss(y-40,13);
- const brow=eye*(4.1*gauss(y-74,7)-4.7*gauss(y-59,8));
+ const brow=eye*(5.1*gauss(y-74,7)-5.4*gauss(y-59,8));
  const muzzle=gauss(x,27)*(2.8*gauss(y-8,11)+3*gauss(y+21,9)-1.5*gauss(y+6,4));
  // Give the survivor a broad cheek plane tapering into the lower jaw,
  // with a shallower lower orbit and a soft hollow beside the mouth.
@@ -76,12 +76,12 @@ function hand(part,rgb,s,survivor){
  const section=([y,x,z,w,d,t=1],a)=>[s*x*.001+w*.001*Math.sin(a),y*.001,z*.001+d*.001*Math.cos(a),t];
  const palm=(row,a)=>{
   const v=section(row,a);
-  if(!survivor)return v;
+
   const [y]=row,depth=v[2]*1000,outer=Math.max(0,s*Math.sin(a));
   // Dorsal metacarpal planes separate at the knuckles and taper at
   // the wrist. Keep the inside padded and don't move the cuff join.
   const ridges=[45,26,7,-10].reduce((m,k)=>m+gauss(depth-k,4.4),0);
-  v[0]+=s*.001*outer*(1.85*ridges*gauss(y-889,18)-1.7*gauss(y-907,25));
+  v[0]+=s*.001*outer*(2.32*ridges*gauss(y-889,18)-2.15*gauss(y-907,25));
   v[3]*=1+.085*outer*ridges*gauss(y-885,17)-.05*gauss(y-870,9);
   return v;
  };
@@ -93,16 +93,21 @@ function hand(part,rgb,s,survivor){
   const base=881+(j===3?6:0),len=[69,74,67,54][j],spread=28-j*18,r=8.1-j*.43;
   const rings=[[1,.18],[.97,.69],[.89,.88],[.74,.84],[.67,.95],[.56,.89],[.43,1],[.36,1.05],[.24,.93],[0,1.17]];
   loft(rings,8,([t,v],a)=>{
-   const curl=4*t+(14+j*2.3)*t*t;
-   const drift=survivor?(j-1.45)*1.3*t*t:0;
-   const taper=survivor?(1-.075*t):1;
+   // Flex at the two interphalangeal joints. Tilt the distal
+   // cross-section into the curl instead of shearing a vertical tube.
+   const bend=(survivor?1:1.22)*(.8+.105*j);
+   const curl=bend*(6*t+24*Math.max(0,t-.38)+19*Math.max(0,t-.68));
+   const drift=(1.5-j)*1.68*t*t;
+   const taper=1-.096*t;
    const row=[base-len*t+curl*.26,271-curl,17+spread*(1+.07*t)+drift,r*v*taper,r*v*1.04*taper];
    const nail=t>=.74&&s*Math.sin(a)>.62;
    const shade=nail?(survivor?1+.25*gauss(t-.868,.13):1.24):1-.14*gauss(t-.43,.07);
-   return section([...row,shade],a);
+   const vtx=section([...row,shade*(1-.11*gauss(t-.68,.034))],a);
+   vtx[1]-=.0037*s*Math.sin(a)*bend*T.MathUtils.smoothstep(t,.27,.81);
+   return vtx;
   });
  }
- loft([[852,245,53,2,2],[857,245,54,8,7],[871,244,55,9,9],[879,245,53,10,9],
+ loft([[849,241,48,2,2],[853,242,49,7,6],[861,242,53,8,8],[871,244,55,9,9],[879,245,53,10,9],
   [896,247,45,12,12],[911,254,38,14,13],[924,260,29,12,10],[933,266,21,6,5]],10,section);
 }
 export function finishBody(skin,variant=0){
@@ -140,30 +145,29 @@ export function civilianFeatures(rig,variant=0){
  function join(a,b,c,d){ix.push(a,b,d,b,c,d);}
  const n=24;
  for(let r=0;r<=6;r++)for(let j=0;j<n;j++){
-  const a=j*Math.PI*2/n,t=(1.93-.64*Math.cos(a)+.062*Math.sin(5*a))*r/6+.01;
+  const a=j*Math.PI*2/n,t=(1.91-.68*Math.cos(a)+.085*Math.sin(5*a)+.044*Math.cos(9*a+variant))*r/6+.01;
   const k=vertex(.087*Math.sin(a)*Math.sin(t),.075+.104*Math.cos(t),-.006+.107*Math.cos(a)*Math.sin(t),dye,.84+.14*Math.cos(a*7));
   if(r){const p=j?k-1:k+n-1;join(p-n,k-n,k,p);}
  }
  // Overlapping tapered ribbons sweep away from the crown. Their curl,
  // length and direction vary, while the roots stay attached to the scalp.
- const count=variant?42:107;
+ const count=variant?44:108;
  for(let i=0;i<count;i++){
   const phi=i*2.39996+variant,depth=(i*17%count)/count,side=Math.cos(phi);
   const start=.14+depth*(1.28-.59*side),length=(variant?.68:.82)+.12*Math.sin(13*i);
   const shade=.64+.63*(.5+.5*Math.cos(i*37));
   for(let j=0;j<=5;j++){
-   const u=j/5,t=start+length*u,a=phi+.14*Math.sin(u*5+i)+.29*u+.041*Math.cos(u*9+phi);
+   const u=j/5,t=start+length*u,a=phi+.081*Math.sin(u*5+i)+.23*u+.035*Math.cos(u*9+phi);
    // Keep the infected locks seated on the scalp. The wider ribbon
    // offset left straight, visible sky holes between the temple layers.
-   const r=Math.sin(t)*(variant?.089+.007*Math.sin(u*Math.PI)+.0025*Math.cos(i*4):.096+.012*Math.sin(u*Math.PI)+.005*Math.cos(i*4));
+   const r=Math.sin(t)*(variant?.089+.007*Math.sin(u*Math.PI)+.0025*Math.cos(i*4):.092+.009*Math.sin(u*Math.PI)+.004*Math.cos(i*4));
    const fringe=Math.max(0,Math.cos(a))**3;
    const y=.075+.107*Math.cos(t)-.005*u*u+(variant?.005:.008)*Math.sin(6*u+i)+(variant?.015:.023)*fringe*u;
-   const width=(.016+.003*Math.cos(i*13))*(1-u*u*u)+.0011;
-   // Darker edges and a shallower ridge prevent broad locks reading
-   // as glossy plastic plates. Leave the infected variants as authored.
-   const edgeTone=variant?.77:.88,middleTone=variant?1.16:1.05;
+   const width=((variant?.012:.0095)+.003*Math.cos(i*13))*(1-u*u)+.00042;
+   // Use the last row as a fine, lighter tip.
+   const edgeTone=.66+.16*u,middleTone=1.11+.17*u;
    for(const side of [-1,0,1]){
-    const edge=width*side,depth=r-(variant?.005:.003)*side*side;
+    const edge=width*side,depth=r-(variant?.0027:.0018)*side*side;
     const k=vertex(Math.sin(a)*depth+edge*Math.cos(a),y,-.012+1.14*Math.cos(a)*depth-edge*Math.sin(a),dye,shade*(side===0?middleTone:edgeTone));
     if(j&&side!==-1)join(k-4,k-3,k,k-1);
    }
@@ -171,7 +175,7 @@ export function civilianFeatures(rig,variant=0){
  }
  // Every facial strip follows the underlying skin surface. Dimensions in mm.
  function strip(x,y,w,tint,section){
-  const n=16;
+  const n=12;
   for(let j=0;j<=n;j++){
    const u=j*2/n-1,px=x+w*u;
    for(const sign of [-1,1]){
@@ -185,11 +189,15 @@ export function civilianFeatures(rig,variant=0){
   const angle=u=>s*u*(variant?1.9:.94);
   // Rim, sclera, iris and a recessed upper eyelid.
   strip(s*32,59,16,variant?0x56382e:0x86543a,(u,v)=>[angle(u)-1+v*(1-u*u)*6,1.3]);
-  strip(s*32,59,13,variant?0x948475:0xb29985,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?2.8:3.9),2.0+1.1*(1-u*u)]);
+  strip(s*32,59,13,variant?0x96897c:0xc2b2a1,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?2.8:3.9),2.0+1.1*(1-u*u)]);
   strip(s*32,59,5.2,variant?[0x514d3d,0x5e5b4d,0x4b5146][variant%3]:0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
-  strip(s*32,59,2.3,0x171610,(u,v)=>[v*Math.sqrt(1-u*u)*2.9,4.8]);
+  strip(s*32,59,2.3,0x120e0b,(u,v)=>[v*Math.sqrt(1-u*u)*2.9,4.8]);
   strip(s*32,59,14,0x57382b,(u,v)=>[angle(u)+(3.7+v*.83)*(1-u*u),4]);
   strip(s*32,59,15,variant?0x895c47:0xb97d5d,(u,v)=>[angle(u)+(-4.4+v*.94)*(1-u*u),2.9]);
+  // Narrow supratarsal fold, waterline and tear duct seated on the orbit.
+  strip(s*32,59,16,variant?0x693e33:0x93583e,(u,v)=>[angle(u)+(6.45+.64*v)*(1-u*u),1.9]);
+  strip(s*32,59,13,variant?0x986755:0xcd9679,(u,v)=>[angle(u)+(-3.1+.36*v)*(1-u*u),3.55]);
+  strip(s*19,59,1.9,variant?0x754337:0x9d604a,(u,v)=>[angle(u)-1+v*(1-u*u)*1.05,3.6]);
   strip(s*33,variant?68:70,21,dye,(u,v)=>[3.6*(1-u*u)+angle(u)+v*(2.4-1.6*s*u)*Math.sqrt(1-u*u),1.75]);
   strip(s*8,27,3.9,0x5c3628,(u,v)=>[v*(1-u*u)*1.42-s*u*.7,1.4]);
   // The helix folds around a warmer, shallow inner ear.
@@ -201,10 +209,11 @@ export function civilianFeatures(rig,variant=0){
    }
   }
  }
+ strip(0,-1,15,variant?0x694a3b:0x925f4d,(u,v)=>[-1.7*(1-u*u)+.94*v*(1-u*u),1.35]);
  const lip=u=>(1-u*u)*(1-.27*gauss(u,.22));
  const skew=variant?Math.sin(variant*2.1)*1.9:0;
  const gape=variant?2.0+(variant%3)*.60:0;
- strip(0,6,22,variant?0x634640:0x95523e,(u,v)=>[u*skew+lip(u)*(v>0?4.6:-.55),1.6+1.5*lip(u)]);
+ strip(0,6,23,variant?0x634640:0x95523e,(u,v)=>[u*skew+lip(u)*(v>0?4.6:-.55),1.6+1.5*lip(u)]);
  strip(0,6,21,variant?0x75554a:0xb3725e,(u,v)=>[u*skew+(1-u*u)*((v>0?0:-5.5)-gape),1.7+1.6*lip(u)]);
  strip(0,6,22,variant?0x302521:0x4a2921,(u,v)=>[u*skew+(1-u*u)*(v*(variant?1.7:.75)-.4-(v<0?gape:0)),3.8]);
  const g=new T.BufferGeometry();

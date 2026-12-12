@@ -286,3 +286,60 @@ test('A01 woven trim keeps the room and window state in the existing parcel batc
   assert.equal(facts(),before);
  }finally{release?.();site.dispose();library.dispose();reset();}
 });
+test('all six resident infected outfits deform through civilian locomotion and release their skeletons',async()=>{
+ const {createMaterialPool}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const {makeInfectedModel}=await import('../game/src/world/infected-view.mjs');
+ const pool=createMaterialPool(T),point=new T.Vector3(),counts=[];
+ try{
+  for(let variant=0;variant<6;variant++){
+   const actor=makeInfectedModel(variant,pool);
+   try{
+    const parts=[];actor.root.traverse(o=>{if(o.isSkinnedMesh)parts.push(o);});
+    assert.ok(parts.length>=4);assert.equal(actor.rig.bones.length,19);
+    counts.push(actor.triangles);
+    const poses=new Set();
+    for(const [i,mode] of ['idle','walk','investigate','chase','strike','stagger','dead'].entries()){
+     actor.pose({mode,phase:.21+.27*i,elapsed:.22,position:[0,0,0],yaw:0});
+     actor.root.updateMatrixWorld(true);
+     poses.add(actor.rig.bones[4].matrixWorld.elements.join(','));
+     for(const part of parts){
+      assert.equal(part.skeleton,actor.rig.skeleton);
+      const {position,skinWeight}=part.geometry.attributes;
+      const step=i?11:1;
+      for(let v=0;v<position.count;v+=step){
+       part.getVertexPosition(v,point);
+       assert.ok(Number.isFinite(point.lengthSq())&&point.lengthSq()<5);
+       assert.ok(Math.abs(skinWeight.getX(v)+skinWeight.getY(v)+skinWeight.getZ(v)+skinWeight.getW(v)-1)<.0001);
+      }
+     }
+    }
+    assert.equal(poses.size,7);
+   }finally{actor.dispose();}
+   assert.equal(actor.root.children.length,0);
+  }
+  console.log('Native infected triangles by variant',counts);
+ }finally{pool.dispose();}
+});
+
+test('contact batches follow the near ring with hysteresis and release the same resources they allocate',()=>{
+ for(const [id,x] of [['0:4',15],['9:4',274]]){
+  const group=new T.Group(),h=undergrowth({id,group}),camera=new T.PerspectiveCamera();
+  const plants=group.children.find(m=>m.isInstancedMesh),floor=group.children.find(m=>!m.isInstancedMesh);
+  const disposed=new Set(),resources=[floor.geometry,floor.material,plants,plants.geometry,plants.material];
+  for(const r of resources)r.addEventListener('dispose',()=>disposed.add(r));
+  const tick=(d,quality)=>{camera.position.set(x,2,135+d);h.tick({camera,quality,wetness:.4},3);};
+  try{
+   for(const m of [plants,floor]){
+    assert.ok(m.geometry.attributes.position.array.every(Number.isFinite));
+    assert.ok(m.geometry.index.array.every(i=>i<m.geometry.attributes.position.count));
+   }
+   tick(10,'high');const full=plants.count;assert.ok(floor.visible);
+   tick(24,'low');assert.ok(floor.visible&&plants.count<full);
+   tick(28,'low');assert.ok(!floor.visible);
+   tick(24,'high');assert.ok(!floor.visible);
+   tick(18,'high');assert.ok(floor.visible&&plants.count===full);
+   tick(90,'low');assert.ok(!plants.visible&&!floor.visible);
+  }finally{h.dispose();}
+  assert.equal(group.children.length,0);assert.equal(disposed.size,resources.length);
+ }
+});
