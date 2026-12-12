@@ -169,7 +169,10 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
    }
   return false;
  }
- return {register,remove,tick,obstructs,shadowCasters:()=>[...activeCells].flatMap(id=>id.startsWith('0:')?byCell.get(id)?.trees??[]:[]),naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
+ function prepareCamera(camera){
+  for(const id of activeCells)byCell.get(id)?.edge?.prepareCamera(camera);
+ }
+ return {register,remove,tick,obstructs,prepareCamera,shadowCasters:()=>[...activeCells].flatMap(id=>id.startsWith('0:')?byCell.get(id)?.trees??[]:[]),naturalStats:()=>{const resident=[...byCell.values()].filter(c=>c.natural),cells=resident.filter(c=>activeCells.has(c.tile.id)),stats=cells.map(c=>c.natural.handle.stats());return {residentCells:resident.length,cells:cells.length,planned:cells.reduce((n,c)=>n+c.naturalRows.length,0),obstacles:cells.reduce((n,c)=>n+c.naturalRows.filter(r=>r.solid).length,0),instances:stats.reduce((n,s)=>n+s.instances,0),draws:stats.reduce((n,s)=>n+s.draws,0),triangles:stats.reduce((n,s)=>n+s.triangles,0),wetness,owners:cells.map(c=>({id:c.tile.id,...c.natural.handle.stats()}))};},vegetationStats:()=>ecology?.stats()??null,whenIdle:()=>current??Promise.resolve(),count:()=>[...byCell.values()].reduce((n,c)=>n+c.assets.length,0),
   close(){if(closeJob)return closeJob;closed=true;closeJob=(async()=>{
    const errors=[];for(const id of [...byCell.keys()])try{remove(id);}catch(error){errors.push(error);}
    try{await current;}catch(error){errors.push(error);}try{await library.close();}catch(error){errors.push(error);}try{ecology?.close();}catch(error){errors.push(error);}

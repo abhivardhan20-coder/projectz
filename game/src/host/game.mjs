@@ -286,7 +286,7 @@ function setupRenderer({retryGraphics=false}={}){
  renderer.shadowMap.enabled=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;scene=new T.Scene();
  // This runs after camera matrices are updated, before render-list uploads,
  // including each orthographic inspection and the first recovered frame.
- scene.onBeforeRender=(_renderer,_scene,view)=>{world?.vista?.prepareCamera(view);world?.modularRoads?.prepareCamera(view);};
+ scene.onBeforeRender=(_renderer,_scene,view)=>{world?.vista?.prepareCamera(view);world?.dressing?.prepareCamera(view);world?.modularRoads?.prepareCamera(view);};
  scene.background=new T.Color(0xb5c4c9);scene.fog=new T.Fog(0xb5c4c9,90,230);camera=new T.PerspectiveCamera(66,canvas.width/canvas.height,.15,230);camera.rotation.order='YXZ';const hemi=new T.HemisphereLight(0xdbeaff,0x6f6b52,1.45);scene.add(hemi,camera);sun=new T.DirectionalLight(0xfff0ce,2.0);sun.position.set(-45,65,-28);scene.add(sun);lighting=createWorldLighting(scene,renderer,sun,hemi);if(params.get('atmosphere')!=='off')atmosphere=createAtmosphere(scene);}
 function resize(){if(!renderer||!camera)return;try{sizeRenderer();framePolicy.invalidate();}catch(error){if(!graphicsContextLost)fail(error);}}
 function clearPlayerInput(){keys.clear();meleeIntent.clear();}

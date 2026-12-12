@@ -136,3 +136,26 @@ test('The cosmetic olive daypack uses shared native materials without changing t
  }finally{pack.dispose();rig.skeleton.dispose();kit.dispose();await w.close();}
  assert.ok(!rig.group.getObjectByName('survivor:daypack'));
 });
+
+test('Edge frustum compaction keeps tint, density and complete turn recovery',()=>{
+ for(const [id,x,z] of [['0:4',15,141],['9:5',274,165]]){
+  const group=new T.Group(),edge=undergrowth({id,group}),m=group.children[0];
+  const camera=new T.PerspectiveCamera(43,16/9,.15,230);
+  camera.position.set(x,9,z);
+  edge.tick({camera,quality:'low',wind:[2,1]},0);
+  const rows=()=>Array.from({length:m.count},(_,i)=>[
+   ...m.instanceMatrix.array.slice(i*16,i*16+16),...m.instanceColor.array.slice(i*3,i*3+3)]);
+  const source=rows(),turn=t=>{
+   camera.lookAt(x,7,z+t);camera.updateMatrixWorld();edge.prepareCamera(camera);
+   return rows();
+  };
+  const front=turn(-10);
+  assert.ok(front.length>0&&front.length<source.length);
+  for(const row of front.concat(turn(10)))assert.ok(source.some(s=>s.every((v,i)=>v===row[i])));
+  assert.deepEqual(turn(-10),front);
+  const top=new T.OrthographicCamera(-30,30,30,-30,.1,100);
+  top.position.set(x,60,z);top.lookAt(x,0,z);top.updateMatrixWorld();
+  edge.prepareCamera(top);assert.deepEqual(rows(),source);
+  edge.dispose();assert.equal(group.children.length,0);
+ }
+});

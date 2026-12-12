@@ -79,12 +79,20 @@ export function undergrowth(tile,trees=[]){
   [colors[i],colors[j]]=[colors[j],colors[i]];
  }
 
- let near=false;
+ let near=false,limit=matrices.length;
  const mesh=new T.InstancedMesh(g,mat,matrices.length);
  for(let i=0;i<matrices.length;i++){mesh.setMatrixAt(i,matrices[i]);mesh.setColorAt(i,colors[i]);}
  mesh.name=wet?'Estuary sedges':'Woodland fronds';mesh.receiveShadow=true;mesh.computeBoundingSphere();tile.group.add(mesh);
+ // Evaluate the seeded density prefix, never the previous frame's compacted list.
+ // Wind displaces a blade in the local plane before the instance transform.
+ // Bound both scale factors, including leaning stems, at maximum blade height.
+ g.computeBoundingBox();
+ const drift=2*Math.max(0,...matrices.map(m=>m.getMaxScaleOnAxis()))**2*g.boundingBox.max.y**2;
+ const cull=createVistaCuller([mesh]);
  const floor=floorDetail(tile,wet,row*span,span,rand,trees);
- return {tick(env,time){
+ return {prepareCamera(camera){
+  if(mesh.visible)cull(camera,limit,drift*Math.hypot(wind.value.x,wind.value.y));
+ },tick(env,time){
   const [x,z]=Array.isArray(env?.wind)?env.wind:[0,0];wind.value.set(x*.044,z*.044,time*2.15);
   mat.roughness=.88-.24*(env?.wetness??0);
   const eye=env?.camera?.position;
@@ -94,7 +102,7 @@ export function undergrowth(tile,trees=[]){
   // Cull the contact pass beyond the near ring and retire distant pinnae
   // before promoting the next cell. This does not change any colliders.
   floor.visible=near;floor.material.roughness=(wet?.67:.89)-.28*(env?.wetness??0);
-  mesh.count=Math.min(matrices.length,near?(low?(wet?57:52):matrices.length):(low?16:69));
+  limit=mesh.count=Math.min(matrices.length,near?(low?(wet?57:52):matrices.length):(low?16:69));
   mesh.visible=distance<70;
  },dispose(){floor.removeFromParent();floor.geometry.dispose();floor.material.dispose();mesh.removeFromParent();mesh.dispose();g.dispose();mat.dispose();}};
 }
@@ -191,4 +199,44 @@ function floorDetail(tile,wet,origin,span,rand,trees){
  const mesh=finishBatch(wet?'Intertidal gravel and driftwood':'Woodland roots and leaf litter',p,c,ix,mat);
  tile.group.add(mesh);
  return mesh;
+}
+
+// Keep one draw per native species part. The original matrices and collision
+// index never change. Before Three uploads the instance buffer, compact just
+// the visible rows, using a padded world-space sphere for each actual part.
+export function createVistaCuller(meshes){
+ const clip=new T.Matrix4(),frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere();
+ const batches=meshes.map(mesh=>{
+  const source=mesh.instanceMatrix.array.slice(),n=mesh.count;
+  const colors=mesh.instanceColor?.array.slice();
+  mesh.instanceColor?.setUsage(T.DynamicDrawUsage);
+  const ids=Int32Array.from({length:n},(_,i)=>i);
+  mesh.geometry.computeBoundingSphere();
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  const bounds=Array.from({length:n},(_,i)=>{
+   mesh.getMatrixAt(i,matrix);
+   const b=mesh.geometry.boundingSphere.clone().applyMatrix4(matrix);
+   b.radius+=.65;return b;
+  });
+  return {mesh,source,colors,bounds,ids};
+ });
+ return (camera,limit=Infinity,windMargin=0)=>{
+  frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  for(const {mesh,source,colors,bounds,ids} of batches){
+   let count=0,dirty=false;
+   const n=Math.min(bounds.length,limit);
+   for(let i=0;i<n;i++){
+    sphere.copy(bounds[i]);sphere.radius+=windMargin;
+    if(!frustum.intersectsSphere(sphere.applyMatrix4(mesh.matrixWorld)))continue;
+    if(ids[count]!==i){
+     mesh.instanceMatrix.array.set(source.subarray(i*16,i*16+16),count*16);
+     if(colors)mesh.instanceColor.array.set(colors.subarray(i*3,i*3+3),count*3);
+     ids[count]=i;dirty=true;
+    }
+    count++;
+   }
+   if(dirty){mesh.instanceMatrix.needsUpdate=true;if(colors)mesh.instanceColor.needsUpdate=true;}
+   mesh.count=count;
+  }
+ };
 }

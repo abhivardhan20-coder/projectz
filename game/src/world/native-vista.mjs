@@ -83,40 +83,8 @@ export function vistaPlan(specs,groves=[]){
  }
  return out;
 }
-// Keep one draw per native species part. The original matrices and collision
-// index never change. Before Three uploads the instance buffer, compact just
-// the visible rows, using a padded world-space sphere for each actual part.
-export function createVistaCuller(meshes){
- const clip=new T.Matrix4(),frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere();
- const batches=meshes.map(mesh=>{
-  const source=mesh.instanceMatrix.array.slice(),n=mesh.count;
-  const ids=Int32Array.from({length:n},(_,i)=>i);
-  mesh.geometry.computeBoundingSphere();
-  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
-  const bounds=Array.from({length:n},(_,i)=>{
-   mesh.getMatrixAt(i,matrix);
-   const b=mesh.geometry.boundingSphere.clone().applyMatrix4(matrix);
-   b.radius+=.65;return b;
-  });
-  return {mesh,source,bounds,ids};
- });
- return camera=>{
-  frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
-  for(const {mesh,source,bounds,ids} of batches){
-   let count=0,dirty=false;
-   for(let i=0;i<bounds.length;i++){
-    if(!frustum.intersectsSphere(sphere.copy(bounds[i]).applyMatrix4(mesh.matrixWorld)))continue;
-    if(ids[count]!==i){
-     mesh.instanceMatrix.array.set(source.subarray(i*16,i*16+16),count*16);
-     ids[count]=i;dirty=true;
-    }
-    count++;
-   }
-   if(dirty)mesh.instanceMatrix.needsUpdate=true;
-   mesh.count=count;
-  }
- };
-}
+import {createVistaCuller} from './undergrowth.mjs';
+export {createVistaCuller};
 
 export function createVista({parent,onError=()=>{}}={}){
  let cull=null,closed=false,job=null,plan=[],leases=[],instanced=[],collisionIndex=createDiscIndex();const group=new T.Group();group.name='Native woodland skyline';parent?.add(group);
