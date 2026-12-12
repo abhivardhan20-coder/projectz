@@ -1,6 +1,6 @@
 /* Placement adapter for authored native resources. Resource rights remain under review. */
 import * as T from '../vendor/three.mjs';
-import {SuburbanHouseFactory} from '../assets/architecture/house.mjs';
+import {HillviewHouseFactory} from '../assets/architecture/hillview-house-finishes.mjs';
 import {makeUtilityFactory,createHillviewUtility} from './utility-hillview.mjs';
 import {ApartmentBuildingFactory} from '../assets/architecture/apartment.mjs';
 import {prepareHillviewApartment,registerHillviewApartment} from './apartment-hillview.mjs';
@@ -15,7 +15,7 @@ export const nativeSiteIds=Object.freeze(sites.filter(s=>['house','utility','apa
 export const prepareApartment=prepareHillviewApartment;
 export const prepareMarket=prepareHillviewMarket;
 export function makeSiteLibrary({textureSize=128,utilityQuality='balanced',serviceWaste=false}={}){
-  const houses=new SuburbanHouseFactory(T,{textureSize});
+  const houses=new HillviewHouseFactory(T,{textureSize});
   const utility=makeUtilityFactory(utilityQuality);
   // Instantiate expensive material libraries only when a building family is needed.
   let apartments,market;

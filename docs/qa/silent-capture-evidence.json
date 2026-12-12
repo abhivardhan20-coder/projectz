@@ -7208,6 +7208,133 @@
         "sha256": "589203cacd9a428c6ff504a20ae7ca68a7e203333ed9c13f4e67eff8c44c1c94",
         "cameraWeatherCountersAndPixelsEqualToIsolatedSkyCandidate": true
       }
+    },
+    {
+      "id": "a01-clay-roof",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_005",
+        "PZ_REF_006"
+      ],
+      "driverCommand": "PZ_REPORT=qa-artifacts/silent/a01-clay-roof node tools/qa/silent-tour.cjs porch",
+      "before": {
+        "revision": "d79547b53ba162bcbfa244b1be04782a9e2d0f5f",
+        "sha256": "2fc8105a582015b0ae57524815fd65221a0baf8be0b08a1b656ae94adca24b99",
+        "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+        "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "position": [
+          65.06,
+          8.04203133041642,
+          99.60724684930399
+        ],
+        "rotation": [
+          -0.16,
+          0,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "horizontalFov": 70,
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "renderer": {
+          "geometries": 360,
+          "textures": 213,
+          "programs": 60,
+          "calls": 279,
+          "triangles": 189662
+        },
+        "sites": [
+          "A01",
+          "A02",
+          "A04",
+          "A05",
+          "A03",
+          "A06"
+        ],
+        "ready": [
+          "2:3",
+          "1:3",
+          "2:2",
+          "1:2",
+          "2:4",
+          "3:3",
+          "1:4",
+          "3:2",
+          "3:4"
+        ],
+        "hour": 16.25,
+        "profile": "auto",
+        "cameraKind": "gameplay-shoulder",
+        "spawn": [
+          64.5,
+          6.132957175925926,
+          97
+        ],
+        "bytes": 3396961,
+        "lighting": {
+          "directionalShadows": true,
+          "shadowMapSize": 1024,
+          "shaderProfile": "standard",
+          "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      "after": {
+        "checkoutParent": "d79547b53ba162bcbfa244b1be04782a9e2d0f5f",
+        "sha256": "73340f6f1ecf8a938b0fff08ba73ee63c27a2b139113afb81bae9436147e251d",
+        "bytes": 3447551,
+        "sourceFileSHA256": {
+          "game/src/assets/architecture/hillview-house-finishes.mjs": "e92de8a6ffd9143bf84a8fa81b01030e943a18c31855712368d39f36eed0119f",
+          "game/src/world/native-sites.mjs": "94a2a23e2359d1ce468722698b127431dce3b18cfbfb0d40adb273913302e1a0",
+          "game/data/public-runtime-files.json": "544d16bd60fece44c86c32d9871121162b751c300f2a86ac62a7147dd4c8b969"
+        },
+        "buildManifestSHA256": "99264758720dbfda9904bc23ec3c70e49bfad9cbebd80211310b1fdba7c3448b"
+      },
+      "afterInheritsMatchedFieldsFromBefore": true,
+      "pixelChange": {
+        "changedPixels": 117945,
+        "inclusiveBoundsXyxy": [
+          307,
+          119,
+          1538,
+          259
+        ],
+        "changedOutsideBounds": 0
+      },
+      "notes": "Matched local native 1080p gameplay; candidate captured before commit from the audited package. Counters are workload evidence, not physical GPU frame rates or artistic signoff."
     }
   ],
   "supplementalViews": [
