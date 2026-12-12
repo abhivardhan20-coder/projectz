@@ -6,6 +6,7 @@ import {RK as JunctionKit} from '../assets/infrastructure/road-junction-core.mjs
 import {roads,roadNodes,roadSection,scale} from './layout.mjs';
 import {meshHeightAt} from './civil-mesh.mjs';
 import {stopBarPlan} from './traffic-dressing.mjs';
+import {roadPaintUV,appendPaintTriangles,createRoadPaintAtlas,installRoadPaintLayer,roadSurfaceUV} from './road-paint-atlas.mjs';
 const HALF=roadSection.total/2,ASPHALT=roadSection.asphalt/2,VERGE=ASPHALT+roadSection.verge;
 const BOUNDARY=new Set(['NR','SR']),EPS=1e-6,OFFSET=.055;
 const pos=id=>roadNodes[id].map(v=>v*scale);
@@ -95,7 +96,11 @@ export class GameplayRoadMaterials extends MaterialLibrary{
  }
 }
 function geometry(b){
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g.setAttribute('uv1',new T.Float32BufferAttribute(b.uv,2));g.setIndex(b.i);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setIndex(b.i);g.computeVertexNormals();const n=g.attributes.normal,uv=[];
+ for(let i=0;i<n.count;i++)uv.push(...roadSurfaceUV(b.p[i*3],b.p[i*3+1],b.p[i*3+2],n.getX(i),n.getY(i),n.getZ(i)));
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('uv1',new T.Float32BufferAttribute(uv,2));
+ if(b.paintUV)g.setAttribute('roadPaintUV',new T.Float32BufferAttribute(b.paintUV,2));
+ g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
 const tops=new Set(['asphalt2','gutter','curb','concrete','joint','repair','iron','grateTexture','tactile','tactileDome']);
 const binKey=(x,z)=>Math.floor(x/3)+':'+Math.floor(z/3);
@@ -160,7 +165,7 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';parent?.add(root);
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
- const sectors=new Map(),heightIndex=new Map(),paintIndex=new Map(),features={},details=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0,paintSourceArea=0,paintCoveredArea=0;
+ const sectors=new Map(),heightIndex=new Map(),paintIndex=new Map(),features={},details=[],paintModules=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0,paintSourceArea=0,paintCoveredArea=0,paintAtlas=null;
  try{
   const message='Preparing road geometry…',label='Road modules',total=plan.length;
   let completed=0;
@@ -168,11 +173,14 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
   for(const q of plan){
    const key=Math.floor(q.x/sectorSize)+':'+Math.floor(q.z/sectorSize);let sector=sectors.get(key);if(!sector){sector={buffers:new Map(),veg:[],group:new T.Group()};sector.group.name='Road sector '+key;sectors.set(key,sector);}
    const kit=q.junction?JunctionKit:RK,data=kit.build(q.asset,{seed:q.seed,lod:q.lod,wearLevel:2,markingStyle:'double-yellow',potholes:true,stormDrains:q.stormDrains,vegetationDensity:.7,rotation:q.rotation,worldX:q.x,worldZ:q.z,openPorts:q.openPorts});
+   const record=library?{id:q.id,q,yellow:[],white:[],surfaces:[]}:null;if(record)paintModules.push(record);
    for(const f of data.metadata.features)features[f.type]=(features[f.type]??0)+1;
    for(const [k,b] of data.buffers){
     if(!b.i.length)continue;const p=[];for(let i=0;i<b.p.length;i+=3)p.push(...transformRoadPoint(q,b.p.slice(i,i+3),k));
     if(tops.has(k))addHeightTriangles(heightIndex,new Float32Array(p),b.i,k==='asphalt2'||k==='gutter'?paintIndex:null);
     if(!sector.buffers.has(k))sector.buffers.set(k,{p:[],uv:[],c:[],i:[]});const dst=sector.buffers.get(k),off=dst.p.length/3;
+    if(record&&(k==='yellow2'||k==='white2'))appendPaintTriangles(record,q,k,p,b.i);
+    if(record&&(k==='asphalt2'||k==='gutter'))record.surfaces.push({dst,first:off,count:p.length/3});
     for(let i=0;i<p.length;i+=3){dst.p.push(p[i],p[i+1],p[i+2]);dst.uv.push(p[i],p[i+2]);}for(const v of b.c)dst.c.push(v);for(const i of b.i)dst.i.push(i+off);
    }
    for(const v of data.vegetation){sector.veg.push({...v,p:transformRoadPoint(q,v.p,'concrete'),angle:v.angle+q.rotation});plantCount++;}
@@ -194,12 +202,24 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
    for(let j=0;j<2;j++)for(let i=0;i<8;i++){const a=j*9+i;b.i.push(a,a+9,a+1,a+1,a+9,a+10);}
    const k='white2';if(!sector.buffers.has(k))sector.buffers.set(k,{p:[],c:[],uv:[],i:[]});
    const dst=sector.buffers.get(k),off=dst.p.length/3;dst.p.push(...b.p);dst.c.push(...b.c);dst.uv.push(...b.uv);dst.i.push(...b.i.map(i=>i+off));
+   if(library){const owner=paintModules.find(m=>!m.q.junction&&b.p.every((_,i)=>i%3!==0||roadPaintUV(m.q,b.p[i],b.p[i+2]).every(v=>v>=-1e-6&&v<=1+1e-6)));if(!owner)throw Error('Missing stop-bar paint module '+bar.id);appendPaintTriangles(owner,owner.q,k,b.p,b.i);}
    features['stop-bar']=(features['stop-bar']??0)+1;
+  }
+  if(library){
+   yield {message:'Filtering authored road markings…'};
+   paintAtlas=createRoadPaintAtlas(paintModules,library.maxAniso);
+   for(const record of paintModules)for(const {dst,first,count} of record.surfaces){
+    dst.paintUV??=new Array(dst.p.length/3*2);
+    for(let i=first;i<first+count;i++){const [u,v]=roadPaintUV(record.q,dst.p[i*3],dst.p[i*3+2]);const mapped=paintAtlas.uv(record.id,u,v);dst.paintUV[i*2]=mapped[0];dst.paintUV[i*2+1]=mapped[1];}
+   }
+   for(const k of ['asphalt2','gutter'])installRoadPaintLayer(mats.get(k),paintAtlas);
+   paintModules.length=0;
   }
   for(const s of sectors.values()){for(const [k,original] of s.buffers){
    const paint=k==='yellow2'||k==='white2',b=paint?drapeRoadPaint(original,paintIndex):original;
    if(paint){paintSourceArea+=b.sourceArea;paintCoveredArea+=b.coveredArea;}
-   if(!b.i.length)continue;
+   if(!b.i.length||(paint&&paintAtlas))continue;
+   if(b.paintUV&&b.paintUV.some(v=>!Number.isFinite(v)))throw Error('Incomplete road paint UVs '+k);
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
    const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
   }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);}
@@ -209,6 +229,6 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
   let best=null;for(const {p,a,b,c,den} of heightIndex.get(binKey(x,z))??[]){const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den,w=1-u-v;if(u>=-1e-5&&v>=-1e-5&&w>=-1e-5){const y=u*p[a+1]+v*p[b+1]+w*p[c+1];if(best===null||y>best)best=y;}}return best;
  }
  function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
- function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();details.length=0;library?.dispose();}
- return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,wet}),dispose};
+ function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();paintModules.length=0;details.length=0;paintAtlas?.dispose();library?.dispose();}
+ return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,paintAtlas:paintAtlas?.stats()??null,wet}),dispose};
 }

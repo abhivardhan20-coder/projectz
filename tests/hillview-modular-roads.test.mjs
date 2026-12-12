@@ -8,6 +8,7 @@ import {roads,roadNodes,scale,roadSection} from '../game/src/world/layout.mjs';
 import {heightAt} from '../game/src/world/civil-mesh.mjs';
 import {movePlayer} from '../game/src/player/navigation.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
+import {roadPaintUV,rasterPaintCoverage,createRoadPaintAtlas,roadSurfaceUV} from '../game/src/world/road-paint-atlas.mjs';
 test('supplied 32 road assets pass geometry and seams; derivative preserves source',()=>{
  const source=fs.readFileSync(new URL('../game/src/assets/infrastructure/roads.mjs',import.meta.url),'utf8'),derived=fs.readFileSync(new URL('../game/src/assets/infrastructure/road-junction-core.mjs',import.meta.url),'utf8');assert.equal(derived,deriveConnectedRoadCore(source));
  assert.equal(Object.keys(RK.defs).length,32);const v=RK.validate();assert.deepEqual(v.errors,[]);assert.equal(v.configurations,192);assert.ok(v.seams.tests>36000);console.log('Original road-kit QA',v.configurations,'configurations,',v.seams.tests,'seam samples');
@@ -91,4 +92,28 @@ test('real road materials use dense metric UVs, complete mip chains and independ
    assert.ok(new Set(data.filter((_,i)=>i%4===0)).size>5,'retain material color variation');
   }
  }finally{lib?.dispose();reset();}
+});
+
+test('coverage raster retains the full width and partial edge samples of a subpixel line',()=>{
+ const q={id:'test',x:30,z:20,rotation:Math.PI/2,length:10};
+ assert.deepEqual(roadPaintUV(q,30,20),[.5,.5]);
+ assert.deepEqual(roadPaintUV(q,35,20),[.5,1]);
+ const tris=[[.46,0,.47,0,.47,1],[.46,0,.47,1,.46,1]];
+ const bits=rasterPaintCoverage(tris,64);assert.ok(bits.some(n=>n>0&&n<65535));
+ const count=n=>{let v=0;for(let i=0;i<16;i++)v+=(n>>i)&1;return v;};
+ const coverage=bits.reduce((a,b)=>a+count(b),0)/(64*64*16);assert.ok(Math.abs(coverage-.01)<.004);
+ for(let y=0;y<64;y++)assert.ok(bits.subarray(y*64,y*64+64).some(v=>v>0),'continuous coverage at row '+y);
+ const records=[{id:'a',yellow:tris,white:[]},{id:'b',yellow:tris,white:[]}],atlas=createRoadPaintAtlas(records,16);
+ try{const t=atlas.texture,stats=atlas.stats();assert.equal(stats.patterns,1);assert.equal(stats.modules,2);assert.deepEqual(atlas.uv('a',.5,.5),atlas.uv('b',.5,.5));assert.equal(t.generateMipmaps,true);assert.equal(t.minFilter,T.LinearMipmapLinearFilter);assert.equal(t.colorSpace,T.NoColorSpace);assert.equal(t.anisotropy,16);assert.ok(stats.partialTexels>0);for(let i=0;i<t.image.data.length;i+=4)if(t.image.data[i+3]===0)assert.deepEqual([...t.image.data.subarray(i,i+3)],[0,0,0]);}finally{atlas.dispose();}
+ assert.deepEqual(roadSurfaceUV(1,2,3,0,1,0),[1,3]);assert.deepEqual(roadSurfaceUV(1,2,3,1,0,0),[3,2]);assert.deepEqual(roadSurfaceUV(1,2,3,0,0,-1),[1,2]);
+});
+test('actual runtime road sectors render authored paint through one mipmapped atlas, not thin overlay meshes',()=>{
+ const reset=installCanvasDouble();let roads;
+ try{
+  roads=createModularRoadSystem({renderer:{capabilities:{getMaxAnisotropy:()=>16}}});
+  const s=roads.stats();assert.equal(s.paintAtlas.mode,'mipmapped-coverage');assert.equal(s.paintAtlas.modules,s.modules);assert.ok(s.paintAtlas.patterns<s.modules&&s.paintAtlas.partialTexels>0);assert.ok(s.paintAtlas.bytes<=16*1024*1024);assert.ok(s.paintCoverage>.97&&s.paintCoverage<1.03);assert.ok(s.triangles<180000&&s.draws<350);
+  let asphalt=0;
+  roads.root.traverse(o=>{if(!o.isMesh)return;assert.ok(!['Modular road yellow2','Modular road white2'].includes(o.name));if(!['Modular road asphalt2','Modular road gutter'].includes(o.name))return;asphalt++;const a=o.geometry.getAttribute('roadPaintUV');assert.equal(a.count,o.geometry.attributes.position.count);assert.ok([...a.array].every(v=>Number.isFinite(v)&&v>=0&&v<=1));const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};o.material.onBeforeCompile(shader);assert.equal(shader.uniforms.pzRoadPaint.value.name,'Hillview road paint coverage atlas');assert.match(shader.fragmentShader,/texture2D\(pzRoadPaint,vRoadPaintUV\)/);});
+  assert.ok(asphalt>0);console.log('Coverage filtered Hillview roads',JSON.stringify(s));
+ }finally{roads?.dispose();reset();}
 });
