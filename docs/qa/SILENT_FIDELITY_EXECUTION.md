@@ -226,3 +226,27 @@ Matched High native 1920×1080 under the same weather, camera, sites and lightin
 | Shelves | `d7282f6a76242d383ec7ac875239b96286ae0a57b56e003ebc67e61c1ddd9e89` | `2a44506ea5eccd53592b6aa129940ff8c58033eafcf24c97030f7a8892721b2f` | 283 / 347,870 |
 
 M68 regeneration changed only the market adapter source SHA-256, not the authored floor or geometry. Exact public audit: 450 files / 31,179,589 bytes, manifest `9a9613ef7de0c8ac2fc10f2383ff4a48969e4ee650f378ff7781fa8c8ae1a10e`. The worn tile and notice do not resolve the sparse stock composition or broad REF013/014 forecourt and interior differences, and software-rendered workload is not physical GPU certification.
+
+## Phase VIII: E01 galvanized workshop cladding
+
+E01's exterior now reads as painted, weathered galvanized sheet rather than a nearly black bare conductor. The host-only finish reuses the donor albedo, roughness and normal maps and is shared across shed LOD rebuilds by the existing utility factory. It does not affect the archived donor, standalone variants, sectional doors, roof envelope, collision, anchors or power state. The unchanged utility tests exercised the bay, personnel and office routes, restoration and independent F01 gate/cabinet state; the new test verified source-map identity and exactly one factory-owned material disposal.
+
+Matched 1920×1080 native WebGL2 captures at 16:15 kept camera, weather, active sites, ready state, geometry, textures, shader programs, draws and triangles identical. The F01 capture also sees the far E01 facade; pixel differences in that shot end at the workshop's silhouette, outside the utility compound.
+
+| View | Before PNG SHA-256 at `24670db` | After PNG SHA-256 | Draws / triangles unchanged |
+| --- | --- | --- | ---: |
+| Service bays | `d84b1350ce3596b9cb535952a851085411e90aed345861d9d3a0eb2edab989de` | `1468c4f628f29c994c3134bbe935a1b314ae5c9d2a9ff42a0f8259d38c52737f` | 950 / 312,094 |
+| F01 view with E01 in background | `8e280994537ac3f75f5df4799d95403a88f32352a7868e57f89e6785ffcc0e1d` | `fb2ea4d883ed5d8098163c1d9c32f2776bdcc047a7db4153c1289baa5525e4a5` | 500 / 314,789 |
+
+Public build: 450 files / 31,180,307 bytes, manifest `9f9aef237b86e88e643da609a384765bf7ea5c9ec00dc4977b1687a36628047b`. Forge regeneration was limited to the utility adapter checksum. This is a coating correction, not REF015 composition parity: workshop worktops and tools still lack tonal separation, and the scene does not establish physical GPU performance.
+
+### E01/F01 integration after `06d8f84`
+
+The utility slab now has muted wheel wear through the gate and uneven runoff around the existing cabinet row. This is a shader on the one existing slab mesh, with no added geometry, textures, lights or interactive entities. It leaves gate travel, pad elevation, cabinet positions and saved power state unchanged. Each site incarnation disposes only its own finish material; the original maps remain factory-owned across reload.
+
+| Matched view | Before PNG SHA-256 | After PNG SHA-256 | Draws / triangles, unchanged |
+| --- | --- | --- | ---: |
+| E01 service | `1cd05c5cb77b79af43d9e0c71ad67fd5023f3c25490bd534719b6d5757ed0f16` | `71e275814d4038e87cbaf836b0616c8f0a2ff0fcd069087fc36848c0d1e6aa2c` | 950 / 309,218 |
+| F01 utility yard | `6240a66a41e98da4df51d935fbe23573ee296611c1137d18f0f96c10387faa52` | `382b0d34c9e38d72831ca9cfd0840a2bbd8877cf1d25ee766b38122c9a5f51c6` | 500 / 317,425 |
+
+Both views retained the same gameplay, camera, weather, texture counts and geometry and used one additional shader program. This exact candidate passed 809 tests, the public artifact audit (450 files / 31,194,471 bytes, manifest `7d27950ffa4339b29988d03f762890c9ed2125cf0463adba68cc58cd3d659ec8`), and all nine pinned Low software render-work checks (profile SHA-256 `0f35a07a727ae56222500da6ecbc76674949e242de2d0aeae83ee7c5c9bc04ea`). The software trace shows stalls; it is workload evidence and does not certify the target GPU. No claim of REF015/016 parity.

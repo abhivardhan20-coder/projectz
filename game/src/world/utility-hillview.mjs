@@ -28,13 +28,32 @@ function hostBuilder(c,id){
  {id:'BAY_01',x:8.4,y:0,w:4.1,h:2.85,type:'garage'},{id:'BAY_02',x:2.35,y:0,w:4.1,h:2.85,type:'garage'}];
  const slab=parts.foundation(c,w,d,f,'concrete',12.25,5.375);parts.floorStains(c,slab,w,d,f,'garage');
  for(const x of [8.4,2.35]){for(const s of [-1,1])c.box(slab,'Worn bay line',.07,.004,12.3,x+s*2.28,f+.003,-4.55,'yellow');c.box(slab,'Bay stop line',4.56,.004,.09,x,f+.004,1.60,'yellow');}
- const ext=c.section('ExteriorShell'),walls=[
- parts.wall(c,ext,'FrontWall',w,h,t,[0,f,-d/2+t/2],0,front,style),
- parts.wall(c,ext,'RearWall',w,h,t,[0,f,d/2-t/2],P,[{id:'REAR_SERVICE',x:10.5,y:0,w:1.04,h:2.12,type:'door'},{id:'REAR_WINDOW',x:-6,y:1.35,w:1.55,h:.85,type:'window'}],style),
- parts.wall(c,ext,'LeftWall',d-2*t,h,t,[-w/2+t/2,f,0],P/2,[{id:'OFFICE_WINDOW',x:7.3,y:.98,w:1.6,h:1.1,type:'window'}],style),
- parts.wall(c,ext,'RightWall',d-2*t,h,t,[w/2-t/2,f,0],-P/2,[{id:'BAY_WINDOW',x:0,y:1.6,w:1.7,h:.9,type:'window'}],style)
- ];c.wallGroups=walls;for(const x of [-11.2,2.35,8.4])parts.light(c,walls[0],x,h-.17,-t/2-.05);
- parts.roof(c,w,d,f+h,pitch,roofMaterial);
+ const ext=c.section('ExteriorShell');
+ // The archived corrugated texture encodes clean metal and oxidation.
+ // Hillview has no reflection probe for these walls; model their aged,
+ // lightly painted finish rather than a nearly black bare conductor.
+ const stockMat=c.mat,finish=c.f.hillviewCladding??=new Map();
+ c.mat=function(key){
+  const src=stockMat.call(this,key);
+  if(key!=='corrugated')return src;
+  let mat=finish.get(src);
+  if(!mat){
+   mat=src.clone();mat.name='E01 painted galvanized cladding';
+   mat.color.setHex(0xb4bec2);mat.metalness=.43;mat.roughness=.88;
+   finish.set(src,mat);
+  }
+  return mat;
+ };
+ try{
+  c.wallGroups=[
+   parts.wall(c,ext,'FrontWall',w,h,t,[0,f,-d/2+t/2],0,front,style),
+   parts.wall(c,ext,'RearWall',w,h,t,[0,f,d/2-t/2],P,[{id:'REAR_SERVICE',x:10.5,y:0,w:1.04,h:2.12,type:'door'},{id:'REAR_WINDOW',x:-6,y:1.35,w:1.55,h:.85,type:'window'}],style),
+   parts.wall(c,ext,'LeftWall',d-2*t,h,t,[-w/2+t/2,f,0],P/2,[{id:'OFFICE_WINDOW',x:7.3,y:.98,w:1.6,h:1.1,type:'window'}],style),
+   parts.wall(c,ext,'RightWall',d-2*t,h,t,[w/2-t/2,f,0],-P/2,[{id:'BAY_WINDOW',x:0,y:1.6,w:1.7,h:.9,type:'window'}],style)
+  ];
+  for(const x of [-11.2,2.35,8.4])parts.light(c,c.wallGroups[0],x,h-.17,-t/2-.05);
+  parts.roof(c,w,d,f+h,pitch,roofMaterial);
+ }finally{c.mat=stockMat;}
  const office=c.section('Interior'),oh=2.7;
  // Office / parts partition with true openings; no second shell or footprint.
  const inner=parts.wall(c,office,'Office partition',7.7,oh,t,[-8.1,f,-7.45],-P/2,[{id:'OFFICE_DOOR',x:.8,y:0,w:1.05,h:2.12,type:'door'}],'timber');
@@ -63,7 +82,7 @@ function hostBuilder(c,id){
  if(c.collect)c.utility.push({id:'WORKSHOP_POWER',localPosition:[w/2+.15,1.36,d*.2],type:'fictional-power'});
  return true;
 }
-export function makeUtilityFactory(quality='balanced',opts={}){const provider=createUtilityPropProvider(),f=new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,propProvider:provider.provide,...opts}),dispose=f.dispose.bind(f);f.dispose=()=>{dispose();provider.dispose();};return f;}
+export function makeUtilityFactory(quality='balanced',opts={}){const provider=createUtilityPropProvider(),f=new Native.UtilityStructuresFactory({THREE:T,quality,hostBuilder,propProvider:provider.provide,...opts}),dispose=f.dispose.bind(f);f.dispose=()=>{dispose();for(const m of f.hillviewCladding?.values()??[])m.dispose();f.hillviewCladding?.clear();provider.dispose();};return f;}
 const position=(root,p)=>{root.position.fromArray(p);root.updateMatrix();};
 const transform=(root,p)=>new T.Vector3(...p).applyMatrix4(root.matrix).toArray();
 const aabb=(box)=>({center:box.getCenter(new T.Vector3()).toArray(),size:box.getSize(new T.Vector3()).toArray()});
@@ -125,6 +144,32 @@ export function attachUtilityAssembly(group,factory,records,{extraCollision=[],e
  group.updateUtilityLOD=(camera,quality='auto')=>{for(const r of records){const a=r.asset;if(!a.setLOD)continue;const p=a.getWorldPosition(new T.Vector3()),d=p.distanceTo(camera.position),l=a.getMetadata().currentLOD,next=quality==='high'&&d<(l===0?18:14)?0:d>(l===2?29:37)?2:1;if(l!==next)a.setLOD(next);}};
  return {metadata,controls,records};
 }
+function servicePadFinish(base){
+ const material=base.clone();
+ material.name='F01 worn service slab';
+ material.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 f01Pad;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   f01Pad=position;
+  `);
+  shader.fragmentShader='varying vec3 f01Pad;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   vec2 p=f01Pad.xz;
+   // Grime gathers along the low service perimeter and truck approach.
+   // Broken edges cut across the source checker, not through pad geometry.
+   float grain=.5+.28*sin(dot(p,vec2(1.54,.74)))+.22*cos(dot(p,vec2(.77,-1.63)));
+   float shoulder=smoothstep(6.8,9.97,abs(p.x)+.72*grain);
+   float track=(1.-smoothstep(.09,.44,abs(abs(p.x-.54*smoothstep(-5.,7.,p.y))-.84)))*
+      (1.-smoothstep(4.3,7.8,p.y))*(.35+.65*grain);
+   float runoff=(1.-smoothstep(.15,2.65,abs(p.y-6.46+.44*sin(p.x*.95))))*
+      smoothstep(-7.4,-5.1,p.x)*(1.-smoothstep(4.4,6.5,p.x))*(.39+.61*grain);
+   float exposure=smoothstep(.021,.03,f01Pad.y);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.209,.191,.154),exposure*(.08+.21*shoulder));
+   diffuseColor.rgb*=1.-exposure*(.16*track+.24*runoff);
+  `);
+ };
+ return material;
+}
 export function createHillviewUtility(factory,id,{seed,lod=1,serviceWaste=false}={}){
  const root=new T.Group();root.name=id;const records=[],extraCollision=[],extraSurfaces=[],owned=[],props=[];
  const mount=(kind,assetId,key,socket,{yaw=0,blocking=true,interior=true,options={},stock=null}={})=>{const h=factory.propProvider({kind,id:id+':'+key,assetId,lod:2,options,dimensions:[socket.width,socket.height??3,socket.depth],THREE:T});if(!h)throw Error('Missing utility prop '+assetId);if(kind==='office'&&assetId.startsWith('FIL-')){h.handle.set('drawer-1',0);}const box=fitUtilityProp(h,socket,yaw);if(!box){h.release();throw Error('Utility prop exceeds authored socket '+key);}h.assetId=assetId;h.interior=interior;h.stock=stock;if(stock){h.stockQty=stock.max;h.stockVisible=true;h.stockSocket=socket;h.stockYaw=yaw;}h.object.name=id+':'+key;root.add(h.object);props.push(h);owned.push(()=>h.release());if(blocking)extraCollision.push({id:h.object.name,...box});return h;};
@@ -139,7 +184,8 @@ export function createHillviewUtility(factory,id,{seed,lod=1,serviceWaste=false}
    for(const r of WORKSHOP_RESOURCE_ROWS)mount('resource',r.asset,r.key,r.socket,{blocking:false,options:{...r.options,quantity:r.quantity,cosmeticCondition:'weathered',seed:12021+r.key.length},stock:{cid:r.cid,item:r.item,max:r.quantity}});
    add('waste','UTIL_U07',p.waste,{width:3.6,depth:3.4,condition:'D3',fillLevel:'partial',clutterDensity:.15,hostExternalWaste:serviceWaste});
   }else if(id==='F01'){
-   const p=UTILITY_SITE_PLAN.F01,w=p.width,d=p.depth,gw=p.gateWidth,geometry=factory.geometry.box(w,.06,d),material=factory.materials.get('concrete',.58),pad=new T.Mesh(geometry,material);
+   const p=UTILITY_SITE_PLAN.F01,w=p.width,d=p.depth,gw=p.gateWidth,geometry=factory.geometry.box(w,.06,d),material=servicePadFinish(factory.materials.get('concrete',.58)),pad=new T.Mesh(geometry,material);
+   owned.push(()=>material.dispose());
    pad.name='F01 service pad';pad.position.y=.03;pad.receiveShadow=true;root.add(pad);
    extraSurfaces.push({id:'compound-pad',height:.06,polygon:[[-w/2,.06,-d/2],[w/2,.06,-d/2],[w/2,.06,d/2],[-w/2,.06,d/2]]});
    add('gate','UTIL_U03',[0,.06,-d/2],{width:gw,height:1.8,condition:'D2'});

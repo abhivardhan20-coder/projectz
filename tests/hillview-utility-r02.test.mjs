@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from '../game/src/vendor/three.mjs';
-import {makeUtilityFactory,UTILITY_ROLES,UTILITY_SITE_PLAN,sourceFootprints} from '../game/src/world/utility-hillview.mjs';
+import {makeUtilityFactory,UTILITY_ROLES,UTILITY_SITE_PLAN,sourceFootprints,createHillviewUtility} from '../game/src/world/utility-hillview.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';import {createFarm} from '../game/src/world/district-extensions.mjs';import {createHomeFurnisher} from '../game/src/world/home-furnishings.mjs';
 import {canOccupy,movePlayer,groundAt} from '../game/src/player/navigation.mjs';import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 test('all seven exact native utility families and five condition presets remain usable',()=>{const reset=installCanvasDouble(),f=makeUtilityFactory('mobile');try{let n=0;for(const id of Object.keys(UTILITY_ROLES))for(const condition of ['D0','D1','D2','D3','D4']){const a=f.create(id,{instanceId:id+condition,lod:1,condition,clutterDensity:0,vegetationDensity:0}),m=a.getMetadata();assert.ok(m.collisionShapes.length);assert.ok(a.getStatistics().triangles>0);assert.ok(m.collisionShapes.every(b=>[...b.center,...b.halfSize,...b.quaternion].every(Number.isFinite)));a.setLOD(2);assert.equal(m.currentLOD,2);a.dispose();n++;}assert.equal(n,35);}finally{f.dispose();reset();}});
@@ -18,3 +18,49 @@ test('compound gate, independent service cabinets, host power and saved states',
 test('farm shed native interior is accessible and retains existing coop inventory ID',async()=>{const reset=installCanvasDouble();let a;try{a=await createFarm();const g=a.group,s=g.utilityRecords[0].asset,[x,y,z]=s.position.toArray();assert.equal(g.utilityRecords.length,1);assert.equal(s.userData.assetId,'UTIL_U01');assert.ok(a.furnishings.some(f=>f.id==='G01:coop'&&f.loot.egg===4));for(const id of ['shed:LEFT_LEAF','shed:RIGHT_LEAF'])assert.ok(g.setDoorState(id,'open'));for(let k=0;k<30;k++)g.animate(.1);walk(a,[[x,0,z-3.2],[x,y+.10,z-1.5],[x,y+.10,z-.2]]);const save=g.serialize();a.dispose();a=await createFarm();a.group.restoreState(save);assert.ok(a.group.utilityControls.every(c=>c.read().progress>.99));
  }finally{a?.dispose();reset();}});
 test('A01 garage reuses U02 component geometry at garage slab, not a detached building',async()=>{const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64}),homes=createHomeFurnisher(null,{useConverted:false,useWave:false});let a;try{a=lib.instantiate('A01');await homes.furnish(a);const f=a.furnishings.find(f=>f.asset==='UTIL_U02:shelf');assert.ok(f);assert.ok(Math.abs(f.collider.center[1]-f.collider.size[1]/2-.08)<.01);assert.equal(a.group.userData.houseModel.recipe.rooms.filter(r=>r.id.endsWith('GARAGE')).length,1);}finally{a?.dispose();homes.dispose();lib.dispose();reset();}});
+
+test('E01 coated cladding reuses original maps across LODs and stays out of default assets',()=>{
+ const reset=installCanvasDouble(),source=makeUtilityFactory('mobile');
+ let a,raw;
+ try{
+  a=createHillviewUtility(source,'E01',{seed:12021});const shell=a.utilityRecords.find(r=>r.key==='shell').asset;
+  raw=source.create('UTIL_U06',{condition:'D2',lod:1,vegetationDensity:0,clutterDensity:0});
+  const materials=g=>{const out=new Set();g.traverse(o=>{if(o.isMesh)out.add(o.material);});return [...out];};
+  const original=materials(raw).find(m=>m.name.startsWith('corrugated / wear'));
+  assert.ok(original); const all=[];
+  for(const lod of [1,2,0,1]){
+   shell.setLOD(lod);
+   const coats=materials(shell).filter(m=>m.name==='E01 painted galvanized cladding');
+   assert.equal(coats.length,1);
+   assert.ok(coats[0].metalness<original.metalness);
+   for(const key of ['map','roughnessMap','normalMap']){assert.ok(original[key]);assert.equal(coats[0][key],original[key]);}
+   all.push(coats[0]);
+  }
+  assert.ok(all.every(m=>m===all[0]));
+  let disposals=0;all[0].addEventListener('dispose',()=>disposals++);
+  a.dispose();a=null;assert.equal(disposals,0);
+  raw.dispose();raw=null;source.dispose();assert.equal(disposals,1);
+ }finally{a?.dispose();raw?.dispose();if(!source.closed)source.dispose();reset();}
+});
+
+test('F01 service slab owns only its finish, not the foundation texture maps',()=>{
+ const reset=installCanvasDouble(),f=makeUtilityFactory('mobile');let a,b;
+ try{
+  a=createHillviewUtility(f,'F01',{seed:8127});
+  const base=f.materials.get('concrete',.58);
+  const pad=g=>g.getObjectByName('F01 service pad');
+  const first=pad(a).material;
+  assert.equal(first.name,'F01 worn service slab');
+  assert.notEqual(first,base);
+  for(const key of ['map','roughnessMap','normalMap']){assert.ok(base[key]);assert.equal(first[key],base[key]);}
+  assert.deepEqual(pad(a).position.toArray(),[0,.03,0]);
+  assert.equal(a.getNavigation().surfaces.find(s=>s.id==='compound-pad').height,.06);
+  let paint=0,texture=0,shared=0;
+  first.addEventListener('dispose',()=>paint++);base.map.addEventListener('dispose',()=>texture++);
+  a.dispose();a=null;assert.deepEqual([paint,texture],[1,0]);
+  b=createHillviewUtility(f,'F01',{seed:8127});const second=pad(b).material;
+  assert.notEqual(first,second);assert.equal(second.map,base.map);
+  second.addEventListener('dispose',()=>shared++);
+  b.dispose();b=null;assert.deepEqual([paint,texture,shared],[1,0,1]);
+ }finally{a?.dispose();b?.dispose();f.dispose();reset();}
+});
