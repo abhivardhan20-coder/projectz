@@ -1,0 +1,7 @@
+# Deferred terrain sampling
+
+createTerrainJobs in game/src/wasm/terrain-jobs.mjs is an opt-in service for large heightfields. No normal frame schedules it. The caller owns a current(job) predicate checking session, cell residency and revision. Protocol 1 carries id, generation, revision, tick, operation, i, j and resolution. Inputs are scalar integers. The maximum result is 257² float32 samples (264,196 bytes) transferred once. The worker uses the same civil-mesh code and can fall back to JS.
+
+There is at most one running job and zero queued jobs. A busy client declines more work. The worker echoes request metadata. The client checks identity, the current predicate, length and finite bounds. Cancel on eviction or revision change. Close on replacement or disposal. A stale request, timeout, error or close resolves to null. The next request after cancellation can recreate the worker. Consumers must check current membership again before any later application. No result marks a cell traversable. Tests cover supersession, stale revision, error, timeout, old messages and disposal. The browser harness verifies ten real worker transfers.
+
+No change to the existing crocodile atlas worker. No SharedArrayBuffer, COOP/COEP, SIMD, thread pool or main-thread wait. Synchronous player movement cannot be deferred. No live streaming integration was enabled because startup and handoff are material beside ordinary terrain batches.

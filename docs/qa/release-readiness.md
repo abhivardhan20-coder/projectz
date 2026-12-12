@@ -273,3 +273,7 @@ See [Phase 02 acceptance](PHASE_02_ACCEPTANCE_REPORT.md), [evidence](PHASE_02_TE
 ## Phase 15 controlled-release review (2026-12-11)
 
 **NO-GO.** [Final decision](../release/FINAL_PRODUCTION_ACCEPTANCE_REPORT.md) · [evidence index](../release/FINAL_RELEASE_EVIDENCE_INDEX.md). Existing production was identified without change. Mandatory release gates and explicit authorization are still outstanding.
+
+## Hybrid engine evaluation (2026-12-12)
+
+**NO-GO for production.** The [Rust and WebAssembly evaluation](../rust-integration/FINAL_ACCEPTANCE_REPORT.md) adds reproducibility and browser parity gates. Public gameplay retains the JavaScript backend. The existing Phase 14 and Phase 15 blockers, hardware evidence and review requirements remain open. Preview verification cannot approve production.

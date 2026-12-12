@@ -1,0 +1,7 @@
+# Browser compatibility and gaps
+
+Playwright 1.56.1 Chromium 141.0.7390.37 ran tools/wasm/browser.cjs against the audited public bytes and the Vercel CSP. ES imports, same-origin fetch, Web Crypto SHA-256, WebAssembly compilation and transferable module workers passed. The response is bounded and verified before compileStreaming is used on a reconstructed response. The byte-compile path covers missing streaming support or an incorrect MIME. An unavailable backend, load timeout or trap leaves the native JS simulation available. No WASM file is requested by default.
+
+A separate Chromium 156.0.8078.79 software WebGL2 run used a 1920 × 1080 viewport and actual Full HD drawing buffer. See PERFORMANCE_BASELINE for observations. The initial residence check recorded a console 404 despite no unsuccessful responses in the page response list. The Chromium 141 graphics-startup test confirmed Full HD on five viewport changes. Both that test and public-browser-smoke timed out on reload under concurrent software rendering. Movement and an initial save were observed before the latter timeout. The timeouts count as failures. The tests and their thresholds are unchanged.
+
+No physical GPU, Safari, Firefox or mobile hardware certification. No native 2D fallback or change in frame resolution. Browser context recovery, district tours, canonical captures and full Continue are separate release gates. A successful browser kernel test cannot clear them.
