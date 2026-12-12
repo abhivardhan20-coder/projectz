@@ -5,6 +5,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url)),out=path.join(root,'
 const reports=Object.fromEntries(['release','graphics-recovery','reliability','gameplay','district-gameplay','stream','restart','ui','profile'].map(n=>[n,path.join(out,n+'.json')]));
 const entry=(name,args=[],env={})=>({name,args:['tools/qa/'+name+'.cjs',...args],env});
 const gates={
+ 'road-clarity':[entry('road-clarity-browser')],
  startup:[entry('graphics-startup'),entry('public-browser-smoke',['dist'],{PZ_SOFTWARE_GL:'1',PZ_SCREENSHOT:path.join(out,'public-smoke.png')})],
  districts:['utility','built','market','environment'].map(s=>entry('district-tour',['--suite='+s])),
  ...Object.fromEntries(['utility','built','market','environment'].map(s=>['district-'+s,[entry('district-tour',['--suite='+s])]])),

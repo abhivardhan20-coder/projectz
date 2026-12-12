@@ -85,6 +85,7 @@ jobs:
         shell: bash
         run: |
           npm run build:public 2>&1 | tee qa-artifacts/build.log
+          test -s dist/game/src/world/road-paint-atlas.mjs
           npm run audit:public
           npm run build:public
           PZ_BUILD_MANIFEST=qa-artifacts/build-manifest-repeat.json npm run audit:public
@@ -112,7 +113,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [startup, district-utility, district-built, district-market, district-environment, recovery, persistence, gameplay, presentation, performance]
+        gate: [startup, road-clarity, district-utility, district-built, district-market, district-environment, recovery, persistence, gameplay, presentation, performance]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
