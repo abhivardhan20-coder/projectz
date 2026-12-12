@@ -14,6 +14,46 @@ permissions:
 # Every push, including docs and metadata, is evaluated once. No paths filter
 # can silently exclude a release input; no PR or legacy branch trigger.
 jobs:
+  rust:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+          key: cargo-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml') }}
+      - name: Pinned Rust and verified wasm-bindgen CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.92.0 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.106/wasm-bindgen-0.2.106-x86_64-unknown-linux-musl.tar.gz -o bindgen.tgz
+          echo '3f3e7ae0c0a7448fcb00e9fc284477e0315ac0f1ff8328f32f6bf9ac7fe4b02c  bindgen.tgz' | sha256sum -c -
+          tar -xzf bindgen.tgz --strip-components=1 --wildcards '*/wasm-bindgen'
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Native Rust checks
+        working-directory: rust
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Rebuild, compare approved bytes and exercise both backends
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:wasm -- --check
+          npm run verify:wasm
+          npm run test:wasm
+          npm run bench:wasm
   provenance:
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/asset-library.yml
@@ -86,6 +126,9 @@ jobs:
           path: dist
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install --with-deps chromium
+      - name: Verify WASM and worker parity on the audited public output
+        if: matrix.gate == 'performance'
+        run: node tools/wasm/browser.cjs
       - name: Run release gates
         env:
           PZ_GATE: ${{ matrix.gate }}
