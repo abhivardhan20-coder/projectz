@@ -66,21 +66,35 @@ function sculptHead(part,rgb,variant){
    [s*(.075+y*.00013)+.001*w*Math.sin(a),1.585+y*.001,-.003+.001*d*Math.cos(a)-y*.00010,.93,.023]);
  }
 }
-function hand(part,rgb,s){
+function hand(part,rgb,s,survivor){
  const {loft}=skinWriter(part,s<0?7:10,rgb);
  const section=([y,x,z,w,d,t=1],a)=>[s*x*.001+w*.001*Math.sin(a),y*.001,z*.001+d*.001*Math.cos(a),t];
+ const palm=(row,a)=>{
+  const v=section(row,a);
+  if(!survivor)return v;
+  const [y]=row,depth=v[2]*1000,outer=Math.max(0,s*Math.sin(a));
+  // Dorsal metacarpal planes separate at the knuckles and taper at
+  // the wrist. Keep the inside padded and don't move the cuff join.
+  const ridges=[45,26,7,-10].reduce((m,k)=>m+gauss(depth-k,4.4),0);
+  v[0]+=s*.001*outer*(1.85*ridges*gauss(y-889,18)-1.7*gauss(y-907,25));
+  v[3]*=1+.085*outer*ridges*gauss(y-885,17)-.05*gauss(y-870,9);
+  return v;
+ };
  // Palm faces the thigh. Carpal arch, thumb pad and metacarpals.
  loft([[866,269,21,6,18],[872,270,19,12,31],[884,271,17,16,36],
   [897,270,16,18,36],[917,269,13,20,32],[940,267,12,21,25],
-  [952,267,11,25,25],[962,267,10,27,26]],16,section);
+  [952,267,11,25,25],[962,267,10,27,26]],16,palm);
  for(let j=0;j<4;j++){
   const base=881+(j===3?6:0),len=[69,74,67,54][j],spread=28-j*18,r=8.1-j*.43;
   const rings=[[1,.18],[.97,.69],[.89,.88],[.74,.84],[.67,.95],[.56,.89],[.43,1],[.36,1.05],[.24,.93],[0,1.17]];
   loft(rings,8,([t,v],a)=>{
    const curl=4*t+(14+j*2.3)*t*t;
-   const row=[base-len*t+curl*.26,271-curl,17+spread*(1+.07*t),r*v,r*v*1.04];
+   const drift=survivor?(j-1.45)*1.3*t*t:0;
+   const taper=survivor?(1-.075*t):1;
+   const row=[base-len*t+curl*.26,271-curl,17+spread*(1+.07*t)+drift,r*v*taper,r*v*1.04*taper];
    const nail=t>=.74&&s*Math.sin(a)>.62;
-   return section([...row,nail?1.24:1-.14*gauss(t-.43,.07)],a);
+   const shade=nail?(survivor?1+.25*gauss(t-.868,.13):1.24):1-.14*gauss(t-.43,.07);
+   return section([...row,shade],a);
   });
  }
  loft([[852,245,53,2,2],[857,245,54,8,7],[871,244,55,9,9],[879,245,53,10,9],
@@ -106,7 +120,7 @@ export function finishBody(skin,variant=0){
  for(let j=0;j<p.index.length;j+=3){
   const tri=p.index.slice(j,j+3);if(tri.every(k=>map.has(k)))result.index.push(...tri.map(k=>map.get(k)));
  }
- sculptHead(result,rgb,variant);for(const side of [-1,1])hand(result,rgb,side);
+ sculptHead(result,rgb,variant);for(const side of [-1,1])hand(result,rgb,side,!variant);
  skin.parts.skin=result;skin.triangles=result.index.length/3;
 }
 // Joint 4 is the clothing rig's head, in metres. One indexed batch for

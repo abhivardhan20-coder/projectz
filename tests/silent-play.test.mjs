@@ -233,3 +233,23 @@ test('Fitted survivor cheeks and hair retain the existing weighted body and head
  }finally{features.dispose();rig.skeleton.dispose();}
  assert.equal(rig.bones[4].getObjectByName('Civilian profile'),undefined);
 });
+
+test('Survivor cuff keeps the native band and adds only a wrist-bound inner facing',async()=>{
+ const {buildOutfit,validateSkinnedData}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const {drapeSurvivorHoodie,tailor}=await import('../game/src/host/shoulder.mjs');
+ const outfit=buildOutfit(['HD-01','SH-02','SN-02'],{lod:1});
+ const hoodie=drapeSurvivorHoodie(outfit.garments[0]),trim=hoodie.parts.trim;
+ const start=trim.position.length/3,needed=trim.index.length;
+ tailor(outfit);
+ validateSkinnedData(hoodie);
+ assert.equal(trim.position.length/3-start,108);
+ assert.equal((trim.index.length-needed)/3,144);
+ for(let i=start;i<trim.position.length/3;i++){
+  const [x,y,z]=trim.position.slice(i*3,i*3+3);
+  const side=Math.sign(x);
+  assert.equal(trim.skinIndex[i*4],side<0?7:10);
+  assert.equal(trim.skinWeight[i*4],1);
+  assert.ok(y>=.952&&y<=.956);
+  assert.ok(Math.abs(x-side*.267)<=.03700001&&Math.abs(z-.012)<=.03600001);
+ }
+});

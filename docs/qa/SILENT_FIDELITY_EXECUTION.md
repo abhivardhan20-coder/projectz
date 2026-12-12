@@ -117,3 +117,16 @@ Matched `survivor-face` diagnostic: High, native 1920×1080, Chromium 141 SwiftS
 | After | `d439e32e068d43bb2869b3141b1bc63cd87146feb2046e4a2e2f81562967900b` | 271 | 191,878 | 18,347,100 |
 
 All 114,155 changed pixels fall within the head crop [700,100–1240,640). The separate native motion capture exercised walk, turn, sprint and crouch on the existing controller and produced its 15 diagnostic checkpoints. These are visible/workload comparisons, not physical-GPU results. Exact public audit: 450 files, 31,172,284 bytes, manifest `a64dfbb07e495ee4eb236d35f317d2a0cd1f545d4b3e93b7e1a2d612a2946036`. This pass does not establish REF022 parity; the chunky hair silhouette, eye and mouth detailing, hands, and garment folds remain open.
+
+## Phase VIII: survivor hand and sleeve join
+
+Subtly tapered fingertips and adjusted the relaxation of each finger on the existing hand bone; the back-of-hand ridges and nail tones stay inside the existing skin mesh. Between the published face pass and this fitting the largest skin displacement was 2.26 mm, limited to the two existing hand bones. Vertex count, indices and skin weights did not change. Infected variants 1–7 are unchanged. The canonical HD-01 sleeve already has a knitted band. The survivor no longer layers a second rigid sleeve and raised ribs over it, which produced jagged dark shapes when the bands intersected. The turned inner facing is bound to the same wrist joint as the hem; the outfit's existing equipment and collision are unchanged.
+
+The matched native 1920×1080 motion hand study used the same gameplay state, all joint positions, camera, projection, lighting and renderer settings. Baseline runtime is `2f57664`; candidate was built from that checkout with `civilian.mjs` SHA-256 `345bc00e1db094bd4c1c8310cb4f7cd1b3f31bf93a02ddea38f3768b0b57fd4e` and `shoulder.mjs` SHA-256 `ed9c859e59599ced9e8f6794fca5e73243fc90d7b12ae024bd9887c3e6d40781` (source). The visible change is cleaner where the far sleeve meets the wrist; the surviving hand still needs more organic skin and joint detail.
+
+| Matched hand study | PNG SHA-256 | Draws | Triangles |
+| --- | --- | ---: | ---: |
+| Before | `57b479ff62070b4c770b1d2837b1aa87f5872e0386fc2e75cd4691eb4f7d4b37` | 368 | 243,096 |
+| After | `bc5174da73b456882df8f5d913ffd9b015255fcbe22d054d9dba8cb26fa64ac9` | 368 | 242,736 |
+
+Public audit: 450 files, 31,172,955 bytes, manifest `15b7a045b1769a57f4fafb06cfc1e5a5a8af0e9904146811f78994779ce354ed`. The geometry count is a renderer workload measurement, not physical GPU acceptance.

@@ -89,13 +89,20 @@ export function tailor(outfit){
   part.position[i+2]+=.006*waist*Math.sin(59*y+12*x)*Math.sign(z);
  }
  for(const side of [-1,1]){
-  const arm=side<0?6:9,thigh=side<0?11:14,ankle=side<0?13:16;
+  const wrist=side<0?7:10,thigh=side<0?11:14,ankle=side<0?13:16;
   const a=side*.267,x=side*.106;
-  seam(hood.parts.trim,arm,[[a,.951,.010,.033,.032],[a,.956,.010,.039,.038],[a,.974,.010,.041,.040],[a,.983,.010,.045,.043]],0x4b4943,18);
-  for(let j=0;j<18;j++){
-   const t=j*Math.PI/9;
-   seam(hood.parts.trim,arm,[[a+.039*Math.sin(t),.956,.01+.038*Math.cos(t),.0015,.0015],[a+.043*Math.sin(t),.979,.01+.042*Math.cos(t),.0015,.0015]],0x666259,4);
+  // The native hoodie already has a skinned rib band. Fit that band
+  // instead of surrounding it with a second rigid sleeve and raised ribs.
+  const trim=hood.parts.trim;
+  for(let i=0;i<trim.position.length;i+=3){
+   const [px,y,z]=trim.position.slice(i,i+3);
+   if(px*side<.215||y<.949||y>.999)continue;
+   const angle=Math.atan2(z-.012,px-a),rib=.82+.11*Math.cos(angle*10);
+   for(let k=0;k<3;k++)trim.color[i+k]*=rib;
   }
+  // The turned inner facing bridges the open hem down to the wrist.
+  // It mounts to the wrist just like the native end of the band.
+  seam(trim,wrist,[[a,.952,.012,.028,.027],[a,.953,.012,.033,.032],[a,.956,.012,.037,.036]],0x45433e,18);
   // Gusseted bellows pocket with a nested turned edge and closure tab.
   seam(cargo.parts.panel,thigh,[[side*.177,.602,-.003,.006,.045],[side*.182,.614,-.003,.019,.058],[side*.185,.675,-.003,.023,.059],[side*.183,.718,-.003,.018,.056],[side*.179,.72,-.003,.011,.052]],0x655a46,12);
   seam(cargo.parts.panel,thigh,[[side*.202,.678,-.003,.008,.054],[side*.202,.683,-.003,.009,.061],[side*.190,.72,-.003,.015,.061],[side*.182,.727,-.003,.010,.057]],0x7c705a,12);
