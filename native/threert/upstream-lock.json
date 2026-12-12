@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/meshy-dev/ThreeRT.git",
+  "commit": "f62b0db26ea24398394b013d12103a8889a3e7f9",
+  "sceneGraph": "Project Z vendored three r170",
+  "nativeHost": "path/target/release/threert-path-sample",
+  "status": "experimental-unverified"
+}

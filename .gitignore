@@ -11,3 +11,5 @@ dist-oak-qa/
 
 /dist-adventurer-qa/
 /.adventurer-qa-*/
+
+/.threert-cache/
