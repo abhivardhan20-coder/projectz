@@ -204,7 +204,7 @@ export function createMeleeIntent(){
 export function melee(state,world,actors){
  const p=state.player;if(p.health<=0||p.stamina<9||(p.meleeCooldown??0)>0)return {hit:false,reason:'Not ready'};
  const direction=[-Math.sin(p.yaw),-Math.cos(p.yaw)],tool=hasRepairTool(p.inventory),reach=tool?1.95:1.55;
- let best=null;for(const a of actors){if(infectedDefeated(a))continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
+ let best=null;for(const a of actors){if(infectedDefeated(a))continue;const dx=a.position[0]-p.position[0],dz=a.position[2]-p.position[2],d=Math.hypot(dx,dz);if(d>reach||d<.01||(dx*direction[0]+dz*direction[1])/d<.55||Math.abs(a.position[1]-p.position[1])>.9||!clearSight(world,p.position,a.position))continue;if(!best||d<best.d)best={a,d};}
  p.stamina=clamp(p.stamina-9,0,100);p.meleeCooldown=tool?.85:.7;
  if(!best)return {hit:false,reason:'Miss'};
  best.a.health=Math.max(0,best.a.health-(tool?46:26));mode(best.a,best.a.health?'stagger':'dead');best.a.cooldown=1.3;if(!best.a.health)delete best.a.memory;

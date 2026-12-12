@@ -177,3 +177,27 @@ test('bounded decision rates retain fixed-step remainder across uneven updates',
   assert.deepEqual(a.world.actors[site.id],b.world.actors[site.id]);
  }finally{x.close();y.close();}
 });
+
+test('road encounter uses the registered arterial and resolves one ordinary tool hit',async()=>{
+ const {roadEncounter}=await import('../tools/qa/district-tour.cjs');
+ const site=infectedSites[0];
+ const old=newGame([154,heightAt(154,123.5),123.5]);old.player.inventory.tool=1;old.player.yaw=Math.PI;
+ const missed=ensureInfected(old,site);
+ assert.equal(melee(old,empty,[missed]).reason,'Miss');
+ const {position,target}=roadEncounter(site,heightAt);
+ const state=newGame(position);state.player.inventory.tool=1;
+ state.player.yaw=Math.atan2(position[0]-target[0],position[2]-target[2]);
+ const actor=ensureInfected(state,site);
+ assert.equal(melee(state,empty,[actor]).health,54);
+ assert.equal(melee(state,empty,[actor]).hit,false);
+ assert.equal(actor.health,54);
+});
+
+test('the existing 90 cm melee height limit is stricter than line of sight',()=>{
+ const site=infectedSites[0],state=newGame([site.x,heightAt(site.x,site.z),site.z+1]);
+ const actor=ensureInfected(state,site);
+ actor.position[1]+=1;
+ assert.ok(clearSight(empty,state.player.position,actor.position));
+ assert.equal(melee(state,empty,[actor]).hit,false);
+ assert.equal(actor.health,100);
+});

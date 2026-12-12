@@ -4,6 +4,9 @@ const {createServer}=require('node:http'),fs=require('node:fs/promises'),path=re
 const {selectSuite}=require('./district-tour-suites.cjs');
 const root=path.resolve('dist'),types={'.mjs':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
 const server=createServer(require('./public-http.cjs').servePublic(root));
+function roadEncounter({x,z},heightAt){
+ return {position:[x,heightAt(x,z-1.5),z-1.5],target:[x,heightAt(x,z),z]};
+}
 async function scenarios({includeUtility=process.argv.includes('--utility-only')}={}){
  const {heightAt}=await import('../../game/src/world/civil-mesh.mjs'),{makeSiteLibrary}=await import('../../game/src/world/native-sites.mjs'),{createClinic,createFarm}=await import('../../game/src/world/district-extensions.mjs'),{canOccupy,groundAt}=await import('../../game/src/player/navigation.mjs'),{planMarketStock,marketContainers}=await import('../../game/src/world/interior-detail.mjs'),{preservedFood}=await import('../../game/src/assets/equipment/food-equipment.mjs'),{installCanvasDouble}=await import('../../tests/fixtures/canvas-double.mjs');
  const {newGame}=await import('../../game/src/gameplay/survival-state.mjs');let reset=installCanvasDouble();const lib=makeSiteLibrary({textureSize:64}),all=[];
@@ -28,13 +31,15 @@ async function scenarios({includeUtility=process.argv.includes('--utility-only')
   if(includeUtility){const bay=workshop.localToWorld([8.4,.15,-6.0]);seed('utility-workshop',near(workshop,bay,[.01,.3,.7]),workshop.localToWorld([8.4,.15,9.5]),'E01');compound=lib.instantiate('F01');const gate=compound.localToWorld([0,0,-15.2]);seed('utility-compound',near(compound,gate,[.01,.3,.6]),compound.localToWorld([0,.06,5]),'F01');const p=farm.group.utilityRecords[0].asset.position.toArray(),shed=farm.localToWorld([p[0]+.6,0,p[2]-4.6]);seed('utility-shed',near(farm,shed,[.01,.3,.6]),farm.localToWorld(p),'G01');}
   // Stand on the dry bank outside the crocodile's attack corridor, looking east.
   seed('estuary-wildlife',[272,heightAt(272,150),150],[283,0,150]);
-  seed('infected-road',[154,heightAt(154,123.5),123.5],[154,0,125]);
+  const {infectedSites}=await import('../../game/src/gameplay/infected-state.mjs');
+  const encounter=roadEncounter(infectedSites.find(a=>a.id==='infected:0'),heightAt);
+  seed('infected-road',encounter.position,encounter.target);
   all.at(-1).state.player.inventory.tool=1;
   house=lib.instantiate('A01');await homes.furnish(house);const dining=house.furnishings.find(f=>f.asset==='FUR23'),range=house.furnishings.find(f=>f.asset==='FUR01');assert.ok(dining&&range,'A01 requires native kitchen and dining modules');const approachDining=house.localToWorld(dining.approach),table=house.localToWorld(dining.localPosition);seed('residential-kitchen',near(house,approachDining,[.01,.14,.3,.45]),table,'A01');
  }finally{house?.dispose();homes.dispose();compound?.dispose();workshop?.dispose();farm?.dispose();clinic?.dispose();market?.dispose();lib.dispose();reset();}
  return all;
 }
-module.exports={scenarios};
+module.exports={scenarios,roadEncounter};
 if(require.main===module)(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;await fs.mkdir('qa-artifacts',{recursive:true});
  const report=[],suite=process.argv.find(a=>a.startsWith('--suite='))?.slice(8),utilityOnly=process.argv.includes('--utility-only');
  const fileName=suite&&/^[a-z]+$/.test(suite)?'qa-artifacts/district-'+suite+'.json':utilityOnly?'qa-artifacts/utility-tour.json':'qa-artifacts/district-tour.json';
@@ -59,7 +64,11 @@ if(require.main===module)(async()=>{await new Promise(resolve=>server.listen(0,'
     if(scene.name.startsWith('utility-')){const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());const u=d.activeSites.find(s=>s.id===scene.site).utility;assert.equal(u.revision,6);const img=await page.evaluate(({id,roof})=>window.hillviewUtilityCapture(id,roof),{id:scene.site,roof:scene.site!=='E01'});assert.ok(img?.startsWith('data:image/png;base64,'));await fs.writeFile('qa-artifacts/'+scene.name+'-plan.png',Buffer.from(img.split(',')[1],'base64'));if(scene.site==='E01'){assert.equal(u.vehicleBays,2);assert.ok(u.props.some(p=>p.asset==='DESK-03'));}if(scene.site==='F01')assert.ok(u.props.some(p=>p.asset==='UTILITY_WoodenPole'));}
     if(scene.name==='market-exterior'){const img=await page.evaluate(()=>window.hillviewMarketCapture(true));assert.ok(img?.startsWith('data:image/png;base64,'));await fs.writeFile('qa-artifacts/market-roof-on-parking.png',Buffer.from(img.split(',')[1],'base64'));}
     if(scene.name==='estuary-wildlife'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().wildlife?.active>=1,null,{timeout:60000});const info=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok([512,2048].includes(info.wildlife.atlas));assert.equal(info.health,100);}
-    if(scene.name==='infected-road'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.active>=1,null,{timeout:60000});const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(d.infected.triangles>1000);assert.ok(d.infected.actors.some(a=>a.id==='infected:0'));await page.keyboard.press('KeyQ');await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected.actors.some(a=>a.id==='infected:0'&&a.health<100),null,{timeout:15000});console.log('INFECTED_MELEE',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().infected)));}
+    if(scene.name==='infected-road'){await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected?.active>=1,null,{timeout:60000});const d=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());assert.ok(d.infected.triangles>1000);const actor=d.infected.actors.find(a=>a.id==='infected:0');
+     assert.equal(actor?.health,100);
+     const dx=actor.x-d.position[0],dz=actor.z-d.position[2],distance=Math.hypot(dx,dz);
+     assert.ok(distance>=.01&&distance<=1.95&&dz/distance>=.55,'tool target out of reach or facing cone: '+distance);
+     await page.keyboard.press('KeyQ');await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().infected.actors.some(a=>a.id==='infected:0'&&a.health===54),null,{timeout:15000});console.log('INFECTED_MELEE',JSON.stringify(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().infected)));}
     if(scene.name==='farm')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.some(s=>s.id==='G01'&&s.wildlife===5),null,{timeout:60000});
     if(scene.name==='residential-street')await page.waitForFunction(()=>{const t=window.hillviewEnvironmentDiagnostics().town;return t?.placed>=5&&t.yardGrass>=180&&t.models.some(id=>id.startsWith('SW-'));},null,{timeout:90000});
     await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().shading?.patches>0,null,{timeout:60000});
