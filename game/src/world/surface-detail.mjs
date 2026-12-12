@@ -4,14 +4,30 @@ import {MATERIALS,makeCivilChunk,heightAt} from './civil-mesh.mjs';
 import {roads,scale,roadNodes} from './layout.mjs';
 const spec={grass:[[108,126,75],33,9],woodland:[[77,94,55],33,12],asphalt:[[63,66,65],12,4],verge:[[116,123,79],24,7],sidewalk:[[157,151,136],10,4],shore:[[142,125,98],21,8],'estuary-bed':[[83,98,92],16,7],soil:[[108,82,56],43,14],clinicFloor:[[180,181,172],13,5],clinicCeiling:[[216,219,212],5,2]};
 const hash=(x,y,seed=0)=>{let a=Math.imul(x+seed*173,374761393)+Math.imul(y+seed*31,668265263);a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967295;};
+// PZ_REF_004 / 012 / 025: periodic, coverage-smoothed panel joints, subtle slab variation.
+function surfacePanelDetail(name,x,y,n,hash){
+ const panels=name==='sidewalk'?[2,4,1.25,15,5]:name==='clinicFloor'?[1,1,.65,10,3]:name==='clinicCeiling'?[1,1,.8,20,2]:null;
+ if(!panels)return 0;
+ const [nx,ny,width,depth,variation]=panels;
+ const wrap=(v,m)=>((v%m)+m)%m;
+ const px=wrap(x+.5,n)/n*nx,py=wrap(y+.5,n)/n*ny;
+ const u=px-Math.floor(px),w=py-Math.floor(py);
+ const distance=Math.min(Math.min(u,1-u)*128/nx,Math.min(w,1-w)*128/ny);
+ const aa=Math.max(1.2,128/n);
+ const t=Math.max(0,Math.min(1,(distance-width*.5)/aa));
+ const grout=1-t*t*(3-2*t);
+ const panel=(hash(Math.floor(px),Math.floor(py),43)-.5)*variation*2;
+ const edgeWear=name==='sidewalk'?(hash(wrap(Math.floor((x+.5)*128/n),128),wrap(Math.floor((y+.5)*128/n),128),61)-.5)*4*grout:0;
+ return panel*(1-grout)-depth*grout+edgeWear;
+}
 export function makeSurfaceTexture(name,n=128){
- const [base,grain,macro]=spec[name],data=new Uint8Array(n*n*4),repeat=(i)=>((i%n)+n)%n;
+ const [base,grain,macro]=spec[name],data=new Uint8Array(n*n*4);
  function smoothNoise(x,y,s){const x0=Math.floor(x/s),y0=Math.floor(y/s),u=x/s-x0,v=y/s-y0,m=n/s;
  const h=(i,j)=>hash((i+m)%m,(j+m)%m,5),a=h(x0,y0)*(1-u)+h(x0+1,y0)*u,b=h(x0,y0+1)*(1-u)+h(x0+1,y0+1)*u;return a*(1-v)+b*v;}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const fine=(hash(x,y,3)-.5)*grain,variation=(smoothNoise(x,y,16)-.5)*macro*3+(smoothNoise(x,y,4)-.5)*macro*1.7;
   const turf=name==='grass'||name==='woodland'||name==='verge',blade=turf?(hash(Math.floor(x/2),y,17)>.83?9:-2):0;
-  const joint=name==='sidewalk'&&(repeat(x)%64<2||repeat(y)%32<2)?-22:name==='clinicFloor'&&(x<2||y<2)?-14:name==='clinicCeiling'&&(x<2||y<2)?-28:0;
+  const joint=surfacePanelDetail(name,x,y,n,hash);
   const p=(y*n+x)*4;for(let k=0;k<3;k++)data[p+k]=Math.max(0,Math.min(255,base[k]+fine+variation+joint+blade*(k===1?1.2:k===0?.9:.4)));data[p+3]=255;
  }
  const texture=new T.DataTexture(data,n,n,T.RGBAFormat);texture.name='Hillview:'+name;texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;return texture;
