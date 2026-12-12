@@ -49,6 +49,16 @@ export function masonryBatch(){
 }
 function exterior(s,mat){
  const b=masonryBatch(),{block,roof}=b,n=s.storeys;
+ // Shallow window reveals and returns remain in the parcel batch.
+ // A darker opening, overhanging lintel and a pale sill survive at distance.
+ function windowBay(x,y,z,w,h,side){
+  const edge=z+side*.079;
+  block(x,y,z,w,h,.13,glass);
+  block(x,y-.065,edge,w+.21,.072,.19,ivory);
+  block(x,y+h,edge,w+.17,.083,.16,0x615a4f);
+  block(x,y,edge,.062,h,.054,rim);
+  for(const sign of [-1,1])block(x+sign*(w/2+.035),y,edge,.072,h,.12,ivory);
+ }
  let dz=0;
  if(s.family==='house'){
   const [w,offset,paint,tile]=house[s.variant],h=n*2.8+.30;
@@ -60,9 +70,15 @@ function exterior(s,mat){
    block(0,h-.16,side*5.06,w+.22,.14,.18,ivory);
    for(let f=0;f<n;f++)for(const x of [-w*.27,w*.27]){
     if(s.variant==='H04'&&x>0&&side<0)continue;
-    block(x,1.13+f*2.8,side*5.02,2,.99,.07,glass);
+    windowBay(x,1.13+f*2.8,side*5.02,2,.99,side);
    }
-   for(const z of [-2.6,2.6])block(side*(w/2+.02),1.13,z,.07,1.14,1.4,glass);
+   for(const z of [-2.6,2.6]){
+    block(side*(w/2+.02),1.13,z,.07,1.14,1.4,glass);
+    block(side*(w/2+.08),1.04,z,.19,.094,1.61,ivory);
+    block(side*(w/2+.06),1.13,z,.08,1.14,.073,ivory);
+   }
+   block(side*(w/2-.17),.08,-5.09,.108,h-.15,.117,rim);
+   block(0,h-.04,side*5.53,w+1.19,.122,.128,rim);
   }
   block(0,.3,-5.035,1,2.13,.1,0x5e4234);
   if(s.variant==='H04'||s.variant==='H06')block(w/2-2,.08,-5.04,3.1,2.35,.12,0xb9b7ab);
@@ -71,21 +87,31 @@ function exterior(s,mat){
   block(0,h,0,32.4,.41,16.3,rim);
   for(const side of [-1,1]){
    for(let i=0;i<n;i++){
-    for(const x of [-13,-9,-5,5,9,13])block(x,i*3+1.03,side*7.88,1.83,1.46,.13,glass);
+    for(const x of [-13,-9,-5,5,9,13]){
+     // Keep all panes on one material. The centre piers break up long runs.
+     block(x,i*3+1.03,side*7.88,1.83,1.46,.13,glass);
+     block(x,i*3+.93,side*7.97,2.05,.1,.24,ivory);
+     block(x,i*3+1.03,side*7.971,.084,1.46,.084,ivory);
+    }
+    block(0,i*3+.18,side*7.935,31.8,.16,.17,0x8e7f6e);
     for(const z of [-4.5,4.5]){
      block(side*15.89,i*3+.89,z,.12,1.58,2.15,glass);
      block(side*16.68,i*3+.21,z,1.73,.21,4,ivory);
-     block(side*17.48,i*3+.42,z,.13,.78,4,rim);
+     block(side*17.48,i*3+.42,z,.118,.45,4,0x746755);
+     block(side*17.48,i*3+1.34,z,.087,.074,4,0x3c403f);
+     for(let j=-2;j<=2;j++)block(side*17.48,i*3+.87,z+j*.97,.066,.47,.062,rim);
     }
    }
    block(0,.26,side*7.89,2.8,h-.3,.17,glass);
+   for(const x of [-7.07,7.07])block(x,.19,side*7.944,1.8,h-.19,.29,0x805644);
   }
  }else if(s.id==='C01'||s.id==='D01'){
   const market=s.id==='D01',w=market?36:18,d=market?24:9.6,h=market?6.2:3.3;
   dz=market?-1.05:0;
   block(0,-.12,0,w,h+.12,d,ivory);block(0,h,0,w+.27,.23,d+.27,rim);
   block(0,h-.63,-d/2-.44,market?32:4,.29,1.36,market?0x763227:rim);
-  for(const x of [-.34,0,.34])block(x*w,.5,-d/2-.03,w*.14,market?2.7:1.8,.09,glass);
+  for(const x of [-.34,0,.34])windowBay(x*w,.5,-d/2-.03,w*.14,market?2.7:1.8,-1);
+  block(0,.015,0,w+.07,.35,d+.08,0x847e73);
   if(!market){block(0,h-.29,-d/2-.11,.18,.57,.15,0x933831);block(0,h-.09,-d/2-.11,.58,.18,.17,0x933831);}
  }else if(s.id==='E01'){
   const {width:w,depth:d,wallHeight:h,pitch}=UTILITY_SITE_PLAN.E01;
