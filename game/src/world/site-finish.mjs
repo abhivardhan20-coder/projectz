@@ -88,8 +88,21 @@ export function siteFinish(site){
     const drape=(along,h,inset,width,height,deep,tint)=>
      block(x+(side?inset:along),h,z+(side?along:inset),side?deep:width,height,side?width:deep,tint);
     drape(0,2.563,.158,w+.42,.037,.035,bronze);
-    for(const s of [-1,1])for(let i=0;i<6;i++)
-     drape(s*(w/2+.158-.047*i),y-.06,.135+.028*(i%2),.05,2.61-y,.043,i%2?0x937f67:0xb4a184);
+    // Continuous linen folds replace the slats without covering the
+    // central opening or altering window or door motion.
+    for(const s of [-1,1]){
+     const point=(i,upper)=>{
+      const u=i/12,along=s*(w/2+.025+(.27*(u-.5))*(upper?.91:1));
+      const inward=.146+.024*Math.cos(u*Math.PI*6+(upper?.14:0));
+      const height=upper?2.548:y-.048+.012*Math.cos(u*Math.PI*6);
+      return [x+(side?inward:along),height,z+(side?along:inward)];
+     };
+     for(let i=0;i<12;i++){
+      const tint=[0xaaa093,0xb9ad99,0xa19482,0x8d7e6e][i%4];
+      const quad=[point(i,false),point(i,true),point(i+1,true),point(i+1,false)];
+      b.face(tint,...quad);b.face(tint,...quad.reverse());
+     }
+    }
    }
    // A01 service spaces. Depths come from the blueprint partitions.
    for(const side of [-1,1])for(const [z,d] of [[-.91,4.72],[3.04,.61]]){
@@ -124,11 +137,20 @@ export function siteFinish(site){
    // seating. No changes to floor height or searchable furniture IDs.
    inset(-5.45,.308,-2.44,3.64,2.15,0x47372b,0x895345);
    inset(.02,.308,-2.09,1.09,3.37,0x493b32,0x806343);
+   const rugDiamond=(x,z,w,d,h,tint)=>b.face(tint,[x-w,h,z],[x,h,z+d],[x+w,h,z],[x,h,z-d]);
+   // A repeated woven motif that respects the existing rug polygon.
+   // Warm, desaturated yarn colours vary along the worn traffic band.
    for(let i=-8;i<=8;i++){
-    const x=-5.45+i*.19,z=-2.44;
-    for(const side of [-1,1]){
-     const v=z+side*.8;
-     b.face(0xb89b68,[x-.06,.316,v],[x,.316,v+.043],[x+.06,.316,v],[x,.316,v-.043]);
+    const x=-5.45+i*.19;
+    for(const side of [-1,1])rugDiamond(x,-2.44+side*.8,.06,.043,.316,0xb89b68);
+   }
+   for(let i=-5;i<=5;i++){
+    const x=-5.45+i*.251,scuff=Math.abs(i)<3;
+    for(let j=-2;j<=2;j++){
+     const z=-2.44+j*.27+(Math.abs(i)%2?.058:-.018);
+     const hue=[0x774a3e,0x866047,0x9b7653][(i+j+9)%3];
+     rugDiamond(x,z,.105,.107,.3155,scuff?0xa07656:hue);
+     rugDiamond(x,z,.049,.052,.316,scuff?0x6c513e:0x58463c);
     }
    }
    // Wall-mounted key backplate and hooks beside the inside of the entrance.

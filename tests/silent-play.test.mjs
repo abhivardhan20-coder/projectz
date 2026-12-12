@@ -268,3 +268,21 @@ test('Swept woodland leaflets stay in the existing bounded batch without changin
   assert.equal(group.children.length,0);
  }
 });
+
+test('A01 woven trim keeps the room and window state in the existing parcel batch',async()=>{
+ const {makeSiteLibrary}=await import('../game/src/world/native-sites.mjs');
+ const {installCanvasDouble}=await import('./fixtures/canvas-double.mjs');
+ const reset=installCanvasDouble(),library=makeSiteLibrary({textureSize:32}),site=library.instantiate('A01');
+ let release;
+ try{
+  const facts=()=>JSON.stringify({collision:site.collision(),navigation:site.navigation(),anchors:site.group.userData.anchors,entry:site.entry});
+  const before=facts();
+  release=siteFinish(site);
+  const mesh=site.group.getObjectByName('Parcel trim A01');
+  assert.ok(mesh?.isMesh);
+  assert.equal(site.group.children.filter(o=>o.name==='Parcel trim A01').length,1);
+  assert.equal(mesh.material.map,null);
+  assert.ok(mesh.geometry.attributes.normal.array.every(Number.isFinite));
+  assert.equal(facts(),before);
+ }finally{release?.();site.dispose();library.dispose();reset();}
+});

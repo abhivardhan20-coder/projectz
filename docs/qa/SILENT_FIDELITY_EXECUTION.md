@@ -198,3 +198,17 @@ Direct factory comparison with `212ac2f` found identical C01 size, entry, collid
 | Street | `a6e8e694e8e748857533f42037de86bb4b0a4eb548640408d08fb2f0d9cd4130` | `12ba2bf559d680ab79b58209e2bd4914cb2de64bcbd2e93d0ce186cd84e9d2e7` | 475 / 224,306 |
 
 Public audit: 450 files / 31,177,063 bytes, manifest `2531f44e1a7ac0caa146220be154b0f82f712339ce522db45c3503fc72c9c49b`. The plaster change is deliberately quiet. Reception furniture and fixture variety and the wider REF011/012 composition remain unresolved.
+
+## Phase VIII: A01 woven rug and curtains
+
+Four existing A01 window anchors now use shallow, continuous linen folds instead of rigid strips. Muted woven diamonds soften the solid red field of the existing living-room rug, with a more faded centre and the original border. This uses the same single parcel-trim batch and no texture, light, fixture or prop. Anchor layout, collision, door/window state and furnishings are unchanged. The rest of the room, especially furniture variety and daylight, is still well short of REF007.
+
+Matched native High 1920×1080 tests used the same camera, readiness, light and weather. The apartment landing serves as an unaffected control and is pixel-identical. The new folded trim removes 192 triangles; the patterned field adds 220, for 28 net. No draw counts, textures, or program counts increased.
+
+| View | Before PNG SHA-256 at `27ad650` | After PNG SHA-256 | Draws / triangles |
+| --- | --- | --- | ---: |
+| Living | `5415867596f027042b1698a5425e43e37fcf068d8baa7f5c94951f57982bb60b` | `0a613f489af24f24df95706cebdffb307101c1b0ff473004148e3b7319a47c1d` | 724 / 514,042 → 514,070 |
+| Kitchen | `0fc62ab3d6fd25b8bf0b77a82315ad9bd7f881d4fc252cbe3a621d965e439b81` | `34db5dbf2ddc5f600645a6f87aae580d13b9880bad442148fcbba5dd997aebdb` | 441 / 390,928 → 390,956 |
+| Apartment landing | `33a5c5ffd0dde553b1085f67e78e6840c40dae8627ff5acafbe5dd3d5e9e9f7a` | same | 711 / 732,194 |
+
+Public audit: 450 files / 31,178,122 bytes, manifest `4cb2ee6608eacbf775981f4d0f7cfe38aa69985bc0bf992221d15f1764f7f24f`. Draw and triangle measurements in these High views do not certify performance on physical hardware.
