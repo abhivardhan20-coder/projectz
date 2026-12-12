@@ -16,3 +16,29 @@ test('farm uses the supplied native shed, fences, resource kit and five independ
 test('extended clinic is streamed under its canonical site ID and restores opened door after eviction',async()=>{
  const world=createNativeWorld({districtExtensions:true,streamOptions:{radius:0,terrainCache:0,siteCache:0}});try{await world.update(211,129);let c=world.stream.activeBuildings().find(a=>a.id==='C01');assert.ok(c);assert.equal(world.stream.canEnterCell('7:4'),true);c.group.setDoorState('MAIN_ENTRY','open');await world.update(1,1);await world.update(211,129);c=world.stream.activeBuildings().find(a=>a.id==='C01');assert.equal(c.group.model.components.find(d=>d.id==='MAIN_ENTRY').state,'open');}finally{await world.close();}
 });
+
+test('C01 approach ascends to the landing and the entire glazed leaf opens for entry and exit',async()=>{
+ const clinic=await createClinic();
+ try{
+  const world={stream:{activeBuildings:()=>[clinic],canEnterCell:()=>true}};
+  const g=clinic.group,leaf=g.getObjectByName('MAIN_ENTRY leaf'),glass=g.getObjectByName('MAIN_ENTRY glazing');
+  assert.equal(leaf.parent,glass.parent);assert.equal(leaf.parent.name,'MAIN_ENTRY');
+  assert.ok(glass.material.transparent);
+  const start=clinic.localToWorld([0,0,-8]),threshold=clinic.localToWorld([0,.14,-4.8]);
+  let pos=start;
+  for(let i=0;i<27;i++){
+   const next=movePlayer(world,pos,0,-.1);
+   assert.ok(next[1]>=pos[1]-.001&&next[1]-pos[1]<.04);
+   pos=next;
+  }
+  assert.ok(Math.abs(clinic.worldToLocal(pos)[1]-.14)<.001);
+  assert.equal(canOccupy(world,threshold),false);
+  const door=nearestDoor(world,pos);assert.equal(door.id,'MAIN_ENTRY');door.toggle();
+  assert.ok(canOccupy(world,threshold));
+  const inside=movePlayer(world,pos,0,-1.8);
+  assert.ok(clinic.worldToLocal(inside)[2]>-3.7);
+  const outside=movePlayer(world,inside,0,4.5);
+  assert.ok(Math.hypot(outside[0]-start[0],outside[2]-start[2])<.01);
+  nearestDoor(world,pos).toggle();assert.equal(canOccupy(world,threshold),false);
+ }finally{clinic.dispose();}
+});

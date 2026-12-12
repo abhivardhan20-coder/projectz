@@ -198,7 +198,7 @@
 <circle cx="637.938" cy="328.25" r="1.9" fill="#a24325"/>
 <text x="657.5" y="332.25" class="site" text-anchor="middle">B02</text>
 <rect x="530" y="437" width="127.5" height="82.5" fill="#fff7e3" fill-opacity=".52" stroke="#8f8060" stroke-width=".8" stroke-dasharray="3 2"/>
-<rect x="570.813" y="465.813" width="45.875" height="27.737" fill="#ccaa80" fill-opacity=".83" stroke="#745a45" stroke-width="1.1"/>
+<rect x="570.813" y="465.813" width="45.875" height="31.47" fill="#ccaa80" fill-opacity=".83" stroke="#745a45" stroke-width="1.1"/>
 <line x1="593.75" y1="490.5" x2="593.75" y2="501.5" stroke="#a24325" stroke-width="1.8"/><polygon points="593.75,501.5 590.95,496.5 596.55,496.5" fill="#a24325"/>
 <circle cx="593.75" cy="490.5" r="1.9" fill="#a24325"/>
 <text x="593.75" y="482.25" class="site" text-anchor="middle">C01</text>
@@ -319,7 +319,7 @@
 <text x="869" y="670" class="text" text-anchor="start">C01</text>
 <text x="968" y="670" class="text" text-anchor="start">S</text>
 <text x="1073" y="670" class="text" text-anchor="start">1</text>
-<text x="1134" y="670" class="text" text-anchor="start">18.4 × 11.1</text>
+<text x="1134" y="670" class="text" text-anchor="start">18.4 × 12.6</text>
 <line x1="867" y1="698.5" x2="1237" y2="698.5" stroke="#e6ede8"/>
 <text x="869" y="691.5" class="text" text-anchor="start">D01</text>
 <text x="968" y="691.5" class="text" text-anchor="start">S</text>

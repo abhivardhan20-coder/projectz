@@ -77,25 +77,68 @@ export function siteFinish(site){
   block(.67,1.44,front-.017,.06,.119,.031,steel);
   block(.67,1.49,front-.038,.034,.03,.012,cream);
  }else if(site.id==='C01'){
-  // Return the projecting clinic fascia to the existing canopy.
-  block(0,3.02,-5.52,4,.075,.14,bronze);
-  block(-1.64,3.179,-5.595,.124,.38,.04,0x9b3027);
-  block(-1.64,3.304,-5.598,.38,.125,.04,0x9b3027);
-  block(0,3.06,-5.54,4,.608,.064,cream);
-  for(let i=-5;i<=5;i++)block(i*.36,2.566,-5.46,.038,.032,1.17,steel);
+  const teal=0x455954,sill=0xb0ab96;
+  // Folded fascia and slatted soffit, with paired recessed strip lights.
+  block(0,2.635,-7.10,4.97,.26,.152,teal);
+  block(0,2.869,-7.12,5.02,.055,.186,sill);
+  for(let i=-6;i<=6;i++)block(i*.357,2.516,-5.96,.046,.034,2.1,steel);
   for(const side of [-1,1]){
-   block(1.03*side,.15,-4.934,.071,2.395,.056,bronze);
+   block(side*1.07,2.489,-5.94,.15,.025,1.33,0xeee6d3);
+   block(2.404*side,2.70,-5.95,.12,.19,2.22,teal);
+   for(const z of [-4.96,-6.23]){
+    block(1.51*side,.02,z,.092,2.51,.089,teal);
+    block(1.51*side,.02,z,.129,.27,.126,steel);
+   }
+   for(const y of [.19,1.096,2.416])block(1.51*side,y,-5.59,.074,.081,1.31,teal);
+   block(.89*side,.14,-4.914,.08,2.16,.089,teal);
    block(8.868*side,.82,-2.28,.038,.14,4.46,0x668179);
+   // Rebated piers, flashed coping and a two-course plinth.
+   for(const x of [2.56,4.25,8.32]){
+    block(x*side,.01,-4.99,.38,3.25,.29,0xbeb7a3);
+    block(x*side,.02,-5.02,.435,.54,.31,0x83796a);
+    block(x*side,.56,-5.03,.456,.071,.342,sill);
+   }
+   block(5.04*side,.14,-4.941,7.86,.36,.087,0x8f8474);
+   block(5.04*side,.506,-4.951,7.86,.075,.131,sill);
+   block(5.04*side,2.715,-5.00,7.86,.23,.226,teal);
+   block(5.04*side,2.939,-5.04,7.86,.073,.322,sill);
+   // Raised planting beds and drainage grates alongside the ramp.
+   const x=side*2.88;
+   block(x,-.019,-5.84,2.35,.412,1.18,0x817b6c);
+   block(x,.392,-5.84,2.43,.084,1.26,sill);
+   block(x,.475,-5.84,2.23,.022,1.055,0x443a2c);
+   for(let j=0;j<17;j++){
+    const a=x+.91*Math.sin(j*2.4),z=-5.85+.4*Math.cos(j*4.1);
+    for(let i=0;i<12;i++){
+     const t=i*2.4+j,l=.13+.115*Math.sin(i+j*.72),h=.28+.15*Math.cos(i*7+j*11);
+     const u=a+l*Math.sin(t),v=z+l*Math.cos(t);
+     const leaf=[[a-.038*Math.cos(t),.49,z+.038*Math.sin(t)],[u,.49+h,v],[a+.038*Math.cos(t),.49,z-.038*Math.sin(t)]];
+     const tint=[0x596435,0x808044,0x64753b,0x48542a][(i+j)%4];
+     b.face(tint,...leaf);b.face(tint,...leaf.reverse());
+    }
+   }
+   block(side*1.565,.021,-7.078,.19,.019,1.16,bronze);
+   for(let k=0;k<18;k++)block(side*1.565,.04,-7.606+.061*k,.175,.008,.024,steel);
   }
+  block(0,3.204,-4.97,18.27,.054,.275,steel);
+  block(0,3.611,-4.871,18.38,.057,.265,bronze);
+  block(0,2.292,-4.916,1.86,.085,.104,teal);
+  block(0,2.91,-6.464,4.57,.76,.126,cream);
+  block(-1.764,3.03,-6.546,.174,.534,.047,0x9b3027);
+  block(-1.764,3.21,-6.548,.536,.174,.047,0x9b3027);
+  for(const x of [-1.96,1.96])block(x,2.695,-6.352,.105,.839,.177,teal);
   // Scuff protection stops at every internal doorway.
   for(const [a,c] of [[-8.89,-7.39],[-6.11,-5.25],[-4.2,-2.89],[-1.61,1.61],[2.89,6.11],[7.39,8.89]]){
    block((a+c)/2,.84,.049,c-a,.144,.038,0x6b8981);
    block((a+c)/2,.218,.049,c-a,.112,.039,bronze);
   }
-  sign('HILLVIEW  MEDICAL',.257,3.36,-5.552,3.35,.56,'#e0ddd1','#384d49');
-  block(0,2.696,-5.49,4,.36,.13,cream);
+  sign('HILLVIEW  MEDICAL',.36,3.30,-6.539,3.38,.59,'#e0ddd1','#384d49');
+  sign('C01',3.4,1.89,-4.951,.77,.36);
+  sign('RECEPTION',-3.4,1.79,-4.962,1.21,.285);
   for(const [x,w] of [[-6.4,2.15],[5.9,2.25]]){
-   for(const u of [-w/2,0,w/2])block(x+u,1.02,-4.8,.041,1.3,.109,steel);
+   for(const u of [-w/2,-w/4,w/4,w/2])block(x+u,1.02,-4.886,.048,1.3,.191,teal);
+   block(x,1.959,-4.906,w,.049,.152,teal);
+   block(x,2.303,-4.972,w+.24,.105,.372,sill);
    block(x,2.29,-4.8,w,.052,.12,steel);
    block(x,.94,-4.93,w+.19,.07,.22,cream);
    block(x,2.335,-4.64,w+.12,.09,.092,cream);

@@ -7,7 +7,8 @@ const {chromium}=require('playwright');
 const plans=[
  ['motion','infected-road',-.11],
  ['concrete','clinic',-.32,[208,154,211,131]],
- ['hero-clinic','clinic',-.064,[201.5,147,212,133]],
+ ['clinic-apron','clinic',-.064,[201.5,147,212,133]],
+ ['hero-clinic','residential-street',-.045,[196,159,211.5,135.4]],
  ['crossing','residential-street',-.11,[148.8,170,151,127]],
  ['street','residential-street',-.11],['porch','residential-street',-.06,[64.5,97,64.5,75]],
  ['kitchen','residential-kitchen',-.43],['court','apartment-courtyard',.06],

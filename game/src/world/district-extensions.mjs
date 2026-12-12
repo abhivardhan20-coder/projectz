@@ -1,4 +1,5 @@
 import {ownApartmentTemplates} from './apartment-hillview.mjs';
+import {masonryBatch} from './distant-sites.mjs';
 import {createHenFlock} from './hen-r08-world.mjs';
 /* Blueprint districts formerly omitted by the initial playable host.
  * The shell is authored to the C01 floor plan. Props use the original native Alpha kit.
@@ -19,7 +20,7 @@ function assembly(id){
  const s=sites.find(x=>x.id===id),group=new T.Group(),resources=[],leases=[],solids=[],doors=[],furnishings=[],surfaces=[],geos=new Map(),mats=new Map();let dead=false;
  group.name=id;
  const material=(name,color,extra={})=>{if(!mats.has(name))mats.set(name,new T.MeshStandardMaterial({name,color,roughness:.86,...extra}));return mats.get(name);};
- const mat={floor:material('floor',0xb9b5a4),concrete:material('concrete',0x8c8d82),wall:material('painted masonry',0xd2cbbb),partition:material('clinical walls',0xdbdcd1),trim:material('trim',0x506269),roof:material('weathered roofing',0x555c59),door:material('clinic doors',0x899e9a),glass:material('window glazing',0x92b4bf,{transparent:true,opacity:.34,depthWrite:false}),soil:material('garden soil',0x69533c),metal:material('roof edge',0x7b8179),sign:material('clinic cross',0xa83b32),white:material('sign backing',0xe9e4d8),crop:material('planted beds',0x63743d)};
+ const mat={floor:material('floor',0xb9b5a4),concrete:material('concrete',0x8c8d82),wall:material('painted masonry',0xd2cbbb),partition:material('clinical walls',0xdbdcd1),trim:material('trim',0x506269),roof:material('weathered roofing',0x555c59),door:material('clinic doors',0x899e9a),glass:material('window glazing',0x92b4bf,{transparent:true,opacity:.31,roughness:.17,depthWrite:false}),soil:material('garden soil',0x69533c),metal:material('roof edge',0x7b8179),sign:material('clinic cross',0xa83b32),white:material('sign backing',0xe9e4d8),crop:material('planted beds',0x63743d)};
  const textured=(name,kind,repeat,color=0xffffff,extra={})=>{
   const t=makeSurfaceTexture(kind);t.repeat.set(...repeat);resources.push(()=>t.dispose());return material(name,color,{map:t,...extra});
  };
@@ -44,9 +45,26 @@ function assembly(id){
  function door(id,x,z,axis='x',w=1.35){
   const pivot=new T.Group();pivot.name=id;const center=[x,1.19,z],left=[x-(axis==='x'?w/2:0),.14,z-(axis==='z'?w/2:0)];
   pivot.position.fromArray(left);group.add(pivot);
-  const part=box(id+' leaf',[w/2,1.05,0],[w,2.10,.075],mat.door,false,pivot);
-  box(id+' glazing',[w*.64,1.53,-.043],[w*.35,.46,.012],mat.glass,false,pivot);
-  box(id+' handle',[w-.13,.92,-.085],[.12,.035,.08],mat.trim,false,pivot);
+  if(id==='MAIN_ENTRY'){
+   // The frame, sight rail, kick plate and both pulls swing with the single
+   // persisted leaf. Only the clear panes use the transparent material.
+   const frame=masonryBatch(),aluminum=0x435754;
+   for(const u of [.042,w-.042])frame.block(u,0,0,.084,2.10,.075,aluminum);
+   for(const [bottom,h] of [[0,.238],[.93,.098],[2.01,.09]])
+    frame.block(w/2,bottom,0,w-.168,h,.075,aluminum);
+   frame.block(w/2,.026,-.039,w-.22,.17,.008,0x979d96);
+   for(const side of [-1,1]){
+    frame.block(w-.174,.73,side*.109,.037,.545,.039,0xb3bbaf);
+    for(const y of [.76,1.195])frame.block(w-.174,y,side*.057,.043,.032,.112,aluminum);
+   }
+   const leaf=frame.mesh(id+' leaf',material('anodized aluminium',0xffffff,{vertexColors:true,metalness:.43,roughness:.39}));
+   pivot.add(leaf);resources.push(()=>leaf.geometry.dispose());
+   box(id+' glazing',[w/2,1.124,0],[w-.17,1.77,.024],mat.glass,false,pivot);
+  }else{
+   box(id+' leaf',[w/2,1.05,0],[w,2.10,.075],mat.door,false,pivot);
+   box(id+' glazing',[w*.64,1.53,-.043],[w*.35,.46,.012],mat.glass,false,pivot);
+   box(id+' handle',[w-.13,.92,-.085],[.12,.035,.08],mat.trim,false,pivot);
+  }
   const base=axis==='x'?0:-Math.PI/2; pivot.rotation.y=base;
   doors.push({id,kind:'door',x,y:.14,z,state:'closed',pivot,base,w,axis,center});
  }
@@ -94,12 +112,23 @@ export async function createClinic(){
   box('Suspended clinic ceiling',[0,2.99,0],[w-.25,.08,d-.25],ceiling);
   for(const x of [-w/2,w/2])box('roof parapet',[x,3.42,0],[.14,.42,d-.14],mat.metal);
   for(const z of [-d/2,d/2])box('roof parapet',[0,3.42,z],[w+.35,.42,.14],mat.metal);
-  box('entrance canopy',[0,2.63,-d/2-.62],[4,.13,1.4],mat.trim);
+  box('entrance canopy',[0,2.63,-5.93],[4.9,.16,2.36],mat.trim);
+  // Short glazed returns form an open, sheltered entry outside the hinge
+  // sweep. The 2.90 m landing and door coordinates are unchanged.
+  for(const side of [-1,1])
+   box('Lobby windscreen',[1.51*side,1.325,-5.58],[.056,2.40,1.31],mat.glass,true);
   // The slab projects 14 cm beyond the wall. Butt the landing against
   // that edge, retaining the original outer edge and supporting the threshold.
   const front=-d/2-.86,join=-d/2-.14;
   box('entry step',[0,.07,(front+join)/2],[2.9,.14,join-front],mat.concrete);
   surfaces.push({id:'clinic-landing',x0:-1.45,x1:1.45,z0:front,z1:-d/2,y:.14});
+  // The approach climbs 11 cm over 1.95 m. Share endpoints between the
+  // visible slope and navigation so feet follow the actual concrete.
+  const run=1.95,start=front-run,base=.03,rise=.14-base;
+  const ramp=box('Apron incline',[0,(base+.14)/2-.06,(start+front)/2],
+   [2.9,.12,Math.hypot(run,rise)],textured('broom finish','sidewalk',[1,1]));
+  ramp.rotation.x=-Math.atan2(rise,run);
+  surfaces.push({id:'clinic-ramp',x0:-1.45,x1:1.45,z0:start,z1:front,y:base,ramp:{start,end:front,y0:base,y1:.14}});
   box('clinic sign backing',[0,2.91,-d/2-.135],[1.1,.63,.045],mat.white);
   box('red cross vertical',[0,2.91,-d/2-.169],[.15,.48,.04],mat.sign);box('red cross horizontal',[0,2.91,-d/2-.171],[.48,.15,.04],mat.sign);
   for(const x of [-6.75,-2.25,2.25,6.75])for(const z of [-2.4,2.55]){

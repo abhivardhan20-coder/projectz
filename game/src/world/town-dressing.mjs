@@ -89,6 +89,8 @@ export function yardPlan(site){
   for(let x=bb.min.x-1;x<bb.max.x+2;x+=4.1){const z=front==='S'?bb.min.z-1.6:bb.max.z+1.6;if(yardPointAllowed(site,x,z,.8))add('wave:ground-clutter','GC-12-07',x,z,.8,index+x);}
 
  }else{
+  if(s.id==='C01')for(const side of [-1,1])for(const [n,x] of [4.3,7.16,10.04].entries())
+   add('wave:shrubs-r02',['SW-04-01','SW-05-01','SW-03-03'][n],entry[0]+side*x,entry[2]+4.87,1.26,n*1.77+side);
   for(const [x,z] of [[a+1.8,b+1.8],[c-1.8,d-1.8],[a+1.8,d-1.8]])add('wave:shrubs-r02','SW-05-01',x,z,1.15,index);
   if(site.id!=='F01')add('electrical','UTILITY_RoadsideCabinet',a+1.4,b+1.4,1,0,{block:.7});
   add('street','URBAN_PublicBench',c-2,d-2,1.1,Math.PI,{block:.7});
@@ -161,11 +163,13 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  function registerTile(tile){if(!enabled)return;const plan=townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage').sort((a,b)=>Number(!!b.signal)-Number(!!a.signal)),zones=terrainClutterZones(tile.id,planned,{modular:modularRoads});const [i,j]=tile.id.split(':').map(Number);if(zones.length)plan.splice(Math.min(plan.length,Math.max(1,plan.filter(p=>p.signal).length)),0,{key:'clutter-zone',id:'R01:'+tile.id,x:(i+.5)*30,z:(j+.5)*30,zones});if(terrainResourceCell(tile.id))plan.push({key:'resource-zone',id:'R01:resource:'+tile.id,x:(i+.5)*30,z:(j+.5)*30});register('cell:'+tile.id,tile.group,shrubTasks('cell:'+tile.id,plan));if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
  function registerSite(site){
   const id='site:'+site.id,plan=yardPlan(site),grass=yardGrassPlan(site).map(g=>({...g,points:excludePlantGrass(g.points,plan.filter(p=>p.key==='wave:shrubs-r02'))})).filter(g=>g.points.length),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...shrubTasks(id,plan,site)],true);
-  const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||s?.family!=='house'||!site.entry)return;
+  const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||!site.entry||s?.family!=='house'&&site.id!=='C01')return;
   // Project actual porch and garage anchors along the outward bearing. The
   // shell bounds include the roof and are not the ends of the front steps.
   const [dx,,dz]=site.entry.direction,p=[],uv=[],idx=[];
-  for(const a of site.group.userData.anchors??[]){
+  const clinic=site.id==='C01';
+  const anchors=clinic?[{id:'FRONT_WALK',position:[0,.03,-7.61]}]:site.group.userData.anchors??[];
+  for(const a of anchors){
    if(!['FRONT_WALK','DRIVEWAY'].includes(a.id))continue;
    const [ex,,ez]=site.localToWorld(a.position),drive=a.id==='DRIVEWAY',half=drive?1.72:.675;
    let end=0;
@@ -179,10 +183,13 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    const rise=Number.isFinite(roadY)?Math.max(0,Math.min(.25,roadY-heightAt(endX,endZ)-.034)):0;
    for(let i=0;i<=steps;i++){
     const t=end*i/steps,u=Math.max(0,1-(end-t)/1.8),ramp=rise*u*u*(3-2*u),v=p.length/3;
-    for(const k of [-half,half]){
+    // The concrete fan narrows to a two-way path, meeting the existing
+    // pavement. Maintain slab scale as the apron flares out.
+    const width=clinic?1.45+1.36*Math.max(0,1-t/4.6):half;
+    for(const k of [-width,width]){
      const x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;
      p.push(x,heightAt(x,z)+.034+ramp+(drive?.046*Math.max(0,1-t):0),z);
-     uv.push(k/(drive?3.44:1.35),t/4);
+     uv.push(k/(clinic?2.9:drive?3.44:1.35),t/(clinic?2.9:4));
     }
     if(i)idx.push(v-2,v-1,v,v-1,v+1,v);
    }
