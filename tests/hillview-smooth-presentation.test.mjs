@@ -27,3 +27,13 @@ test('fresh single-sample renderer resets old alpha coverage and clamps prior-co
  const p=createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>2}},{rebind:true});
  try{p.tune(mesh);assert.equal(mat.alphaToCoverage,false);assert.equal(tex.anisotropy,2);assert.equal(p.stats().alphaCoverage,false);}finally{mesh.geometry.dispose();mat.dispose();tex.dispose();}
 });
+
+test('road sampling remains 16x when supported and clamps after renderer replacement',()=>{
+ const road=new T.Texture(),other=new T.Texture();
+ for(const t of [road,other]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;}
+ road.userData.hillviewRoadSampling=true;
+ const root=new T.Group(),geometry=new T.BoxGeometry(),a=new T.MeshStandardMaterial({map:road}),b=new T.MeshStandardMaterial({map:other});
+ root.add(new T.Mesh(geometry,a),new T.Mesh(geometry,b));
+ const policy=(max,rebind=false)=>createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>max}},{rebind});
+ try{policy(16).tune(root);assert.equal(road.anisotropy,16);assert.equal(other.anisotropy,8);policy(4,true).tune(root);assert.equal(road.anisotropy,4);assert.equal(other.anisotropy,4);policy(16,true).tune(root);assert.equal(road.anisotropy,16);assert.equal(other.anisotropy,8);}finally{geometry.dispose();a.dispose();b.dispose();road.dispose();other.dispose();}
+});

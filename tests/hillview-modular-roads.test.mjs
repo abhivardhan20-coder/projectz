@@ -3,10 +3,11 @@ import * as T from '../game/src/vendor/three.mjs';
 import {RK} from '../game/src/assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../game/src/assets/infrastructure/road-junction-core.mjs';
 import {deriveConnectedRoadCore} from '../tools/extraction/derive-road-junction-core.mjs';
-import {roadModulePlan,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint} from '../game/src/world/modular-roads.mjs';
+import {roadModulePlan,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint,GameplayRoadMaterials,ROAD_TEXTURE_POLICY} from '../game/src/world/modular-roads.mjs';
 import {roads,roadNodes,scale,roadSection} from '../game/src/world/layout.mjs';
 import {heightAt} from '../game/src/world/civil-mesh.mjs';
 import {movePlayer} from '../game/src/player/navigation.mjs';
+import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 test('supplied 32 road assets pass geometry and seams; derivative preserves source',()=>{
  const source=fs.readFileSync(new URL('../game/src/assets/infrastructure/roads.mjs',import.meta.url),'utf8'),derived=fs.readFileSync(new URL('../game/src/assets/infrastructure/road-junction-core.mjs',import.meta.url),'utf8');assert.equal(derived,deriveConnectedRoadCore(source));
  assert.equal(Object.keys(RK.defs).length,32);const v=RK.validate();assert.deepEqual(v.errors,[]);assert.equal(v.configurations,192);assert.ok(v.seams.tests>36000);console.log('Original road-kit QA',v.configurations,'configurations,',v.seams.tests,'seam samples');
@@ -71,4 +72,23 @@ test('lane paint conforms to every actual pavement plane across a grade break',(
   assert.ok(Math.abs(y-Math.max(0,x-1)-.008)<1e-7);
  }
  assert.equal(drapeRoadPaint(original,new Map()).i.length,0);
+});
+
+test('real road materials use dense metric UVs, complete mip chains and independent opaque paint',()=>{
+ const reset=installCanvasDouble();let lib;
+ try{
+  lib=new GameplayRoadMaterials({capabilities:{getMaxAnisotropy:()=>16}});
+  const asphalt=lib.materials.get('asphalt2'),gutter=lib.materials.get('gutter'),repair=lib.materials.get('repair');
+  assert.equal(ROAD_TEXTURE_POLICY.asphaltSize/ROAD_TEXTURE_POLICY.asphaltMetres,160);
+  for(const [mat,size,span] of [[asphalt,512,3.2],[gutter,256,2],[repair,128,1.25]])for(const key of ['map','normalMap','roughnessMap','aoMap']){
+   const t=mat[key];assert.equal(t.image.width,size);assert.equal(t.image.height,size);assert.equal(t.repeat.x,1/span);assert.equal(t.repeat.y,1/span);
+   assert.equal(t.anisotropy,16);assert.equal(t.wrapS,T.RepeatWrapping);assert.equal(t.wrapT,T.RepeatWrapping);
+   assert.equal(t.minFilter,T.LinearMipmapLinearFilter);assert.equal(t.magFilter,T.LinearFilter);assert.equal(t.generateMipmaps,true);assert.equal(t.userData.hillviewRoadSampling,true);
+  }
+  for(const k of ['yellow2','white2']){
+   const m=lib.materials.get(k),t=m.map;assert.notEqual(t,asphalt.map);assert.equal(m.alphaTest,0);assert.equal(m.transparent,false);assert.equal(t.image.width,256);assert.equal(t.generateMipmaps,true);assert.equal(t.anisotropy,16);
+   const data=t.image.data;for(let i=3;i<data.length;i+=4)assert.equal(data[i],255,'paint mip source must have opaque pixels');
+   assert.ok(new Set(data.filter((_,i)=>i%4===0)).size>5,'retain material color variation');
+  }
+ }finally{lib?.dispose();reset();}
 });

@@ -53,16 +53,37 @@ export function validateRoadPlan(plan=roadModulePlan()){
 }
 // Reuse the showcase's own PBR/paint generation. Avoid generating unused
 // surfaces and wear levels, keeping startup and texture memory bounded.
-class GameplayRoadMaterials extends MaterialLibrary{
+// Keep metre-space UVs shared across every road sector. These are actual
+// texture repeat lengths, not per-module stretch factors. At 512px / 3.2m
+// asphalt provides 160 source texels per metre (previously 40).
+export const ROAD_TEXTURE_POLICY=Object.freeze({asphaltSize:512,asphaltMetres:3.2,gutterSize:256,gutterMetres:2,repairMetres:1.25,paintSize:256,paintMetres:.7,anisotropy:16});
+export class GameplayRoadMaterials extends MaterialLibrary{
+ texture(canvas,color=false,metres=1){
+  const t=super.texture(canvas,color,metres);t.userData.hillviewRoadSampling=true;return t;
+ }
+ // Keep wear in the color of the independent paint mesh. A canvas with
+ // zero-alpha chips can premultiply black RGB into its lower mips even
+ // when the consuming material is opaque. Generate fully opaque pixels.
+ paint(color){
+  const n=ROAD_TEXTURE_POLICY.paintSize,bytes=new Uint8Array(n*n*4),base=color==='yellow'?[190,146,42]:[195,191,176];
+  const hash=(x,y,s)=>{let h=Math.imul(x+s,374761393)^Math.imul(y+s,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
+  const seed=color==='yellow'?101:103;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const grain=(hash(x,y,seed)-.5)*15,weather=(hash(x>>3,y>>3,seed+17)-.5)*8,i=(y*n+x)*4;
+   for(let k=0;k<3;k++)bytes[i+k]=Math.max(0,Math.min(255,Math.round(base[k]+grain+weather)));bytes[i+3]=255;
+  }
+  const t=new T.DataTexture(bytes,n,n,T.RGBAFormat,T.UnsignedByteType);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.setScalar(1/ROAD_TEXTURE_POLICY.paintMetres);t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=this.maxAniso;t.userData.hillviewRoadSampling=true;t.needsUpdate=true;return t;
+ }
  create(){
+  this.maxAniso=Math.max(1,Math.min(ROAD_TEXTURE_POLICY.anisotropy,this.renderer.capabilities?.getMaxAnisotropy?.()??1));
   const make=(k,base,rough,scale,wear,kind,detail=128,extra={})=>{this.detail=detail;const m=this.maps(k,base,rough,scale,wear,kind);this.textureGroups.set(k,m);this.add(k,0xffffff,1,{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,aoMap:m.aoMap,aoMapIntensity:.42,normalScale:new T.Vector2(.46,.46),...extra});return m;};
-  const as=make('asphalt2',[77,76,72],.9,6.4,2,'asphalt',256);
+  const as=make('asphalt2',[77,76,72],.9,ROAD_TEXTURE_POLICY.asphaltMetres,2,'asphalt',ROAD_TEXTURE_POLICY.asphaltSize);
   this.add('asphaltSide',0xaaa394,1,{map:as.map,normalMap:as.normalMap});
-  make('gutter',[89,86,79],.94,4,1,'asphalt');
+  make('gutter',[89,86,79],.94,ROAD_TEXTURE_POLICY.gutterMetres,1,'asphalt',ROAD_TEXTURE_POLICY.gutterSize);
   const con=make('concrete',[154,147,132],.91,3.6,0,'concrete',256);
   this.add('curb',0xd7d2c6,1,{map:con.map,normalMap:con.normalMap,roughnessMap:con.roughnessMap,normalScale:new T.Vector2(.35,.35)});
   this.add('concreteSide',0xa39b86,1,{map:con.map,normalMap:con.normalMap});this.add('joint',0x494a40,1);
-  make('repair',[58,57,54],.88,2.5,1,'asphalt');
+  make('repair',[58,57,54],.88,ROAD_TEXTURE_POLICY.repairMetres,1,'asphalt');
   make('iron',[68,60,51],.68,1.1,0,'metal',128,{metalness:.55});make('rust',[105,68,37],.88,.7,0,'metal',128,{metalness:.22});
   make('tactile',[181,141,46],.86,.7,0,'concrete');this.add('tactileDome',0xb48b33,.84);
   this.add('drainDark',0x1c1a17,1);const gt=this.canvas(128),gx=gt.getContext('2d');gx.fillStyle='#24211d';gx.fillRect(0,0,128,128);gx.fillStyle='#6b5541';for(let i=0;i<10;i++)gx.fillRect(0,i*13+2,128,4);gx.strokeStyle='#77604b';gx.lineWidth=9;gx.strokeRect(0,0,128,128);this.add('grateTexture',0xffffff,.78,{map:this.texture(gt,true,.65),metalness:.25});
@@ -189,5 +210,5 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
  }
  function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
  function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();details.length=0;library?.dispose();}
- return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,wet}),dispose};
+ return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,wet}),dispose};
 }

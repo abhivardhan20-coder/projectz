@@ -21,7 +21,7 @@ export function createCameraPresentation(){
 export function createSamplingPolicy(renderer,{rebind=false}={}){
  const gl=renderer.getContext?.(),aa=!!gl?.getContextAttributes?.()?.antialias;
  const samples=gl?.getParameter?.(gl.SAMPLES)??0,coverage=aa&&samples>0;
- const max=Math.max(1,Math.min(8,renderer.capabilities?.getMaxAnisotropy?.()??1));
+ const hardwareMax=Math.max(1,renderer.capabilities?.getMaxAnisotropy?.()??1),max=Math.min(8,hardwareMax);
  const materials=new WeakSet(),textures=new WeakSet();let filtered=0,cutouts=0;
  const mip=new Set([T.NearestMipmapNearestFilter,T.NearestMipmapLinearFilter,T.LinearMipmapNearestFilter,T.LinearMipmapLinearFilter]);
  function tune(root){
@@ -35,7 +35,10 @@ export function createSamplingPolicy(renderer,{rebind=false}={}){
      // Do not touch data/interaction textures, nearest-neighbor atlases
      // without mipmaps, or render targets.
      if(!t.generateMipmaps||!mip.has(t.minFilter)||t.isRenderTargetTexture)continue;
-     const anisotropy=rebind?max:Math.max(t.anisotropy,max);
+     // Pavement covers the screen at grazing angles. Preserve its explicit
+     // 16x target on supported contexts, including a fresh renderer after loss.
+     const target=t.userData?.hillviewRoadSampling?Math.min(16,hardwareMax):max;
+     const anisotropy=rebind?target:Math.min(hardwareMax,Math.max(t.anisotropy,target));
      if(t.minFilter!==T.LinearMipmapLinearFilter||t.magFilter!==T.LinearFilter||t.anisotropy!==anisotropy){t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=anisotropy;t.needsUpdate=true;}filtered++;
     }
    }
