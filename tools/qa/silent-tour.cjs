@@ -23,14 +23,17 @@ const plans=[
  ['house-plan','residential-kitchen',-.22],['floor-plan','apartment-b01-floor-1',-.15],
  ['living','residential-kitchen',-.16],['residences','residential-street',-.1],
  ['asphalt','residential-street',-.65],['oak','residential-kitchen',-.63],
- ['steel','utility-workshop',-.42],['shelves','supermarket',-.15],
+ ['steel','workshop-night',-.32],['shelves','supermarket',-.15],
  ['hero','residential-street',-.085,[148.8,176,149.6,116]],
+ ['desk','clinic',-.08],['arrival','market-exterior',-.07],
+ ['power','utility-compound',-.07],['service','utility-workshop',-.08],
+ ['homestead','farm',-.13],['estate','apartment-courtyard',-.06],
  ['turn','residential-street',-.11,[148.8,170,151,127]],
  ['infected-study','infected-road',-.11],['trees','woodland',-.07],
  ['calm','estuary-wildlife',-.26,null,12,'clear'],
  ['squall','estuary-wildlife',-.26,null,16.25,'rain'],
  ['gusts','estuary-wildlife',-.26,null,12,'wind'],
- ['shallows','estuary-wildlife',-.32,[279,150,287,151]],
+ ['shallows','estuary-wildlife',-.32,[278,140,287,141]],
  ['outflow','estuary-wildlife',-.25,null,16.25,'rain'],['wildlife','estuary-wildlife',-.26]
 ];
 // Obtain the host's lexical names without substituting a source build.
@@ -66,9 +69,9 @@ function reviewBoot(host){
      world.tick(1/60,camera,env);
      await Promise.all(producers.map(p=>p?.whenIdle?.()));
     }
-    for(let i=0;i<(name==='wildlife'?85:name==='infected-study'?10+view*16:['shallows','squall','outflow'].includes(name)?60:10);i++){
+    for(let i=0;i<(name==='wildlife'?85:name==='infected-study'?10+view*32:['shallows','squall','outflow'].includes(name)?60:10);i++){
      water?.tick(FIXED,{position:state.player.position,velocity:name==='shallows'?[.9,0,.1]:[0,0,0],weather:{...weather,daylight:day},camera});
-     wildlife?.step(FIXED,state,water,0);infected?.tick(state,world,FIXED,0);
+     wildlife?.step(FIXED,state,water,0);infected?.tick(state,world,FIXED,name==='infected-study'&&view?1:0);
      for(const a of world.stream.activeBuildings())a.group.hens?.step(state,FIXED);
     }
     infected?.render(0);wildlife?.render(state,water,camera,FIXED,{quality:'high',viewportHeight:1080});
@@ -86,8 +89,8 @@ function reviewBoot(host){
     if(name==='plan'||name==='overview'||name==='residences'){
      scene.fog=null;
      if(name==='plan')plan(150,150,310);
-     if(name==='overview')aim([150,338,346],[150,0,130],49);
-     if(name==='residences')aim([96,52,157],[96,0,96],48);
+     if(name==='overview')aim([150,392,358],[150,0,161],55);
+     if(name==='residences')aim([96,72,164],[96,0,96],52);
     }
     if(name==='floor-plan'||name==='house-plan'){
      const apt=name==='floor-plan',a=site(apt?'B01':'A01'),g=a.group;
@@ -98,12 +101,25 @@ function reviewBoot(host){
      const c=a.localToWorld([0,0,0]),u=a.localToWorld([0,0,-1]);
      scene.fog=null;plan(c[0],c[2],apt?20:16,[u[0]-c[0],0,u[2]-c[2]]);
     }
+    if(name==='desk'){const a=site('C01');aim(a.localToWorld([2.2,1.67,-3.24]),a.localToWorld([6.4,1.18,-2.4]),51);}
+    if(name==='arrival')aim([116,9,236],[86,8,221],47);
+    if(name==='power')aim([249,5.7,231],[238,3,207],51);
+    if(name==='service')aim([178,5.35,230],[192,4.4,217],53);
+    if(name==='homestead')aim([123,10.1,294],[87,6.9,275],48);
+    if(name==='estate')aim([210,5.2,98],[211,5.5,69],61);
     if(name==='living'){
-     const a=site('A01');aim(a.localToWorld([-.2,1.68,2.8]),a.localToWorld([-2.5,1.24,-2.7]),68);
+     const a=site('A01');aim(a.localToWorld([-2.1,1.64,-.3]),a.localToWorld([-6.45,1.05,-3.2]),58);
     }
     if(['asphalt','oak','steel','shelves'].includes(name)){
      lens=camera.clone();lens.fov=26;lens.updateProjectionMatrix();
-     if(name==='asphalt')aim([53,.87,100.5],[56,0,103.48],32);
+     if(name==='asphalt')aim([53,state.player.position[1]+1,100.5],[55,state.player.position[1]-.06,101.92],38);
+     if(name==='oak'){
+      const a=site('A01');aim(a.localToWorld([-4,1.65,2.45]),a.localToWorld([-7.1,1.21,1.45]),32);
+     }
+     if(name==='steel'){
+      const a=site('E01'),p=a.group.userData.utility.craftingAnchors.find(v=>v.id==='REPAIR_BENCH').localPosition;
+      aim([x,state.player.position[1]+1.45,z],a.localToWorld([p[0],1.13,p[2]]),54);
+     }
     }
     if(name==='turn'||name==='infected-study'){
      const turn=name==='turn',actor=turn?adventurer?.root:scene.getObjectByName('Native infected patrols')?.children[0];
@@ -114,10 +130,12 @@ function reviewBoot(host){
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
     }
     if(name==='trees'){
-     const tree=world.vista.placements().filter(t=>t.x>7&&t.x<26&&t.z>95&&t.z<138).sort((a,b)=>b.z-a.z)[0];
-     if(!tree)throw Error('No native tree');
-     const r=[8,22,46][view];subject={x:tree.x,z:tree.z,distance:r};
-     aim([tree.x+2.5,2,tree.z+r],[tree.x,4.1,tree.z],54);
+     const tree=scene.getObjectByName('Hillview Pine V1 C1-02');
+     if(!tree)throw Error('No native pine');
+     const p=tree.getWorldPosition(new T.Vector3()),r=[6,15,27][view];
+     aim([p.x+.52,p.y+1.7,p.z+r],[p.x,p.y+4.65,p.z],58);
+     for(let i=0;i<12;i++){world.tick(1/60,lens,env);await world.dressing.whenIdle();}
+     subject={position:p.toArray(),distance:r,parts:tree.children.map(o=>[o.name,o.geometry.index.count/3])};
     }
     if(name==='outflow')aim([282,1.38,167],[277,.24,163.87],45);
     if(name==='wildlife')aim([276,4,157],[284,0,149],43);
@@ -163,6 +181,7 @@ async function run(){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
+  for(const name of process.argv.slice(2))assert.ok(plans.some(p=>p[0]===name),'Unknown view '+name);
   const seeds=await scenarios({includeUtility:true});
   const {heightAt}=await import('../../game/src/world/civil-mesh.mjs');
   browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--enable-precise-memory-info']});
@@ -190,6 +209,9 @@ async function run(){
     const {png,...data}=await page.evaluate(a=>window.reviewScene(a),{angle,name,view});
     const bytes=Buffer.from(png.split(',')[1],'base64');
     assert.equal(data.quality,'high');assert.deepEqual(data.resolution,[1920,1080]);assert.ok(data.renderer.calls>0&&data.renderer.triangles>0);
+    if(name==='turn'||name==='hero')assert.ok(data.survivor?.visible||!data.survivor&&name==='hero');
+    if(name==='trees')assert.ok(data.subject.parts.every(p=>p[1]>0));
+    if(fixture==='estuary-wildlife')assert.ok(data.water&&data.wildlife>0);
     if(seed.site&&!point)assert.ok(data.sites.includes(seed.site));
     if(fixture==='supermarket')assert.ok(data.market>=12);
     if(fixture==='residential-kitchen')assert.ok(data.table>=2);

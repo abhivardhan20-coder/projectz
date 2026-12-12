@@ -20,12 +20,12 @@ jobs:
         include:
           - {group: identity, shots: 'hero crossing street overview plan residences'}
           - {group: homes, shots: 'porch kitchen living house-plan oak asphalt'}
-          - {group: civic, shots: 'court landing floor-plan clinic reception'}
-          - {group: industry, shots: 'parking aisle shelves garage steel gate'}
-          - {group: land, shots: 'farm forest trees'}
+          - {group: civic, shots: 'court landing floor-plan clinic reception desk estate'}
+          - {group: industry, shots: 'parking aisle shelves garage steel gate arrival'}
+          - {group: land, shots: 'farm forest trees homestead'}
           - {group: water, shots: 'bank calm gusts squall shallows outflow wildlife'}
           - {group: weather, shots: 'morning noon overcast rain night'}
-          - {group: actors, shots: 'encounter infected-study'}
+          - {group: actors, shots: 'encounter infected-study power service'}
           - {group: survivor, shots: 'turn'}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
