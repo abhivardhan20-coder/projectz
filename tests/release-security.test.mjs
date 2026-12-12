@@ -47,7 +47,7 @@ test('registry and save reject unsafe keys and paths, valid legacy saves are unc
  const shared={a:1};assert.doesNotThrow(()=>assertPlainData({x:shared,y:shared}));assert.throws(()=>assertPlainData({get x(){throw Error('must not execute getter');}}),/accessor/);
 });
 test('public URLs cannot enable diagnostics or alter gameplay subsystems',()=>{
- const query='?envDiagnostics=1&infected=off&environment=off&weather=clear&nativeFurnishings=on&quality=low&renderer=2d';
+ const query='?envDiagnostics=1&dressing=off&infected=off&environment=off&weather=clear&nativeFurnishings=on&quality=low&renderer=2d';
  const remote=gameParameters({hostname:'projectz.example',search:query});assert.deepEqual([...remote],[['quality','low']]);
  assert.equal(gameParameters({hostname:'127.0.0.1',search:query}).get('envDiagnostics'),'1');assert.equal(gameParameters({hostname:'127.0.0.1',search:query}).has('renderer'),false);assert.equal(remote.has('renderer'),false);
 });
@@ -61,6 +61,9 @@ test('artifact audit rejects missing, modified, unexpected and symbolic-link fil
 });
 test('every real public descriptor and payload satisfies the hardened packaging policy',async()=>{
  const root=path.resolve(new URL('..',import.meta.url).pathname),{files,entries}=await publicFileMap(root);
+ // Raw query reads in the host bypass the origin gate even when the
+ // parameter parser itself is correct. Check emitted code after minifying.
+ assert.doesNotMatch(files.get('game/src/host/game.mjs').toString(),/location\.search/);
  assert.equal(entries.size,87);assert.equal([...files.keys()].filter(x=>x.startsWith('assets/native/')).length,210);
  assert.ok(files.has('game/src/vendor/LICENSE-three.txt')&&files.has('ATTRIBUTION.txt'));
  assert.ok([...files.keys()].every(x=>!x.includes('oak-kitchen/')&&!/\\.(glb|gltf|zip)$/i.test(x)));

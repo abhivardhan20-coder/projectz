@@ -331,7 +331,7 @@ async function startGame(saved,graphicsOptions={},continuation=null){
  loadingPresentation.stage(id,'Preparing required world resources…');
  await yieldLoadingPaint(document);checkStartup(id);
  const oakLibrary=oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null;
- furnisher=createHomeFurnisher(library,{oakLibrary,useConverted:params.get('nativeFurnishings')==='on',useWave:new URLSearchParams(location.search).get('dressing')!=='off'});
+ furnisher=createHomeFurnisher(library,{oakLibrary,useConverted:params.get('nativeFurnishings')==='on',useWave:params.get('dressing')!=='off'});
  const construction=buildNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});
  // Coalesce cheap adjacent steps. Never use elapsed time as a work count.
  let checkpoint=performance.now(),lastMessage='';
