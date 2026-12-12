@@ -59,27 +59,69 @@
     "implementationFiles": [
       "game/src/world/layout.mjs",
       "game/src/world/civil-mesh.mjs",
-      "game/src/world/native-sites.mjs"
+      "game/src/world/native-sites.mjs",
+      "game/src/systems/water/water-surface.mjs"
     ],
     "checkpoints": [
+      "plan",
+      "overview",
       "crossing",
-      "street"
+      "street",
+      "house-plan",
+      "floor-plan",
+      "b02-plan"
     ],
-    "implementationStatus": "existing_partial",
-    "visualVerificationStatus": "pending_comparison",
+    "implementationStatus": "implemented_with_deviations",
+    "visualVerificationStatus": "reviewed_with_deviations",
     "runtimeEvidence": [
+      {
+        "indexPath": "docs/qa/silent-capture-evidence.json",
+        "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+        "runId": 48999445115,
+        "captureIds": [
+          "plan",
+          "overview",
+          "crossing",
+          "street",
+          "house-plan",
+          "floor-plan",
+          "b02-plan"
+        ],
+        "status": "verified_capture_not_parity"
+      },
+      {
+        "indexPath": "docs/qa/silent-capture-evidence.json",
+        "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+        "runId": 48989672264,
+        "captureIds": [
+          "plan",
+          "overview",
+          "crossing",
+          "street",
+          "house-plan",
+          "floor-plan"
+        ],
+        "status": "verified_capture_not_parity"
+      },
       {
         "indexPath": "docs/qa/silent-capture-evidence.json",
         "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
         "captureIds": [
           "plan"
         ],
-        "status": "verified_capture_not_parity"
+        "status": "verified_capture_not_parity",
+        "runId": 48972396391
       }
     ],
     "knownDeviations": [
-      "Plan capture is a diagnostic aerial view; the archived parcel overlay is approximate and does not certify all interior routes or exact raster coordinates."
-    ]
+      "The oblique illustration and raster overlay cannot establish exact door clearances. Distant shells simplify the roof lines."
+    ],
+    "ownerApproval": "pending",
+    "comparison": {
+      "classification": "canonical geography constraint",
+      "observed": "The six houses and paired blocks remain across the road from one another. The channel now extends across the aerial view. Map lock, module and traversal tests check placement and access separately.",
+      "nextAction": "Keep the authored 100 by 100 grid at 3 m per unit. Check access with the live collision model."
+    }
   },
   "images": [
     {
@@ -92,7 +134,7 @@
         "orientation": "Mood composition; bearing unspecified"
       },
       "associatedAssetIds": [],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "1.png",
       "interpretationNotes": "Visual identity only; do not derive geography from this image.",
@@ -113,14 +155,45 @@
       "implementationFiles": [
         "game/src/host/world-lighting.mjs",
         "game/src/host/atmosphere.mjs",
-        "game/src/world/native-vista.mjs"
+        "game/src/world/native-vista.mjs",
+        "game/src/world/tree-line.mjs",
+        "game/src/host/shoulder.mjs"
       ],
       "checkpoints": [
+        "overview",
+        "hero",
         "crossing",
+        "hero-clinic",
         "street"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "overview",
+            "hero",
+            "crossing",
+            "hero-clinic",
+            "street"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "overview",
+            "hero",
+            "crossing",
+            "hero-clinic",
+            "street"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -128,10 +201,19 @@
             "overview",
             "hero"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Gaps between buildings expose broad lawns. The far tree belt is much darker and more angular than the reference."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The new canopy breaks up the residential skyline. The playable figure, damp road and cream clinic read together at shoulder height.",
+        "nextAction": "Compare foreground and background light at the same exposure after the next crown pass."
+      }
     },
     {
       "id": "PZ_REF_002",
@@ -166,7 +248,7 @@
         "UTIL_U04",
         "CHICKEN_HABITAT"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "2.png",
       "interpretationNotes": "Oblique/aerial source art is not a survey. Use the original blueprint for geometry.",
@@ -186,15 +268,48 @@
       "implementationFiles": [
         "game/src/world/layout.mjs",
         "game/src/world/town-dressing.mjs",
-        "game/src/world/district-b-exterior.mjs"
+        "game/src/world/district-b-exterior.mjs",
+        "game/src/systems/water/water-surface.mjs",
+        "game/src/world/distant-sites.mjs"
       ],
       "checkpoints": [
+        "overview",
+        "plan",
+        "residences",
+        "estate",
+        "homestead",
         "crossing",
         "court",
         "farm"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "overview",
+            "plan",
+            "residences",
+            "estate",
+            "homestead"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "overview",
+            "plan",
+            "residences",
+            "estate",
+            "homestead"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -202,10 +317,19 @@
             "overview",
             "plan"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The short map has fewer roofs and farm parcels than the panoramic illustration. Far shells omit small garden elements."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "canonical geography constraint",
+        "observed": "The overview shows the full eastern channel after correcting vertical camera culling. The civic blocks still follow the surveyed grade.",
+        "nextAction": "Keep map scale and compare shell transitions during an approach."
+      }
     },
     {
       "id": "PZ_REF_003",
@@ -235,7 +359,7 @@
         "APARTMENT",
         "CLINIC"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "3.png",
       "interpretationNotes": "Do not reproduce any illustrative storefronts north of MID; use the blueprint.",
@@ -256,13 +380,38 @@
       "implementationFiles": [
         "game/src/world/modular-roads.mjs",
         "game/src/world/town-dressing.mjs",
-        "game/src/world/traffic-dressing.mjs"
+        "game/src/world/traffic-dressing.mjs",
+        "game/src/world/roadside-vegetation.mjs"
       ],
       "checkpoints": [
-        "crossing"
+        "crossing",
+        "street",
+        "hero"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "crossing",
+            "street",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "crossing",
+            "street",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -270,10 +419,19 @@
             "crossing",
             "hero"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Broad exposed verges and repeated lamp spacing still give the crossing a more formal rhythm."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Crosswalk paint, signal posts and wet asphalt are readable in the same view. The new trees help separate the junction from the ridge.",
+        "nextAction": "Review verge planting at sightline and pedestrian clearances."
+      }
     },
     {
       "id": "PZ_REF_004",
@@ -288,7 +446,7 @@
         "orientation": "Shoulder along a residential road; exact bearing not inferred"
       },
       "associatedAssetIds": [],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "4.png",
       "path": "world/PZ_REF_004_Street_And_Road_Materials.png",
@@ -310,10 +468,37 @@
         "game/src/world/ground-shading.mjs"
       ],
       "checkpoints": [
-        "street"
+        "street",
+        "asphalt",
+        "crossing",
+        "rain"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "street",
+            "asphalt",
+            "crossing",
+            "rain"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "street",
+            "asphalt",
+            "crossing",
+            "rain"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -321,10 +506,19 @@
             "asphalt",
             "street"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Patch size and aggregate contrast are uneven at the near edge. More repair seams appear in the reference."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Surface cracking, broken sheen and the white edge line remain distinct after rain. Moisture now persists in recesses.",
+        "nextAction": "Compare normal response in a grazing sun on D3D11 before any further change to the host surface."
+      }
     },
     {
       "id": "PZ_REF_005",
@@ -352,7 +546,7 @@
         "H02",
         "H06"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "5.png",
       "interpretationNotes": "Roof labels are reference annotations, not world signage.",
@@ -372,24 +566,61 @@
       "implementationFiles": [
         "game/src/world/native-sites.mjs",
         "game/src/world/yard-landscape.mjs",
-        "game/src/world/town-dressing.mjs"
+        "game/src/world/town-dressing.mjs",
+        "game/src/world/site-finish.mjs",
+        "game/src/world/native-vista.mjs"
       ],
       "checkpoints": [
+        "residences",
         "porch",
-        "street"
+        "street",
+        "hero"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "residences",
+            "porch",
+            "street",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "residences",
+            "porch",
+            "street",
+            "hero"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
           "captureIds": [
             "residences"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The reference has more mature garden borders and smaller gaps between shrubs."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Front lawns, driveway, mailbox, car, six separate fronts and planted verges establish the street. The owner-selected dark A01 roof returns after the clay study.",
+        "nextAction": "Review species diversity within the surveyed setbacks."
+      }
     },
     {
       "id": "PZ_REF_006",
@@ -407,7 +638,7 @@
       "associatedAssetIds": [
         "H04"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "6.png",
       "interpretationNotes": "Source art may include overlay graphics; not an approved UI reference.",
@@ -428,23 +659,57 @@
       "implementationFiles": [
         "game/src/world/native-sites.mjs",
         "game/src/world/yard-landscape.mjs",
-        "game/src/world/climbing-world.mjs"
+        "game/src/world/climbing-world.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "porch"
+        "porch",
+        "residences",
+        "house-plan"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "porch",
+            "residences",
+            "house-plan"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "porch",
+            "residences",
+            "house-plan"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
           "captureIds": [
             "porch"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The dark shingle differs from the warm tile study by owner choice. Foundation planting and glass reflections are sparse."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The framed garage, shutters, portico and brick base give the entrance depth. The latest roof follows the choice in 54f6a54.",
+        "nextAction": "Preserve that selection. Check the sidelight and garden from an oblique angle."
+      }
     },
     {
       "id": "PZ_REF_007",
@@ -462,7 +727,7 @@
       "associatedAssetIds": [
         "H04"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "7.png",
       "path": "residential/PZ_REF_007_A01_Living_Interior.png",
@@ -484,10 +749,37 @@
         "game/src/world/oak-kitchen-placement.mjs"
       ],
       "checkpoints": [
-        "kitchen"
+        "living",
+        "kitchen",
+        "oak",
+        "serving"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "living",
+            "kitchen",
+            "oak",
+            "serving"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "living",
+            "kitchen",
+            "oak",
+            "serving"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -495,10 +787,19 @@
             "living",
             "kitchen"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Long stretches of wall are bare. Cabinet runs and table settings are less varied than in the interior study."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The sofa, rug, window curtains, sink, stove, tiled splash and table remain accessible. The serving sequence exercises the inventory.",
+        "nextAction": "Verify the serving surface and adjacent storage at hand height before extending the layout."
+      }
     },
     {
       "id": "PZ_REF_008",
@@ -516,7 +817,7 @@
       "associatedAssetIds": [
         "H04"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "8.png",
       "interpretationNotes": "Use the original A01 plan for room count and partitions; do not adopt illustrative extra rooms.",
@@ -539,20 +840,56 @@
         "game/src/world/home-furnishings.mjs"
       ],
       "checkpoints": [
-        "kitchen"
+        "house-plan",
+        "kitchen",
+        "living",
+        "porch"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "house-plan",
+            "kitchen",
+            "living",
+            "porch"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "house-plan",
+            "kitchen",
+            "living",
+            "porch"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
           "captureIds": [
             "house-plan"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The plan illustration has a different orientation and room proportions. A cutaway alone cannot demonstrate door swing."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "canonical geography constraint",
+        "observed": "The actual cutaway shows the front room, kitchen, sanitary fixtures and garage in their authored envelopes.",
+        "nextAction": "Use the authored walls and traversable connections as the dimensional authority."
+      }
     },
     {
       "id": "PZ_REF_009",
@@ -572,7 +909,7 @@
         "APARTMENT",
         "architecture.apartment.factory"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "owner_supplied",
       "originalFilename": "9.png",
       "interpretationNotes": "Use the blueprint and approved floor counts, not the perspective in this image, for massing.",
@@ -591,13 +928,40 @@
       ],
       "implementationFiles": [
         "game/src/world/apartment-hillview.mjs",
-        "game/src/world/district-b-exterior.mjs"
+        "game/src/world/district-b-exterior.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "court"
+        "court",
+        "estate",
+        "landing",
+        "b02-landing"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "court",
+            "estate",
+            "landing",
+            "b02-landing"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "court",
+            "estate",
+            "landing"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -605,10 +969,19 @@
             "estate",
             "court"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The central green remains less planted and the perimeter walls more uniform than the reference."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Separate blocks, differentiated balcony bays and exterior steps enclose the court. The access paths are readable from above.",
+        "nextAction": "Inspect ground-level planting from both stair entries with their access paths open."
+      }
     },
     {
       "id": "PZ_REF_010",
@@ -618,7 +991,8 @@
         "B"
       ],
       "siteIds": [
-        "B01"
+        "B01",
+        "B02"
       ],
       "camera": {
         "orientation": "Roof-off near-orthographic; plan page top is stair side"
@@ -627,7 +1001,7 @@
         "APARTMENT",
         "architecture.apartment.factory"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "The plan page top holds the shared stairs. Use the blueprint, not the illustration, for wall dimensions, exact doors and plumbing.",
       "revision": 2,
@@ -650,10 +1024,43 @@
         "game/src/world/site-view.mjs"
       ],
       "checkpoints": [
-        "landing"
+        "floor-plan",
+        "landing",
+        "stair",
+        "b02-plan",
+        "b02-landing",
+        "b02-stair",
+        "court"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "floor-plan",
+            "landing",
+            "stair",
+            "b02-plan",
+            "b02-landing",
+            "b02-stair",
+            "court"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "floor-plan",
+            "landing",
+            "stair",
+            "court"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -661,10 +1068,19 @@
             "floor-plan",
             "landing"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The two blocks still repeat floor finishes and furniture arrangements. These two cuts sample the 28 tested units."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Independent upper-floor cutaways show the four-unit layout. Both stair sequences gain elevation. Timber rails, door surrounds and landing surfaces break up the corridor.",
+        "nextAction": "Review varied occupation and daylight by floor without multiplying shared resources."
+      }
     },
     {
       "id": "PZ_REF_011",
@@ -682,7 +1098,7 @@
       "associatedAssetIds": [
         "CLINIC"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Reference for facade and outdoor materials. Do not infer tenant signage, sustained power or exact ramp dimensions from art.",
       "path": "medical/PZ_REF_011_C01_Clinic_Exterior.png",
@@ -700,25 +1116,60 @@
       ],
       "implementationFiles": [
         "game/src/world/district-extensions.mjs",
-        "game/src/world/town-dressing.mjs"
+        "game/src/world/town-dressing.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "clinic"
+        "clinic",
+        "hero-clinic",
+        "clinic-apron",
+        "concrete"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "clinic",
+            "hero-clinic",
+            "clinic-apron",
+            "concrete"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "clinic",
+            "hero-clinic",
+            "clinic-apron",
+            "concrete"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
           "captureIds": [
             "clinic"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "The current clinic has the cross, entry accents and apartment backdrop. Its approach remains grass-dominant, and the facade reads flatter than the glazed vestibule and planted forecourt treatment. Keep the approved footprint, entrance and accessible route."
-      ]
+        "Glass is still quite dark and the outer side wall reads as a blank plane from the road."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The medical sign is legible above the moving glazed leaf. The sill, sloped concrete, planter beds and walk meet beneath the canopy.",
+        "nextAction": "Check specular response through the full door swing on hardware. Keep the 0.11 m rise and 1.95 m run."
+      }
     },
     {
       "id": "PZ_REF_012",
@@ -736,7 +1187,7 @@
       "associatedAssetIds": [
         "CLINIC"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Fixture placement and powered lighting are illustrative; C01 blueprint and approved power rules win.",
       "path": "medical/PZ_REF_012_C01_Clinic_Interior.png",
@@ -758,10 +1209,34 @@
         "game/src/world/district-extensions.mjs"
       ],
       "checkpoints": [
-        "reception"
+        "reception",
+        "desk",
+        "clinic"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "reception",
+            "desk",
+            "clinic"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "reception",
+            "desk",
+            "clinic"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -769,10 +1244,19 @@
             "reception",
             "desk"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Lighting is flatter than the reference and the wall and examination equipment are less dense."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The reception desk, records, privacy divider and waiting chairs read as clinical furniture. The floor now has a fine sealed aggregate.",
+        "nextAction": "Review the treatment room separately before claiming full equipment coverage."
+      }
     },
     {
       "id": "PZ_REF_013",
@@ -791,7 +1275,7 @@
         "MARKET",
         "retail.market.factory"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Marketing signage and storefront materials only; D01 blueprint controls apron, east parking and loading geometry.",
       "path": "commercial/PZ_REF_013_D01_Supermarket_Exterior.png",
@@ -809,13 +1293,38 @@
       ],
       "implementationFiles": [
         "game/src/world/market-hillview.mjs",
-        "game/src/world/traffic-dressing.mjs"
+        "game/src/world/traffic-dressing.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "parking"
+        "arrival",
+        "parking",
+        "aisle"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "arrival",
+            "parking",
+            "aisle"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "arrival",
+            "parking",
+            "aisle"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -823,10 +1332,19 @@
             "arrival",
             "parking"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The forecourt is more open than the illustrated approach. Large wall panels still repeat."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Canopy trim, frontage lettering and parking markings separate the main entrance from the service areas.",
+        "nextAction": "Check cart return and curb clearance before adding loose objects."
+      }
     },
     {
       "id": "PZ_REF_014",
@@ -845,7 +1363,7 @@
         "MARKET",
         "retail.market.factory"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Use the D01 drawing for lanes and navigation. Do not infer powered displays or real loot contents from art.",
       "path": "commercial/PZ_REF_014_D01_Supermarket_Interior.png",
@@ -864,13 +1382,38 @@
       "implementationFiles": [
         "game/src/world/market-retail-r02.mjs",
         "game/src/world/market-shelving-plan.mjs",
-        "game/src/world/interior-detail.mjs"
+        "game/src/world/interior-detail.mjs",
+        "game/src/world/town-dressing.mjs"
       ],
       "checkpoints": [
-        "aisle"
+        "aisle",
+        "shelves",
+        "parking"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "aisle",
+            "shelves",
+            "parking"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "aisle",
+            "shelves",
+            "parking"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -878,10 +1421,19 @@
             "aisle",
             "shelves"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Empty spans are much larger than in the study. A front view cannot prove every shelf state."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Shelving, refrigerated cases and checkout fittings separate dry goods from the front counter. Stock remains tied to live slots.",
+        "nextAction": "Review partially looted and depleted saves without placing decorative duplicates."
+      }
     },
     {
       "id": "PZ_REF_015",
@@ -899,7 +1451,7 @@
       "associatedAssetIds": [
         "UTIL_U06"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Reference for garage threshold materials and furnishing. Use E01 drawing for aisle and service bay locations.",
       "path": "workshop/PZ_REF_015_E01_Maintenance_Workshop.png",
@@ -918,13 +1470,38 @@
       "implementationFiles": [
         "game/src/world/utility-hillview.mjs",
         "game/src/world/workshop-world.mjs",
-        "game/src/world/workshop-detail.mjs"
+        "game/src/world/workshop-detail.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "garage"
+        "garage",
+        "service",
+        "steel"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "garage",
+            "service",
+            "steel"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "garage",
+            "service",
+            "steel"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -933,10 +1510,19 @@
             "garage",
             "steel"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The working area has fewer tool silhouettes and wall fixtures than the reference."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Steel channels, jambs, base plates and work surfaces give the bay openings depth.",
+        "nextAction": "Check wall storage against door and tool interaction envelopes."
+      }
     },
     {
       "id": "PZ_REF_016",
@@ -954,7 +1540,7 @@
       "associatedAssetIds": [
         "UTIL_U04"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Visual equipment spacing is illustrative; not electrical or service-clearance design evidence.",
       "path": "utilities/PZ_REF_016_F01_Utility_Compound.png",
@@ -973,13 +1559,38 @@
       "implementationFiles": [
         "game/src/world/utility-hillview.mjs",
         "game/src/world/utility-props.mjs",
-        "game/src/world/town-dressing.mjs"
+        "game/src/world/town-dressing.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
-        "gate"
+        "gate",
+        "power",
+        "service"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "gate",
+            "power",
+            "service"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "gate",
+            "power",
+            "service"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -987,10 +1598,19 @@
             "power",
             "gate"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The service yard remains relatively bare and cable runs are less complex."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The enclosure, service heads, poles and insulators remain distinct from the road. Trench covers tie the equipment to the slab.",
+        "nextAction": "Keep the gate and electrical access free when reviewing conduit detail."
+      }
     },
     {
       "id": "PZ_REF_017",
@@ -1011,7 +1631,7 @@
         "CHICKEN_HABITAT",
         "animals.poultry.chicken-r08"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Official farm, coop and plot boundaries come from the blueprint; chicken pose is illustrative.",
       "path": "rural/PZ_REF_017_G01_Rural_Property.png",
@@ -1033,10 +1653,31 @@
         "game/src/world/town-dressing.mjs"
       ],
       "checkpoints": [
-        "farm"
+        "farm",
+        "homestead"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "farm",
+            "homestead"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "farm",
+            "homestead"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1044,10 +1685,19 @@
             "farm",
             "homestead"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The foreground paddock remains sparsely textured and there is little shade at the fence."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The hen run, crop rows and farmhouse remain separate. Straw and tension rails break the uniform soil and wire edges.",
+        "nextAction": "Assess feed and straw distribution beside the moving flock."
+      }
     },
     {
       "id": "PZ_REF_018",
@@ -1064,7 +1714,7 @@
         "G34",
         "G35"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Native asset art target, not permission to erase or reposition approved vegetation.",
       "path": "woodland/PZ_REF_018_H01_Woodland.png",
@@ -1083,25 +1733,59 @@
       "implementationFiles": [
         "game/src/world/hillview-terrain-dressing.mjs",
         "game/src/world/native-vista.mjs",
-        "game/src/world/natural-ground-clutter.mjs"
+        "game/src/world/natural-ground-clutter.mjs",
+        "game/src/world/undergrowth.mjs",
+        "game/src/world/tree-line.mjs"
       ],
       "checkpoints": [
-        "forest"
+        "forest",
+        "trees"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "forest",
+            "trees-0",
+            "trees-1",
+            "trees-2"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "forest",
+            "trees-0",
+            "trees-1",
+            "trees-2"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
           "captureIds": [
             "forest"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "The sampled runtime frame shows an open brown clearing and dark, fairly continuous foliage on the left. The reference calls for a layered near canopy, richer understory and dappled shade; close-range foliage remains a separate review from the passing software budget."
-      ]
+        "Deep shade still merges the western ridge into a dark mass. The center of the path has a long regular strip."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Roots, fallen wood and fern margins now frame the clear track. The original empty clearing has narrowed.",
+        "nextAction": "Review ridge luminance and path breakup through a moving camera within both H ceilings."
+      }
     },
     {
       "id": "PZ_REF_019",
@@ -1122,7 +1806,7 @@
         "wave2.bamboo-r01.b1-01",
         "wave2.climbing-r02.cv-01-01"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Specimens and LOD silhouettes are illustrative; confirm species and all points of integration in canonical data.",
       "path": "woodland/PZ_REF_019_Vegetation_Visual_Standards.png",
@@ -1141,15 +1825,49 @@
       "implementationFiles": [
         "game/src/world/hillview-terrain-dressing.mjs",
         "game/src/world/shrub-world.mjs",
-        "game/src/world/climbing-world.mjs"
+        "game/src/world/climbing-world.mjs",
+        "game/src/world/native-vista.mjs",
+        "game/src/world/tree-line.mjs"
       ],
       "checkpoints": [
+        "trees",
         "forest",
         "street",
-        "bank"
+        "bank",
+        "residences"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "trees-0",
+            "trees-1",
+            "trees-2",
+            "forest",
+            "street",
+            "bank",
+            "residences"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "trees-0",
+            "trees-1",
+            "trees-2",
+            "forest",
+            "street",
+            "bank",
+            "residences"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1158,10 +1876,19 @@
             "trees-1",
             "trees-2"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Far silhouettes are still faceted. The three samples cannot exclude temporal shimmer between LODs."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The same C1-02 tree shows three resident meshes at 6, 15 and 27 m. Birch foliage and crown openings interrupt the horizon in the street views.",
+        "nextAction": "Inspect transitions under motion and hardware antialiasing."
+      }
     },
     {
       "id": "PZ_REF_020",
@@ -1178,7 +1905,7 @@
         "animals.crocodile.factory",
         "L63"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Blueprint controls bank shape and drainage locations. A render does not establish depth, hazard or species behavior.",
       "path": "estuary/PZ_REF_020_I01_Estuary.png",
@@ -1197,13 +1924,42 @@
       "implementationFiles": [
         "game/src/world/estuary-wildlife-view.mjs",
         "game/src/systems/water/water-system.mjs",
-        "game/src/world/civil-mesh.mjs"
+        "game/src/world/civil-mesh.mjs",
+        "game/src/systems/water/water-surface.mjs",
+        "game/src/world/undergrowth.mjs"
       ],
       "checkpoints": [
-        "bank"
+        "bank",
+        "wildlife",
+        "shallows",
+        "outflow"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "bank",
+            "wildlife",
+            "shallows",
+            "outflow"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "bank",
+            "wildlife",
+            "shallows",
+            "outflow"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1211,12 +1967,19 @@
             "bank",
             "wildlife"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "The runtime shows the crocodile, sedges and a shallow-water gradient. The shoreline appears straighter and the tufts more repetitive than the reference; the shot does not certify bathymetry or hydraulic behavior."
-      ]
+        "The margin is straighter than the reference and the opposite slope is sparsely planted."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "A visible opposite bank replaces the open sky at the waterline. Damp sediment, exposed timber and reeds edge the player side.",
+        "nextAction": "Keep the collision boundary fixed and assess small-scale variation along the wet edge."
+      }
     },
     {
       "id": "PZ_REF_021",
@@ -1233,7 +1996,7 @@
         "L63",
         "H42"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Static illustration; no physical hydrodynamics, verified shoreline depths or frame-rate claims.",
       "path": "estuary/PZ_REF_021_Water_Physics_Standards.png",
@@ -1256,10 +2019,49 @@
         "game/src/systems/water/flood-domain.mjs"
       ],
       "checkpoints": [
+        "calm",
+        "gusts",
+        "squall",
+        "shallows",
+        "outflow",
+        "wildlife",
+        "wading",
         "bank"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "calm",
+            "gusts",
+            "squall",
+            "shallows",
+            "outflow",
+            "wildlife",
+            "wading",
+            "bank"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "calm",
+            "gusts",
+            "squall",
+            "shallows",
+            "outflow",
+            "wildlife",
+            "wading",
+            "bank"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1271,10 +2073,19 @@
             "outflow",
             "wildlife"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "Regular bands are still visible in the distance. Directional reflection and rain normals are shading approximations. An outfall view cannot prove a pipe network."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Chop and rain change the reflected sky. Player steps reach the wet state and the crocodile travels through shallows.",
+        "nextAction": "Compare moving wakes with the solver state and check drainage mass separately."
+      }
     },
     {
       "id": "PZ_REF_022",
@@ -1288,7 +2099,7 @@
       "associatedAssetIds": [
         "H42"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Character look target only; no approval of a new rig, collision or runtime replacement.",
       "path": "characters/PZ_REF_022_Player_Character.png",
@@ -1307,14 +2118,96 @@
       "implementationFiles": [
         "game/src/host/game.mjs",
         "game/src/assets/characters/clothing/clothing-r01/index.mjs",
-        "game/src/world/wearable-world.mjs"
+        "game/src/world/wearable-world.mjs",
+        "game/src/world/civilian.mjs",
+        "game/src/host/shoulder.mjs"
       ],
       "checkpoints": [
+        "motion",
+        "hero",
+        "stair",
+        "b02-stair",
+        "wading",
+        "serving",
+        "turn",
         "crossing",
         "street"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "motion",
+            "hero",
+            "stair",
+            "b02-stair",
+            "wading",
+            "serving",
+            "motion-cargo",
+            "motion-crouch",
+            "motion-face",
+            "motion-hand",
+            "motion-pack",
+            "motion-recover",
+            "motion-shoes",
+            "motion-sprint-a",
+            "motion-sprint-b",
+            "motion-strike",
+            "motion-turning",
+            "motion-walk-a",
+            "motion-walk-b",
+            "motion-walk-c",
+            "motion-walk-forward",
+            "turn-0",
+            "turn-1",
+            "turn-2",
+            "turn-3",
+            "turn-4",
+            "turn-5",
+            "turn-6",
+            "turn-7"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "motion",
+            "hero",
+            "stair",
+            "wading",
+            "serving",
+            "motion-cargo",
+            "motion-crouch",
+            "motion-face",
+            "motion-hand",
+            "motion-pack",
+            "motion-recover",
+            "motion-shoes",
+            "motion-sprint-a",
+            "motion-sprint-b",
+            "motion-strike",
+            "motion-turning",
+            "motion-walk-a",
+            "motion-walk-b",
+            "motion-walk-c",
+            "motion-walk-forward",
+            "turn-0",
+            "turn-1",
+            "turn-2",
+            "turn-3",
+            "turn-4",
+            "turn-5",
+            "turn-6",
+            "turn-7"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1328,12 +2221,19 @@
             "turn-6",
             "turn-7"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "Eight diagnostic turnaround views show the intended hoodie, shorts, sneakers and backpack. Arms and shoulders read boxy, folds and hair/facial forms are less articulated, and straps and fabric response remain simpler than the reference. Static views do not verify gait, hands or combat deformation."
-      ]
+        "The fingers remain grouped and cheek and elbow transitions are stylized. The sampled steps cannot certify uninterrupted contact on all slopes."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Across eight angles and the action sequence the shorter fringe exposes the eyes, shoe edges are continuous and the raised foot rolls under the bent knee. The same pack follows the torso through the strike and return.",
+        "nextAction": "Inspect toe slip and sleeve compression during sustained turning and stair descent on physical hardware."
+      }
     },
     {
       "id": "PZ_REF_023",
@@ -1348,7 +2248,7 @@
         "I46",
         "I48"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Fictional infected character look and poses only; no rig or medical claims.",
       "revision": 2,
@@ -1367,13 +2267,39 @@
       ],
       "implementationFiles": [
         "game/src/world/infected-view.mjs",
-        "game/src/gameplay/infected-state.mjs"
+        "game/src/gameplay/infected-state.mjs",
+        "game/src/world/civilian.mjs"
       ],
       "checkpoints": [
+        "infected-study",
         "encounter"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "infected-study-0",
+            "infected-study-1",
+            "infected-study-2",
+            "encounter"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "infected-study-0",
+            "infected-study-1",
+            "infected-study-2",
+            "encounter"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1383,10 +2309,19 @@
             "infected-study-1",
             "infected-study-2"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The light shirt lacks the plaid and layering in the reference. Facial wear and hand opening remain simplified."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The first infected shifts weight asymmetrically with shoulder drop, elbow bend and wear on the shirt. The encounter shows the figure at gameplay distance.",
+        "nextAction": "Review the other five outfits individually and assess continuous reactions under combat load."
+      }
     },
     {
       "id": "PZ_REF_024",
@@ -1417,7 +2352,7 @@
         "CLINIC",
         "H42"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Revised to use the same central-intersection composition as image 26. Lighting and electrical state are illustrative; verify power availability and camera registration in runtime.",
       "revision": 2,
@@ -1438,15 +2373,47 @@
       "implementationFiles": [
         "game/src/host/atmosphere.mjs",
         "game/src/host/world-lighting.mjs",
-        "game/src/systems/environment/weather.mjs"
+        "game/src/systems/environment/weather.mjs",
+        "game/src/world/tree-line.mjs"
       ],
       "checkpoints": [
+        "morning",
+        "noon",
         "crossing",
+        "overcast",
         "rain",
         "night"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "morning",
+            "noon",
+            "crossing",
+            "overcast",
+            "rain",
+            "night"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "morning",
+            "noon",
+            "crossing",
+            "overcast",
+            "rain",
+            "night"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1458,12 +2425,19 @@
             "rain",
             "night"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "In the captured c65e5b4 overcast panel rain was zero and cloud cover .947, but retained wetness was .685. The corrected capture fixture chooses a dry front and checks actual rain, cloud cover and wetness. Re-capture this panel on the corrected driver before accepting."
-      ]
+        "Night loses much of the dark clothing and verge detail. Cloud shapes remain broad and the far ridge contrast is uneven."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "Six registered frames separate low sun, midday, retained wetness, dry cloud, active rain and darkness. Shaded and damp patches remain after rainfall.",
+        "nextAction": "Check night visibility and moving shadows with hardware output before changing global exposure."
+      }
     },
     {
       "id": "PZ_REF_025",
@@ -1477,7 +2451,7 @@
       "associatedAssetIds": [
         "L66"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Surface appearance reference, not baked albedo/normal/roughness maps.",
       "path": "materials/PZ_REF_025_Physical_Material_Standards.png",
@@ -1496,15 +2470,53 @@
       "implementationFiles": [
         "game/src/world/foundry-render.mjs",
         "game/src/world/modular-roads.mjs",
-        "game/src/assets/materials/forge-pbr.mjs"
+        "game/src/assets/materials/forge-pbr.mjs",
+        "game/src/world/site-finish.mjs"
       ],
       "checkpoints": [
+        "asphalt",
+        "oak",
+        "steel",
+        "concrete",
+        "motion",
+        "living",
+        "clinic-apron",
         "street",
         "porch",
         "garage"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "asphalt",
+            "oak",
+            "steel",
+            "concrete",
+            "motion-cargo",
+            "living",
+            "clinic-apron"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "asphalt",
+            "oak",
+            "steel",
+            "concrete",
+            "motion-cargo",
+            "living",
+            "clinic-apron"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1513,10 +2525,19 @@
             "oak",
             "steel"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
-      "knownDeviations": []
+      "knownDeviations": [
+        "The concrete and plaster remain subtle at play distance. These samples do not exercise every rubber, soil, glass or fabric variant."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The road has patchy aggregate, timber has grain, the steel shows edge response and the clinic threshold has a fine light finish.",
+        "nextAction": "Compare oblique highlights on the same physical display with controlled exposure."
+      }
     },
     {
       "id": "PZ_REF_026",
@@ -1548,7 +2569,7 @@
         "H42",
         "architecture.apartment.factory"
       ],
-      "implementationStatus": "existing_partial",
+      "implementationStatus": "implemented_with_deviations",
       "origin": "generated_for_this_collection",
       "interpretationNotes": "Generated art, not a gameplay capture. Use the blueprint for exact building and pole positions; validate a runtime camera independently.",
       "revision": 2,
@@ -1569,13 +2590,46 @@
       "implementationFiles": [
         "game/src/host/game.mjs",
         "game/src/host/smooth-presentation.mjs",
-        "game/src/player/navigation.mjs"
+        "game/src/player/navigation.mjs",
+        "game/src/host/shoulder.mjs",
+        "game/src/world/native-vista.mjs",
+        "game/src/world/tree-line.mjs"
       ],
       "checkpoints": [
-        "crossing"
+        "hero",
+        "crossing",
+        "street",
+        "hero-clinic",
+        "residences"
       ],
-      "visualVerificationStatus": "pending_comparison",
+      "visualVerificationStatus": "reviewed_with_deviations",
       "runtimeEvidence": [
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+          "runId": 48999445115,
+          "captureIds": [
+            "hero",
+            "crossing",
+            "street",
+            "hero-clinic",
+            "residences"
+          ],
+          "status": "verified_capture_not_parity"
+        },
+        {
+          "indexPath": "docs/qa/silent-capture-evidence.json",
+          "revision": "f888246b51cf6c7fde0e3e5cfdeccf29bf0bd163",
+          "runId": 48989672264,
+          "captureIds": [
+            "hero",
+            "crossing",
+            "street",
+            "hero-clinic",
+            "residences"
+          ],
+          "status": "verified_capture_not_parity"
+        },
         {
           "indexPath": "docs/qa/silent-capture-evidence.json",
           "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
@@ -1584,14 +2638,19 @@
             "street",
             "crossing"
           ],
-          "status": "verified_capture_not_parity"
+          "status": "verified_capture_not_parity",
+          "runId": 48972396391
         }
       ],
       "knownDeviations": [
-        "Current gameplay uses the intended 70-degree shoulder lens, with the survivor, crosswalk and apartment silhouettes visible. Archive camera was eye-height and survivor-free; this is not a like-for-like image signature.",
-        "Current verges lack the reference canopy overhang and layering. Near-surface wetness reads in broader gray patches, lighting is cooler and flatter, and the survivor bag and garment shapes remain simpler. Do not change canonical positions to force composition.",
-        "C01 is not identifiable in the registered hero frame. The clinic is shown in its separate exterior study; test a neighboring canonical shoulder bearing rather than moving any site to recreate the art."
-      ]
+        "The muted grassy frontage is emptier than the benchmark. Hair, tree silhouettes and long-distance shadows still advertise the procedural construction."
+      ],
+      "ownerApproval": "pending",
+      "comparison": {
+        "classification": "improved but incomplete",
+        "observed": "The lean survivor, daypack and street furniture retain scale against the added crowns, post-rain road and recessed clinic. The shoulder view remains playable.",
+        "nextAction": "Review the four gameplay angles in motion with the artist before changing the release signature."
+      }
     }
   ],
   "baselineRevision": "343327a02f60040dd2090b2cfd9fd064fd8f3176"

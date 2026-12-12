@@ -78,3 +78,85 @@ test('the durable capture index links every visual reference without asserting p
  assert.equal(index.captures.hero.cameraKind,'gameplay-shoulder');
  assert.ok(Math.abs(index.captures.hero.horizontalFov-70)<1e-4);
 });
+
+test('three distinct native evidence collections retain camera, weather, build and sidecar identity',()=>{
+ const latest=JSON.parse(readFileSync('docs/qa/silent-capture-evidence.json'));
+ const audited=[...latest.previousCollections,latest];
+ const reference=JSON.parse(readFileSync('authoring/references/hillview/reference-manifest.json'));
+ const frames=audited.map(r=>Object.keys(r.captures).length);
+ assert.deepEqual(frames,[58,80,83]);
+ assert.equal(new Set(audited.map(r=>r.revision)).size,3);
+ assert.equal(new Set(audited.map(r=>r.runId)).size,3);
+ for(const record of audited){
+  assert.match(record.revision,/^[0-9a-f]{40}$/);
+  assert.match(record.buildManifestSHA256,/^[0-9a-f]{64}$/);
+  assert.equal(record.approvalStatus,'pending');
+  for(const [name,c] of Object.entries(record.captures)){
+   const archive=record.archives[c.artifactId];
+   assert.equal(archive.url,record.runUrl+'/artifacts/'+c.artifactId);
+   assert.match(archive.digest,/^sha256:[a-f0-9]{64}$/);
+   for(const key of ['sha256','metadataSHA256','hostSHA256','tourSHA256'])assert.match(c[key],/^[a-f0-9]{64}$/);
+   assert.equal(c.hostSHA256,record.captures.hero.hostSHA256);
+   assert.equal(c.tourSHA256,record.captures.hero.tourSHA256);
+   assert.equal(c.buildManifestSHA256,record.buildManifestSHA256);
+   assert.equal(c.quality,'high');
+   assert.deepEqual(c.resolution,[1920,1080]);
+   assert.equal(c.position.length,3);
+   assert.equal(c.projection.length,16);
+   assert.ok(Number.isFinite(c.weather.rain)&&Number.isFinite(c.weather.wetness));
+   assert.ok(c.renderer.calls>0&&c.renderer.triangles>0);
+   if(name.startsWith('motion-')){
+    assert.equal(c.joints.length,19);
+    assert.deepEqual(c.cameraMatrixWorld.slice(12,15),c.position);
+    if(record===latest)assert.equal(c.weatherSource,undefined);
+   }
+  }
+  for(const row of [reference.blueprint,...reference.images]){
+   const link=row.runtimeEvidence.find(r=>r.revision===record.revision);
+   assert.equal(link.runId,record.runId);
+   assert.ok(link.captureIds.length>0&&link.captureIds.every(id=>record.captures[id]),row.id);
+   assert.equal(row.ownerApproval,'pending');
+   assert.ok(row.comparison.observed&&row.comparison.nextAction&&row.knownDeviations.length);
+  }
+ }
+ const c=latest.captures;
+ for(const {travel} of [c.stair,c['b02-stair']])assert.ok(travel.end[1]-travel.start[1]>.28);
+ assert.ok(c.stair.travel.end[2]>c.stair.travel.start[2]&&c['b02-stair'].travel.end[2]<c['b02-stair'].travel.start[2]);
+ assert.ok(c.wading.travel.states.dry&&c.wading.travel.states.wade);
+ assert.equal(c.serving.subject.before-c.serving.subject.after,1);
+ const pine=[0,1,2].map(i=>c['trees-'+i].subject);
+ assert.deepEqual(pine.map(p=>p.distance),[6,15,27]);
+ assert.ok(pine.every((p,i)=>!i||p.parts.every(([name,n],j)=>pine[i-1].parts[j][0]===name&&pine[i-1].parts[j][1]>n)));
+});
+
+test('context reviews identify the exact rows and owners while private originals remain provenance only',()=>{
+ const inventory=JSON.parse(readFileSync('docs/qa/silent-fidelity-inventory.json'));
+ const evidence=JSON.parse(readFileSync(inventory.executionReviews.evidence));
+ assert.equal(inventory.reviewedRevision,evidence.revision);
+ assert.equal(inventory.executionReviews.revision,evidence.revision);
+ assert.equal(inventory.executionReviews.runId,evidence.runId);
+ const ids=new Set();
+ for(const review of inventory.executionReviews.reviews){
+  assert.ok(review.remaining&&review.scope&&review.captureIds.length&&review.references.length);
+  assert.ok(review.references.every(id=>inventory.referenceAudit.some(r=>r.id===id)));
+  assert.ok(review.captureIds.every(id=>evidence.captures[id]));
+  assert.ok([...review.productionOwners,...review.tests].every(f=>existsSync(f)));
+  for(const id of review.ids){assert.ok(!ids.has(id),id);ids.add(id);}
+ }
+ const counts={};
+ for(const [,id,,,status] of inventory.records){
+  counts[status]=(counts[status]??0)+1;
+  assert.equal(ids.has(id),status==='reviewed-in-context-with-deviations',id);
+ }
+ assert.equal(inventory.records.filter(r=>ids.has(r[1])).length,ids.size);
+ assert.deepEqual(inventory.visualStatusCounts,counts);
+ assert.equal(counts['historical-preserved'],152);
+ assert.equal(counts['alternative-native-preserved-owner-digest-recorded'],72);
+ const {sources:[bed,bath],activationChanged,rehashedInThisCheckout}=inventory.ownerSourceEvidence;
+ assert.equal(activationChanged,false);
+ assert.equal(rehashedInThisCheckout,false);
+ const pack=JSON.parse(readFileSync(bed.catalog)).packs.find(p=>p.sourceFile===bed.file);
+ const zip=JSON.parse(readFileSync(bath.catalog)).packages.find(p=>p.name===bath.file);
+ assert.deepEqual([bed.bytes,bed.sha256],[pack.bytes,pack.sourceSha256]);
+ assert.deepEqual([bath.bytes,bath.entries,bath.sha256],[zip.bytes,zip.nestedFiles,zip.sha256]);
+});

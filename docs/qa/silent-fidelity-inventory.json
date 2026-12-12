@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewedRevision": "46b3f31c55ab9b83a9708b93e4ee8e081e9d43b8",
+  "reviewedRevision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
   "packSha256": "69e6d8d9c128cf59a5abdaaaec4be205aa4cd077fe84e7afc509df6a6da9f0dc",
   "packPath": "docs/assets/SILENT_CIVILIZATION_FIDELITY_MASTER_PROMPTS.md",
   "recordCount": 1480,
@@ -20,7 +20,10 @@
   "notes": [
     "Snapshot: IDs and exact paths were audited; neither live activation nor visual approval is implied.",
     "Path-free rows remain explicitly tagged. relatedOwnerCandidates names existing routes or candidate sources, not approved replacements.",
-    "The skyline update has no individual pack ID; its real capture evidence is separate."
+    "The skyline update has no individual pack ID; its real capture evidence is separate.",
+    "Reviewed in context means only the named live representation was compared in the listed frames. It does not certify unseen variants, an entire source package, an equip system or a Forge specification. Production status stays in its governing registry.",
+    "pathReceipts hashes are observations at reviewedRevision. No source acceptance pins change. Each review joins records by ID to the original fetch paths and to the separate host adapters. Frame counts include the whole view.",
+    "The recovery record refers to previously matched owner-held originals. This checkout validates the catalog pins and the recorded sizes. No private bytes were copied or rehashed here."
   ],
   "relatedOwnerCandidates": {
     "F32": {
@@ -77,9 +80,10 @@
       ]
     },
     "package:bath-atelier-assets.zip": {
-      "status": "original-full-donor-archive-not-in-tracked-tree; native-conversions-are-present",
+      "status": "owner-digest-recorded-private-archive",
       "possibleOwners": [
-        "game/data/public-native-registry.json"
+        "game/data/public-native-registry.json",
+        "game/data/assets/registry.json"
       ]
     },
     "package:chicken-r08-three.html": {
@@ -113,7 +117,8 @@
       "sha256": "61d278793ea4796ff3476b2c766f348634e699e233d47c4fa193302479a1f9cb",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_001",
@@ -121,7 +126,8 @@
       "sha256": "3c397fc0ef15960b381e94d0f01f9bdca925e8f7480d796bcf6db064803e1bc4",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_002",
@@ -129,7 +135,8 @@
       "sha256": "d37161ce56c50e5845515dbd195433429e5f978e9b1bd582f714cba5b3d140f0",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_003",
@@ -137,7 +144,8 @@
       "sha256": "8d04a2d7cdf4b7a9a54b3dc3887f4ea4de7e9f37efc37e5f46cecc06d543d525",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_004",
@@ -145,7 +153,8 @@
       "sha256": "65238f9a731a123e4a0db4ed7e55ba8f82ca53cef50074c6ef51d5e896955716",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_005",
@@ -153,7 +162,8 @@
       "sha256": "24b7ef7ec47e0d8e75cdca640ad885000b3d63877ea02ecb99ad2eeb7a0bdf4f",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_006",
@@ -161,7 +171,8 @@
       "sha256": "dc40c9cabb93e33cd7b013f19523be99f62c603b5b06549cce39f12a946cbe8e",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_007",
@@ -169,7 +180,8 @@
       "sha256": "7555a80ec315e9f31e1926ce393b09c30e777be3263843d7297efdc4837ffa71",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_008",
@@ -177,7 +189,8 @@
       "sha256": "7f612033b3ade7f75f4466581d1a10fe5c6952bc283cc90c4ddc08d5caebddce",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_009",
@@ -185,7 +198,8 @@
       "sha256": "70a27e73e1a3db150fb111ec502f00f5ecc560a4ef8dede5756deae26ec87de3",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_010",
@@ -193,7 +207,8 @@
       "sha256": "d536cde21f34791977669ff10f307657a201df7713da624077d1423c3da76a9a",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_011",
@@ -201,7 +216,8 @@
       "sha256": "8ea2dc18651fb71dcc3c483cea8a8867efb01d0032339852f759d3a021eafbf0",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_012",
@@ -209,7 +225,8 @@
       "sha256": "1a817d219f8294dcd9bfa7415e568dbdee9f5b910e4ba6017f23374ca9842f16",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_013",
@@ -217,7 +234,8 @@
       "sha256": "c329ac65099b984a3e51f92f3b3a21d983e05103d666b8b9a43b4d8cfcf5f583",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_014",
@@ -225,7 +243,8 @@
       "sha256": "de0383f8bd94a534948a19c122429c581dc536e471fa20708485c2d600e0b385",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_015",
@@ -233,7 +252,8 @@
       "sha256": "1ddb4debcf2f2fbd910664e500de485a2d167f6f788eaa3a4fcab72071a9ab66",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_016",
@@ -241,7 +261,8 @@
       "sha256": "0fb5b8394843ada4668c51cb349ab8e863e57b67b6746a5fdd6e1c7e6f2517fc",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_017",
@@ -249,7 +270,8 @@
       "sha256": "26ff4f6e6ca7f6b7718ebd718ea66491f08b0abd52dd3821995cac0839d6c7b4",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_018",
@@ -257,7 +279,8 @@
       "sha256": "6f3367c6cf03f22c6496a74e45d5c6fac37dc578d50a250243956698ae5a7a9e",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_019",
@@ -265,7 +288,8 @@
       "sha256": "b58f25eadc784d0c7bd74b1495dc4270eac84105edd531ed6ffecfefc82a2834",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_020",
@@ -273,7 +297,8 @@
       "sha256": "70146d3eff18802aed8fd6cccdc35655158e930f2afc5613e2188a8ad2c0957a",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_021",
@@ -281,7 +306,8 @@
       "sha256": "e534a138200dd1480cffd7eb80ad8b64094a1a23296ae3e857df3a0627ac8fbf",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_022",
@@ -289,7 +315,8 @@
       "sha256": "7dcb897fff403444af54180506ea3ec6e5d3a33ec62d41899498197172464564",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_023",
@@ -297,7 +324,8 @@
       "sha256": "883a29a9148bdd0cf35cb75aed45e17587b6c8e69ba39312f1fcf9206f5be3b6",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_024",
@@ -305,7 +333,8 @@
       "sha256": "1d671863640918db88e07e5b1c1d08a31a3cc55bc85632a86bebf7c38e033c79",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_025",
@@ -313,7 +342,8 @@
       "sha256": "5c84f8846b6fd85fe7d62da426fee564a2c9d3c5b1636c94c609687560f2bf56",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     },
     {
       "id": "PZ_REF_026",
@@ -321,13 +351,518 @@
       "sha256": "0bcb39d64974734c110c7b713f084c3d1eb4e1090de1d2d653a8aba2ba35e4a7",
       "originalBytes": "verified",
       "pixels": "reviewed",
-      "gameAcceptance": "pending"
+      "gameAcceptance": "pending",
+      "comparison": "reviewed_with_deviations"
     }
   ],
   "supplementCounts": {
     "coniferSupport": 196,
     "shrubSupport": 24,
     "unlistedUiReferences": 9
+  },
+  "ownerSourceEvidence": {
+    "record": "docs/qa/SILENT_FIDELITY_EXECUTION.md",
+    "recordRevision": "0b408a22843c024f1facc7dd024547425d31637c",
+    "storage": "private-owner-held",
+    "verification": "prior-owner-digest-match-recorded",
+    "rehashedInThisCheckout": false,
+    "activationChanged": false,
+    "sources": [
+      {
+        "group": "wave2:bedroom-realistic-r02",
+        "file": "PZ-Bedroom-Realistic-R2(1).html",
+        "bytes": 86223,
+        "sha256": "aeb9c42e815984939c2b1053ea56aa9bc260228d55220e228ad60d374d2e622c",
+        "catalog": "game/data/assets/hillview-wave-02-sources.json",
+        "role": "candidate"
+      },
+      {
+        "id": "package:bath-atelier-assets.zip",
+        "file": "bath-atelier-assets.zip",
+        "bytes": 3155573,
+        "entries": 171,
+        "sha256": "7855e79c59d2d816b05401a4956011edaac5ada1090e8a6f280b10a8b980be03",
+        "catalog": "game/data/assets/registry.json",
+        "role": "catalogued"
+      }
+    ]
+  },
+  "executionReviews": {
+    "revision": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+    "evidence": "docs/qa/silent-capture-evidence.json",
+    "runId": 48999445115,
+    "approval": "pending",
+    "renderCost": "Look up captures[captureId].renderer for whole-frame draws, triangles and residency. Isolated deltas are in SILENT_FIDELITY_EXECUTION.md.",
+    "reviews": [
+      {
+        "family": "Street and crossing",
+        "ids": [
+          "infrastructure.roads.factory",
+          "infrastructure.street.factory",
+          "infrastructure.traffic.factory"
+        ],
+        "references": [
+          "PZ_REF_003",
+          "PZ_REF_004",
+          "PZ_REF_026"
+        ],
+        "productionOwners": [
+          "game/src/world/modular-roads.mjs",
+          "game/src/world/roadside-vegetation.mjs",
+          "game/src/world/traffic-dressing.mjs",
+          "game/src/world/surface-weather.mjs"
+        ],
+        "captureIds": [
+          "crossing",
+          "street",
+          "asphalt",
+          "hero",
+          "rain"
+        ],
+        "tests": [
+          "tests/hillview-modular-roads.test.mjs",
+          "tests/hillview-traffic-r03.test.mjs",
+          "tests/silent-surfaces.test.mjs"
+        ],
+        "scope": "156 road modules, edge paint, streetlights, hydrant and crossing lights. Host moisture changes the aggregate sheen after rain.",
+        "remaining": "No approval of individual street furniture outside these views. Repair and grime distribution remains repetitive."
+      },
+      {
+        "family": "A01 frontage",
+        "ids": [
+          "architecture.house.factory",
+          "F28"
+        ],
+        "references": [
+          "PZ_REF_005",
+          "PZ_REF_006",
+          "PZ_REF_008"
+        ],
+        "productionOwners": [
+          "game/src/world/native-sites.mjs",
+          "game/src/world/site-finish.mjs",
+          "game/src/world/parking.mjs"
+        ],
+        "captureIds": [
+          "porch",
+          "residences",
+          "house-plan"
+        ],
+        "tests": [
+          "tests/native-sites.test.mjs",
+          "tests/hillview-home-extra.test.mjs"
+        ],
+        "scope": "Garage, entry, trim, parked sedan and dark shingle in the six-home block. Preserve the separate clay option and stationary vehicle bounds.",
+        "remaining": "The front yard needs more irregular ground planting. The sedan view cannot qualify its interior or damaged revisions."
+      },
+      {
+        "family": "A01 lounge",
+        "ids": [
+          "LR_Sofa_3Seat_LOD0",
+          "interiors.living-room.sofa-3-seat"
+        ],
+        "references": [
+          "PZ_REF_007",
+          "PZ_REF_008"
+        ],
+        "productionOwners": [
+          "game/src/world/home-furnishings.mjs"
+        ],
+        "captureIds": [
+          "living",
+          "house-plan"
+        ],
+        "tests": [
+          "tests/hillview-home-extra.test.mjs"
+        ],
+        "scope": "A01 living-room sofa by the window, its footprint and approach alongside the rug and armchair.",
+        "remaining": "Seat shading is flat. No visual inference for the assembled room or other LODs."
+      },
+      {
+        "family": "Apartments",
+        "ids": [
+          "architecture.apartment.factory",
+          "K58"
+        ],
+        "references": [
+          "PZ_REF_009",
+          "PZ_REF_010"
+        ],
+        "productionOwners": [
+          "game/src/world/apartment-hillview.mjs",
+          "game/src/world/site-finish.mjs",
+          "game/src/world/site-view.mjs",
+          "game/src/player/navigation.mjs"
+        ],
+        "captureIds": [
+          "court",
+          "estate",
+          "floor-plan",
+          "landing",
+          "stair",
+          "b02-plan",
+          "b02-landing",
+          "b02-stair"
+        ],
+        "tests": [
+          "tests/hillview-apartments.test.mjs"
+        ],
+        "scope": "Both blocks, stairs and landings, doors, balcony rails and four units per regular floor. All 28 units tested for reachability.",
+        "remaining": "Finish variation is limited. The inventory credits sampled interiors and common circulation only."
+      },
+      {
+        "family": "Clinic reception",
+        "ids": [
+          "K57",
+          "wave2.office-r01.desk-01",
+          "wave2.office-r01.chr-01",
+          "wave2.office-r01.fil-01"
+        ],
+        "references": [
+          "PZ_REF_011",
+          "PZ_REF_012"
+        ],
+        "productionOwners": [
+          "game/src/world/district-extensions.mjs",
+          "game/src/world/site-finish.mjs"
+        ],
+        "captureIds": [
+          "clinic",
+          "clinic-apron",
+          "reception",
+          "desk",
+          "concrete"
+        ],
+        "tests": [
+          "tests/hillview-district-extensions.test.mjs"
+        ],
+        "scope": "Desk and chair at check-in, filing cabinet and repeated waiting chair. Ramp, glazed leaf and reception floor checked in the same building.",
+        "remaining": "Ward equipment and other office sets require separate views. Window light falls off too sharply at the desk."
+      },
+      {
+        "family": "Retail",
+        "ids": [
+          "retail.market.factory",
+          "retail.shelving.factory",
+          "retail.checkout.factory"
+        ],
+        "references": [
+          "PZ_REF_013",
+          "PZ_REF_014"
+        ],
+        "productionOwners": [
+          "game/src/world/market-hillview.mjs",
+          "game/src/world/market-retail-r02.mjs",
+          "game/src/world/site-finish.mjs"
+        ],
+        "captureIds": [
+          "arrival",
+          "parking",
+          "aisle",
+          "shelves"
+        ],
+        "tests": [
+          "tests/hillview-market.test.mjs",
+          "tests/hillview-shelving.test.mjs",
+          "tests/hillview-retail-r02.test.mjs"
+        ],
+        "scope": "Entrance hood, poles, rack perforations, live stock, cold cases and front till. Loot state controls shelf occupancy.",
+        "remaining": "Distant till is a partial view. No product-by-product claim. Broad blank floor and wall areas persist."
+      },
+      {
+        "family": "Service bays",
+        "ids": [
+          "equipment.workshop.factory"
+        ],
+        "references": [
+          "PZ_REF_015",
+          "PZ_REF_025"
+        ],
+        "productionOwners": [
+          "game/src/world/workshop-world.mjs",
+          "game/src/world/workshop-detail.mjs",
+          "game/src/world/site-finish.mjs"
+        ],
+        "captureIds": [
+          "garage",
+          "service",
+          "steel"
+        ],
+        "tests": [
+          "tests/hillview-workshop-r03.test.mjs"
+        ],
+        "scope": "Bay edges and fasteners, bench, vise and hand tool silhouettes. Retain the interaction slots.",
+        "remaining": "Dark steel loses small face changes and the workshop has little peripheral storage."
+      },
+      {
+        "family": "Utility yard",
+        "ids": [
+          "infrastructure.electrical.factory",
+          "architecture.boundary.factory"
+        ],
+        "references": [
+          "PZ_REF_016"
+        ],
+        "productionOwners": [
+          "game/src/world/utility-hillview.mjs",
+          "game/src/world/site-finish.mjs",
+          "game/src/world/town-dressing.mjs"
+        ],
+        "captureIds": [
+          "gate",
+          "power",
+          "street"
+        ],
+        "tests": [
+          "tests/hillview-utility-r02.test.mjs",
+          "tests/hillview-town-detail.test.mjs"
+        ],
+        "scope": "Service heads and conductors, fence lines, gate and covered slab crossings.",
+        "remaining": "The cable run is sparse. No unseen electrical devices or full fence catalog qualified."
+      },
+      {
+        "family": "Farm run",
+        "ids": [
+          "J54",
+          "animals.poultry.chicken-r08"
+        ],
+        "references": [
+          "PZ_REF_017"
+        ],
+        "productionOwners": [
+          "game/src/world/hen-r08-world.mjs",
+          "game/src/world/district-extensions.mjs",
+          "game/src/world/site-finish.mjs"
+        ],
+        "captureIds": [
+          "farm",
+          "homestead"
+        ],
+        "tests": [
+          "tests/hillview-district-extensions.test.mjs",
+          "tests/hillview-wildlife-native-audit.test.mjs"
+        ],
+        "scope": "Moving flock, soil, fence rails, gate and crop rows. Host uses three shared tiers.",
+        "remaining": "Small birds in context cannot independently qualify the three mesh resolutions. Yard still lacks shade."
+      },
+      {
+        "family": "Woodland and street trees",
+        "ids": [
+          "G34",
+          "G35",
+          "wave2.conifer-r02.c1-02"
+        ],
+        "references": [
+          "PZ_REF_018",
+          "PZ_REF_019",
+          "PZ_REF_026"
+        ],
+        "productionOwners": [
+          "game/src/world/native-vista.mjs",
+          "game/src/world/hillview-terrain-dressing.mjs",
+          "game/src/world/tree-line.mjs",
+          "game/src/world/undergrowth.mjs"
+        ],
+        "captureIds": [
+          "forest",
+          "trees-0",
+          "trees-1",
+          "trees-2",
+          "hero",
+          "residences"
+        ],
+        "tests": [
+          "tests/native-vista-index.test.mjs",
+          "tests/terrain-dressing-lifecycle.test.mjs",
+          "tests/silent-play.test.mjs"
+        ],
+        "scope": "154 surveyed placements. C1-02 wood plus leaf triangles at 6, 15 and 27 m are 251608, 118696 and 39765. Off-camera fronds use conservative bounds.",
+        "remaining": "Western silhouettes still coalesce in deep shade. No other species or LOD transition inherits the pine study."
+      },
+      {
+        "family": "East channel",
+        "ids": [
+          "animals.crocodile.factory",
+          "L63"
+        ],
+        "references": [
+          "PZ_REF_020",
+          "PZ_REF_021"
+        ],
+        "productionOwners": [
+          "game/src/world/estuary-wildlife-view.mjs",
+          "game/src/systems/water/water-system.mjs",
+          "game/src/systems/water/water-surface.mjs",
+          "game/src/world/undergrowth.mjs"
+        ],
+        "captureIds": [
+          "bank",
+          "calm",
+          "gusts",
+          "squall",
+          "shallows",
+          "outflow",
+          "wading",
+          "wildlife",
+          "plan"
+        ],
+        "tests": [
+          "tests/hillview-water.test.mjs",
+          "tests/hillview-estuary-wildlife.test.mjs"
+        ],
+        "scope": "Shallows, resident crocodile and wet bank, player displacement, wind, rain and aerial extent. The new bank beyond the world has no collision.",
+        "remaining": "Regular specular bands remain. Rain normals are cosmetic. Drain outlets alone do not prove pipe connectivity."
+      },
+      {
+        "family": "Live body and pack",
+        "ids": [
+          "H42",
+          "H45",
+          "equipment.wearable.factory",
+          "wave2.clothing-r01.hd-01",
+          "wave2.clothing-r01.sh-02",
+          "wave2.clothing-r01.sn-02"
+        ],
+        "references": [
+          "PZ_REF_022",
+          "PZ_REF_026"
+        ],
+        "productionOwners": [
+          "game/src/host/shoulder.mjs",
+          "game/src/world/civilian.mjs",
+          "game/src/world/wearable-world.mjs"
+        ],
+        "captureIds": [
+          "turn-0",
+          "turn-2",
+          "turn-4",
+          "motion-face",
+          "motion-hand",
+          "motion-cargo",
+          "motion-shoes",
+          "motion-pack",
+          "motion-walk-a",
+          "motion-walk-b",
+          "motion-walk-c",
+          "motion-walk-forward",
+          "motion-turning",
+          "motion-crouch",
+          "motion-sprint-a",
+          "motion-sprint-b",
+          "motion-strike",
+          "motion-recover",
+          "stair",
+          "b02-stair",
+          "wading"
+        ],
+        "tests": [
+          "tests/silent-play.test.mjs",
+          "tests/hillview-wearable-r05.test.mjs"
+        ],
+        "scope": "LOD1 hoodie, cargo shorts, sneakers and cosmetic pack on the live skeleton. Fitting submissions reduced from 14 to 10 while retaining the albedo.",
+        "remaining": "Grouped fingers and stiff cuffs remain. Samples cannot prove every animation blend, authoritative equip or the separate Adventurer rig."
+      },
+      {
+        "family": "First infected",
+        "ids": [
+          "I46",
+          "wave2.clothing-r01.tf-05",
+          "wave2.clothing-r01.jn-04",
+          "wave2.clothing-r01.sn-03"
+        ],
+        "references": [
+          "PZ_REF_023"
+        ],
+        "productionOwners": [
+          "game/src/world/infected-view.mjs",
+          "game/src/world/civilian.mjs",
+          "game/src/gameplay/infected-state.mjs"
+        ],
+        "captureIds": [
+          "infected-study-0",
+          "infected-study-1",
+          "infected-study-2",
+          "encounter",
+          "motion"
+        ],
+        "tests": [
+          "tests/hillview-infected.test.mjs",
+          "tests/silent-play.test.mjs"
+        ],
+        "scope": "infected:0 selects variant zero at LOD2. Inspect the faded shirt, jeans, footwear, asymmetry and reaching pose in the street.",
+        "remaining": "The shirt lacks plaid. The other five outfits have no individual artistic signoff."
+      },
+      {
+        "family": "Weather and time",
+        "ids": [
+          "L64",
+          "L65"
+        ],
+        "references": [
+          "PZ_REF_001",
+          "PZ_REF_024",
+          "PZ_REF_025"
+        ],
+        "productionOwners": [
+          "game/src/systems/environment/weather.mjs",
+          "game/src/world/surface-weather.mjs",
+          "game/src/host/game.mjs"
+        ],
+        "captureIds": [
+          "morning",
+          "noon",
+          "crossing",
+          "overcast",
+          "rain",
+          "night"
+        ],
+        "tests": [
+          "tests/hillview-environment-host.test.mjs",
+          "tests/silent-references.test.mjs"
+        ],
+        "scope": "One registered crossing across six climates and times. Dry cloud remains separate from wet pavement.",
+        "remaining": "Night detail and moving shadow quality need display and hardware review."
+      },
+      {
+        "family": "Placement and plans",
+        "ids": [
+          "M68",
+          "M69",
+          "M70"
+        ],
+        "references": [
+          "PZ_PLAN",
+          "PZ_REF_002",
+          "PZ_REF_008",
+          "PZ_REF_010"
+        ],
+        "productionOwners": [
+          "game/src/world/layout.mjs",
+          "game/src/world/native-sites.mjs",
+          "game/src/world/civil-mesh.mjs"
+        ],
+        "captureIds": [
+          "plan",
+          "overview",
+          "house-plan",
+          "floor-plan",
+          "b02-plan"
+        ],
+        "tests": [
+          "tests/forge-world.test.mjs",
+          "tests/hillview-map-lock.test.mjs",
+          "tests/hillview-coordinate-contract.test.mjs"
+        ],
+        "scope": "Generated world, floor plans and scale matched the repository generator. Compared survey, six house sites and both apartment footprints.",
+        "remaining": "The illustrative aerial is not a dimensional survey. Diagnostic cutaways omit roofs and some occluding walls."
+      }
+    ]
+  },
+  "visualStatusCounts": {
+    "pending-individual-visual-comparison": 1215,
+    "reviewed-in-context-with-deviations": 41,
+    "historical-preserved": 152,
+    "alternative-native-preserved-owner-digest-recorded": 72
   },
   "pathReceipts": [
     ["public/assets/native/BA_BasinFaucet_LOD0.json","tracked-file","d6f8b29c2d794ce6b1f82889351a1b7d5c2379db5fbc6847aaf8b0a9a4784679"],
@@ -647,13 +1182,13 @@
     ["game/src/assets/environment/vegetation/shrubs-r02/index.mjs","tracked-file","baaf015fceafc3daa19fe28d5bc5eed42fcc86df3c8c8fce519e4fc9aa866c73"],
     ["game/src/assets/environment/natural-clutter/ground-clutter/index.mjs","tracked-file","d623b4500909397b598ca49d00d8e91d0b0da650dba29722aaef2cf4c73da4e5"],
     ["game/src/assets/characters/clothing/clothing-r01/index.mjs","tracked-file","8bc67f7208281f078c5f0f03a8ebb63615351cec31acc385ed5db8213cceb276"],
-    ["game/src/world/infected-view.mjs","tracked-file","07cdb5b2a75f2e9449e9d9c5929aa54847039921b485263cd82e3b07b130e990"],
+    ["game/src/world/infected-view.mjs","tracked-file","6423f019f59357e273d4bdda1987481720febe6b384ef01dfddec6ff5238d42a"],
     ["game/src/assets/interiors/bedroom/bedroom-foundry-r02/index.mjs","tracked-file","455b3c099c129365649c827ce7d8aa767be0a147510e4862dbdaa3ecaa38bc48"],
     ["game/src/assets/interiors/office/office-r01/index.mjs","tracked-file","c1267cb0d212268f9b6eda4045d70a4ee60a56ebf09df16d2eded16f8302aede"],
     ["game/src/player/navigation.mjs","tracked-file","76cd8c160b8936f5cf98d12fbcb4251c156bd1ffa234a180b40dc354df8f020c"],
-    ["game/src/systems/water/water-system.mjs","tracked-file","dca0f2cf61e3807c0cae12061490f96c3cfe5e43adcd0e730e67c9bb48112293"],
+    ["game/src/systems/water/water-system.mjs","tracked-file","3133d6d750cacfceee7442bf9363eaca1a692efa58274ba59490feb5771c67d7"],
     ["game/src/systems/environment/weather.mjs","tracked-file","24ea027a696219d71ca59c5ecc801989a3356664ac222f932221747d7a37d3c5"],
-    ["game/src/host/game.mjs","tracked-file","4bff15f03591a98d54b256222c00ae226776ff9d74238f9524f438270b781843"],
+    ["game/src/host/game.mjs","tracked-file","42a8026bfe9e18f90e40588313c8601ea469500ecf8b89fa4c881bfc645527a6"],
     ["game/src/assets/materials/forge-pbr.mjs","tracked-file","ec70773a70efb56d870be124e60e2090c1b42cfc6584dc88563f712eda328590"],
     ["authoring/blueprints/forge/materials/PZ-L66-blueprint.png","tracked-file","dc9ff307704ff8e5d7c648674d368bb03d4de56fb0b175644d4103dbb95b0554"],
     ["authoring/blueprints/forge/materials/image-prompt.md","tracked-file","7d437a04ced8a49a7f95da31d8d0265807356177b865911bf731381bbf0327e4"],
@@ -662,19 +1197,19 @@
     ["tests/forge-materials.test.mjs","tracked-file","06310f252ae50f29adfcc986d8676d0aa3c73c16bb4dfc692985fb1d5b81d312"],
     ["docs/assets/forge-materials.md","tracked-file","e553c4ceeff07a5750c5253372c8f1853b4d35727cce59f6145f441d1969c41d"],
     ["authoring/blueprints/forge/materials/evidence/browser-results.json","tracked-file","807d0ec82ec837eee85d5f274c58de046458a40d22a3261dd072e1607cd42153"],
-    ["authoring/blueprints/forge/world/M68-hillview-world.json","tracked-file","03a13796d79d59364875369962882d0428d76010bb261a13a9d24115c0ecc50b"],
-    ["authoring/blueprints/forge/world/M68-hillview-world.svg","tracked-file","6201b0e9abf246f09eceff6f9ca0e810584752fb6c8b8b2bec22039b0a4bc918"],
+    ["authoring/blueprints/forge/world/M68-hillview-world.json","tracked-file","7f2900ea425d8ad2c6f4b073bf30a0203a4946e2e30f8bc06766bbf1252bba52"],
+    ["authoring/blueprints/forge/world/M68-hillview-world.svg","tracked-file","4901db10dffa6e89e3a36e4c96eb874747d3eb0c8cc3fe5637cc78ea353b967d"],
     ["tests/forge-world.test.mjs","tracked-file","54e01e696db2e53bbfc553d681923eb264a10866ef9140b88d3e897537f57ef4"],
     ["docs/assets/forge-world-raster-check.md","tracked-file","2479d91ddb10259da751e355edc550b5f6ea5f261da005231477cd0dce286677"],
     ["authoring/blueprints/forge/world/M69-houses.json","tracked-file","e2b586f2f4858515d0c44f01bfbf8e2db5961efbe4ceabb29af1326a2a2d4196"],
     ["authoring/blueprints/forge/world/M69-apartments.json","tracked-file","ca23bd2ca1bb4119737520f5ebc0f7d81c438f3f8604d75005bcc28dae5e8723"],
-    ["authoring/blueprints/forge/world/M69-civic.json","tracked-file","a72f9b461697e8f1f1adec2cd2bafa7b1752663e8d988010c44b45d7b2715e87"],
+    ["authoring/blueprints/forge/world/M69-civic.json","tracked-file","9e2d92a38f4642ea590e2e5bc731afa9f761a0073e1ffd8c54cc067f181dd65a"],
     ["authoring/blueprints/forge/world/M69-houses.svg","tracked-file","01bec9e94a959480dbfc4defcf2abec73de4c77349b7d9cc294adb0bf6798453"],
     ["authoring/blueprints/forge/world/M69-apartments.svg","tracked-file","1a77ddac232b8c4bc187663ba02b81f047a6dc787fd5bf87711b69c5f179c146"],
-    ["authoring/blueprints/forge/world/M69-civic.svg","tracked-file","e1d474aa0ba3eee73ed4b06b04dbd0363e26df4407dd8ade974e28817327a2fe"],
+    ["authoring/blueprints/forge/world/M69-civic.svg","tracked-file","c0f517f787fc72bfdd617bfd6364f635768dbe9bbf19a340a1d3e0bd75ab0b48"],
     ["docs/assets/forge-world-foundations.md","tracked-file","0cf00ad49c79fd393c71055321f81d569d18feae5ba1b4df3952bc14642b9f06"],
-    ["authoring/blueprints/forge/world/M70-scale-reference.json","tracked-file","cac25f62dfbd000b36239df65d669f6953663a6abfd09d27fc074d59fd0904ac"],
-    ["authoring/blueprints/forge/world/M70-scale-reference.svg","tracked-file","8e439abbd9798d126d0a1e0f2d0b35e52df0c53a620612ab6db37ee8cddf0f6c"],
+    ["authoring/blueprints/forge/world/M70-scale-reference.json","tracked-file","57af5d98b34c36cf99f45e098bef2922fc562c6f44a3df45c827fa6ff8d475ed"],
+    ["authoring/blueprints/forge/world/M70-scale-reference.svg","tracked-file","96c1a16a2ac8f84e7281b05032e138190203a9ea5640b1b3b73fe394285decdf"],
     ["tools/validation/forge-world.mjs","tracked-file","66ee08183ed0a63beb252759d09f806858d716d710df848132e32dabdf62d87d"],
     ["index.html","tracked-file","a9b6fd15a0c3ea406dc3d06786a612baf2aa1309b4cfd9a6ebec8c8bd8abe7f3"],
     ["authoring/environment-labs/bamboo/source/PZ_Bamboo_Vegetation_R01(3).html","tracked-file","c961c905f1874c43ed82cd89a66b77ecb1623866013a0521d7c55899ef871159"],
@@ -856,13 +1391,13 @@
     ["public-native-representations","CHICKEN_R08_LOD1",[172,173,174,175,176],"reviewed-identity","pending-individual-visual-comparison"],
     ["public-native-representations","CHICKEN_R08_LOD2",[177,178,179],"reviewed-identity","pending-individual-visual-comparison"],
     ["public-native-representations","LR_AssembledRoom_LOD1",[180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203],"reviewed-identity","pending-individual-visual-comparison"],
-    ["public-native-representations","LR_Sofa_3Seat_LOD0",[182,183,184,190,191,192,193,204,205],"reviewed-identity","pending-individual-visual-comparison"],
+    ["public-native-representations","LR_Sofa_3Seat_LOD0",[182,183,184,190,191,192,193,204,205],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["public-native-representations","LU_Washer_FrontLoad_LOD0",[206,207,208,209],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","animals.crocodile.factory",[210,211],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","animals.poultry.chicken-r08",[167,172,177],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","architecture.apartment.factory",[212,213],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","architecture.boundary.factory",[214,215],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","architecture.house.factory",[216,217],"reviewed-identity","pending-individual-visual-comparison"],
+    ["catalog-families","animals.crocodile.factory",[210,211],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","animals.poultry.chicken-r08",[167,172,177],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","architecture.apartment.factory",[212,213],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","architecture.boundary.factory",[214,215],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","architecture.house.factory",[216,217],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["catalog-families","architecture.utility.factory",[218,219],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","environment.clutter.factory",[220,221],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","environment.terrain.factory",[222,223],"reviewed-identity","pending-individual-visual-comparison"],
@@ -870,14 +1405,14 @@
     ["catalog-families","equipment.medical.factory",[226,227],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","equipment.portable-lighting.factory",[228,229],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","equipment.resources.factory",[230,231],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","equipment.wearable.factory",[232,233],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","equipment.workshop.factory",[234,235],"reviewed-identity","pending-individual-visual-comparison"],
+    ["catalog-families","equipment.wearable.factory",[232,233],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","equipment.workshop.factory",[234,235],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["catalog-families","infrastructure.drainage.factory",[236,237],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","infrastructure.dumpster.factory",[238,239],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","infrastructure.electrical.factory",[240,241],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","infrastructure.roads.factory",[242,243],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","infrastructure.street.factory",[244,245],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","infrastructure.traffic.factory",[246,247],"reviewed-identity","pending-individual-visual-comparison"],
+    ["catalog-families","infrastructure.electrical.factory",[240,241],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","infrastructure.roads.factory",[242,243],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","infrastructure.street.factory",[244,245],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","infrastructure.traffic.factory",[246,247],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["catalog-families","interiors.bathroom.basin-faucet",[0,2,4],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","interiors.bathroom.bathroom",[6],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","interiors.bathroom.bathroom-complete",[13],"reviewed-identity","pending-individual-visual-comparison"],
@@ -906,30 +1441,30 @@
     ["catalog-families","interiors.bathroom.tub-mixer",[161,163,165],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","interiors.laundry.washer-front-load",[206],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-families","interiors.living-room.assembled-room",[180],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","interiors.living-room.sofa-3-seat",[204],"reviewed-identity","pending-individual-visual-comparison"],
+    ["catalog-families","interiors.living-room.sofa-3-seat",[204],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["catalog-families","retail.checkout-shelving.factory",[248,249],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","retail.checkout.factory",[250,251],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","retail.market.factory",[252,253],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-families","retail.shelving.factory",[254,255],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","F28",[256,257,258,259,260,261,262,263,264,265],"reviewed-identity","pending-individual-visual-comparison"],
+    ["catalog-families","retail.checkout.factory",[250,251],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","retail.market.factory",[252,253],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["catalog-families","retail.shelving.factory",[254,255],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","F28",[256,257,258,259,260,261,262,263,264,265],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","F29",[266,267,268,269,270,271,272,273,274,275,276,277,278,279],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","F30",[280,281,282,283,284,285,286,287,288,289,290],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","F31",[266,291,292,293,294,295,296,297,298,299,300,301],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","F32",[],"unaccepted-specification","pending-individual-visual-comparison"],
     ["forge-deliverables","G33",[302,303,304,305,306,307,308,309],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","G34",[310],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","G35",[311],"reviewed-identity","pending-individual-visual-comparison"],
+    ["forge-deliverables","G34",[310],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","G35",[311],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","G36",[312],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","G37",[313],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","G38",[314],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","G39",[315],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","H40",[],"related-native-rigs-exist-qualification-remaining","pending-individual-visual-comparison"],
     ["forge-deliverables","H41",[],"native-authoring-and-QA-candidate-exists","pending-individual-visual-comparison"],
-    ["forge-deliverables","H42",[],"playable-native-survivor-exists-visual-and-equip-parity-not-implied","pending-individual-visual-comparison"],
-    ["forge-deliverables","H45",[],"partial-native-animation-owners-not-complete-library","pending-individual-visual-comparison"],
+    ["forge-deliverables","H42",[],"playable-native-survivor-exists-visual-and-equip-parity-not-implied","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","H45",[],"partial-native-animation-owners-not-complete-library","reviewed-in-context-with-deviations"],
     ["forge-deliverables","H43",[316],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","H44",[],"no-explicit-path","pending-individual-visual-comparison"],
-    ["forge-deliverables","I46",[317],"reviewed-identity","pending-individual-visual-comparison"],
+    ["forge-deliverables","I46",[317],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","I48",[317],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","I47",[],"no-explicit-path","pending-individual-visual-comparison"],
     ["forge-deliverables","J49",[],"no-explicit-path","pending-individual-visual-comparison"],
@@ -937,23 +1472,23 @@
     ["forge-deliverables","J51",[],"no-explicit-path","pending-individual-visual-comparison"],
     ["forge-deliverables","J52",[],"no-explicit-path","pending-individual-visual-comparison"],
     ["forge-deliverables","J53",[],"no-explicit-path","pending-individual-visual-comparison"],
-    ["forge-deliverables","J54",[],"path-free-forge-row-but-native-chicken-package-and-farm-exist","pending-individual-visual-comparison"],
+    ["forge-deliverables","J54",[],"path-free-forge-row-but-native-chicken-package-and-farm-exist","reviewed-in-context-with-deviations"],
     ["forge-deliverables","J55",[],"no-explicit-path","pending-individual-visual-comparison"],
     ["forge-deliverables","K56",[318],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","K57",[319],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","K58",[212,216],"reviewed-identity","pending-individual-visual-comparison"],
+    ["forge-deliverables","K57",[319],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","K58",[212,216],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","K59",[218,254],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","K60",[252],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","K61",[214,320],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","K62",[244],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","L63",[321],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","L64",[322],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","L65",[323],"reviewed-identity","pending-individual-visual-comparison"],
+    ["forge-deliverables","L63",[321],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","L64",[322],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","L65",[323],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","L66",[324,325,326,327,328,329,330,331],"reviewed-identity","pending-individual-visual-comparison"],
     ["forge-deliverables","L67",[],"no-explicit-path","pending-individual-visual-comparison"],
-    ["forge-deliverables","M68",[332,333,334,335],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","M69",[334,336,337,338,339,340,341,342],"reviewed-identity","pending-individual-visual-comparison"],
-    ["forge-deliverables","M70",[334,343,344,345],"reviewed-identity","pending-individual-visual-comparison"],
+    ["forge-deliverables","M68",[332,333,334,335],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","M69",[334,336,337,338,339,340,341,342],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["forge-deliverables","M70",[334,343,344,345],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["forge-deliverables","N71",[],"no-explicit-path","pending-individual-visual-comparison"],
     ["forge-deliverables","N72",[323,346],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:bamboo-r01","wave2.bamboo-r01.b1-01",[312,347],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1190,78 +1725,78 @@
     ["wave2:bedroom-lab","wave2.bedroom-lab.br-12-04",[349,350],"reviewed-identity","historical-preserved"],
     ["wave2:bedroom-lab","wave2.bedroom-lab.br-12-05",[349,350],"reviewed-identity","historical-preserved"],
     ["wave2:bedroom-lab","wave2.bedroom-lab.br-12-06",[349,350],"reviewed-identity","historical-preserved"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-01",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-02",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-03",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-04",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-05",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
-    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-06",[351],"reviewed-identity","alternative-native-preserved-source-unverified"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-01-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-02-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-03-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-04-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-05-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-06-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-07-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-08-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-09-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-10-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-11-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-01",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-02",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-03",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-04",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-05",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
+    ["wave2:bedroom-realistic-r02","wave2.bedroom-realistic-r02.br-12-06",[351],"reviewed-identity","alternative-native-preserved-owner-digest-recorded"],
     ["wave2:climbing-r01","wave2.climbing-r01.cv-01-01",[352,353],"reviewed-identity","historical-preserved"],
     ["wave2:climbing-r01","wave2.climbing-r01.cv-01-02",[352,353],"reviewed-identity","historical-preserved"],
     ["wave2:climbing-r01","wave2.climbing-r01.cv-01-03",[352,353],"reviewed-identity","historical-preserved"],
@@ -1426,7 +1961,7 @@
     ["wave2:clothing-r01","wave2.clothing-r01.tf-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.tf-03",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.tf-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.tf-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:clothing-r01","wave2.clothing-r01.tf-05",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:clothing-r01","wave2.clothing-r01.tf-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.ls-01",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.ls-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1434,7 +1969,7 @@
     ["wave2:clothing-r01","wave2.clothing-r01.ls-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.ls-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.ls-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.hd-01",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:clothing-r01","wave2.clothing-r01.hd-01",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:clothing-r01","wave2.clothing-r01.hd-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.hd-03",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.hd-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1467,11 +2002,11 @@
     ["wave2:clothing-r01","wave2.clothing-r01.jn-01",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.jn-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.jn-03",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.jn-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:clothing-r01","wave2.clothing-r01.jn-04",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:clothing-r01","wave2.clothing-r01.jn-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.jn-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sh-01",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.sh-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:clothing-r01","wave2.clothing-r01.sh-02",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:clothing-r01","wave2.clothing-r01.sh-03",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sh-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sh-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1489,8 +2024,8 @@
     ["wave2:clothing-r01","wave2.clothing-r01.bt-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.bt-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sn-01",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.sn-02",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:clothing-r01","wave2.clothing-r01.sn-03",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:clothing-r01","wave2.clothing-r01.sn-02",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
+    ["wave2:clothing-r01","wave2.clothing-r01.sn-03",[316,355],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:clothing-r01","wave2.clothing-r01.sn-04",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sn-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.sn-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1519,7 +2054,7 @@
     ["wave2:clothing-r01","wave2.clothing-r01.bl-05",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:clothing-r01","wave2.clothing-r01.bl-06",[316,355],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:conifer-r02","wave2.conifer-r02.c1-01",[311,356],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:conifer-r02","wave2.conifer-r02.c1-02",[311,356],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:conifer-r02","wave2.conifer-r02.c1-02",[311,356],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:conifer-r02","wave2.conifer-r02.c1-03",[311,356],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:conifer-r02","wave2.conifer-r02.c1-04",[311,356],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:conifer-r02","wave2.conifer-r02.c1-05",[311,356],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1812,7 +2347,7 @@
     ["wave2:ground-clutter","wave2.ground-clutter.gc-12-10",[315,359],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:ground-clutter","wave2.ground-clutter.gc-12-11",[315,359],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:ground-clutter","wave2.ground-clutter.gc-12-12",[315,359],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:office-r01","wave2.office-r01.desk-01",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:office-r01","wave2.office-r01.desk-01",[319,360],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:office-r01","wave2.office-r01.desk-02",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.desk-03",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.desk-04",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
@@ -1842,13 +2377,13 @@
     ["wave2:office-r01","wave2.office-r01.pc-04",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.pc-05",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.pc-06",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:office-r01","wave2.office-r01.chr-01",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:office-r01","wave2.office-r01.chr-01",[319,360],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:office-r01","wave2.office-r01.chr-02",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.chr-03",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.chr-04",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.chr-05",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.chr-06",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
-    ["wave2:office-r01","wave2.office-r01.fil-01",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
+    ["wave2:office-r01","wave2.office-r01.fil-01",[319,360],"reviewed-identity","reviewed-in-context-with-deviations"],
     ["wave2:office-r01","wave2.office-r01.fil-02",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.fil-03",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
     ["wave2:office-r01","wave2.office-r01.fil-04",[319,360],"reviewed-identity","pending-individual-visual-comparison"],
@@ -2210,7 +2745,7 @@
     ["source-factory-units","factory:authoring/Project_Z_Preserved_Food_R01/labels.mjs",[416],"reviewed-identity","pending-individual-visual-comparison"],
     ["source-factory-units","factory:authoring/Project_Z_Preserved_Food_R01/kit.mjs",[417],"reviewed-identity","pending-individual-visual-comparison"],
     ["source-factory-units","factory:authoring/Project_Z_Preserved_Food_R01/index.mjs",[418],"reviewed-identity","pending-individual-visual-comparison"],
-    ["catalog-source-packages","package:bath-atelier-assets.zip",[],"blocked-exact-original-archive","pending-individual-visual-comparison"],
+    ["catalog-source-packages","package:bath-atelier-assets.zip",[],"owner-digest-recorded-private-archive","pending-individual-visual-comparison"],
     ["catalog-source-packages","package:chicken-r08-three.html",[],"resolved-original-by-byte-signature","pending-individual-visual-comparison"],
     ["catalog-source-packages","package:estuary_crocodile_R04.html",[210],"reviewed-identity","pending-individual-visual-comparison"],
     ["catalog-source-packages","package:laundry-utility-kit.zip",[389,390,391,392,393,394,395,396],"reviewed-identity","pending-individual-visual-comparison"],
