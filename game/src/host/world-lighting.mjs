@@ -31,7 +31,12 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   // direct light while increasing diffuse sky irradiance.
   const cover=T.MathUtils.smoothstep(cloud,.49,.98);
   sun.intensity*=1-.16*cloud-.63*cover;
-  sun.color.lerp(warm,.29*(1-cover)*v.day*(1-v.day));
+  // At low daytime sun, keep warm light directional rather than tinting
+  // the entire image. The effect falls away at noon, night and under a front.
+  const lowSun=(1-cover)*diffuseDay*(1-T.MathUtils.smoothstep(v.day,.26,.94));
+  sun.color.lerp(warm,.27*lowSun);
+  sun.intensity*=1+.12*lowSun;
+  hemi.groundColor.lerp(daySky,.045*lowSun);
   hemi.intensity*=1+diffuseDay*(.14+.19*cloud+.11*cover);
   renderer.toneMappingExposure=1.03+.22*(1-v.day)*diffuseDay+.07*cloud;
   hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));

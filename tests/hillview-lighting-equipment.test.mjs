@@ -60,3 +60,17 @@ test('D3D11 compatibility retains daylight but avoids unvalidated dynamic shadow
   lighting.rebind(native);lighting.update(camera,12,{},'high',8000);assert.equal(sun.castShadow,false);assert.equal(native.shadowMap.enabled,false);
  }finally{lighting.dispose();}
 });
+
+test('Low late-afternoon sunlight warms without lifting dry overcast or altering noon intensity',()=>{
+ const scene=new T.Scene(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),camera=new T.PerspectiveCamera(),renderer={shadowMap:{}};
+ const lighting=createWorldLighting(scene,renderer,sun,hemi);
+ try{
+  lighting.update(camera,12,{cloudCover:0},'low');const noon=sun.color.clone();
+  assert.equal(sun.intensity,daylightAt(12).direct);
+  lighting.update(camera,16.25,{cloudCover:.43},'low');const late=sun.color.clone(),lateIntensity=sun.intensity;
+  assert.ok(late.b/late.r<noon.b/noon.r);
+  lighting.update(camera,16.25,{cloudCover:.95},'low');
+  assert.ok(sun.intensity<lateIntensity*.55);
+  assert.equal(lighting.stats().directionalShadows,false);
+ }finally{lighting.dispose();}
+});

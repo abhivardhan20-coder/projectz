@@ -5138,5 +5138,105 @@
   "revision": "c65e5b49c5ee0100eeba53524c0b3027e1cac4ac",
   "runId": 48972396391,
   "schemaVersion": 1,
-  "workflow": ".github/workflows/silent-evidence.yml"
+  "workflow": ".github/workflows/silent-evidence.yml",
+  "supplementalComparisons": [
+    {
+      "id": "phase-iv-crossing-material",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_024",
+        "PZ_REF_025",
+        "PZ_REF_026"
+      ],
+      "driverCommand": "PZ_REPORT=qa-artifacts/silent/phase-iv node tools/qa/silent-tour.cjs crossing",
+      "before": {
+        "revision": "6122617f619c9c241db606eed7bccaba2cfb9a00",
+        "sha256": "89ad20be762a4b9a3b4eb76dc932b8ae6c937b0e1d2e3e5c92d7cceed3215b88",
+        "hostSHA256": "03d4eafa6c83e05959ee8249023047402b3d7c64621942d64332ff8fe8e5e833",
+        "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "position": [
+          149.22695342879734,
+          5.725977440421772,
+          172.6147719287434
+        ],
+        "rotation": [
+          -0.21000000000000002,
+          -0.051118218908678,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "horizontalFov": 70,
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "renderer": {
+          "geometries": 432,
+          "textures": 234,
+          "programs": 76,
+          "calls": 506,
+          "triangles": 315848
+        },
+        "sites": [
+          "E01",
+          "A06",
+          "D01",
+          "A05"
+        ],
+        "cameraKind": "gameplay-shoulder",
+        "spawn": [
+          148.8,
+          3.6869565217391305,
+          170
+        ],
+        "hour": 16.25,
+        "profile": "auto",
+        "bytes": 3866311
+      },
+      "after": {
+        "checkoutParent": "6122617f619c9c241db606eed7bccaba2cfb9a00",
+        "sha256": "ecf2a547c7d469c06091d7daf29ac5e711cfdb4052fd0725ffb30b088b5f2eeb",
+        "bytes": 3910077,
+        "sourceFileSHA256": {
+          "game/src/world/surface-weather.mjs": "bfd6ea8d9b92046934a5ed72226bb4e0b9988d1e9d787a40da4c0bd2140bbea0",
+          "game/src/host/world-lighting.mjs": "a787ce05c03e281da7f38b1adc9796d3cac9edf23d43c290a08e1d0c8314fa1d"
+        },
+        "buildManifestSHA256": "ecf16816555166aae33a5cb1c85bc862da649ce01b9c4b14e9db785d86389b97"
+      },
+      "afterInheritsMatchedFieldsFromBefore": true,
+      "notes": "Local precommit native 1080p capture. Candidate identity is bound by the exact two changed runtime source hashes and the audited public manifest; this is not a hosted artifact, a hardware benchmark or artistic approval."
+    }
+  ]
 }

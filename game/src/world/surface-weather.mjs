@@ -35,6 +35,7 @@ export function createSurfaceWeather(){
  }
  function coat(material,kind){
   const donor=material.onBeforeCompile,key=material.customProgramCacheKey(),terrain=kind==='terrain';
+  const asphalt=kind==='asphalt2'||kind==='repair'||kind==='gutter';
   material.onBeforeCompile=function(s,renderer){
    donor.call(this,s,renderer);Object.assign(s.uniforms,uniforms);
    s.vertexShader='varying vec3 pzP;\n'+s.vertexShader.replace('#include <project_vertex>',
@@ -49,30 +50,43 @@ export function createSurfaceWeather(){
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.104,.077,.046),seam*.46*grain.g);
     float aggregate=texture2D(pzRelief,pzP.xz*1.38).g;
     diffuseColor.rgb*=.89+.22*aggregate;
-    pool+=.13*smoothstep(2.35,3.16,curb)+.04*tire;`:'';
+    // The gently crowned carriageway retains more water near the
+    // kerb. Tyre paths shed the continuous film before the coarse mix dries.
+    drainage=.065*smoothstep(2.04,3.14,curb)-.035*tire;`:'';
    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`
     #include <normal_fragment_maps>
     vec3 grain=texture2D(pzRelief,pzP.xz*.118).rgb;
     float drift=texture2D(pzRelief,mat2(.045,.022,-.022,.045)*pzP.xz).r;
     float pool=grain.r*.59+drift*.28+texture2D(pzRelief,pzP.xz*.57).r*.13;
+    float drainage=${kind==='gutter'?'.065':'0.'};
     ${track}
-    float film=smoothstep(.665,.774,pool+pzWet*.294)*smoothstep(.015,.27,pzWet)*${terrain?'clamp(vTer0.z+vTer1.x*.38,0.,1.)':kind==='concrete'?'.44':'1.'};
+    ${asphalt?`
+    // Thin damp aggregate remains rough. Only the upper tail of the
+    // microrelief signal connects into a reflective film as rain accumulates.
+    float damp=pzWet*(.64+.24*grain.r+.20*drift);
+    float film=smoothstep(.70,.86,pool+drainage+pzWet*.245)*smoothstep(.08,.60,pzWet);
+    float retained=damp*.31;
+    diffuseColor.rgb*=clamp(.94+drift*.12-retained-.13*film,.53,1.05);
+    roughnessFactor=mix(max(.42,roughnessFactor-retained*.48),.30,film);
+    `:`
+    float film=smoothstep(.665,.774,pool+pzWet*.294)*smoothstep(.015,.27,pzWet)*${terrain?'clamp(vTer0.z+vTer1.x*.38,0.,1.)':'.44'};
     float retained=pzWet*${terrain?'.26':'.39'};
     diffuseColor.rgb*=clamp(.83+drift*.34-retained-.21*film,.39,1.08);
     roughnessFactor=mix(max(.29,roughnessFactor-retained*.6),.165,film);
+    `}
     vec3 rainNormal=mat3(viewMatrix)*normalize(vec3((grain.g-.5)*.066,1.,(grain.b-.5)*.066));
-    normal=normalize(mix(normal,rainNormal,.84*film));
+    normal=normalize(mix(normal,rainNormal,${asphalt?'.56':'.84'}*film));
    `).replace('#include <opaque_fragment>',`
     vec3 viewRay=normalize(vViewPosition);
     vec3 skyRay=inverseTransformDirection(reflect(-viewRay,normal),viewMatrix);
     float fresnel=.025+.72*pow(1.-clamp(dot(normal,viewRay),0.,1.),5.);
     float edge=smoothstep(.015,.19,skyRay.y+drift*.11);
     vec3 reflected=pzSky*mix(.18,.86,edge)+pzSky*vec3(1.,.78,.49)*pow(max(0.,dot(skyRay,pzSun)),44.)*1.65;
-    outgoingLight=mix(outgoingLight,reflected,fresnel*(film*.73+retained*.22));
+    outgoingLight=mix(outgoingLight,reflected,fresnel*(film*${asphalt?'.57':'.73'}+retained*${asphalt?'.12':'.22'}));
     #include <opaque_fragment>
    `);
   };
-  material.customProgramCacheKey=()=>key+'-weather-2-'+kind;
+  material.customProgramCacheKey=()=>key+'-weather-3-'+kind;
   material.needsUpdate=true;
  }
  return {coat,update,dispose:()=>field.dispose()};

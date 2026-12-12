@@ -69,3 +69,23 @@ test('The registered overcast front blocks sunlight before dry-down without fals
  assert.ok(wet.wetness>later.wetness&&later.wetness>0);
  assert.equal(weatherAt(12*3600,'clear').cloudCover,0);
 });
+
+test('Asphalt uses one shared weather field with a bounded kerb-biased film distinct from soil',()=>{
+ const p=createSurfaceWeather(),materials=[];
+ try{
+  const inspect=kind=>{const material=new T.MeshStandardMaterial(),shader={...T.ShaderLib.standard,uniforms:{}};materials.push(material);p.coat(material,kind);material.onBeforeCompile(shader);return {shader,key:material.customProgramCacheKey()};};
+  const asphalt=inspect('asphalt2'),gutter=inspect('gutter'),ground=inspect('terrain');
+  assert.notEqual(asphalt.key,ground.key);
+  assert.equal(asphalt.shader.uniforms.pzRelief,gutter.shader.uniforms.pzRelief);
+  assert.equal(gutter.shader.uniforms.pzRelief,ground.shader.uniforms.pzRelief);
+  assert.match(asphalt.shader.fragmentShader,/drainage=\.065\*smoothstep[^(]*\(2\.04,3\.14,curb\)-\.035\*tire/);
+  assert.match(gutter.shader.fragmentShader,/float drainage=\.065;/);
+  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const evalFilm=(pool,bias,wet)=>smooth(.70,.86,pool+bias+wet*.245)*smooth(.08,.60,wet);
+  assert.match(asphalt.shader.fragmentShader,/smoothstep\(\.70,\.86,pool\+drainage\+pzWet\*\.245\)\*smoothstep\(\.08,\.60,pzWet\)/);
+  for(const wet of [0,.024])assert.equal(evalFilm(.84,.065,wet),0);
+  assert.ok(evalFilm(.70,.065,.33)>evalFilm(.70,-.035,.33));
+  assert.ok(evalFilm(.70,.065,1)>evalFilm(.70,.065,.33));
+  assert.doesNotMatch(ground.shader.fragmentShader,/float damp=/);
+ }finally{p.dispose();materials.forEach(m=>m.dispose());}
+});
