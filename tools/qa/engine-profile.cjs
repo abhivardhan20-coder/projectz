@@ -15,7 +15,7 @@ function summarizeProfile(profile){
  const nodes=new Map(profile.nodes.map(n=>[n.id,n])),parent=new Map(),self=new Map(),inclusive=new Map();
  for(const n of profile.nodes)for(const c of n.children??[])parent.set(c,n.id);
  const label=n=>{const f=n.callFrame;return (f.functionName||'(anonymous)')+' '+f.url.split('/').at(-1)+':'+(f.lineNumber+1);};
- const categories={simulation:/^simulate game\.mjs:/,worldUpdate:/^update world-stream\.mjs:/,collision:/^(canOccupy|movePlayer|groundAt|clipPortableRange) /,interaction:/^(nearestDoor|nearestFurnishingLoot|currentInteraction) /,webGLShader:/^(getProgramInfoLog|getShaderInfoLog|compileShader|linkProgram) /,gc:/^\(garbage collector\) /};
+ const categories={renderSubmission:/^render three\.mjs:/,ai:/^(stepInfected|perceiveInfected|clearSight) /,terrain:/^(makeCivilChunk|heightAt|normalAt) /,vegetation:/^advance interactive-vegetation/,water:/ (donor-v100|flood-domain|water-system)\.mjs:/,simulation:/^simulate game\.mjs:/,worldUpdate:/^update world-stream\.mjs:/,collision:/^(canOccupy|movePlayer|groundAt|clipPortableRange) /,interaction:/^(nearestDoor|nearestFurnishingLoot|currentInteraction) /,webGLShader:/^(getProgramInfoLog|getShaderInfoLog|compileShader|linkProgram) /,gc:/^\(garbage collector\) /};
  const totals=Object.fromEntries(Object.keys(categories).map(k=>[k,0]));
  for(let i=0;i<profile.samples.length;i++){
   const id=profile.samples[i],n=nodes.get(id),ms=(profile.timeDeltas[i]??0)/1000;if(!n)continue;
@@ -49,6 +49,14 @@ const quantiles=samples=>{const sorted=samples.slice().sort((a,b)=>a-b),q=p=>sor
    const row={scene:scenario.name,errors,failed};report.scenes.push(row);
    try{
     await cdp.send('Performance.enable');await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+    await page.addInitScript(()=>{
+     window.profileLongTasks=[];
+     if(PerformanceObserver.supportedEntryTypes.includes('longtask')){
+      new PerformanceObserver(list=>{
+       for(const entry of list.getEntries())if(window.profileLongTasks.length<10000)window.profileLongTasks.push(entry.duration);
+      }).observe({type:'longtask',buffered:true});
+     }
+    });
     const m0=await cdp.send('Performance.getMetrics'),nav=performance.now();
     await page.goto(url+'/?envDiagnostics=1&quality='+quality+'&weather=clear'+query);
     row.navigationMs=performance.now()-nav;
@@ -65,13 +73,37 @@ const quantiles=samples=>{const sorted=samples.slice().sort((a,b)=>a-b),q=p=>sor
     await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:1000});await cdp.send('Profiler.start');
     const sample=await page.evaluate(async({frames,warmup})=>{
      const next=()=>new Promise(requestAnimationFrame),collect=async n=>{let previous=await next();const times=[];for(let i=0;i<n;i++){const now=await next();times.push(now-previous);previous=now;}return times;};
+     // Optional elapsed GPU intervals between browser frames. Read only
+     // available queries and discard disjoint samples. Never wait on the GPU.
+     const gpu=[],gl=document.querySelector('#view').getContext('webgl2');
+     const ext=location.search.includes('gpuProfile=1')&&gl.getExtension('EXT_disjoint_timer_query_webgl2');
+     let active=null,queued=[],alive=!!ext;
+     const poll=()=>{
+      if(!alive||gl.isContextLost())return;
+      if(active){gl.endQuery(ext.TIME_ELAPSED_EXT);queued.push(active);active=null;}
+      if(gl.getParameter(ext.GPU_DISJOINT_EXT)){queued.forEach(q=>gl.deleteQuery(q));queued=[];}
+      while(queued.length&&gl.getQueryParameter(queued[0],gl.QUERY_RESULT_AVAILABLE)){
+       const q=queued.shift();gpu.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);gl.deleteQuery(q);
+      }
+      if(queued.length<4&&!gl.getQuery(ext.TIME_ELAPSED_EXT,gl.CURRENT_QUERY)){
+       active=gl.createQuery();if(active)gl.beginQuery(ext.TIME_ELAPSED_EXT,active);
+      }
+      requestAnimationFrame(poll);
+     };
+     if(ext)requestAnimationFrame(poll);
      const initial=await collect(frames),before=window.hillviewEnvironmentDiagnostics();
      for(let i=0;i<warmup;i++)await next();
      const stable=await collect(frames),after=window.hillviewEnvironmentDiagnostics(),resource=performance.getEntriesByType('resource');
-     return {initial,stable,before,after,resources:{requests:resource.length,transferBytes:resource.reduce((a,r)=>a+r.transferSize,0),encodedBytes:resource.reduce((a,r)=>a+r.encodedBodySize,0),moduleBytes:resource.filter(r=>r.name.endsWith('.mjs')).reduce((a,r)=>a+r.encodedBodySize,0)}};
+     alive=false;
+     if(active){gl.endQuery(ext.TIME_ELAPSED_EXT);gl.deleteQuery(active);}
+     queued.forEach(q=>gl.deleteQuery(q));
+     return {initial,stable,before,after,gpu,longTasks:window.profileLongTasks,resources:{requests:resource.length,transferBytes:resource.reduce((a,r)=>a+r.transferSize,0),encodedBytes:resource.reduce((a,r)=>a+r.encodedBodySize,0),moduleBytes:resource.filter(r=>r.name.endsWith('.mjs')).reduce((a,r)=>a+r.encodedBodySize,0)}};
     },{frames,warmup});
     const {profile}=await cdp.send('Profiler.stop'),m2=await cdp.send('Performance.getMetrics');
     row.initial=quantiles(sample.initial);row.afterWarmup=quantiles(sample.stable);row.resources=sample.resources;
+    row.gpuIntervalsMs=sample.gpu.length?quantiles(sample.gpu):null;
+    row.longTasksMs=sample.longTasks.length?quantiles(sample.longTasks):null;
+    row.acceleration=sample.after.acceleration;
     row.profile=summarizeProfile(profile);row.sample={taskMs:duration(m1,m2,'TaskDuration'),scriptMs:duration(m1,m2,'ScriptDuration'),v8CompileMs:duration(m1,m2,'V8CompileDuration'),heapBefore:metric(m1,'JSHeapUsedSize'),heapAfter:metric(m2,'JSHeapUsedSize')};
     const compact=d=>({renderer:d.renderer,mode:d.renderMode,ratio:d.renderBudget.ratio,framebuffer:d.framebuffer,sites:d.activeSites.map(a=>a.id),light:d.flashlight&&{active:d.flashlight.active,spots:d.flashlight.spots,points:d.flashlight.points,shadows:d.flashlight.shadows},renderActivity:d.renderActivity});
     row.before=compact(sample.before);row.after=compact(sample.after);if(scenario.site)assert.ok(row.after.sites.includes(scenario.site),'expected site not mounted');
