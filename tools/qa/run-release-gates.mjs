@@ -11,7 +11,7 @@ const gates={
  recovery:[entry('graphics-retirement-browser',[],{PZ_GRAPHICS_REPORT:reports['graphics-recovery']}),entry('release-browser',['candidate'],{PZ_TEST_FAIL_ASSET:'first-native',PZ_REPORT:reports.release})],
  persistence:[entry('reliability-browser',[],{PZ_RELIABILITY_RENDERER:'webgl2',PZ_RELIABILITY_AUTOSAVE:'1',PZ_RELIABILITY_REPORT:reports.reliability}),entry('stream-roundtrip-browser',[],{PZ_STREAM_REPORT:reports.stream}),entry('save-profile-restart',[],{PZ_RESTART_REPORT:reports.restart})],
  gameplay:[entry('gameplay-lifecycle-browser',[],{PZ_GAMEPLAY_REPORT:reports.gameplay}),entry('district-gameplay',[],{PZ_DISTRICT_REPORT:reports['district-gameplay']})],
- presentation:[entry('presentation-ui-browser',[],{PZ_UI_REPORT:reports.ui}),entry('presentation-tour',[],{PZ_PRESENTATION_OUT:path.join(out,'presentation')}),{name:'compare-presentation-baseline',args:['tools/qa/compare-presentation-baseline.mjs'],env:{}}],
+ presentation:[entry('presentation-ui-browser',[],{PZ_UI_REPORT:reports.ui}),entry('loading-integrity'),entry('presentation-tour',[],{PZ_PRESENTATION_OUT:path.join(out,'presentation')}),{name:'compare-presentation-baseline',args:['tools/qa/compare-presentation-baseline.mjs'],env:{}}],
  performance:[entry('engine-profile',['dist'],{PZ_PROFILE_OUTPUT:reports.profile,PZ_PROFILE_FRAMES:'12',PZ_PROFILE_WARMUP:'8',PZ_SOFTWARE_GL:'1',PZ_PROFILE_QUALITY:'low'}),{name:'check-profile-report',args:['tools/qa/check-profile-report.mjs',reports.profile],env:{}}]
 };
 const group=process.argv[2];
