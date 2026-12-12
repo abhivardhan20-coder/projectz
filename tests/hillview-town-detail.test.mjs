@@ -95,3 +95,24 @@ test('woodland roadside hydrants retain collision and release their batches on t
   }
  }finally{await d.close();reset();}
 });
+
+
+test('concrete and clinic surface panels retain deterministic bounded detail and softened joints',()=>{
+ for(const name of ['sidewalk','clinicFloor','clinicCeiling']){
+  for(const n of [32,64,128,256]){
+   const a=makeSurfaceTexture(name,n),b=makeSurfaceTexture(name,n);
+   try{
+    assert.deepEqual(a.image.data,b.image.data);
+    assert.equal(a.image.data.byteLength,n*n*4);
+    assert.equal(a.wrapS,T.RepeatWrapping);assert.equal(a.wrapT,T.RepeatWrapping);
+    assert.equal(a.generateMipmaps,true);
+    assert.ok(a.image.data.every((v,i)=>i%4!==3||v===255));
+    if(n===128){
+     let edge=0,centre=0;
+     for(let x=0;x<n;x++){edge+=a.image.data[x*4];centre+=a.image.data[(16*n+x)*4];}
+     assert.ok(edge<centre,name+' panel joint should remain visible');
+    }
+   }finally{a.dispose();b.dispose();}
+  }
+ }
+});
