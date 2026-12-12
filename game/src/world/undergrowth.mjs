@@ -49,8 +49,11 @@ export function undergrowth(tile){
    if(u<col*span+.45||u>(col+1)*span-.45||v<row*span+.4||v>(row+1)*span-.4)continue;
    const y=heightAt(u,v);
    if(wet?(y<-.035||y>.38||/outlet|drainage|ditch/.test(terrainTypeAt(u,v))):!terrainAllowsVegetation(u,v))continue;
-   d.position.set(u,y-.021,v);d.rotation.y=rand()*6.28;d.scale.setScalar(.58+rand()*.78);d.updateMatrix();
-   matrices.push(d.matrix.clone());colors.push(a.setHex(wet?0xe9c36d:0xadd36a).multiplyScalar(.43+rand()*.68).clone());
+   d.position.set(u,y-.021,v);const yaw=rand()*6.28,height=.58+rand()*.78;
+   const patch=.5+.5*Math.sin(u*1.7+Math.sin(v*.92)*3.9);
+   d.rotation.set(.15*Math.cos(v),yaw,.11*Math.sin(u+v));
+   d.scale.set(height*(.8+.42*patch),height*(.66+.5*patch),height*(1.22-.41*patch));d.updateMatrix();
+   matrices.push(d.matrix.clone());colors.push(a.setHex(wet?(patch>.76?0xc6a365:0xb1b67a):(patch>.83?0xc2a266:0x97b875)).multiplyScalar(.43+rand()*.68).clone());
   }
  }
  const mesh=new T.InstancedMesh(g,mat,matrices.length);

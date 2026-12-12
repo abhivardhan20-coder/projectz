@@ -32,3 +32,18 @@ test('Distant exteriors retire for loaded sites and remain inside canonical parc
  }
  layer.dispose();assert.equal(root.children.length,0);
 });
+
+test('Distant canopy stays outside level bounds within the previous section cost',async()=>{
+ const {treeLine}=await import('../game/src/world/tree-line.mjs');
+ const root=new T.Group(),edge=treeLine(root);
+ assert.equal(root.children.length,21);
+ for(const {geometry:g} of root.children){
+  assert.ok(g.index.count/3<=1440);
+  const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),z=p.getZ(i);assert.ok(Number.isFinite(p.getY(i)));
+   assert.ok(x<=0||z<=0||z>=300);
+  }
+ }
+ edge.dispose();assert.equal(root.children.length,0);
+});
