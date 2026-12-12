@@ -159,3 +159,22 @@ test('Edge frustum compaction keeps tint, density and complete turn recovery',()
   edge.dispose();assert.equal(group.children.length,0);
  }
 });
+
+test('The fitted sole keeps support during a full walk cycle and at a saved road crown',()=>{
+ const state=newGame([148.8,3.68696,123.5]),snapshot=structuredClone(state);
+ const actor=createSurvivor({modularRoads:{heightAt:()=>3.77996}},state);
+ try{
+  const sole=actor.root.getObjectByName('SN-02_sole');
+  actor.place(new T.Vector3(148.8,3.68696+1.62,123.5),0,1.62);
+  assert.equal(actor.root.position.y,3.77996);
+  for(const velocity of [[0,0,-2.6],[0,0,2.6],[2.6,0,0],[0,0,0]]){
+   for(let i=0;i<80;i++){
+    actor.step(state.player,{velocity,crouched:velocity.every(x=>!x),dt:1/60});
+    actor.root.updateMatrixWorld(true);sole.computeBoundingBox();
+    const y=sole.boundingBox.min.y;
+    assert.ok(Number.isFinite(y)&&y>-.013&&y<.022,'support height '+y);
+   }
+  }
+  assert.deepEqual(state,snapshot);
+ }finally{actor.dispose();}
+});

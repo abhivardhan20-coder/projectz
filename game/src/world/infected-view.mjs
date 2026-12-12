@@ -24,6 +24,12 @@ export function makeInfectedModel(variant,pool){
    const hem=Math.exp(-(((y-(g.coverage.hem??0))/.048)**2));
    const soil=Math.max(0,1-y/.38),wear=1-.32*soil-.18*hem+.054*fray;
    if(y>1&&Math.abs(x)>.169)p.position[i+1]-=.012*(x<0?1:.35);
+   if(y>.88&&y<1.51){
+    const strain=Math.exp(-(((y-1.01)/.12)**2))+.58*Math.exp(-(((y-1.27)/.07)**2));
+    const fold=strain*Math.cos(102*y+8*Math.sin(x*13+variant)+3*z);
+    p.position[i+2]+=.0052*Math.tanh(z*40)*fold;
+    for(let j=0;j<3;j++)p.color[i+j]*=1+.126*fold-.12*strain;
+   }
    for(let j=0;j<3;j++)p.color[i+j]*=wear;
   }
  }
@@ -46,7 +52,7 @@ export function makeInfectedModel(variant,pool){
    const bend=walk?Math.max(0,sign*weight)*(running?.96:.57)*(sign<0?.74:1):0;
    b[u].rotation.x=(walk?-sign*s*stride*(sign>0?1:.71+.24*limp):0)-bend*.42;
    b[u+1].rotation.x=bend;b[u+2].rotation.x=-b[u].rotation.x-bend*.78;
-   b[k].rotation.x=-(running?.73:.32)+sign*(.12*limp+(walk?s*.21:0));
+   b[k].rotation.x=-(running?.68:.25)+sign*(.19*limp+(walk?s*.28:0))+.084*Math.cos(t*.68+sign);
    b[k].rotation.z=sign*(.067+.05*limp);b[k+1].rotation.x=-.22-.11*Math.sin(t*.51+sign);
    b[k+2].rotation.set(.24+.12*limp,.08*weight,sign*.14*limp);
   }

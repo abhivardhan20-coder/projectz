@@ -51,7 +51,8 @@ function sculptHead(part,rgb,variant){
   const eye=side>0?gauss(Math.abs(x)-32,18)*gauss(y-58,11):0;
   const beard=side>0?gauss(y+14,19)*Math.min(1,Math.abs(x*.044)+.41):0;
   const freckles=Math.sin(x*7.1+y)*Math.sin(y*3.71-x*.81);
-  const tint=1-.26*eye-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
+  const orbit=gauss(y-51,4)*gauss(Math.abs(x)-31,16);
+  const tint=1-.35*eye-(variant?.23:.09)*orbit-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
   return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)];
  });
  for(const s of [-1,1]){
@@ -114,22 +115,23 @@ export function civilianFeatures(rig,variant=0){
  function join(a,b,c,d){ix.push(a,b,d,b,c,d);}
  const n=24;
  for(let r=0;r<=6;r++)for(let j=0;j<n;j++){
-  const a=j*Math.PI*2/n,t=(.96-.39*Math.cos(a))*r/6*1.67+.01;
-  const k=vertex(.087*Math.sin(a)*Math.sin(t),.075+.104*Math.cos(t),-.011+.10*Math.cos(a)*Math.sin(t),dye,.84+.14*Math.cos(a*7));
+  const a=j*Math.PI*2/n,t=(1.93-.64*Math.cos(a)+.062*Math.sin(5*a))*r/6+.01;
+  const k=vertex(.087*Math.sin(a)*Math.sin(t),.075+.104*Math.cos(t),-.006+.107*Math.cos(a)*Math.sin(t),dye,.84+.14*Math.cos(a*7));
   if(r){const p=j?k-1:k+n-1;join(p-n,k-n,k,p);}
  }
  // Overlapping tapered ribbons sweep away from the crown. Their curl,
  // length and direction vary, while the roots stay attached to the scalp.
- const count=variant?46:134;
+ const count=variant?42:107;
  for(let i=0;i<count;i++){
   const phi=i*2.39996+variant,depth=(i*17%count)/count,side=Math.cos(phi);
-  const start=.08+depth*(.95-.49*side),length=(variant?.63:.82)+.12*Math.sin(13*i);
+  const start=.14+depth*(1.28-.59*side),length=(variant?.68:.82)+.12*Math.sin(13*i);
   const shade=.64+.63*(.5+.5*Math.cos(i*37));
   for(let j=0;j<=5;j++){
-   const u=j/5,t=start+length*u,a=phi+.29*Math.sin(u*5+i)+.33*u+.065*Math.cos(u*9+phi);
-   const r=Math.sin(t)*(.093+.014*Math.sin(u*Math.PI)+.008*Math.cos(i*4));
-   const y=.075+.107*Math.cos(t)-.009*u*u+.014*Math.sin(6*u+i);
-   const width=(.0105+.003*Math.cos(i*13))*(1-u*u)+.00022;
+   const u=j/5,t=start+length*u,a=phi+.14*Math.sin(u*5+i)+.29*u+.041*Math.cos(u*9+phi);
+   const r=Math.sin(t)*(.096+.012*Math.sin(u*Math.PI)+.005*Math.cos(i*4));
+   const fringe=Math.max(0,Math.cos(a))**3;
+   const y=.075+.107*Math.cos(t)-.005*u*u+.008*Math.sin(6*u+i)+.023*fringe*u;
+   const width=(.016+.003*Math.cos(i*13))*(1-u*u*u)+.0011;
    for(const side of [-1,0,1]){
     const edge=width*side,depth=r-.005*side*side;
     const k=vertex(Math.sin(a)*depth+edge*Math.cos(a),y,-.012+1.14*Math.cos(a)*depth-edge*Math.sin(a),dye,shade*(side===0?1.16:.77));
@@ -153,12 +155,12 @@ export function civilianFeatures(rig,variant=0){
   const angle=u=>s*u*(variant?1.9:.94);
   // Rim, sclera, iris and a recessed upper eyelid.
   strip(s*32,59,16,variant?0x56382e:0x86543a,(u,v)=>[angle(u)-1+v*(1-u*u)*6,1.3]);
-  strip(s*32,59,14,0xb79d82,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?3.4:4.6),2.0+1.1*(1-u*u)]);
-  strip(s*32,59,4.7,0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
+  strip(s*32,59,13,variant?0x948475:0xb29985,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?2.8:3.9),2.0+1.1*(1-u*u)]);
+  strip(s*32,59,5.2,0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
   strip(s*32,59,2.3,0x171610,(u,v)=>[v*Math.sqrt(1-u*u)*2.9,4.8]);
-  strip(s*32,59,15,0x422a20,(u,v)=>[angle(u)+(4.5+v*.91)*(1-u*u),4]);
+  strip(s*32,59,14,0x57382b,(u,v)=>[angle(u)+(3.7+v*.83)*(1-u*u),4]);
   strip(s*32,59,15,variant?0x895c47:0xb97d5d,(u,v)=>[angle(u)+(-4.4+v*.94)*(1-u*u),2.9]);
-  strip(s*33,71,22,dye,(u,v)=>[3.6*(1-u*u)+angle(u)+v*(2.4-1.6*s*u)*Math.sqrt(1-u*u),1.75]);
+  strip(s*33,variant?68:70,21,dye,(u,v)=>[3.6*(1-u*u)+angle(u)+v*(2.4-1.6*s*u)*Math.sqrt(1-u*u),1.75]);
   strip(s*8,27,3.9,0x5c3628,(u,v)=>[v*(1-u*u)*1.42-s*u*.7,1.4]);
   // The helix folds around a warmer, shallow inner ear.
   for(let j=0;j<=16;j++){

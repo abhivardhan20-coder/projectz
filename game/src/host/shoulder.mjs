@@ -101,7 +101,15 @@ export function tailor(outfit){
   seam(cargo.parts.panel,thigh,[[side*.202,.678,-.003,.008,.054],[side*.202,.683,-.003,.009,.061],[side*.190,.72,-.003,.015,.061],[side*.182,.727,-.003,.010,.057]],0x7c705a,12);
   for(const offset of [-.035,.035])seam(cargo.parts.trim,thigh,[[side*.211,.683,offset,.003,.009],[side*.212,.70,offset,.003,.009]],0x443b2c,6);
   // Worn rubber welt, padded collar, divided lacing over the instep.
-  seam(shoe.parts.sole,ankle,[[x,.018,.046,.057,.135],[x,.024,.046,.058,.136],[x,.036,.046,.057,.135],[x,.041,.046,.054,.131]],0x968972,20);
+  // Tint the actual asymmetric last. A second elliptical welt intersected
+  // the forward rubber band and broke into black slivers during toe flex.
+  const rim=shoe.parts.midsole;
+  for(let i=0;i<rim.position.length;i+=3){
+   const [u,v,w]=rim.position.slice(i,i+3);
+   if(u*side<=0)continue;
+   const dust=.77+.065*Math.cos(w*169+u*83)-.09*Math.exp(-(((v-.035)/.004)**2));
+   rim.color[i]*=dust;rim.color[i+1]*=dust*.95;rim.color[i+2]*=dust*.82;
+  }
   seam(shoe.parts.trim,ankle,[[x,.106,-.012,.046,.057],[x,.126,-.012,.047,.058],[x,.138,-.012,.043,.055],[x,.139,-.012,.035,.046]],0x8d826c,16);
   for(let j=0;j<5;j++)for(const s of [-1,1]){
    const z=.036+j*.016,y=.134-j*.006;
@@ -124,6 +132,7 @@ export function createSurvivor(world,state){
   const pack=world.wearables?.survivorPack(rig);if(pack)parts.push(pack);
   const eye=new T.Vector3(),delta=new T.Vector3();
   let reach=null,phase=0,clock=0,stride=0,duck=0,swim=0,hit=0,use=0,health=state.player.health;
+  let drive=0,strafe=0,run=0;
   let closed=false,eyeView=false,turn=0,lastYaw=state.player.yaw??0;
   function step(player,{velocity=[0,0,0],crouched=false,swimming=false,sprinting=false,melee=false,dt=0}={}){
    const b=rig.bones,speed=Math.hypot(velocity[0],velocity[2]),yaw=player.yaw;
@@ -134,35 +143,59 @@ export function createSurvivor(world,state){
    turn+=(clamp(dt?dy/dt:0,-3,3)-turn)*ease;
    clock+=dt;stride+=(Math.min(1,speed/.9)-stride)*ease;
    duck+=(Number(crouched)-duck)*ease;swim+=(Number(swimming)-swim)*ease;
-   phase+=speed*dt*Math.PI/(sprinting?1.07:crouched?.47:.74);
+   run+=(Number(sprinting)-run)*ease;
+   const stepLength=.74+.33*run-.27*duck;
+   phase+=speed*dt*Math.PI/stepLength;
    if(health>player.health)hit=1;health=player.health;
    if(melee)use=1;
    use=Math.max(0,use-dt*2.45);hit=Math.max(0,hit-dt*3);
-   const recoil=Math.sin(hit*Math.PI),action=Math.sin(use*Math.PI),s=Math.sin(phase);
+   // Front-load the reach and return through guard. The old sine was still
+   // nearly at full extension in the recorded recovery frame.
+   const recoil=Math.sin(hit*Math.PI),action=Math.sin(Math.PI*(1-use*use)),s=Math.sin(phase);
    const direction=forward/Math.max(.01,speed),lateral=side/Math.max(.01,speed);
-   const swing=stride*(sprinting?.71:.47),breath=Math.sin(clock*2.25);
+   drive+=(direction-drive)*ease;strafe+=(lateral-strafe)*ease;
+   const swing=stride*(.47+.24*run),breath=Math.sin(clock*2.25);
    const transfer=stride*Math.cos(phase)*(1-swim);
-   b[0].position.set(.022*transfer,.87-.019*s*s*stride+.003*breath-.355*duck+.21*swim,-.057*duck);
+   // Lower the pelvis by the loss of vertical reach at heel strike.
+   // Sprint has a shorter stance interval, with both soles briefly clear.
+   const half=stepLength*(.5-.15*run)*stride;
+   const drop=.82-Math.sqrt(.82**2-(half*s)**2);
+   const hip=.865-drop*(1-duck)+.003*breath-.323*duck+.21*swim;
+   b[0].position.set(.022*transfer,hip,-.057*duck);
    b[0].rotation.set(.81*swim,.09*s*stride,-.043*transfer);
    b[1].rotation.x=.09+.14*stride+.39*duck-.23*recoil;
    b[2].rotation.set(.017*breath,-.20*s*stride+.45*action-.032*turn,.055*lateral*stride-.015*turn);
    b[4].rotation.set(-.06-.15*stride-.25*duck+.11*recoil,.065*s*stride+.055*turn,.016*breath);
    for(const [k,u,sign] of [[5,11,-1],[8,14,1]]){
-    const wave=sign*s,lift=Math.max(0,sign*Math.cos(phase))*stride;
-    const flex=lift*(sprinting?1.08:.68)*(1-.67*duck);
-    const push=Math.max(0,-wave)*stride*(1-duck)*(1-swim);
-    b[u].rotation.set(-wave*swing*direction-.95*duck-.48*flex,0,wave*swing*lateral);
-    b[u+1].rotation.x=.065+flex+1.76*duck;
-    b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.87+.18*push;
-    b[sign<0?17:18].rotation.x=-.24*push;
-    b[k].rotation.set(wave*swing*.80*direction-.105-.03*breath*sign-.15*duck-(k===5?action*1.08:0)-swim*(1.2+.81*wave),0,sign*(.025+.05*stride+.22*swim));
-    b[k+1].rotation.x=-.18-stride*(sprinting?.74:.21)-.23*duck-.13*wave*stride-(k===5?.27*action:0);
+    // Solve in the existing bind frame. The shin and thigh have
+    // different lengths and the authored knee is 13 mm forward.
+    const wave=sign*s,progress=((phase/(2*Math.PI)+(sign>0?.25:.75))%1);
+    const support=.5-.15*run,flight=1-support;
+    const t=Math.min(1,progress/flight),lift=Math.sin(Math.PI*t)**2*stride;
+    const sweep=progress<flight?2*t*t*(3-2*t)-1:1-2*(progress-flight)/support;
+    const z=half*sweep*drive-.019+.057*duck-.119*lift*run;
+    const down=hip+.045-.095-lift*(.095+.136*run-.036*duck);
+    const r2=z*z+down*down+(half*sweep*strafe)**2;
+    const bend=Math.acos(clamp((r2-.4282**2-.3943**2)/(2*.4282*.3943),-.998,.993));
+    const pitch=-Math.atan2(z,down)-Math.atan2(.3943*Math.sin(bend),.4282+.3943*Math.cos(bend))+.03036;
+    const push=Math.max(0,-sweep)*lift*(1-duck)*(1-swim);
+    b[u].rotation.set(pitch*(1-swim)-.4*wave*swim,0,Math.atan2(half*sweep*strafe,down));
+    b[u+1].rotation.x=(bend-.1116)*(1-swim)+.52*lift*swim;
+    b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x+.26*push;
+    b[u+2].rotation.z=-b[u].rotation.z;
+    b[sign<0?17:18].rotation.x=-.18*push;
+    b[k].rotation.set(wave*swing*.80*drive-.105-.03*breath*sign-.15*duck-(k===5?action*1.43:0)-swim*(1.2+.81*wave),0,sign*(.025+.05*stride+.22*swim));
+    b[k+1].rotation.x=-.18-stride*(.21+.53*run)-.23*duck-.13*wave*stride-(k===5?.27*action:0);
     b[k+2].rotation.set(.09*wave*stride,.11*sign,-.095*sign);
    }
    pack?.sync(transfer,duck,swim);
   }
   function place(position,yaw,height){
    eye.copy(position);root.position.copy(eye);root.position.y-=height;root.rotation.y=yaw+Math.PI;
+   // A standing legacy save may still have the bare terrain elevation.
+   // Match the same road crown as navigation before the first displacement.
+   const paved=world.modularRoads?.heightAt(eye.x,eye.z);
+   if(Number.isFinite(paved)&&paved>root.position.y&&paved-root.position.y<=.32)root.position.y=paved;
   }
   function project(camera,pitch,yaw,dt=0){
    const p=state.player;
