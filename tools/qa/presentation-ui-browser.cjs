@@ -45,6 +45,25 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   assert.equal(await page.locator('#stats .vital-value').count(),6);assert.ok(await page.locator('#stats .vital-value').evaluateAll(nodes=>nodes.every(n=>/^\d{3}$/.test(n.textContent))));
   assert.ok(await page.locator('#place').innerText());
   assert.equal(await page.getByRole('button',{name:'Pause',exact:true}).count(),1);
+  const original=page.viewportSize();report.hud=[];
+  for(const [width,height] of [[1917,856],[3440,1440],[360,640],[800,560],[960,540]]){
+   await page.setViewportSize({width,height});
+   const measured=await page.evaluate(()=>{
+    const rect=id=>document.getElementById(id).getBoundingClientRect().toJSON();
+    const w=Math.min(innerWidth,innerHeight*16/9),h=w*9/16;
+    const bounds={left:(innerWidth-w)/2,right:(innerWidth+w)/2,top:(innerHeight-h)/2,bottom:(innerHeight+h)/2};
+    return {bounds,boxes:Object.fromEntries(['hud','place','stats','pause','crosshair','prompt'].map(id=>[id,rect(id)]))};
+   });
+   const {bounds,boxes}=measured;report.hud.push({width,height,...measured});
+   for(const [id,r] of Object.entries(boxes)){
+    if(id==='prompt'&&!r.width)continue;
+    assert.ok(r.width&&r.height&&r.left>=bounds.left-1&&r.top>=bounds.top-1&&r.right<=bounds.right+1&&r.bottom<=bounds.bottom+1,id+' outside playable frame at '+width);
+   }
+   const c=boxes.crosshair;
+   assert.ok(Math.abs(c.left+c.right-width)<1&&Math.abs(c.top+c.bottom-height)<1,'off-centre reticle');
+   assert.ok(boxes.stats.right<=boxes.place.left&&boxes.place.right<=boxes.pause.left,'overlapping HUD at '+width);
+  }
+  await page.setViewportSize(original);
   const diag=()=>page.evaluate(()=>window.hillviewEnvironmentDiagnostics());const first=(await diag()).position;await page.keyboard.down('KeyW');await page.waitForTimeout(600);await page.keyboard.up('KeyW');assert.deepEqual((await diag()).position,first);
   await page.keyboard.down('KeyZ');try{await page.waitForFunction(p=>{const q=window.hillviewEnvironmentDiagnostics().position;return Math.hypot(q[0]-p[0],q[2]-p[2])>.2;},first,{timeout});}finally{await page.keyboard.up('KeyZ');}
   await page.keyboard.press('KeyI');await page.getByRole('heading',{name:'Inventory',exact:true}).waitFor({timeout});assert.ok(await page.getByRole('heading',{name:'Crafting',exact:true}).isVisible());assert.ok(await page.getByRole('progressbar',{name:'Carried inventory weight'}).isVisible());
