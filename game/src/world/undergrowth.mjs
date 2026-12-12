@@ -85,9 +85,11 @@ export function undergrowth(tile,trees=[]){
  mesh.name=wet?'Estuary sedges':'Woodland fronds';mesh.receiveShadow=true;mesh.computeBoundingSphere();tile.group.add(mesh);
  // Evaluate the seeded density prefix, never the previous frame's compacted list.
  // Wind displaces a blade in the local plane before the instance transform.
- // Bound both scale factors, including leaning stems, at maximum blade height.
+ // For a rotation with diagonal scale, projecting into and back out of
+ // the blade's local XZ plane costs at most the square of its largest
+ // scale. Store that bound per clump. The swing factor is in [-.28,1].
  g.computeBoundingBox();
- const drift=2*Math.max(0,...matrices.map(m=>m.getMaxScaleOnAxis()))**2*g.boundingBox.max.y**2;
+ const drift=Math.max(Math.abs(g.boundingBox.min.y),Math.abs(g.boundingBox.max.y))**2;
  const cull=createVistaCuller([mesh]);
  const floor=floorDetail(tile,wet,row*span,span,rand,trees);
  return {prepareCamera(camera){
@@ -210,23 +212,25 @@ export function createVistaCuller(meshes){
   const source=mesh.instanceMatrix.array.slice(),n=mesh.count;
   const colors=mesh.instanceColor?.array.slice();
   mesh.instanceColor?.setUsage(T.DynamicDrawUsage);
+  const scaleSquared=new Float64Array(n);
   const ids=Int32Array.from({length:n},(_,i)=>i);
   mesh.geometry.computeBoundingSphere();
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   const bounds=Array.from({length:n},(_,i)=>{
    mesh.getMatrixAt(i,matrix);
+   scaleSquared[i]=matrix.getMaxScaleOnAxis()**2;
    const b=mesh.geometry.boundingSphere.clone().applyMatrix4(matrix);
    b.radius+=.65;return b;
   });
-  return {mesh,source,colors,bounds,ids};
+  return {mesh,source,colors,bounds,ids,scaleSquared};
  });
  return (camera,limit=Infinity,windMargin=0)=>{
   frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
-  for(const {mesh,source,colors,bounds,ids} of batches){
+  for(const {mesh,source,colors,bounds,ids,scaleSquared} of batches){
    let count=0,dirty=false;
    const n=Math.min(bounds.length,limit);
    for(let i=0;i<n;i++){
-    sphere.copy(bounds[i]);sphere.radius+=windMargin;
+    sphere.copy(bounds[i]);sphere.radius+=windMargin*scaleSquared[i];
     if(!frustum.intersectsSphere(sphere.applyMatrix4(mesh.matrixWorld)))continue;
     if(ids[count]!==i){
      mesh.instanceMatrix.array.set(source.subarray(i*16,i*16+16),count*16);

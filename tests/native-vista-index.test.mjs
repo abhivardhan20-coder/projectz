@@ -82,3 +82,51 @@ test('vista culls only off-camera instances and restores original transforms whe
   assert.deepEqual(visible(0),[-10,-20]);
  }finally{mesh.dispose();mesh.geometry.dispose();mesh.material.dispose();}
 });
+
+test('gust culling retains every swept blade and its seeded tint across turns',async()=>{
+ const {undergrowth}=await import('../game/src/world/undergrowth.mjs');
+ const camera=new T.PerspectiveCamera(42.99566141876367,16/9,.15,230);
+ camera.position.set(269.50215467163804,2.541874332846833,150.56);
+ const planes=new T.Frustum(),clip=new T.Matrix4(),m=new T.Matrix4(),vertex=new T.Vector3();
+ let gustTriangles=0;
+ for(const id of ['9:4','9:5']){
+  const group=new T.Group(),layer=undergrowth({id,group}),mesh=group.getObjectByName('Estuary sedges');
+  const g=mesh.geometry,xyz=g.attributes.position;
+  const matrix=mesh.instanceMatrix.array.slice(),tints=mesh.instanceColor.array.slice();
+  group.updateMatrixWorld(true);
+  try{
+   for(const [yaw,wind] of [[-Math.PI/2,[5.2539,1.3116]],[.85,[0,0]],[-2.4,[8,-3]],[-Math.PI/2,[0,0]]]){
+    camera.rotation.set(-.36,yaw,0,'YXZ');camera.updateMatrixWorld(true);
+    planes.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    layer.tick({camera,quality:'high',wind},1.2);layer.prepareCamera(camera);
+    if(yaw===-Math.PI/2&&wind[0])gustTriangles+=mesh.count*g.index.count/3;
+    const retained=new Set();
+    for(let j=0;j<mesh.count;j++){
+     mesh.getMatrixAt(j,m);
+     const i=matrix.findIndex((v,k)=>k%16===12&&v===m.elements[12]&&matrix[k+2]===m.elements[14]);
+     assert.ok(i>=0);
+     const source=(i-12)/16;
+     retained.add(source);
+     assert.deepEqual(mesh.instanceColor.array.slice(3*j,3*j+3),tints.slice(3*source,3*source+3));
+    }
+    for(let j=0;j<matrix.length/16;j++){
+     if(retained.has(j))continue;
+     m.fromArray(matrix,16*j);
+     const a=m.elements,dx=.044*(a[0]*wind[0]+a[2]*wind[1]),dz=.044*(a[8]*wind[0]+a[10]*wind[1]);
+     // At least one plane must exclude the whole cluster even at both
+     // extrema of the wind function, including all connecting triangles.
+     assert.ok(planes.planes.some(plane=>{
+      for(let k=0;k<xyz.count;k++)for(const swing of [-.28,1]){
+       vertex.fromBufferAttribute(xyz,k);
+       const amount=vertex.y*vertex.y*swing;
+       vertex.x+=amount*dx;vertex.z+=amount*dz;
+       if(plane.distanceToPoint(vertex.applyMatrix4(m))>=0)return false;
+      }
+      return true;
+     }),id+' '+j);
+    }
+   }
+  }finally{layer.dispose();}
+ }
+ assert.ok(gustTriangles>0&&gustTriangles<25000,'gusted sedges '+gustTriangles);
+});
