@@ -8,7 +8,7 @@ import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
 import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubGroundAllowed,shrubRect,shrubOverlap} from './shrub-layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
-import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch} from './traffic-dressing.mjs';
+import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
 import {terrainClutterZones,siteClutterZones,populateClutterZones} from './clutter-layout.mjs';
 import {createClutterWorld} from './clutter-world.mjs';
@@ -174,7 +174,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  function remove(id){const o=owners.get(id);if(!o)return;o.cancelled=true;owners.delete(id);shrubs?.remove(id.startsWith('cell:')?'town:'+id.slice(5):id);clutter.remove(id);resources.remove(id);for(const f of o.leases)f();o.root.removeFromParent();o.root.clear();}
  const kitFor=key=>{if(!kits.has(key))kits.set(key,loaders[key]());return kits.get(key);};
  async function mount(o,p){
-  let h,packed;
+  let h,packed,appliedSignalPatch;
   try{
    if(p.key==='resource-zone'){let options={};if(!p.site&&naturalClutter){const specs=await terrainResources(o.id.slice(5)),project=await wave.prepareGroundResourceProjection();if(closed||o.cancelled)return;options={specs,project};}const r=resources.mount(o.id,o.root,p.site??null,clutter.states(o.id),options);if(r)for(const s of r.rows)o.ids.push(s.spec.asset);return;}
    if(p.key==='clutter-zone'){const zones=p.site?siteClutterZones(p.site,p.reserved):p.zones;const r=clutter.mount(o.id,o.root,zones,p.site??null,actor);if(r)for(const s of r.states)o.ids.push(s.assetId);return;}
@@ -188,8 +188,9 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
     h=await wave.grassBatch(p.id,p.points);if(closed||o.cancelled){h.dispose();return;}
     o.root.add(h.group);o.grass+=p.points.length;o.ids.push(p.id);o.leases.push(()=>h.dispose());return;
    }
-   const options={instanceId:p.identity+':'+(++seq),lod:2,seed:413,quality:'low',length:p.length,height:p.height,...p.options,...(p.signal&&signalState?trafficVisualPatch(p.signal,signalState):{})};
+   const options={instanceId:p.identity+':'+(++seq),lod:2,seed:413,quality:'low',length:p.length,height:p.height,...p.options};
    if(p.key.startsWith('wave:'))h=await wave.create(p.key.slice(5),p.id,{lod:p.tree?3:2,seed:413});
+   else if(p.signal){const mounted=await mountTrafficSignal(kitFor(p.key),p.id,options,p.signal,()=>signalState??trafficClock(0,false),()=>closed||o.cancelled);if(!mounted)return;h=mounted.handle;appliedSignalPatch=mounted.patch;}
    else h=(await kitFor(p.key)).create(p.id,options);
    const release=()=>{packed?.dispose();(h.release??h.dispose)?.call(h);};
    if(closed||o.cancelled){release();return;}
@@ -201,7 +202,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    if(b.isEmpty()||![...b.min.toArray(),...b.max.toArray()].every(Number.isFinite)){release();return;}
    if(!o.isSite&&!p.road&&(parcels.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])||(!p.trafficFixture&&roadBounds.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])))){release();return;}
    o.root.add(root);o.ids.push(p.id);
-   if(p.signal)signals.set(p.identity,{h,signal:p.signal,last:JSON.stringify(trafficVisualPatch(p.signal,signalState??trafficClock(0,false)))});
+   if(p.signal)signals.set(p.identity,{h,signal:p.signal,last:JSON.stringify(appliedSignalPatch)});
    o.leases.push(()=>{signals.delete(p.identity);root.removeFromParent();release();});
    if(climbing&&p.key==='boundary'&&p.id==='BOUNDARY_WoodenPrivacyFence')climbing.fence(o,root,h,p.identity);
    if(p.trafficFixture)for(const c of h.getCollisionDescriptors?.()??[]){if(!c.navigation)continue;const [cx,cy,cz]=c.center,cos=Math.cos(p.yaw),sin=Math.sin(p.yaw);const radius=c.shape==='cylinder'?c.radius:Math.hypot(c.size[0],c.size[2])/2;const height=c.height??c.size[1];o.blocks.push({x:p.x+cos*cx+sin*cz,z:p.z-sin*cx+cos*cz,y:ground+cy-height/2,r:radius,h:height});}

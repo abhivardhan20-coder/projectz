@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
 import {CAT,createRawInstance,createTrafficInfrastructureKit} from '../game/src/assets/infrastructure/traffic.mjs';
 import {townPlan,createTownDressing} from '../game/src/world/town-dressing.mjs';
-import {createTrafficVisualClock,stopBarPlan} from '../game/src/world/traffic-dressing.mjs';
+import {createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal,stopBarPlan} from '../game/src/world/traffic-dressing.mjs';
 import {roadNodes,roadSection,scale,sites} from '../game/src/world/layout.mjs';
 import {surfaceAt,heightAt} from '../game/src/world/civil-mesh.mjs';
 import {createModularRoadSystem,roadModulePlan,validateRoadPlan} from '../game/src/world/modular-roads.mjs';
@@ -66,4 +66,37 @@ test('real chunk-owned native MID signals respond to host power, preserve IDs an
   await frame(false,0);lit=0;for(const g of roots())g.traverse(o=>{if(o.isMesh&&o.material?.emissiveIntensity>0&&o.material?.name?.startsWith('lit'))lit++;});assert.equal(lit,0);
   assert.deepEqual(errors,[]);for(const t of tiles)town.removeTile(t.id);assert.equal(town.stats().traffic.mounted,0);assert.ok(tiles.every(t=>t.group.children.length===0));
  }finally{await town.close();reset();}
+});
+
+test('pedestrian visual identity changes only for visible R03 display changes, preserving the actual phase clock',()=>{
+ const clock=createTrafficVisualClock(),keys=new Set(),walkKeys=new Set(),clearanceKeys=new Set(),walkSeconds=new Set();
+ for(let second=0;second<45;second++){
+  const s=clock(second*48,true),patch=trafficVisualPatch('pedestrian',s);keys.add(JSON.stringify(patch));
+  if(s.pedestrian==='walk'){walkSeconds.add(s.countdown);walkKeys.add(JSON.stringify(patch));assert.equal(patch.countdown,0);}
+  if(s.pedestrian==='clearance'){clearanceKeys.add(JSON.stringify(patch));assert.equal(patch.countdown,s.countdown);}
+ }
+ assert.equal(walkSeconds.size,7);assert.equal(walkKeys.size,1);assert.equal(clearanceKeys.size,4);assert.equal(keys.size,6);
+ assert.deepEqual(trafficVisualPatch('pedestrian',clock(20*48,false)),{power:false,pedestrian:'off',countdown:0});
+ // Native raw descriptors differ only in an invisible display material key.
+ const p=fixtures().find(p=>p.signal==='pedestrian');
+ const h=(countdown)=>createRawInstance(p.id,{...p.options,instanceId:'parity',pedestrian:'walk',power:true,countdown});
+ const a=h(7),b=h(0);
+ try{
+  const shape=raw=>JSON.stringify(raw,(key,value)=>typeof value==='string'?value.replace(/graphic~ped_walk~\d+~0/g,'graphic~ped_walk~0~0'):value);
+  assert.equal(shape(a.raw),shape(b.raw));assert.deepEqual(a.getCollisionDescriptors(),b.getCollisionDescriptors());assert.deepEqual(a.getSockets(),b.getSockets());assert.deepEqual(a.getBounds(),b.getBounds());
+ }finally{a.dispose();b.dispose();}
+});
+test('deferred traffic creation samples the latest phase and never records unapplied state',async()=>{
+ const clock=createTrafficVisualClock();let phase=clock(0,false),release,calls=0;
+ const kit={create(id,options){calls++;return {id,options};}};
+ const deferred=new Promise(r=>release=r);
+ const request=mountTrafficSignal(deferred,'TRAFFIC_PedestrianSignal',{instanceId:'fixture'},'pedestrian',()=>phase);
+ phase=clock(18*48,true);release(kit);const mounted=await request;
+ assert.equal(calls,1);assert.equal(mounted.patch.pedestrian,'walk');assert.equal(mounted.handle.options.countdown,0);
+ assert.deepEqual(mounted.patch,trafficVisualPatch('pedestrian',phase));
+ // A phase change after construction still differs from the applied patch.
+ phase=clock(25*48,true);assert.notDeepEqual(mounted.patch,trafficVisualPatch('pedestrian',phase));
+ let finish,cancelled=false;const wait=new Promise(r=>finish=r);
+ const retired=mountTrafficSignal(wait,'TRAFFIC_PedestrianSignal',{},'pedestrian',()=>phase,()=>cancelled);
+ cancelled=true;finish(kit);assert.equal(await retired,null);assert.equal(calls,1);
 });

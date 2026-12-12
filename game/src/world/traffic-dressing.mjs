@@ -69,7 +69,19 @@ export function createTrafficVisualClock(){
  };
 }
 export function trafficVisualPatch(signal,s){
- return signal==='pedestrian'?{power:s.powered,pedestrian:s.pedestrian,countdown:s.countdown}:{power:s.powered,aspect:s[signal]};
+ // The R03 artwork draws a numeral only in clearance. Walk, off and
+ // don't-walk never read the number. Keep the real clock's countdown, but
+ // use a canonical visual key so an invisible second cannot allocate a new
+ // 512px canvas, rebuild geometry or trigger another shader/texture upload.
+ return signal==='pedestrian'?{power:s.powered,pedestrian:s.pedestrian,countdown:s.powered&&s.pedestrian==='clearance'?s.countdown:0}:{power:s.powered,aspect:s[signal]};
+}
+// Wait for the asynchronous kit before reading the phase. Return the
+// actual patch passed to create(), not a later sample of the host clock.
+export async function mountTrafficSignal(kitPromise,id,options,signal,readState,isCancelled=()=>false){
+ const kit=await kitPromise;
+ if(isCancelled())return null;
+ const patch=trafficVisualPatch(signal,readState());
+ return {handle:kit.create(id,{...options,...patch}),patch};
 }
 export function stopBarPlan(){
  return [...directions.map(d=>({node:'MID',d})),...['WR','MR'].map((node,i)=>({node,d:directions.find(q=>q.name===(i===0?'E':'W'))}))].map(({node,d})=>({id:'traffic:stopbar:'+node+':'+d.name,node,approach:d.name,f:d.f,center:roadNodes[node].map(v=>v*scale),distance:roadSection.total/2+.48,near:.22,far:3.05,depth:.32}));
