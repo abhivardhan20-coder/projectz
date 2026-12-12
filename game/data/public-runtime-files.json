@@ -156,6 +156,8 @@
     "game/src/wasm/hillview.mjs",
     "game/src/wasm/hillview_bg.wasm",
     "game/src/wasm/runtime.mjs",
+    "game/src/wasm/terrain-jobs.mjs",
+    "game/src/wasm/terrain-worker.mjs",
     "game/src/world/apartment-hillview.mjs",
     "game/src/world/apartment-loot.mjs",
     "game/src/world/civil-mesh.mjs",
