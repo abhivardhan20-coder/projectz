@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "joints": [
+    {
+      "node": 2,
+      "name": "Root"
+    },
+    {
+      "node": 3,
+      "name": "Body"
+    },
+    {
+      "node": 4,
+      "name": "Hips"
+    },
+    {
+      "node": 5,
+      "name": "Abdomen"
+    },
+    {
+      "node": 6,
+      "name": "Torso"
+    },
+    {
+      "node": 7,
+      "name": "Chest"
+    },
+    {
+      "node": 8,
+      "name": "Neck"
+    },
+    {
+      "node": 9,
+      "name": "Head"
+    },
+    {
+      "node": 11,
+      "name": "Shoulder.L"
+    },
+    {
+      "node": 12,
+      "name": "UpperArm.L"
+    },
+    {
+      "node": 13,
+      "name": "LowerArm.L"
+    },
+    {
+      "node": 14,
+      "name": "Wrist.L"
+    },
+    {
+      "node": 15,
+      "name": "Index1.L"
+    },
+    {
+      "node": 16,
+      "name": "Index2.L"
+    },
+    {
+      "node": 17,
+      "name": "Index3.L"
+    },
+    {
+      "node": 18,
+      "name": "Index4.L"
+    },
+    {
+      "node": 20,
+      "name": "Middle1.L"
+    },
+    {
+      "node": 21,
+      "name": "Middle2.L"
+    },
+    {
+      "node": 22,
+      "name": "Middle3.L"
+    },
+    {
+      "node": 23,
+      "name": "Middle4.L"
+    },
+    {
+      "node": 25,
+      "name": "Ring1.L"
+    },
+    {
+      "node": 26,
+      "name": "Ring2.L"
+    },
+    {
+      "node": 27,
+      "name": "Ring3.L"
+    },
+    {
+      "node": 28,
+      "name": "Ring4.L"
+    },
+    {
+      "node": 30,
+      "name": "Pinky1.L"
+    },
+    {
+      "node": 31,
+      "name": "Pinky2.L"
+    },
+    {
+      "node": 32,
+      "name": "Pinky3.L"
+    },
+    {
+      "node": 33,
+      "name": "Pinky4.L"
+    },
+    {
+      "node": 35,
+      "name": "Thumb1.L"
+    },
+    {
+      "node": 36,
+      "name": "Thumb2.L"
+    },
+    {
+      "node": 37,
+      "name": "Thumb3.L"
+    },
+    {
+      "node": 39,
+      "name": "Shoulder.R"
+    },
+    {
+      "node": 40,
+      "name": "UpperArm.R"
+    },
+    {
+      "node": 41,
+      "name": "LowerArm.R"
+    },
+    {
+      "node": 42,
+      "name": "Wrist.R"
+    },
+    {
+      "node": 43,
+      "name": "Index1.R"
+    },
+    {
+      "node": 44,
+      "name": "Index2.R"
+    },
+    {
+      "node": 45,
+      "name": "Index3.R"
+    },
+    {
+      "node": 46,
+      "name": "Index4.R"
+    },
+    {
+      "node": 48,
+      "name": "Middle1.R"
+    },
+    {
+      "node": 49,
+      "name": "Middle2.R"
+    },
+    {
+      "node": 50,
+      "name": "Middle3.R"
+    },
+    {
+      "node": 51,
+      "name": "Middle4.R"
+    },
+    {
+      "node": 53,
+      "name": "Ring1.R"
+    },
+    {
+      "node": 54,
+      "name": "Ring2.R"
+    },
+    {
+      "node": 55,
+      "name": "Ring3.R"
+    },
+    {
+      "node": 56,
+      "name": "Ring4.R"
+    },
+    {
+      "node": 58,
+      "name": "Pinky1.R"
+    },
+    {
+      "node": 59,
+      "name": "Pinky2.R"
+    },
+    {
+      "node": 60,
+      "name": "Pinky3.R"
+    },
+    {
+      "node": 61,
+      "name": "Pinky4.R"
+    },
+    {
+      "node": 63,
+      "name": "Thumb1.R"
+    },
+    {
+      "node": 64,
+      "name": "Thumb2.R"
+    },
+    {
+      "node": 65,
+      "name": "Thumb3.R"
+    },
+    {
+      "node": 67,
+      "name": "UpperLeg.L"
+    },
+    {
+      "node": 68,
+      "name": "LowerLeg.L"
+    },
+    {
+      "node": 70,
+      "name": "UpperLeg.R"
+    },
+    {
+      "node": 71,
+      "name": "LowerLeg.R"
+    },
+    {
+      "node": 73,
+      "name": "Foot.L"
+    },
+    {
+      "node": 75,
+      "name": "PT.L"
+    },
+    {
+      "node": 77,
+      "name": "Foot.R"
+    },
+    {
+      "node": 79,
+      "name": "PT.R"
+    }
+  ],
+  "skins": [
+    {
+      "joints": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "inverseBindMatrices": 912,
+      "skeleton": 2,
+      "inverseBindSHA256": "06d4d8eaa36943e17ac3c1f51f4068e38fd5a0a7ce1ac3f0f0d5fda7d2dbea69"
+    },
+    {
+      "joints": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "inverseBindMatrices": 912,
+      "skeleton": 2,
+      "inverseBindSHA256": "06d4d8eaa36943e17ac3c1f51f4068e38fd5a0a7ce1ac3f0f0d5fda7d2dbea69"
+    },
+    {
+      "joints": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "inverseBindMatrices": 912,
+      "skeleton": 2,
+      "inverseBindSHA256": "06d4d8eaa36943e17ac3c1f51f4068e38fd5a0a7ce1ac3f0f0d5fda7d2dbea69"
+    },
+    {
+      "joints": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "inverseBindMatrices": 912,
+      "skeleton": 2,
+      "inverseBindSHA256": "06d4d8eaa36943e17ac3c1f51f4068e38fd5a0a7ce1ac3f0f0d5fda7d2dbea69"
+    },
+    {
+      "joints": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        79
+      ],
+      "inverseBindMatrices": 913,
+      "skeleton": 2,
+      "inverseBindSHA256": "fd8c8ebf22af652b570448ee6721585efa8e6eacf6e408416ba76d93b2e34514"
+    }
+  ],
+  "modelTransforms": [
+    {
+      "name": "Adventurer_Feet",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        -0.707106828689575,
+        0,
+        0,
+        0.707106709480286
+      ],
+      "scale": [
+        100,
+        100,
+        100
+      ],
+      "skin": 0
+    },
+    {
+      "name": "Adventurer_Legs",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        -0.707106828689575,
+        0,
+        0,
+        0.707106709480286
+      ],
+      "scale": [
+        100,
+        100,
+        100
+      ],
+      "skin": 1
+    },
+    {
+      "name": "Adventurer_Body",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        -0.707106828689575,
+        0,
+        0,
+        0.707106709480286
+      ],
+      "scale": [
+        100,
+        100,
+        100
+      ],
+      "skin": 2
+    },
+    {
+      "name": "Adventurer_Head",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        -0.707106828689575,
+        0,
+        0,
+        0.707106709480286
+      ],
+      "scale": [
+        100,
+        100,
+        100
+      ],
+      "skin": 3
+    },
+    {
+      "name": "Backpack",
+      "position": [
+        0,
+        1.37266504764557,
+        -0.116643950343132
+      ],
+      "quaternion": [
+        -1.37678767941907e-7,
+        0.707106828689575,
+        0.70710676908493,
+        1.37678782152761e-7
+      ],
+      "scale": [
+        26.0768852233887,
+        26.0768852233887,
+        26.0768852233887
+      ],
+      "skin": 4
+    }
+  ],
+  "binding": "Source GLTFLoader identity bind; native adapter explicitly retains this convention. Node and joint transforms are not normalized independently."
+}

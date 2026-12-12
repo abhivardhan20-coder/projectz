@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "animations": [
+    {
+      "sourceName": "CharacterArmature|Death",
+      "name": "Death",
+      "duration": 1.0416666269302368,
+      "tracks": 30
+    },
+    {
+      "sourceName": "CharacterArmature|Gun_Shoot",
+      "name": "Gun_Shoot",
+      "duration": 0.5833333134651184,
+      "tracks": 34
+    },
+    {
+      "sourceName": "CharacterArmature|HitRecieve",
+      "name": "HitRecieve",
+      "duration": 0.5416666865348816,
+      "tracks": 18
+    },
+    {
+      "sourceName": "CharacterArmature|HitRecieve_2",
+      "name": "HitRecieve_2",
+      "duration": 0.5416666865348816,
+      "tracks": 19
+    },
+    {
+      "sourceName": "CharacterArmature|Idle",
+      "name": "Idle",
+      "duration": 1.6666666269302368,
+      "tracks": 21
+    },
+    {
+      "sourceName": "CharacterArmature|Idle_Gun",
+      "name": "Idle_Gun",
+      "duration": 1.6666666269302368,
+      "tracks": 35
+    },
+    {
+      "sourceName": "CharacterArmature|Idle_Gun_Pointing",
+      "name": "Idle_Gun_Pointing",
+      "duration": 1.6666666269302368,
+      "tracks": 35
+    },
+    {
+      "sourceName": "CharacterArmature|Idle_Gun_Shoot",
+      "name": "Idle_Gun_Shoot",
+      "duration": 0.6666666865348816,
+      "tracks": 38
+    },
+    {
+      "sourceName": "CharacterArmature|Idle_Neutral",
+      "name": "Idle_Neutral",
+      "duration": 1.6666666269302368,
+      "tracks": 29
+    },
+    {
+      "sourceName": "CharacterArmature|Idle_Sword",
+      "name": "Idle_Sword",
+      "duration": 1.6666666269302368,
+      "tracks": 34
+    },
+    {
+      "sourceName": "CharacterArmature|Interact",
+      "name": "Interact",
+      "duration": 1.25,
+      "tracks": 23
+    },
+    {
+      "sourceName": "CharacterArmature|Kick_Left",
+      "name": "Kick_Left",
+      "duration": 0.9166666865348816,
+      "tracks": 54
+    },
+    {
+      "sourceName": "CharacterArmature|Kick_Right",
+      "name": "Kick_Right",
+      "duration": 0.9166666865348816,
+      "tracks": 56
+    },
+    {
+      "sourceName": "CharacterArmature|Punch_Left",
+      "name": "Punch_Left",
+      "duration": 0.8333333134651184,
+      "tracks": 55
+    },
+    {
+      "sourceName": "CharacterArmature|Punch_Right",
+      "name": "Punch_Right",
+      "duration": 0.8333333134651184,
+      "tracks": 56
+    },
+    {
+      "sourceName": "CharacterArmature|Roll",
+      "name": "Roll",
+      "duration": 1.3333333730697632,
+      "tracks": 58
+    },
+    {
+      "sourceName": "CharacterArmature|Run",
+      "name": "Run",
+      "duration": 0.7916666865348816,
+      "tracks": 54
+    },
+    {
+      "sourceName": "CharacterArmature|Run_Back",
+      "name": "Run_Back",
+      "duration": 0.8333333134651184,
+      "tracks": 54
+    },
+    {
+      "sourceName": "CharacterArmature|Run_Left",
+      "name": "Run_Left",
+      "duration": 0.7916666865348816,
+      "tracks": 55
+    },
+    {
+      "sourceName": "CharacterArmature|Run_Right",
+      "name": "Run_Right",
+      "duration": 0.7916666865348816,
+      "tracks": 56
+    },
+    {
+      "sourceName": "CharacterArmature|Run_Shoot",
+      "name": "Run_Shoot",
+      "duration": 0.8333333134651184,
+      "tracks": 54
+    },
+    {
+      "sourceName": "CharacterArmature|Sword_Slash",
+      "name": "Sword_Slash",
+      "duration": 1,
+      "tracks": 37
+    },
+    {
+      "sourceName": "CharacterArmature|Walk",
+      "name": "Walk",
+      "duration": 1.3333333730697632,
+      "tracks": 37
+    },
+    {
+      "sourceName": "CharacterArmature|Wave",
+      "name": "Wave",
+      "duration": 1.6666666269302368,
+      "tracks": 23
+    }
+  ]
+}

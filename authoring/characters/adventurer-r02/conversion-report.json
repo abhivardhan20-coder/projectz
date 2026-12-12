@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "sourceSHA256": "83fc4691e7f842f1f2dd2380d1bf1c7dfd31c988b5794bf552ac5827adb1d89f",
+  "embeddedSHA256": "9ae2a37a0ba5bac9587089d377d10f66d43b68e2622d64ca0bfc47728715b414",
+  "geometrySHA256": "fcfb27a971e0c6e358c412c7e7b07fb4e0ea41d24955c9a4fd53b558b9ede0a4",
+  "nativeBytes": 2445356,
+  "descriptorBytes": 464155,
+  "triangles": 50792,
+  "vertices": 27449,
+  "primitives": 64,
+  "materials": 19,
+  "skins": 5,
+  "jointsPerSkin": 62,
+  "clips": 24,
+  "animationTracks": 965,
+  "maxWeightError": 4.6798959374427795e-8,
+  "maxJoint": 60,
+  "licenseStatus": "authoring only; public runtime approval and release budget pending",
+  "runtimeGLB": false
+}
