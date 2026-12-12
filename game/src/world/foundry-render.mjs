@@ -10,15 +10,43 @@ export function foundryAttributes(d){
  for(let i=0;i<count;i++){const x=d.position[i*3],z=d.position[i*3+2],f=terrainFieldAt(x,z,true),k=i*4;terrainMat0.set(f.w.subarray(0,4),k);terrainMat1.set(f.w.subarray(4,8),k);terrainMat2.set(f.w.subarray(8,12),k);terrainAux.set([f.moisture,f.wear,f.veg,(d.lod??0)/3],k);}
  const out={terrainMat0,terrainMat1,terrainMat2,terrainAux};cache.set(key,out);return out;
 }
+// ANGLE's D3D11 compiler has had failures translating indexed temporary
+// arrays and sampler-heavy functions. Preserve the donor's exact stable
+// top-three ranking, but emit scalar component reads and initialized
+// value-returning samples. No material, atlas, collision or layout changes.
+const weightComponents=['vTer0.x','vTer0.y','vTer0.z','vTer0.w','vTer1.x','vTer1.y','vTer1.z','vTer1.w','vTer2.x','vTer2.y','vTer2.z','vTer2.w'];
+export function scalarTerrainRanking(){
+ return 'vec3 iw=vec3(0.),ww=vec3(-1.);\n'+weightComponents.map((component,i)=>`{float w=${component};if(w>ww.x){ww.z=ww.y;iw.z=iw.y;ww.y=ww.x;iw.y=iw.x;ww.x=w;iw.x=${i}.;}else if(w>ww.y){ww.z=ww.y;iw.z=iw.y;ww.y=w;iw.y=${i}.;}else if(w>ww.z){ww.z=w;iw.z=${i}.;}}`).join('\n');
+}
+function replaceShader(source,from,to){
+ if(source.split(from).length!==2)throw Error('Terrain shader compatibility anchor missing: '+from.slice(0,80));
+ return source.replace(from,to);
+}
+export function portableTerrainFragment(fragment){
+ let f=fragment.replace(/\bpatch\b/g,'terrainPatch').replace(/dFd([xy])\(p\)/g,'dFd$1(world)*freq');
+ const rankStart=f.indexOf('float weights[12];'),rankEnd=f.indexOf('ww=max(ww,vec3(0.));',rankStart);
+ if(rankStart<0||rankEnd<rankStart||!f.slice(rankStart,rankEnd).includes('weights[ii]'))throw Error('Terrain ranking source changed');
+ f=f.slice(0,rankStart)+scalarTerrainRanking()+'\n  '+f.slice(rankEnd);
+ f=replaceShader(f,'void sampleTerrain(float id,vec2 world,out vec3 c,out vec3 d,out vec2 microNormal){',
+  'struct PzTerrainSample { vec3 c; vec3 d; vec2 microNormal; };\n PzTerrainSample sampleTerrain(float id,vec2 world){');
+ f=replaceShader(f,'c=textureGrad(uAtlas,uv,dx,dy).rgb;d=textureGrad(uDataAtlas,uv,dx,dy).rgb;microNormal=textureGrad(uNormalAtlas,uv,dx,dy).rg*2.-1.;',
+  'vec3 c=textureGrad(uAtlas,uv,dx,dy).rgb;vec3 d=textureGrad(uDataAtlas,uv,dx,dy).rgb;vec2 microNormal=textureGrad(uNormalAtlas,uv,dx,dy).rg*2.-1.;');
+ f=replaceShader(f,'c*=mix(.78,1.20,mac);d.y*=mix(.82,1.12,mac);','c*=mix(.78,1.20,mac);d.y*=mix(.82,1.12,mac);\n  return PzTerrainSample(c,d,microNormal);');
+ f=replaceShader(f,'vec3 c0,d0,c1,d1,c2,d2;vec2 nm0,nm1,nm2;sampleTerrain(iw.x,vTerPos.xz,c0,d0,nm0);sampleTerrain(iw.y,vTerPos.xz,c1,d1,nm1);sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);',
+  'PzTerrainSample pz0=sampleTerrain(iw.x,vTerPos.xz);PzTerrainSample pz1=sampleTerrain(iw.y,vTerPos.xz);PzTerrainSample pz2=pz1;\n  if(uDetail>=0.5){pz2=sampleTerrain(iw.z,vTerPos.xz);}\n  vec3 c0=pz0.c,c1=pz1.c,c2=pz2.c,d0=pz0.d,d1=pz1.d,d2=pz2.d;vec2 nm0=pz0.microNormal,nm1=pz1.microNormal,nm2=pz2.microNormal;');
+ f=replaceShader(f,'normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);','if(uDetail>=0.5)normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);');
+ return f;
+}
+
 export function createFoundryGround({size=128,seed=482917,renderer=null}={}){
  const generator=new TerrainTextureGenerator(),library=new TerrainMaterialLibrary(generator),atlas=library.useAtlas(size,seed),material=library.terrain;
  const aniso=Math.min(8,renderer?.capabilities?.getMaxAnisotropy?.()??4);for(const t of [atlas.color,atlas.packed,atlas.normal]){t.anisotropy=aniso;t.needsUpdate=true;}
  library.uniforms.uDetail.value=.65;material.name='Terrain Foundry shared PBR';
  // Differentiate position before applying the discrete atlas frequency.
  const donor=material.onBeforeCompile;
- material.onBeforeCompile=(shader,renderer)=>{donor(shader,renderer);shader.vertexShader=shader.vertexShader.replace(/\bmat0\b/g,'terrainMat0').replace(/\bmat1\b/g,'terrainMat1').replace(/\bmat2\b/g,'terrainMat2');const f=shader.fragmentShader.replace(/\bpatch\b/g,'terrainPatch');
-  shader.fragmentShader=f.replace(/dFd([xy])\(p\)/g,'dFd$1(world)*freq').replace('sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);','if(uDetail>=0.5){sampleTerrain(iw.z,vTerPos.xz,c2,d2,nm2);}else{c2=c1;d2=d1;nm2=nm1;}').replace('normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);','if(uDetail>=0.5)normal=perturbTerrain(-vViewPosition,normal,(td.y-.5)*.010*uDetail);');
- };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v3';
+ material.onBeforeCompile=(shader,renderer)=>{donor(shader,renderer);shader.vertexShader=shader.vertexShader.replace(/\bmat0\b/g,'terrainMat0').replace(/\bmat1\b/g,'terrainMat1').replace(/\bmat2\b/g,'terrainMat2');
+  shader.fragmentShader=portableTerrainFragment(shader.fragmentShader);
+ };material.customProgramCacheKey=()=> 'hillview-foundry-pbr-v4-portable';
  return {material,stats:()=>({atlasBytes:atlas.bytes,textureSize:atlas.size,materials:1,textureChannels:3,fieldCells:cache.size,anisotropy:aniso}),setDetail(q){library.uniforms.uDetail.value=q==='low'?.35:q==='high'?1:.65;},dispose(){library.dispose();cache.clear();}};
 }
 export function createFoundryGeometry(T,i,j){const d=makeCivilChunk(i,j),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.position,3));g.setAttribute('normal',new T.BufferAttribute(d.normal,3));g.setAttribute('uv',new T.BufferAttribute(d.uv,2));for(const [name,v] of Object.entries(foundryAttributes(d)))g.setAttribute(name,new T.BufferAttribute(v,4));g.setIndex(new T.BufferAttribute(d.index,1));g.computeBoundingBox();g.computeBoundingSphere();return g;}

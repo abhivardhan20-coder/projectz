@@ -24,7 +24,7 @@ test('180 adjacent 30m chunk heightfield edges share 65 exact samples',()=>{
 });
 
 import * as T from '../game/src/vendor/three.mjs';
-import {createFoundryGround,createFoundryGeometry,foundryFarChunk} from '../game/src/world/foundry-render.mjs';
+import {createFoundryGround,createFoundryGeometry,foundryFarChunk,scalarTerrainRanking} from '../game/src/world/foundry-render.mjs';
 import {createTiledFarGround} from '../game/src/world/far-ground-tiles.mjs';
 test('source PBR channels, one draw per terrain sector and active-cell exclusion',()=>{
  const g=createFoundryGround({size:64}),mats=Array.from({length:7},()=>new T.MeshBasicMaterial());let far,nearGeo;
@@ -93,4 +93,34 @@ test('woodland surface atlas is seeded and wraps color, material and normal gutt
   assert.equal(digests.size,4);
   assert.equal(a.bytes,128*128*12*4*3);
  }finally{first.dispose();second.dispose();}
+});
+
+test('portable terrain shader retains three real atlas channels and removes indirect temporary array indexing',()=>{
+ const g=createFoundryGround({size:32});
+ try{
+  const s={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};
+  g.material.onBeforeCompile(s);
+  assert.doesNotMatch(s.fragmentShader,/float weights\[|weights\[ii\]|out vec[23] (c|d|microNormal)\b/);
+  assert.match(s.fragmentShader,/PzTerrainSample pz2=pz1;/);
+  assert.match(s.fragmentShader,/return PzTerrainSample\(c,d,microNormal\)/);
+  assert.match(s.fragmentShader,/textureGrad\(uAtlas,uv,dx,dy\)/);
+  assert.match(s.fragmentShader,/textureGrad\(uDataAtlas,uv,dx,dy\)/);
+  assert.match(s.fragmentShader,/textureGrad\(uNormalAtlas,uv,dx,dy\)/);
+  assert.equal(s.uniforms.uAtlas.value.isTexture,true);
+  assert.match(g.material.customProgramCacheKey(),/portable/);
+ }finally{g.dispose();}
+});
+test('fixed terrain ranking preserves donor strict tie order and all 12 material weights',()=>{
+ // Interpret the deliberately small scalar GLSL ranking block as JS.
+ // Only syntax changes: vec3 constructors and scalar declarations.
+ const ranking=scalarTerrainRanking();
+ assert.equal((ranking.match(/float w=vTer[012]\.[xyzw]/g)??[]).length,12);
+ const js=ranking.replace('vec3 iw=vec3(0.),ww=vec3(-1.);','const iw={x:0,y:0,z:0},ww={x:-1,y:-1,z:-1};').replaceAll('float w=','const w=');
+ const rank=new Function('vTer0','vTer1','vTer2',js+'return [iw.x,iw.y,iw.z,ww.x,ww.y,ww.z];');
+ const vectors=w=>[0,4,8].map(i=>({x:w[i],y:w[i+1],z:w[i+2],w:w[i+3]}));
+ for(let i=0;i<300;i++){
+  const w=Array.from({length:12},(_,j)=>i<12?Number(i===j):((i*(j+3)+j*j)%7)/7);
+  const top=w.map((value,id)=>({value,id})).sort((a,b)=>b.value-a.value||a.id-b.id).slice(0,3);
+  assert.deepEqual(rank(...vectors(w)),[...top.map(t=>t.id),...top.map(t=>t.value)]);
+ }
 });

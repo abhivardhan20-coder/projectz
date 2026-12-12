@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
 import {contactPlan,buildContactGeometry,createGroundShading,contactTexture} from '../game/src/world/ground-shading.mjs';
 import {heightAt} from '../game/src/world/civil-mesh.mjs';
-import {daylightAt,createWorldLighting} from '../game/src/host/world-lighting.mjs';
+import {daylightAt,createWorldLighting,lightingShaderProfile} from '../game/src/host/world-lighting.mjs';
 import {createFlashlightView} from '../game/src/host/flashlight-view.mjs';
 import {newGame,validateSave,toggleFlashlight,reloadFlashlight,tickFlashlight,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
@@ -45,4 +45,18 @@ test('woodland canopy shade follows the sun without shifting trunk contact',()=>
  assert.deepEqual(morning.slice(1),afternoon.slice(1));
  assert.equal(morning[1].x,15);
  assert.equal(morning[1].z,130);
+});
+
+test('D3D11 compatibility retains daylight but avoids unvalidated dynamic shadow variants',()=>{
+ const make=backend=>({shadowMap:{},getContext:()=>({RENDERER:1,getExtension:()=>({UNMASKED_RENDERER_WEBGL:2}),getParameter:()=>backend})});
+ const native=make('ANGLE (NVIDIA, NVIDIA GeForce, Direct3D11 vs_5_0 ps_5_0)');
+ const other=make('ANGLE (Google, Vulkan, SwiftShader)');
+ assert.equal(lightingShaderProfile(native).dynamicShadows,false);
+ assert.equal(lightingShaderProfile(other).dynamicShadows,true);
+ const scene=new T.Scene(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),camera=new T.PerspectiveCamera(),lighting=createWorldLighting(scene,native,sun,hemi);
+ try{
+  for(const quality of ['low','auto','high']){lighting.update(camera,12,{},quality,0,{averageFrameMs:16,ratio:1});lighting.update(camera,12,{},quality,6000,{averageFrameMs:16,ratio:1});assert.equal(sun.castShadow,false);assert.equal(lighting.stats().directionalShadows,false);assert.equal(lighting.stats().shaderProfile,'angle-d3d11-compatible');assert.equal(sun.intensity,daylightAt(12).direct);}
+  lighting.rebind(other);lighting.update(camera,12,{},'high',7000);assert.equal(sun.castShadow,true);assert.equal(lighting.stats().shaderProfile,'standard');
+  lighting.rebind(native);lighting.update(camera,12,{},'high',8000);assert.equal(sun.castShadow,false);assert.equal(native.shadowMap.enabled,false);
+ }finally{lighting.dispose();}
 });

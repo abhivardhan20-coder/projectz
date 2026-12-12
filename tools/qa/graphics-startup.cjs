@@ -7,7 +7,10 @@ const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
  const server=createServer(require('./public-http.cjs').servePublic(root));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
-  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  const hardware=process.env.PZ_REQUIRE_D3D11==='1';
+  if(hardware&&process.platform!=='win32')throw Error('Physical D3D11 acceptance requires Windows');
+  const args=hardware?['--use-gl=angle','--use-angle=d3d11']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'];
+  browser=await chromium.launch({executablePath:process.env.PZ_CHROMIUM_PATH||undefined,headless:!hardware,args});
   const url='http://127.0.0.1:'+server.address().port;
   for(const mode of ['retry','denied','legacy-2d-url']){
    const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];page.setDefaultTimeout(75000);
@@ -33,6 +36,23 @@ const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
    const expected='webgl2';const diagnostic=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics());
    console.log('START',mode,await page.locator('#status').textContent(),diagnostic.renderMode);
    assert.equal(diagnostic.renderMode,expected);assert.equal(diagnostic.graphicsContextLost,false);assert.equal(await page.locator('#menu').evaluate(e=>e.hidden),true);assert.equal(await page.locator('#render-mode').count(),0);assert.deepEqual(diagnostic.framebuffer,{width:1920,height:1080,compliant:true});
+   if(hardware){
+    const backend=diagnostic.lighting?.backend??'';
+    assert.match(backend,/Direct3D\s*11|D3D11/i);
+    assert.doesNotMatch(backend,/SwiftShader|Microsoft Basic|WARP|software/i);
+    assert.equal(diagnostic.lighting.shaderProfile,'angle-d3d11-compatible');
+    console.log('PHYSICAL D3D11',backend);
+    // Real elapsed observation window; fail on any interruption, even if
+    // automatic recovery later succeeds. Do not count software runs here.
+    await page.evaluate(async()=>{
+     const start=performance.now(),initial=window.hillviewEnvironmentDiagnostics().graphicsRecovery.incidents;
+     while(performance.now()-start<20000){
+      await new Promise(r=>requestAnimationFrame(r));
+      const d=window.hillviewEnvironmentDiagnostics();
+      if(d.graphicsContextLost||d.graphicsRecovery.incidents!==initial||!d.framebuffer?.compliant||d.renderer.calls<=0)throw Error('D3D11 scene interrupted: '+JSON.stringify({graphics:d.graphicsRecovery,framebuffer:d.framebuffer,lighting:d.lighting}));
+     }
+    });
+   }
    const contexts=await page.evaluate(()=>window.__pzViewContexts);assert.ok(contexts.length>0&&contexts.every(t=>t==='webgl2'));
    const before=diagnostic.position;await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'));await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout:15000});
    // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
