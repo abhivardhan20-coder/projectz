@@ -15,6 +15,14 @@ const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
   for(const mode of ['retry','denied','legacy-2d-url']){
    const page=await browser.newPage({viewport:{width:960,height:540}}),errors=[];page.setDefaultTimeout(75000);
    page.on('dialog',async dialog=>{assert.equal(dialog.type(),'confirm');await dialog.accept();});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+   await page.addInitScript(require('./gpu-trace.cjs').installGpuTrace);
+   const trace=async label=>{
+    const data=await page.evaluate(()=>window.__hillviewTrace());
+    await fs.mkdir('qa-artifacts',{recursive:true});
+    await fs.writeFile('qa-artifacts/gpu-'+mode+'-'+label+'.json',JSON.stringify(data,null,2));
+    assert.equal(data.errors,0);assert.equal(data.losses,0);
+    assert.ok(data.latest.submissions>0&&data.latest.estimatedRGBA8Bytes>0);
+   };
    await page.addInitScript(mode=>{
     const get=HTMLCanvasElement.prototype.getContext;let calls=0,allow=mode!=='denied'||sessionStorage.getItem('pz-qa-3d-allowed')==='yes';
     window.__pzViewContexts=[];window.__pzAllow3D=()=>{allow=true;sessionStorage.setItem('pz-qa-3d-allowed','yes');};
@@ -53,6 +61,7 @@ const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
      }
     });
    }
+   await trace('startup');
    const contexts=await page.evaluate(()=>window.__pzViewContexts);assert.ok(contexts.length>0&&contexts.every(t=>t==='webgl2'));
    const before=diagnostic.position;await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Open door'));await page.keyboard.press('KeyE');await page.waitForFunction(()=>document.querySelector('#prompt').textContent.includes('Close door'),null,{timeout:15000});
    // Software GPU runners have variable frame times. Require actual movement, not an arbitrary input sleep.
@@ -86,6 +95,7 @@ const {activateControl,captureNativeEye}=require('./startup-evidence.cjs');
     assert.deepEqual(await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().position),after);
     console.log('RESTART PASS',mode,'same-document release and save restoration');
    }
+   await trace('session');
    await page.reload();await activateControl(page.getByRole('button',{name:'Continue saved game'}));
    await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout:75000});
    assert.equal(await page.locator('#menu').isHidden(),true,await page.locator('#status').textContent());
