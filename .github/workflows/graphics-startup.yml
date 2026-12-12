@@ -126,7 +126,7 @@ jobs:
           name: public-build
           path: dist
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: bash tools/ci/install-chromium.sh
       - name: Verify WASM and worker parity on the audited public output
         if: matrix.gate == 'performance'
         run: node tools/wasm/browser.cjs
@@ -159,7 +159,7 @@ jobs:
           name: public-build
           path: dist
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: bash tools/ci/install-chromium.sh
       - name: Capture native game-world cinematics
         run: node tools/qa/cinematic-capture.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
