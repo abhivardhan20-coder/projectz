@@ -26,8 +26,8 @@ export function treeLine(parent){
   for(let i=0;i<=20;i++){
    const t=tile*60+i*3,k=point(t,0,-.20,0x473d2f,.65);
    point(t,11,1.9+ridge(t)*.29,0x39462c,.76);
-   point(t,37,9+ridge(t),0x364831,.68);
-   point(t,53,11+ridge(t),0x43523e,.81);
+   point(t,37,14.5+ridge(t)*.73,0x364831,.68);
+   point(t,53,20+ridge(t)*.73,0x43523e,.81);
    if(i)for(let j=k;j<k+3;j++)ix.push(j-4,j-3,j,j,j-3,j+1);
   }
   function ring(t,d,y,r,n,tint,k,angle){
@@ -43,8 +43,8 @@ export function treeLine(parent){
    const h=(layer?21:10)+ridge(t)*.73+random()*5,w=3.2+random()*2.5;
    const tint=(layer?[0x4a584d,0x3e4e40,0x566650]:[0x405233,0x4e5c32,0x6e7039,0x394e32])[Math.floor(random()*(layer?3:4))];
    const lean=random()*1.6-.8;
-   if(!layer)join(ring(t,d,0,.3,4,0x423426,.65,0),ring(t+lean,d,h-3,.12,4,0x514031,.9,.1),4);
-   const a=ring(t+lean,d,h-6,w*.52,8,tint,.39,.04);
+   join(ring(t,d,layer?7:0,layer?w*.93:.3,4,layer?tint:0x423426,.65,0),ring(t+lean,d,h-3,layer?w*.65:.12,4,layer?tint:0x514031,.9,.1),4);
+   const a=ring(t+lean,d,layer?9:h-6,w*(layer?.89:.52),8,tint,.39,.04);
    const b=ring(t+lean,d,h-3,w,8,tint,.72,.27);
    const e=ring(t,d,h-.6,w*.66,8,tint,1.18,.03);
    join(a,b,8);join(b,e,8);
