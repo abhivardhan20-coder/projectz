@@ -3,7 +3,7 @@
 const fs=require('node:fs/promises'),path=require('node:path');
 const config=require('../../vercel.json');
 const headers=Object.fromEntries(config.headers.find(h=>h.source==='/(.*)').headers.map(h=>[h.key,h.value]));
-const types={'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.bin':'application/octet-stream','.txt':'text/plain'};
+const types={'.wasm':'application/wasm','.mjs':'text/javascript','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.bin':'application/octet-stream','.txt':'text/plain'};
 async function artifact(root,raw){
  const pathname=new URL(raw,'http://localhost').pathname,relative=pathname==='/'?'index.html':pathname.slice(1),file=path.resolve(root,relative);
  if(!file.startsWith(root+path.sep)||!types[path.extname(file)])throw Error('Outside public artifact');

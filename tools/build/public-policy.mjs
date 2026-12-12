@@ -1,3 +1,5 @@
+import {minify} from 'terser';
+import {binary,verifyArtifacts} from '../wasm/policy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -21,7 +23,7 @@ export async function regularFile(root,relative,limit=64*1024*1024){
 export async function runtimeFiles(root){
  const spec=JSON.parse(await regularFile(root,'game/data/public-runtime-files.json',nativeLimits.registryBytes));
  if(spec.version!==1||!Array.isArray(spec.files)||new Set(spec.files).size!==spec.files.length||spec.files.length>2048)throw Error('Invalid public runtime allowlist');
- for(const file of spec.files)if(!safeRelative(file)||!file.startsWith('game/src/')||file.startsWith('game/src/assets/interiors/oak-kitchen/')||!( /\.(mjs|js|css)$/.test(file)||file==='game/src/vendor/LICENSE-three.txt'))throw Error('Unapproved runtime path '+file);
+ for(const file of spec.files)if(!safeRelative(file)||!file.startsWith('game/src/')||file.startsWith('game/src/assets/interiors/oak-kitchen/')||!( /\.(mjs|js|css)$/.test(file)||file===binary||file==='game/src/vendor/LICENSE-three.txt'))throw Error('Unapproved runtime path '+file);
  // Narrow production gate: legitimate texture and map Canvas2D remains valid.
  if(spec.files.some(file=>file.includes('compatibility-renderer')))throw Error('Playable 2D renderer is forbidden');
  for(const file of ['game/src/host/game.mjs','game/src/host/renderer-startup.mjs']){
@@ -54,7 +56,18 @@ export async function publicFileMap(root,{oakQA=false}={}){
   for(const i of d.images){const bytes=await nativeRead(i.file,i.file.split('.')[0],nativeLimits.imageBytes,'image'),size=imageDimensions(bytes);total+=bytes.length;pixels+=size.width*size.height;}
   if(total>nativeLimits.totalPayloadBytes||pixels>nativeLimits.totalImagePixels)throw Error('Native payload aggregate budget '+a.id);
  }
- for(const file of await runtimeFiles(root))files.set(file,await regularFile(root,file));
+ const runtime=await runtimeFiles(root),verified=await verifyArtifacts(root,regularFile,sha256);
+ for(const path of verified.keys())if(!runtime.includes(path))throw Error('Missing approved WASM artifact '+path);
+ for(const file of runtime){
+  let bytes=verified.get(file)??await regularFile(root,file);
+  // Preserve ES module boundaries, exported names and profiler labels.
+  // Only the host is compacted. All asset and vendor bytes stay verbatim.
+  if(file.startsWith('game/src/host/')&&file.endsWith('.mjs')){
+   const result=await minify(bytes.toString('utf8'),{module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
+   bytes=Buffer.from(result.code);
+  }
+  files.set(file,bytes);
+ }
  const title=await approvedTitleArtwork((name,limit)=>regularFile(root,name,limit));files.set(title.output,title.bytes);
  for(const asset of await approvedMenuArtwork((name,limit)=>regularFile(root,name,limit)))files.set(asset.output,asset.bytes);
  const loading=await approvedLoadingArtwork((name,limit)=>regularFile(root,name,limit));files.set(loading.output,loading.bytes);

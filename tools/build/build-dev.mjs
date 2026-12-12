@@ -2,11 +2,13 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {regularFile} from './public-policy.mjs';
+import {verifyArtifacts} from '../wasm/policy.mjs';
+import {regularFile,sha256} from './public-policy.mjs';
 import {approvedTitleArtwork} from './title-artwork.mjs';
 import {approvedMenuArtwork} from './menu-artwork.mjs';
 import {approvedLoadingArtwork,approvedNativeLoadingArtwork,approvedCinematicArtwork} from './loading-artwork.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),dst=path.join(root,'dist');const registry=JSON.parse(await fs.readFile(path.join(root,'game/data/native-registry.json'),'utf8'));const native=path.join(root,'public/assets/native');const files=new Set();for(const a of registry.assets){for(const n of [a.manifest,a.geometryBuffer,...a.images])files.add(n);}for(const name of files){const p=path.join(native,name),bytes=await fs.readFile(p);const digest=name.match(/^([0-9a-f]{64})\./)?.[1];if(digest&&createHash('sha256').update(bytes).digest('hex')!==digest)throw Error('Asset digest mismatch '+name);}
+await verifyArtifacts(root,regularFile,sha256);
 const title=await approvedTitleArtwork((name,limit)=>regularFile(root,name,limit));
 const menuArtwork=await approvedMenuArtwork((name,limit)=>regularFile(root,name,limit));
 const loadingArtwork=await approvedLoadingArtwork((name,limit)=>regularFile(root,name,limit));

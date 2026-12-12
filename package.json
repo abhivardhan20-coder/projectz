@@ -11,12 +11,19 @@
     "build:public": "node tools/build/build-public.mjs",
     "validate:assets": "node tools/validation/check-asset-catalog.mjs",
     "validate:provenance": "node tools/validation/check-provenance.mjs",
-    "audit:public": "node tools/validation/audit-public-build.mjs"
+    "audit:public": "node tools/validation/audit-public-build.mjs",
+    "build:wasm": "node tools/wasm/build.mjs",
+    "verify:wasm": "node tools/wasm/verify.mjs",
+    "test:wasm": "node --test tests/wasm-*.test.mjs",
+    "bench:wasm": "node tools/wasm/bench.mjs"
   },
   "devDependencies": {
     "playwright": "1.56.1"
   },
   "engines": {
     "node": "22.x"
+  },
+  "dependencies": {
+    "terser": "5.44.1"
   }
 }
