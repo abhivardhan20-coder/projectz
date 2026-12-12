@@ -2,6 +2,31 @@
  * untouched. Blueprint four-unit floors use a common, central switchback core. */
 import {Model} from '../assets/architecture/apartment.mjs';
 import * as T from '../vendor/three.mjs';
+// The donor shares a module-wide template cache between the apartment
+// shell, streamed floors, homes and staff fixtures. Its InstancedMesh
+// disposer releases instance buffers only. Retire each uploaded template
+// after its last live host lease. The CPU template remains reusable.
+const templateUsers=new WeakMap();
+export function ownApartmentTemplates(instance){
+ const shapes=new Set(instance.dynamic.map(({mesh})=>mesh.geometry));
+ for(const shape of shapes)templateUsers.set(shape,(templateUsers.get(shape)??0)+1);
+ const release=instance.dispose.bind(instance);
+ let closed=false;
+ instance.dispose=()=>{
+  if(closed)return;
+  closed=true;
+  try{release();}finally{
+   for(const shape of shapes){
+    const n=templateUsers.get(shape)-1;
+    if(n)templateUsers.set(shape,n);
+    else{templateUsers.delete(shape);shape.dispose();}
+   }
+   shapes.clear();
+  }
+ };
+ return instance;
+}
+
 const pad=n=>String(n).padStart(2,'0');
 const core=Object.freeze({dx:-13.61,dz:3.65,x0:-2.01,x1:2.01,z0:2.15,z1:5.15});
 export const apartmentCore=core;
@@ -109,7 +134,7 @@ function snapshotItem(it){return {motions:Object.fromEntries(Object.entries(it.m
 export function registerHillviewApartment(factory,model,id){
  const parts=model.parts,items=model.furnitureItems;
  model.parts=parts.filter(p=>p.zone!=='furniture');model.furnitureItems=[];
- let shell;try{shell=factory.register(model,false,id);}finally{model.parts=parts;model.furnitureItems=items;}
+ let shell;try{shell=ownApartmentTemplates(factory.register(model,false,id));}finally{model.parts=parts;model.furnitureItems=items;}
  // The animated leaf's original top/bottom bars also intersect the
  // side bars. Correct their local X length after every native matrix update,
  // without replacing the donor's hinge, sliding, collision or save logic.
@@ -129,7 +154,7 @@ export function registerHillviewApartment(factory,model,id){
  const staticByFloor=new Map(),partsByFloor=new Map(),itemsByFloor=new Map(),componentsByFloor=new Map();const index=(map,array)=>{for(const v of array){const f=v.floor??-1;if(!map.has(f))map.set(f,[]);map.get(f).push(v);}};index(staticByFloor,model.solids);index(partsByFloor,parts.filter(p=>p.zone==='furniture'));index(itemsByFloor,items);index(componentsByFloor,model.components);
  const unload=f=>{const g=floors.get(f);if(!g)return;floors.delete(f);factory.instances.delete(g);g.dispose();};
  const visibility=()=>{for(const [f,g] of floors){g.visible=wanted.includes(f)&&shell.interior!==false&&shell.furniture!==false&&(shell.activeFloor<0||f<=shell.activeFloor)&&(!shell.isolate||f===shell.activeFloor);if(g.lod!==shell.lod){g.lod=shell.lod;g.refreshVisibility();}}};
- const ensure=f=>{if(disposed||f<0||f>=model.cfg.floors||floors.has(f))return;const t=performance.now();const v=Object.assign(Object.create(model),{parts:partsByFloor.get(f)??[],furnitureItems:itemsByFloor.get(f)??[],solids:[],components:[],lights:[],isAsset:true});const g=factory.register(v,true,id+':floor:'+f+':furniture');g.lightPreset=shell.lightPreset;g.position.set(0,0,0);shell.add(g);floors.set(f,g);lastBuildMs=performance.now()-t;maxBuildMs=Math.max(maxBuildMs,lastBuildMs);visibility();};
+ const ensure=f=>{if(disposed||f<0||f>=model.cfg.floors||floors.has(f))return;const t=performance.now();const v=Object.assign(Object.create(model),{parts:partsByFloor.get(f)??[],furnitureItems:itemsByFloor.get(f)??[],solids:[],components:[],lights:[],isAsset:true});const g=ownApartmentTemplates(factory.register(v,true,id+':floor:'+f+':furniture'));g.lightPreset=shell.lightPreset;g.position.set(0,0,0);shell.add(g);floors.set(f,g);lastBuildMs=performance.now()-t;maxBuildMs=Math.max(maxBuildMs,lastBuildMs);visibility();};
  shell.setFloorView=(floor,near=true,adjacent=null)=>{active=near?clamp(floor,0,model.cfg.floors-1):-1;wanted=active<0?[]:[active,...(Number.isInteger(adjacent)&&adjacent>=0&&adjacent<model.cfg.floors&&adjacent!==active?[adjacent]:[])];if(active>=0)ensure(active);for(const f of [...floors.keys()])if(!wanted.includes(f))unload(f);visibility();};
  shell.floorFurniture=f=>floors.get(f)??null;
  shell.floorStats=()=>({floor:active,resident:[...floors.keys()].sort((a,b)=>a-b),furnishedUnits:model.units.length,descriptors:items.length,lastBuildMs,maxBuildMs});

@@ -101,3 +101,14 @@ test('moving glazed leaf frame keeps butt joints through actual native component
   c.state='broken';g.syncComponent(c);assert.ok(width(c._slots.find(s=>s.spec.style==='borderT'))<.00001);
  }finally{a?.dispose();lib.dispose();reset();}
 });
+
+test('shared panel templates survive a second owner and retire once when its final lease ends',async()=>{
+ const {ownApartmentTemplates}=await import('../game/src/world/apartment-hillview.mjs');
+ const geometry=new T.BoxGeometry();let freed=0,closed=0;
+ geometry.addEventListener('dispose',()=>freed++);
+ const make=()=>ownApartmentTemplates({dynamic:[{mesh:{geometry}},{mesh:{geometry}}],dispose(){closed++;}});
+ const first=make(),second=make();
+ first.dispose();first.dispose();assert.equal(freed,0);assert.equal(closed,1);
+ second.dispose();second.dispose();assert.equal(freed,1);assert.equal(closed,2);
+ make().dispose();assert.equal(freed,2);
+});

@@ -1,3 +1,4 @@
+import {ownApartmentTemplates} from './apartment-hillview.mjs';
 import {initialHomeStock} from '../gameplay/food-equipment-r03.mjs';
 /* Native converted furniture plus the supplied apartment fixture factories. */
 import * as T from '../vendor/three.mjs';
@@ -100,7 +101,7 @@ const waveAsset=(pack,id,options)=>(wave??=createWaveLibrary()).create(pack,id,o
  if(!root&&type==='utility'){utility??=makeUtilityFactory('mobile');const h=createGarageComponent(utility,id,site.id+':'+room.id+':'+id);root=h;release=scope.own(root,()=>h.dispose());asset='UTIL_U02:'+id;choose();if(!fit){release();skipped.push({room:room.id,id,reason:'no safe native garage component placement'});continue;}}
  if(!root&&type==='office'){skipped.push({room:room.id,id,reason:'no collision-free wall placement'});continue;}
  if(!root&&type==='native'&&useConverted&&nativeLibrary?.entries?.has(id)){const i=await nativeLibrary.acquire(id);root=i.root;release=scope.own(root,()=>i.dispose());}
- if(!root){asset=type==='native'?existingFixtures[id]:id;if(!asset)throw Error('No published fixture for '+id);const fixture=fixtures.create(asset,{quality:'low'});root=fixture;release=scope.own(root,()=>{fixtures.instances.delete(fixture);fixture.dispose();});}
+ if(!root){asset=type==='native'?existingFixtures[id]:id;if(!asset)throw Error('No published fixture for '+id);const fixture=ownApartmentTemplates(fixtures.create(asset,{quality:'low'}));root=fixture;release=scope.own(root,()=>{fixtures.instances.delete(fixture);fixture.dispose();});}
  if(!fit)choose();if(!fit){release();skipped.push({room:room.id,id,reason:'no collision-free wall placement'});continue;}
  root.rotation.y=fit.yaw;const center=box.getCenter(new T.Vector3());center.y=box.min.y;center.applyAxisAngle(new T.Vector3(0,1,0),fit.yaw);root.position.set(fit.x-center.x,floor-center.y,fit.z-center.z);const logicalId=site.id+':'+room.id+':'+name;
  const h=box.max.y-box.min.y,collider={id:logicalId,center:[fit.x,floor+h/2,fit.z],size:[fit.rect[2]-fit.rect[0],h,fit.rect[3]-fit.rect[1]],group:room.id};

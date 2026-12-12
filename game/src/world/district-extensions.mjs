@@ -1,3 +1,4 @@
+import {ownApartmentTemplates} from './apartment-hillview.mjs';
 import {createHenFlock} from './hen-r08-world.mjs';
 /* Blueprint districts formerly omitted by the initial playable host.
  * The shell is authored to the C01 floor plan. Props use the original native Alpha kit.
@@ -122,7 +123,7 @@ export async function createClinic(){
   for(const [i,x] of [3.15,1.9,-1.9,-3.12,-4.34,-5.56,-6.78,-8.0].entries())await office('CHR-01','waiting-chair-'+i,[x,.14,-3.8],{},0);
   const {ApartmentBuildingFactory}=await import('../assets/architecture/apartment.mjs');
   const staff=new ApartmentBuildingFactory({quality:'low'});resources.push(()=>staff.dispose());
-  const staffProp=(id,name,p,yaw)=>{const h=staff.create(id,{quality:'low'});return addProp(id,{root:h,dispose(){staff.instances.delete(h);h.dispose();}},name,p,{yaw});};
+  const staffProp=(id,name,p,yaw)=>{const h=ownApartmentTemplates(staff.create(id,{quality:'low'}));return addProp(id,{root:h,dispose(){staff.instances.delete(h);h.dispose();}},name,p,{yaw});};
   staffProp('FUR09','staff-washbasin',[staffX,.14,4.12],Math.PI);
   staffProp('FUR11','staff-toilet',[-5.03,.14,2.56],Math.PI/2);
   const {mountClinicMedical}=await import('./clinic-medical.mjs');mountClinicMedical(a);

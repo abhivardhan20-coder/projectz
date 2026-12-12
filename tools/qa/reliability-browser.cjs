@@ -45,13 +45,16 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
   report.storage.manualRecovery=true;
   // Cancel a destructive new-game request; it must neither start nor write.
   const preserved=await Promise.all(['current','previous','revision'].map(key=>raw(a,key)));await a.locator('#new').click({timeout});await a.locator('#new-game-confirmation').waitFor({state:'visible',timeout});await a.locator('#cancel-new-game').click({timeout});await a.waitForFunction(()=>!document.querySelector('#new').disabled,null,{timeout});assert.equal(await a.locator('#menu').isHidden(),false);assert.equal(await raw(a,'revision'),2);assert.deepEqual(await Promise.all(['current','previous','revision'].map(key=>raw(a,key))),preserved);report.storage.cancelPreservesSave=true;
-  for(let i=0;i<3;i++){
+  const cycles=Number(process.env.PZ_SESSION_CYCLES??3);
+  assert.ok(Number.isSafeInteger(cycles)&&cycles>=3&&cycles<=100);
+  report.baselineRetired=retired;
+  for(let i=0;i<cycles;i++){
    await start('#new');d=await diag();assert.equal(d.persistence.autosave,false);assert.equal(await raw(a,'revision'),2);assert.deepEqual(await Promise.all(['current','previous','revision'].map(key=>raw(a,key))),preserved);
    await a.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().activeSites.length>0,null,{timeout});
    const before=(await diag()).renderer;
    await pause();const after=await menu(false);assert.equal(await raw(a,'revision'),2);report.cycles.push({before,after});
+   console.log('Retired session',i+1,JSON.stringify({retired,after}));
   }
-  report.baselineRetired=retired;
   for(const c of report.cycles){assert.ok(c.after.geometries<=retired.geometries+5,'retired geometry growth');assert.ok(c.after.textures<=retired.textures+5,'retired texture growth');}
   if(process.env.PZ_RELIABILITY_AUTOSAVE==='1'){
    await start('#continue');assert.equal((await diag()).persistence.autosave,true);
