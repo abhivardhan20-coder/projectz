@@ -55,6 +55,62 @@ export function siteFinish(site){
    for(let y=.26;y<h-.3;y+=1.25)block(x,y,side*(d/2+.083),.099,.048,.11,bronze);
   }
   if(site.id==='A01'){
+   // Open portico with stepped bases, header and narrow fascia outside
+   // the entrance arc. Use the existing raised stoop and walk.
+   for(const s of [-1,1]){
+    const x=1.09*s;
+    block(x,.005,-6.09,.255,.57,.255,0x945744);
+    block(x,.575,-6.09,.294,.084,.294,cream);
+    block(x,.655,-6.09,.156,1.91,.156,cream);
+    block(x,2.51,-6.09,.235,.108,.235,cream);
+    block(x,2.60,-5.59,.154,.12,1.27,bronze);
+   }
+   block(0,2.603,-5.728,2.69,.136,1.53,0x514943);
+   block(0,2.57,-6.49,2.72,.175,.062,cream);
+   block(0,2.737,-5.725,2.76,.053,1.63,0x754938);
+   for(let k=0;k<8;k++)block(0,2.784,-6.406+.196*k,2.76,.021,.038,0x9b6a50);
+   // Raised garage trim and matching jambs stop outside the moving panel.
+   for(const x of [4.335,7.615])block(x,.078,-5.041,.12,2.38,.112,cream);
+   block(5.975,2.46,-5.066,3.42,.135,.154,cream);
+   // Curtain tracks above the operable windows. Alternating folds stay
+   // in the reveals to leave the middle of each opening unobstructed.
+   for(const a of root.userData.anchors.filter(a=>['F0_FRONT_L','F0_FRONT_R','F0_LEFT_FRONT','F0_LEFT_BACK'].includes(a.id))){
+    const [x,y,z]=a.position,side=a.direction[0]===-1,w=a.width;
+    const drape=(along,h,inset,width,height,deep,tint)=>
+     block(x+(side?inset:along),h,z+(side?along:inset),side?deep:width,height,side?width:deep,tint);
+    drape(0,2.563,.158,w+.42,.037,.035,bronze);
+    for(const s of [-1,1])for(let i=0;i<6;i++)
+     drape(s*(w/2+.158-.047*i),y-.06,.135+.028*(i%2),.05,2.61-y,.043,i%2?0x937f67:0xb4a184);
+   }
+   // A01 service spaces. Depths come from the blueprint partitions.
+   for(const side of [-1,1])for(const [z,d] of [[-.91,4.72],[3.04,.61]]){
+    if(side>0&&z<0)continue;
+    block(side*1.075,.305,z,.042,.145,d,0x775942);
+    block(side*1.071,2.925,z,.056,.075,d,cream);
+   }
+   block(-4.52,.31,-4.788,6.53,.15,.056,0x6b4b32);
+   block(-7.79,.31,-2.08,.063,.152,5.42,0x6b4b32);
+   block(-7.77,2.84,-2.08,.089,.155,5.42,cream);
+   // Framed landscape on the solid west return beside the sofa.
+   block(-7.782,1.59,-.50,.062,.73,1.24,0x513a29);
+   block(-7.748,1.65,-.50,.012,.61,1.116,cream);
+   for(let i=0;i<5;i++)block(-7.738,1.704+.095*i,-.50,.012,.095,.99,[0x675d3c,0x776c50,0x575c48,0xb6a17a,0x889a94][i]);
+   // Return shelves and stone backsplash, independent of the sink's
+   // doors. A small plate rack above the washer uses its measured wall.
+   for(const z of [1.894,3.614])block(-7.78,.32,z,.056,.143,.502,0x78553d);
+   for(const y of [1.35,1.81,2.27])block(-7.679,y,3.992,.32,.054,.68,0x66432a);
+   for(let i=0;i<3;i++){
+    block(-7.628,1.404,3.78+.20*i,.128,.204,.146,0xb5aba0);
+    block(-7.628,1.608,3.78+.20*i,.135,.027,.149,bronze);
+   }
+   for(let j=0;j<3;j++)for(let k=0;k<4;k++)block(-6.293+.172*k,1.314+j*.164,.832,.166,.158,.027,(j+k)%4?0xb3b4a4:0x919789);
+   block(4.467,1.605,1.685,.81,.054,.304,0x876a46);
+   for(let i=0;i<3;i++)block(4.426,1.66+.054*i,1.687,.45,.052,.278,i===1?0x778a87:cream);
+   for(let i=0;i<6;i++)block(1.326+.246*i,1.166,4.794,.241,.206,.036,i%2?0x93a6a2:0x9daea8);
+   block(3.79,1.362,4.534,.154,.028,.593,steel);
+   block(3.711,.89,4.55,.049,.51,.341,0x8d9995);
+   inset(2.285,.308,-2.424,.653,1.906,0x55473b,0x74604a);
+   inset(1.555,.308,1.777,.49,1.533,0x565548,0x9c886f);
    // A low pile runner, woven field rug and border under the original
    // seating. No changes to floor height or searchable furniture IDs.
    inset(-5.45,.308,-2.44,3.64,2.15,0x47372b,0x895345);
@@ -144,6 +200,29 @@ export function siteFinish(site){
    block(x,2.335,-4.64,w+.12,.09,.092,cream);
    for(let i=0;i<6;i++)block(x,2.28-i*.061,-4.65,w,.021,.071,0xc6cbbf);
   }
+  // Reception desk top is 0.89 m and its front is at -2.75. The
+  // privacy panel and paperwork stay within that existing footprint.
+  block(6.4,.24,-2.724,1.346,.571,.031,0x704c32);
+  for(let i=0;i<16;i++)block(5.755+i*.086,.254,-2.744,.032,.54,.011,0x866342);
+  block(6.074,.89,-2.39,.29,.028,.194,bronze);
+  block(6.074,.917,-2.39,.061,.258,.067,steel);
+  block(6.074,1.036,-2.39,.51,.308,.056,0x303633);
+  block(6.074,1.06,-2.36,.474,.261,.012,0x192623);
+  block(6.074,.892,-2.194,.417,.027,.14,bronze);
+  for(let i=0;i<4;i++)block(6.746,.89+.023*i,-2.413+i*.014,.354,.022,.245,i===2?0x97846a:cream);
+  for(let i=0;i<7;i++)block(6.746,.983,-2.434+i*.024,.211,.002,.004,steel);
+  // Wayfinding and examination room chart rails on fixed partitions.
+  sign('CHECK IN',5.15,1.818,.02,1.01,.258,'#375751');
+  for(const [x,z] of [[-8,.27],[-3.33,.27],[1.16,.27],[4.58,.27]]){
+   block(x,1.17,z,.47,.627,.044,steel);
+   block(x,1.2,z+.027,.41,.568,.016,cream);
+   for(let i=0;i<6;i++)block(x,1.288+i*.068,z+.037,.29-.013*i,.013,.005,0x6f8783);
+  }
+  for(const x of [3.15,1.9,-1.9,-3.12,-4.34,-5.56,-6.78,-8]){
+   block(x,.474,-4.59,.72,.055,.21,steel);
+   block(x,.53,-4.59,.641,.012,.175,0xa7aba1);
+   block(x+.2,.541,-4.59,.147,.015,.145,0x947755);
+  }
   // Public notice board on the blank end wall opposite reception.
   block(-8.884,1.06,-2.03,.061,1.02,1.72,0x76573c);
   for(let i=0;i<5;i++){
@@ -156,6 +235,30 @@ export function siteFinish(site){
    for(const y of [.45,1.8,2.94])block(x,y,-4.93,.133,.038,.138,bronze);
   }
  }else if(site.id==='E01'){
+  // Recover the rolled channels, jambs and ceiling service lines off
+  // the two clear bay openings and the original rear bench.
+  for(const x of [8.4,2.35]){
+   block(x,3.031,-11.615,4.61,.085,.348,steel);
+   for(const sign of [-1,1]){
+    const post=x+sign*2.136;
+    block(post,.16,-11.548,.117,2.89,.162,steel);
+    block(post,3.15,-5.42,.076,.089,12.05,steel);
+    for(let j=0;j<6;j++)block(post,3.236,-10.93+j*2.29,.047,.437,.047,bronze);
+   }
+  }
+  block(10.25,1.304,11.349,2.076,1.174,.047,0x544a3d);
+  for(let i=0;i<7;i++){
+   const x=9.513+i*.233;
+   block(x,1.459+i*.031,11.314,.043,.482-.022*i,.039,steel);
+   block(x,1.927+i*.01,11.301,.092,.071,.066,steel);
+   block(x,1.45+i*.031,11.306,.062,.175,.052,i%2?0x973a26:0xb88c3b);
+  }
+  block(10.25,2.461,11.22,2.136,.069,.31,steel);
+  for(const x of [-12.8,-3.05,5.1,13.4]){
+   block(x,.166,11.318,.174,3.452,.076,steel);
+   block(x,3.278,0,.144,.254,22.52,bronze);
+   for(let j=0;j<4;j++)block(x,.425+j*.706,11.268,.233,.054,.045,steel);
+  }
   for(const [x,label] of [[8.4,'SERVICE   01'],[2.35,'SERVICE   02']]){
    for(let j=0;j<12;j++)block(x-2.1+j*.38,3.01,-11.522,.027,.33,.049,steel);
    sign(label,x,3.31,-11.54,1.95,.31,'#30434b');
@@ -165,6 +268,25 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='F01'){
+  // Bracketed service heads and ceramic bushings above the existing
+  // two cabinet banks and meter enclosure. No extra power source.
+  for(const x of [-5,-1.5,4.5]){
+   const high=x>0?2.97:2.46;
+   for(const sign of [-1,1]){
+    block(x+sign*.407,.061,6.924,.08,high,.104,steel);
+    block(x+sign*.407,.061,6.924,.146,.131,.17,bronze);
+   }
+   block(x,high,6.924,1.63,.106,.159,steel);
+   for(let i=-1;i<=1;i++){
+    const u=x+.57*i;
+    block(u,high+.102,6.924,.046,.387,.045,bronze);
+    for(let j=0;j<4;j++)block(u,high+.122+j*.071,6.924,.163-.012*j,.039,.163,0x827058);
+   }
+  }
+  for(const side of [-1,1]){
+   block(6.21*side,1.91,-13.02,7.54,.061,.063,steel);
+   for(let i=0;i<3;i++)block(side*(3.2+i*2.15),.102,-13.055,.081,1.816,.079,steel);
+  }
   for(const x of [-8,-6,6,8]){
    block(x,.31,-13.052,.038,1.64,.038,steel);
    for(const y of [.36,1.21,1.86])block(x,y,-13.08,.115,.038,.038,bronze);
@@ -172,6 +294,34 @@ export function siteFinish(site){
   sign('HILLVIEW  UTILITIES',4,1.36,-13.081,1.96,.45);
   sign('AUTHORIZED STAFF',-3.8,1.3,-13.081,1.39,.34,'#883926');
  }else if(site.id==='D01'){
+  // Stationary bumper rails, cold case condenser slots and checkout
+  // belt guards. Never add permanent merchandise to a consumable slot.
+  for(const f of root.model.fixtures){
+   const {x,z,w,d,id}=f;
+   if(id.startsWith('REF_')){
+    block(x,.166,z-d/2-.025,w-.13,.144,.052,steel);
+    for(let i=0;i<4;i++)block(x,2.249+i*.032,z-d/2-.023,w-.135,.014,.047,bronze);
+   }else if(id.startsWith('CHECKOUT_')){
+    for(const side of [-1,1])block(x+side*(w*.5-.024),.321,z,.041,.133,d-.19,0x822f26);
+    block(x,.253,z-d/2,.868,.148,.052,steel);
+   }else if(id.includes('_ENDCAP_FRONT')){
+    block(x,.19,z-.226,w+.013,.168,.064,0x574439);
+    block(x,1.853,z-.029,w,.073,d,0x78392c);
+    for(let i=0;i<4;i++){
+     block(x,.461+.361*i,z-.214,w-.015,.029,.021,0x766454);
+     block(x-.201,.465+.361*i,z-.232,.233,.024,.019,0xd5c29a);
+    }
+   }
+  }
+  for(const side of [-1,1]){
+   block(18.089,.171,8.8+side*1.644,.226,3.18,.209,steel);
+   block(18.201,.154,8.8+side*1.644,.104,.693,.224,0x373532);
+  }
+  block(18.132,3.35,8.8,.733,.106,3.756,steel);
+  for(let j=0;j<5;j++)block(14.066+.771*j,2.91,11.748,.071,.302,.055,steel);
+  block(15.51,3.123,11.696,3.68,.112,.11,0x915948);
+  for(let i=0;i<6;i++)block(-14.82+4.13*i,4.13,-12.123,4.11,.176,.257,0x853c30);
+  for(let i=0;i<5;i++)block(-16.44+5.43*i,.155,-12.103,.11,3.929,.142,steel);
   // Brushed metal surrounds outside the sliding leaf travel.
   for(const side of [-1,1]){
    block(-13+side*1.85,.158,-12.047,.069,3.22,.12,steel);
@@ -183,6 +333,17 @@ export function siteFinish(site){
   block(-10.93,.84,-12.037,.61,.66,.031,cream);
   for(let i=0;i<6;i++)block(-10.93,.98+i*.075,-12.055,.47,.022,.009,bronze);
  }else if(root.floorStats){
+  // Match both facades to each donor balcony's actual slab and return.
+  for(const part of root.model.parts.filter(p=>p.kind==='balcony'&&p.w>2)){
+   const {x,y,z,w,d}=part,side=Math.sign(z),edge=z+side*d*.5;
+   block(x,y-.099,edge+side*.053,w+.06,.058,.114,0xbab09b);
+   block(x,y+.968,edge+side*.012,w-.22,.045,.074,bronze);
+   for(const k of [-1,1]){
+    const post=x+k*(w/2-.12);
+    block(post,y+.09,edge,.078,1.03,.087,steel);
+    block(post,y+.097,edge,.132,.117,.143,bronze);
+   }
+  }
   for(let i=0;i<root.model.cfg.floors;i++){
    const h=.3+3*i;
    for(const x of [-1.88,1.88])block(x,h+.04,-7.934,.16,2.89,.156,0x806450);
@@ -199,6 +360,24 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='G01'){
+  // Chicken-wire tension rails, leaving the two-metre opening clear.
+  for(const side of [-1,1]){
+   for(const y of [.158,1.19])block(side*8,y,0,.088,.082,11.972,0x725941);
+   for(const z of [-5.99,-2,2,5.99])block(side*8,.013,z,.115,1.402,.121,0x5a4938);
+  }
+  for(const y of [.158,1.19]){
+   block(0,y,6,15.92,.081,.079,0x725941);
+   block(-5.5,y,-6,4.94,.081,.079,0x725941);
+   block(3.5,y,-6,8.94,.081,.079,0x725941);
+  }
+  for(let row=0;row<5;row++)for(const s of [-1,1]){
+   const x=-6+row*3+s*.941;
+   block(x,.085,11.395,.056,.926,.054,0x7b573c);
+   for(let i=0;i<3;i++)block(x+s*.021,.241+i*.277,11.4,.078,.035,.077,0x473729);
+   block(x,.076,9.52,.036,.036,4.35,0x393a31);
+  }
+  for(let row=0;row<5;row++)for(const y of [.48,.711,.928])
+   block(-6+row*3,y,11.39,1.928,.019,.019,0x7b6344);
   // Timber edging follows the existing cultivated rows.
   for(const m of root.children)if(m.name==='garden bed'){
    const {width,depth}=m.geometry.parameters;

@@ -126,6 +126,50 @@ export class HillviewApartmentModel extends Model{
  }
  validate(){const r=super.validate();r.errors=r.errors.filter(e=>!/^((upper )?stair (ramp )?mismatch) F\d+_STAIR_C$/.test(e));for(const st of this.stairs)for(let f=0;f<2;f++)for(let i=0;i<=9;i++){const x=core.dx+(f?14.12-2.52*i/9:11.6+2.52*i/9),z=core.dz+(f?.825:-.825),y=st.from+f*1.5+i/6;if(Math.abs(this.support(x,z,y,.02,.02)-y)>1e-6)r.errors.push('Central stair support mismatch '+st.id);}return r;}
 }
+// Use the same floor residency and material batches as the native units.
+// All additions are static. Door states and the stair ramps stay authoritative.
+function finishApartments(m){
+ const zone=m.zone,floor=m.floor;
+ for(let f=0;f<m.cfg.floors;f++){
+  const h=.30+3*f;
+  m.floor=f;m.zone='furniture';
+  for(const side of [-1,1]){
+   const z=side*.975;
+   const doors=m.components.filter(d=>d.floor===f&&d.kind==='door'&&Math.abs(d.z-z)<.01).sort((a,b)=>a.x-b.x);
+   let start=-14.2;
+   for(const door of [...doors,{x:14.2,w:0}]){
+    const end=door.x-door.w/2-.1;
+    if(end>start){
+     const x=.5*(start+end);
+     m.box('toeKick',x,h+.083,z-side*.095,end-start,.16,.046);
+     m.box('wood',x,h+.971,z-side*.101,end-start,.093,.055);
+     m.box('concrete',x,h+2.628,z-side*.099,end-start,.076,.044);
+    }
+    if(door.w){
+     const x=door.x+door.w*.5+.28;
+     m.box('metal',x,h+1.49,z-side*.102,.31,.157,.055);
+     m.box('paper',x,h+1.497,z-side*.134,.244,.091,.01);
+     for(let i=0;i<=f;i++)m.box('toeKick',x-.061+i*.052,h+1.49,z-side*.141,.022,.064,.008);
+    }
+    start=door.x+door.w/2+.1;
+   }
+   // Mid-landing coping on either side of the protected stair volume.
+   m.box('wood',side===1?2.065:-3.456,h+1.725,3.86,.048,.075,2.62);
+  }
+  for(const unit of m.units.filter(u=>u.floor===f)){
+   const front=unit.id.endsWith('AP01')||unit.id.endsWith('AP02'),s=front?-1:1;
+   const entry=m.components.find(d=>d.id===unit.entry);
+   if(!entry)continue;
+   const x=entry.x+Math.sign(entry.x)*1.38;
+   m.box('wood',x,h+1.595,s*1.074,.908,.063,.21);
+   if(unit.condition!=='looted')for(let i=0;i<6;i++){
+    const height=.147+.031*((i+f)%4);
+    m.box(i%3?'book':'paper',x-.318+i*.055,h+1.627+height*.5,s*1.087,.048,height,.144,{lod:1});
+   }
+  }
+ }
+ m.zone=zone;m.floor=floor;
+}
 export function prepareHillviewApartment(spec,seed){
  const m=new HillviewApartmentModel({floors:spec.storeys,seed,quality:'low',vegetation:0}).build();
  m.parts=m.parts.filter(p=>!['ground','landscape'].includes(p.zone));m.surfaces=m.surfaces.filter(p=>!['grade','curb','wheelStop'].includes(p.kind));m.anchors=m.anchors.filter(a=>!['parking','landscape','front_sidewalk'].includes(a.id));
@@ -136,6 +180,7 @@ export function prepareHillviewApartment(spec,seed){
  m.parts=m.parts.filter(p=>{const it=itemById.get(p.furnitureId);if(!it||it.condition!=='looted'||p.lod<1)return true;return !['book','paper','cardboard','throwFabric'].includes(p.mat);});
  for(const u of m.units){if(u.condition==='barricaded'){m.setState(u.entry,'barricaded');const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'boarded');}else if(u.condition==='looted'){const w=m.components.find(c=>c.kind==='window'&&c.id.startsWith(u.id+'_'));if(w)m.setState(w.id,'broken');}}
  for(const [key,[x,z]] of Object.entries(auditedWalkPoints[spec.id]??{})){const room=m.rooms.find(r=>r.id===key),node=m.nodes.find(n=>n.id===key);if(!room||!node)throw Error('Missing audited walk point '+key);room.walkPoint=[x,node.y,z];node.x=x;node.z=z;}
+ finishApartments(m);
  finishFacadeJoins(m);
  return m;
 }

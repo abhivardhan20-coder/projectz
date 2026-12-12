@@ -161,37 +161,56 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
   return [...other,{key:'shrub-batch',id:'shrubs:'+id,x,z,rows}];
  }
  function registerTile(tile){if(!enabled)return;const plan=townPlan(tile.id).filter(p=>!modularRoads||p.key!=='drainage').sort((a,b)=>Number(!!b.signal)-Number(!!a.signal)),zones=terrainClutterZones(tile.id,planned,{modular:modularRoads});const [i,j]=tile.id.split(':').map(Number);if(zones.length)plan.splice(Math.min(plan.length,Math.max(1,plan.filter(p=>p.signal).length)),0,{key:'clutter-zone',id:'R01:'+tile.id,x:(i+.5)*30,z:(j+.5)*30,zones});if(terrainResourceCell(tile.id))plan.push({key:'resource-zone',id:'R01:resource:'+tile.id,x:(i+.5)*30,z:(j+.5)*30});register('cell:'+tile.id,tile.group,shrubTasks('cell:'+tile.id,plan));if(modularRoads)return;const owner=owners.get('cell:'+tile.id),lines=createMarkingLayer(tile.id,materials);owner.root.add(lines);owner.leases.push(()=>{lines.traverse(o=>o.geometry?.dispose());lines.removeFromParent();});}
+ walkwayMaterial.bumpMap=walkwayMaterial.map;
+ walkwayMaterial.bumpScale=.014;
  function registerSite(site){
   const id='site:'+site.id,plan=yardPlan(site),grass=yardGrassPlan(site).map(g=>({...g,points:excludePlantGrass(g.points,plan.filter(p=>p.key==='wave:shrubs-r02'))})).filter(g=>g.points.length),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...shrubTasks(id,plan,site)],true);
-  const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||!site.entry||s?.family!=='house'&&site.id!=='C01')return;
+  const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||!site.entry||!s)return;
+  const service=s.id==='C01'||s.id==='E01'||s.id==='F01'||s.id==='D01';
+  if(s.family!=='house'&&!service)return;
   // Project actual porch and garage anchors along the outward bearing. The
   // shell bounds include the roof and are not the ends of the front steps.
   const [dx,,dz]=site.entry.direction,p=[],uv=[],idx=[];
-  const clinic=site.id==='C01';
-  const anchors=clinic?[{id:'FRONT_WALK',position:[0,.03,-7.61]}]:site.group.userData.anchors??[];
-  for(const a of anchors){
-   if(!['FRONT_WALK','DRIVEWAY'].includes(a.id))continue;
-   const [ex,,ez]=site.localToWorld(a.position),drive=a.id==='DRIVEWAY',half=drive?1.72:.675;
+  const entrances=service?[
+   ...(s.id==='E01'?[{id:'BAY',position:[5.375,0,-11.54],width:11.08}]:[]),
+   {id:'FRONT_WALK',world:s.id==='C01'?site.localToWorld([0,.03,-7.61]):site.entry.position,width:s.id==='C01'?5.62:s.id==='F01'?4.18:s.id==='D01'?3.15:1.48}
+  ]:site.group.userData.anchors??[];
+  for(const a of entrances){
+   if(!['FRONT_WALK','DRIVEWAY','BAY'].includes(a.id))continue;
+   const [ex,,ez]=a.world??site.localToWorld(a.position),drive=a.id==='DRIVEWAY',half=service?a.width/2:drive?1.72:.675;
    let end=0;
-   for(;end<20;end+=.15){
+   for(;end<30;end+=.15){
     const x=ex+dx*end,z=ez+dz*end;
     if(x<0||z<0||x>=300||z>=300)break;
     if(surfaceAt(x,z)==='sidewalk'||surfaceAt(x,z)==='asphalt')break;
    }
-   if(end<.6||end>=20)continue;
-   const steps=Math.ceil(end/.32),endX=ex+dx*end,endZ=ez+dz*end,roadY=roadSurface?.(endX,endZ);
-   const rise=Number.isFinite(roadY)?Math.max(0,Math.min(.25,roadY-heightAt(endX,endZ)-.034)):0;
-   for(let i=0;i<=steps;i++){
-    const t=end*i/steps,u=Math.max(0,1-(end-t)/1.8),ramp=rise*u*u*(3-2*u),v=p.length/3;
-    // The concrete fan narrows to a two-way path, meeting the existing
-    // pavement. Maintain slab scale as the apron flares out.
-    const width=clinic?1.45+1.36*Math.max(0,1-t/4.6):half;
-    for(const k of [-width,width]){
-     const x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;
-     p.push(x,heightAt(x,z)+.034+ramp+(drive?.046*Math.max(0,1-t):0),z);
-     uv.push(k/(clinic?2.9:drive?3.44:1.35),t/(clinic?2.9:4));
+   if(end<.6||end>=30)continue;
+   // Sample across as well as along the approach at the sloping service lots.
+   const steps=Math.ceil(end/.32),strips=service?Math.ceil(half*2/.62):1;
+   for(let j=0;j<strips;j++){
+    // Existing lights, rack and hydrant at the street constrain each
+    // mouth. Ease outward from the landing without moving those props.
+    const section=(t,r)=>{
+     const taper=Math.min(1,t/(s.id==='C01'?4.6:10)),factor=Math.min(1,t/end*1.39);
+     const shift=factor*factor*(3-2*factor);
+     if(s.id==='C01')return (half-1.36*taper)*r-1.34*shift;
+     if(s.id==='D01')return half*r-.65*shift;
+     if(a.id==='BAY')return (half-4*taper)*r-1.17*shift;
+     return half*r;
+    };
+    for(let i=0;i<=steps;i++){
+     const t=end*i/steps,u=Math.max(0,1-(end-t)/1.8),v=p.length/3;
+     for(const side of [j,j+1]){
+      const r=side*2/strips-1,k=section(t,r),x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;
+      const edge=section(end,r),endX=ex+dx*end-dz*edge,endZ=ez+dz*end+dx*edge;
+      const roadY=u>0?roadSurface?.(endX,endZ):null;
+      const rise=Number.isFinite(roadY)?Math.max(0,Math.min(.25,roadY-heightAt(endX,endZ)-.034)):0;
+      const ramp=rise*u*u*(3-2*u);
+      p.push(x,heightAt(x,z)+.034+ramp+(drive?.046*Math.max(0,1-t):0),z);
+      uv.push(k/(service?2.9:drive?3.44:1.35),t/(service?2.9:4));
+     }
+     if(i)idx.push(v-2,v-1,v,v-1,v+1,v);
     }
-    if(i)idx.push(v-2,v-1,v,v-1,v+1,v);
    }
   }
   if(!p.length)return;
@@ -237,6 +256,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    const b=new T.Box3().setFromObject(root,true);
    if(b.isEmpty()||![...b.min.toArray(),...b.max.toArray()].every(Number.isFinite)){release();return;}
    if(!o.isSite&&!p.road&&(parcels.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])||(!p.trafficFixture&&roadBounds.some(q=>b.min.x<q[2]&&b.max.x>q[0]&&b.min.z<q[3]&&b.max.z>q[1])))){release();return;}
+   if(p.tree)root.traverse(m=>{if(m.isMesh)m.castShadow=true;});
    o.root.add(root);o.ids.push(p.id);
    if(p.signal)signals.set(p.identity,{h,signal:p.signal,last:JSON.stringify(appliedSignalPatch)});
    o.leases.push(()=>{signals.delete(p.identity);root.removeFromParent();release();});
