@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {selectGameRenderer,contextProfiles,watchWebGLRecovery} from '../game/src/host/renderer-startup.mjs';
+import {selectGameRenderer,contextProfiles,watchWebGLRecovery,createGraphicsRecoveryPolicy} from '../game/src/host/renderer-startup.mjs';
 function fixture({deny=false,lowMemory=false,forceCompatibility=false,firstFails=false}={}){
  const requests=[],canvases=[];let compatibilityCalls=0;const gl={isContextLost:()=>false};
  const options={lowMemory,forceCompatibility,createCanvas(){const i=canvases.length,c={width:3840,height:2160,getContext(type,attrs){requests.push({type,attrs,width:this.width,height:this.height});return deny||firstFails&&i===0?null:gl;}};canvases.push(c);return c;},makeWebGL:({context})=>({context}),makeCompatibility:c=>{compatibilityCalls++;return {canvas:c};}};
@@ -27,4 +27,28 @@ test('retiring a renderer removes both host recovery listeners, idempotently',()
  remove();remove();
  const loss=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(loss);canvas.dispatchEvent(new Event('webglcontextrestored'));
  assert.equal(loss.defaultPrevented,false);assert.deepEqual(events,['lost','restored','lost','restored']);
+});
+
+test('live framebuffer faults repair without a browser restore event and only once per incident',()=>{
+ let t=0;const p=createGraphicsRecoveryPolicy({now:()=>t});
+ assert.equal(p.begin('framebuffer',false),true);assert.equal(p.begin('duplicate',false),false);
+ assert.equal(p.take({lost:false,blocked:true}),null);assert.equal(p.take({lost:false}),'repair');
+ assert.equal(p.take({lost:false}),'replace');assert.equal(p.take({lost:false}),null);assert.equal(p.exhausted(false),true);
+ p.complete('replace');assert.deepEqual(p.stats(),{incidents:1,repairs:1,replacements:1,last:{kind:'framebuffer',outcome:'replace'}});
+ p.begin('context-lost',true);t=15000;assert.equal(p.take({lost:true}),null);assert.equal(p.exhausted(true),true);
+ t=60000;assert.equal(p.take({lost:true}),'replace');p.clear();assert.equal(p.take({lost:false}),null);
+});
+test('real loss gives native restoration priority and otherwise uses one bounded fresh context',()=>{
+ let t=100;const p=createGraphicsRecoveryPolicy({now:()=>t});
+ p.begin('context-lost',true);t=15099;assert.equal(p.waiting(true),true);assert.equal(p.take({lost:true}),null);
+ assert.equal(p.take({lost:false}),'repair');assert.equal(p.wasLost,true);p.complete('repair');
+ p.begin('context-lost',true);t+=15000;assert.equal(p.waiting(true),false);assert.equal(p.take({lost:true}),'replace');
+ assert.equal(p.take({lost:true}),null);assert.equal(p.exhausted(true),true);p.complete('replace');
+ p.begin('framebuffer',false);assert.equal(p.take({lost:false}),'repair');
+ assert.equal(p.take({lost:false}),null);assert.equal(p.exhausted(false),true);
+});
+test('a repair which subsequently loses the context can still accept a native restore',()=>{
+ let t=0;const p=createGraphicsRecoveryPolicy({now:()=>t});p.begin('framebuffer');assert.equal(p.take({lost:false}),'repair');
+ t=10;assert.equal(p.take({lost:true}),null);assert.equal(p.wasLost,true);
+ t=20;assert.equal(p.take({lost:false}),'repair');p.complete('repair');assert.equal(p.stats().repairs,2);
 });

@@ -18,7 +18,7 @@ export function createCameraPresentation(){
  }
  return {reset,beforeStep,sample};
 }
-export function createSamplingPolicy(renderer){
+export function createSamplingPolicy(renderer,{rebind=false}={}){
  const gl=renderer.getContext?.(),aa=!!gl?.getContextAttributes?.()?.antialias;
  const samples=gl?.getParameter?.(gl.SAMPLES)??0,coverage=aa&&samples>0;
  const max=Math.max(1,Math.min(8,renderer.capabilities?.getMaxAnisotropy?.()??1));
@@ -29,13 +29,13 @@ export function createSamplingPolicy(renderer){
    if(!o.isMesh)return;
    for(const mat of Array.isArray(o.material)?o.material:[o.material]){
     if(!mat||materials.has(mat))continue;materials.add(mat);
-    if(coverage&&mat.alphaTest>0&&!mat.transparent){if(!mat.alphaToCoverage){mat.alphaToCoverage=true;mat.needsUpdate=true;}cutouts++;}
+    if(mat.alphaTest>0&&!mat.transparent){if(coverage){if(!mat.alphaToCoverage){mat.alphaToCoverage=true;mat.needsUpdate=true;}cutouts++;}else if(rebind&&mat.alphaToCoverage){mat.alphaToCoverage=false;mat.needsUpdate=true;}}
     for(const key of ['map','normalMap','roughnessMap','aoMap','bumpMap','alphaMap']){
      const t=mat[key];if(!t?.isTexture||textures.has(t))continue;textures.add(t);
      // Do not touch data/interaction textures, nearest-neighbor atlases
      // without mipmaps, or render targets.
      if(!t.generateMipmaps||!mip.has(t.minFilter)||t.isRenderTargetTexture)continue;
-     const anisotropy=Math.max(t.anisotropy, max);
+     const anisotropy=rebind?max:Math.max(t.anisotropy,max);
      if(t.minFilter!==T.LinearMipmapLinearFilter||t.magFilter!==T.LinearFilter||t.anisotropy!==anisotropy){t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=anisotropy;t.needsUpdate=true;}filtered++;
     }
    }

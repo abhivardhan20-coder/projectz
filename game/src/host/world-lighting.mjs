@@ -31,5 +31,11 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   if(enabled&&(now-lastUpdate>=750||key!==lastKey)){renderer.shadowMap.needsUpdate=true;sun.shadow.needsUpdate=true;lastUpdate=now;lastKey=key;}
   return v;
  }
- return {update,stats:()=>({directionalShadows:enabled,shadowMapSize:enabled?1024:0}),dispose(){target.removeFromParent();sun.shadow.dispose();sun.castShadow=false;renderer.shadowMap.enabled=false;}};
+ function rebind(next){
+  // Release shadow targets owned by the retired renderer; preserve lights.
+  sun.shadow.dispose();sun.shadow.map=null;sun.shadow.mapPass=null;
+  renderer=next;enabled=false;autoShadows=false;stableSince=null;lastUpdate=-Infinity;lastKey='';
+  sun.castShadow=false;renderer.shadowMap.enabled=false;renderer.shadowMap.needsUpdate=false;
+ }
+ return {update,rebind,stats:()=>({directionalShadows:enabled,shadowMapSize:enabled?1024:0}),dispose(){target.removeFromParent();sun.shadow.dispose();sun.castShadow=false;renderer.shadowMap.enabled=false;}};
 }

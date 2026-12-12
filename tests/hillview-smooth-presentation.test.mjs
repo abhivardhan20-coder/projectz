@@ -20,3 +20,10 @@ test('camera retains private previous-position values and returns independent sa
  const a=camera.sample(p,1.62,.5,.016,true);assert.deepEqual(a,[1.5,3.62,3]);
  a[0]=99;assert.deepEqual(camera.sample(p,1.62,.5,.016,true),[1.5,3.62,3]);
 });
+
+test('fresh single-sample renderer resets old alpha coverage and clamps prior-context anisotropy',()=>{
+ const tex=new T.Texture();tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.anisotropy=8;
+ const mat=new T.MeshStandardMaterial({map:tex,alphaTest:.4,alphaToCoverage:true}),mesh=new T.Mesh(new T.BoxGeometry(),mat);
+ const p=createSamplingPolicy({getContext:()=>({getContextAttributes:()=>({antialias:false}),getParameter:()=>0}),capabilities:{getMaxAnisotropy:()=>2}},{rebind:true});
+ try{p.tune(mesh);assert.equal(mat.alphaToCoverage,false);assert.equal(tex.anisotropy,2);assert.equal(p.stats().alphaCoverage,false);}finally{mesh.geometry.dispose();mat.dispose();tex.dispose();}
+});

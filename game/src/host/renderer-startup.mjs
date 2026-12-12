@@ -35,3 +35,31 @@ export function watchWebGLRecovery(canvas,{isCurrent,onLost,onRestored}){
  canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored);
  return ()=>{canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored);};
 }
+
+/* A live framebuffer fault has no browser restore event. Repair immediately.
+ * A real loss gets a native restoration window before one replacement.
+ * Cooldown prevents a GPU-reset allocation loop. */
+export function createGraphicsRecoveryPolicy({now=()=>performance.now(),restoreWait=15000,replacementCooldown=60000}={}){
+ if(!Number.isFinite(restoreWait)||restoreWait<0||!Number.isFinite(replacementCooldown)||replacementCooldown<restoreWait)throw Error('Invalid graphics recovery bounds');
+ let incident=null,nextReplacement=-Infinity,incidents=0,repairs=0,replacements=0,last=null;
+ function begin(kind,lost=false){
+  if(incident)return false;
+  const at=now();incident={kind,lossAt:lost?at:null,wasLost:lost,observedLost:lost,repairTried:false,replacementTried:false};incidents++;last={kind,outcome:'pending'};return true;
+ }
+ function take({lost,blocked=false}={}){
+  if(!incident||blocked)return null;
+  const at=now();
+  if(lost&&!incident.observedLost){incident.lossAt=at;incident.wasLost=true;incident.repairTried=false;}
+  incident.observedLost=!!lost;
+  if(!lost&&!incident.repairTried){incident.repairTried=true;repairs++;return 'repair';}
+  if(!incident.replacementTried&&at>=nextReplacement&&(!lost||at-incident.lossAt>=restoreWait)){
+   incident.replacementTried=true;replacements++;nextReplacement=at+replacementCooldown;return 'replace';
+  }
+  return null;
+ }
+ function waiting(lost){return !!(incident&&lost&&!incident.replacementTried&&now()<incident.lossAt+restoreWait);}
+ function exhausted(lost){return !!(incident&&(incident.replacementTried||(!lost&&incident.repairTried&&now()<nextReplacement)||(lost&&!waiting(lost)&&now()<nextReplacement)));}
+ function complete(action){if(incident)last={kind:incident.kind,outcome:action};incident=null;}
+ function clear(){incident=null;}
+ return {begin,take,waiting,exhausted,complete,clear,get wasLost(){return incident?.wasLost??false;},stats:()=>({incidents,repairs,replacements,last:last?{...last}:null})};
+}

@@ -39,6 +39,7 @@ export function createRenderBudget(_deviceRatio=1,quality='auto'){
  let mode=quality,detail='medium',lastSample=null,average=0,slow=0,fast=0,lastChange=-Infinity,samples=[],cursor=0,count=0,p95=0,p99=0;
  let plan=framebufferPlan(MIN_WIDTH,MIN_HEIGHT,quality);
  function reset(){lastSample=null;average=0;slow=fast=count=0;lastChange=-Infinity;samples=[];cursor=0;p95=p99=0;}
+ function recover(){reset();if(mode==='auto')detail='low';}
  function setQuality(q){if(!Object.hasOwn(framebufferPixelLimits,q))throw Error('Unknown graphics quality');mode=q;detail=q==='auto'?'medium':q;reset();return 1;}
  function setViewport(w,h,maxWidth=4096,maxHeight=maxWidth){plan=framebufferPlan(w,h,mode,maxWidth,maxHeight);return 1;}
  function setPlan(next){
@@ -57,5 +58,5 @@ export function createRenderBudget(_deviceRatio=1,quality='auto'){
   else if(detail==='low'&&fast>=120&&now-lastChange>=5000){detail='medium';lastChange=now;fast=0;}
   return null;
  }
- return {sample,setQuality,setViewport,setPlan,reset,stats:()=>({quality:mode,detail,ratio:1,width:plan.width,height:plan.height,letterboxed:plan.letterboxed,averageFrameMs:average,p95FrameMs:p95,p99FrameMs:p99,sampledFrames:count})};
+ return {sample,setQuality,setViewport,setPlan,reset,recover,stats:()=>({quality:mode,detail,ratio:1,width:plan.width,height:plan.height,letterboxed:plan.letterboxed,averageFrameMs:average,p95FrameMs:p95,p99FrameMs:p99,sampledFrames:count})};
 }

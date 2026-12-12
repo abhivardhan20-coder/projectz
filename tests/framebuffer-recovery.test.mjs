@@ -32,3 +32,11 @@ test('a distorted live framebuffer cannot bypass the native frame guard',()=>{
  f.gl.drawingBufferWidth=2560;assert.throws(()=>playableFrameAvailable(f.renderer),/1080p/);
  f.gl.drawingBufferHeight=1440;assert.equal(playableFrameAvailable(f.renderer),true);
 });
+
+test('recovered Auto starts with conservative detail while Full HD and explicit preferences remain unchanged',()=>{
+ for(const quality of ['auto','low','high']){
+  const b=createRenderBudget(3,quality);b.setViewport(360,640);b.recover();
+  assert.equal(b.stats().quality,quality);assert.equal(b.stats().detail,quality==='auto'?'low':quality);
+  assert.equal(b.stats().width,1920);assert.equal(b.stats().height,1080);assert.equal(b.stats().sampledFrames,0);
+ }
+});
