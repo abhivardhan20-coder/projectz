@@ -27,5 +27,19 @@ test('D01 native dynamic equipment, global-power hooks, roof visibility and host
  g.setRoofVisible(false);assert.equal(g.zoneLayers.get('RoofAssembly').visible,false);g.setRoofVisible(true);assert.equal(g.zoneLayers.get('RoofAssembly').visible,true);
  const state=newGame(a.localToWorld([0,.158,-6]));for(const f of a.furnishings)registerContainer(state,f.id,f.loot);const slot=g.retail.rows.find(r=>r.record.shelving&&r.record.zone==='Aisles'),f=a.furnishings.find(f=>f.id===slot.cid),item=slot.item,n=f.loot[item];state.player.capacity=100;assert.ok(transfer(state,f.id,item,1));g.syncMarketStock(state.world.containers);
  assert.equal(m.products.length,0);const same=g.retail.rows.filter(r=>r.cid===f.id&&r.item===item);assert.equal(same.filter(r=>!r.slot.occupied).length,1);assert.equal(same.filter(r=>r.slot.occupied).length,n-1);
+ // Depletion compacts the submitted prefix without swapping labels.
+ const inspect=()=>{
+  for(const r of g.retail.rows){
+   const {mesh,index,slot}=r;if(!mesh)continue;
+   assert.equal(index<mesh.count,slot.occupied&&(!r.nativeReplacement||r.record.asset.currentLOD===2));
+   assert.equal(mesh.userData.slotRefs[index].id,slot.id);
+   const atlas=mesh.geometry.attributes.atlasTile;
+   if(atlas)assert.deepEqual([atlas.getX(index),atlas.getY(index)],[slot.tile%8,3-Math.floor(slot.tile/8)]);
+  }
+ };
+ inspect();const r=g.retail.rows.find(r=>r.mesh&&r.slot.occupied&&r.record.asset.currentLOD!==2);
+ const count=r.mesh.count;r.nativeReplacement=true;g.retail.repackStock([r]);
+ assert.equal(r.mesh.count,count-1);inspect();delete r.nativeReplacement;g.retail.repackStock([r]);
+ assert.equal(r.mesh.count,count);inspect();
  const saved=validateSave(state);registerContainer(saved,f.id,f.loot);assert.equal(saved.world.containers[f.id][item]??0,n-1);g.restoreMarketState({marketRevision:4,components:[{id:'MAIN_ENTRY',state:'closed'}],fixtures:[],power:'off',retail:[{id:c.id,open:true}]});assert.ok(c.read());assert.ok(g.refrigerationStatus().every(v=>!v.powered));a.dispose();}finally{lib.dispose();restore();}
 });

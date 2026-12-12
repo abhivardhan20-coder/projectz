@@ -175,7 +175,8 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
     if(closed||o.cancelled){for(const h of mounted)h.release();for(const h of templates)h.release();return;}
     // Atomically suppress only corresponding host slot matrices. Original
     // shelf LOD2 remains the lightweight distant representation.
-    for(const r of accepted){if(r.native){r.native.nativeReplacement=true;if(r.native.record.asset.currentLOD!==2&&r.native.mesh){r.native.mesh.setMatrixAt(r.native.index,zero);r.native.mesh.instanceMatrix.needsUpdate=true;}}else{r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}}
+    for(const r of accepted){if(r.native){r.native.nativeReplacement=true;}else{r.p.nativeReplacement=true;r.batch.mesh.setMatrixAt(r.index,zero);r.batch.mesh.instanceMatrix.needsUpdate=true;}}
+    site.group.retail?.repackStock(accepted.flatMap(r=>r.native?[r.native]:[]));
     for(const {record} of mounted){record.parent.add(record.group);o.stock.push(record);o.models.add(record.rows[0].asset);syncBatch(record,undefined,site);}
     const unsubscribe=site.group.retail?.subscribeStockVisual?.(()=>{for(const {record} of mounted)syncBatch(record,undefined,site);});
     const containers=site.group.model.stockOwner==='host'?[]:marketContainers(accepted,site.group);site.furnishings=[...(site.furnishings??[]),...containers];
@@ -214,7 +215,7 @@ export function createInteriorDetail(nativeLibrary,{onError=()=>{},enabled=true}
    const key=r.id+':'+r.item,n=used.get(key)??0;used.set(key,n+1);const inv=containers?.[r.id];return record.lod===2&&site.group.getFixture?.(r.p.fixture)?.state!=='overturned'&&(inv===undefined||(r.p.stockOrdinal??n)<(inv[r.item]??0));
   });
   const signature=mask.map(v=>v?'1':'0').join('');if(signature===record.last)return;record.last=signature;
-  for(const {batch,relative} of record.batches){let count=0;for(let i=0;i<mask.length;i++)if(mask[i])batch.setMatrixAt(count++,new T.Matrix4().multiplyMatrices(record.transforms[i],relative));for(let i=count;i<mask.length;i++)batch.setMatrixAt(i,zero);batch.count=count;batch.instanceMatrix.needsUpdate=true;}
+  for(const {batch,relative} of record.batches){let count=0;for(let i=0;i<mask.length;i++)if(mask[i])batch.setMatrixAt(count++,new T.Matrix4().multiplyMatrices(record.transforms[i],relative));for(let i=count;i<mask.length;i++)batch.setMatrixAt(i,zero);batch.count=count;batch.visible=count>0;batch.instanceMatrix.needsUpdate=true;}
  }
  function syncStock(containers){
   if(!containers)return;

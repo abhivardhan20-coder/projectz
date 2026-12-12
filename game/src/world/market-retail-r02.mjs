@@ -69,7 +69,40 @@ export function makeMarketRetail(m){
  m.retailRevision=5;m.retailReplaced=replaced;m.retailInstances=assets.map(r=>({id:r.asset.instanceId,definitionId:r.assetId,socketId:'D01:'+r.owner,room:r.zone,localPosition:r.asset.position.toArray(),yaw:r.asset.rotation.y,owner:r.shelving?'05-shelving':'04-retail-interior',damage:r.asset.config.damageState}));m.buildNav();
  function bind(r){const a=r.asset,orig=a.renderStructure.bind(a);clear(a.visual);clear(a.stock??a.stockGroup);if(a.animated)for(let i=0;i<35;i++)a.update(.1);a.renderStructure=()=>{const all=a.parts;a.parts=r.active?all.filter(p=>p.motion):[];try{orig();}finally{a.parts=all;}r.sec.structureDirty=true;};a.renderStock=()=>{r.sec.stockDirty=true;};a.renderStructure();}
  for(const r of assets)bind(r);
- function bindStock(list,mesh){for(const [i,r] of list.entries()){r.mesh=mesh;r.index=i;r.baseMatrix=new T.Matrix4();mesh.getMatrixAt(i,r.baseMatrix);if(!r.slot.occupied||r.nativeReplacement&&r.record.asset.currentLOD!==2)mesh.setMatrixAt(i,zero);}mesh.instanceMatrix.needsUpdate=true;}
+ // Preserve a stable identity per loot slot. Submit only the occupied
+ // prefix, keeping atlas offsets in the same order as the instance data.
+ const batches=new WeakMap();
+ function packStock(mesh){
+  const batch=batches.get(mesh);
+  const inView=r=>r.slot.occupied&&(!r.nativeReplacement||r.record.asset.currentLOD===2);
+  const shown=batch.list.filter(inView),order=shown.concat(batch.list.filter(r=>!inView(r)));
+  for(const [i,r] of order.entries()){
+   r.index=i;
+   mesh.setMatrixAt(i,i<shown.length?r.baseMatrix:zero);
+   mesh.userData.slotRefs[i]=r.ref;
+   if(mesh.userData.slotIds)mesh.userData.slotIds[i]=r.slot.id;
+   for(const {attribute,values} of batch.channels){
+    const n=attribute.itemSize;
+    attribute.array.set(values.subarray(r.sourceIndex*n,(r.sourceIndex+1)*n),i*n);
+    attribute.needsUpdate=true;
+   }
+  }
+  mesh.count=shown.length;mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;
+  mesh.boundingSphere=mesh.boundingBox=null;
+ }
+ function bindStock(list,mesh){
+  const channels=Object.values(mesh.geometry.attributes).filter(a=>a.isInstancedBufferAttribute);
+  if(mesh.instanceColor)channels.push(mesh.instanceColor);
+  batches.set(mesh,{list,channels:channels.map(attribute=>({attribute,values:attribute.array.slice()}))});
+  for(const [i,r] of list.entries()){
+   r.mesh=mesh;r.sourceIndex=i;r.ref=mesh.userData.slotRefs[i];
+   r.baseMatrix=new T.Matrix4();mesh.getMatrixAt(i,r.baseMatrix);
+  }
+  packStock(mesh);
+ }
+ function repackStock(list){
+  for(const mesh of new Set(list.map(r=>r.mesh)))if(mesh)packStock(mesh);
+ }
  function flush(){for(const s of sections.values()){
   if(s.structureDirty){clear(s.structure);const groups=new Map();for(const r of s.assets){const a=r.asset;for(const p of a.parts){if(p.motion&&r.active||!(a.includePart?a.includePart(p):p.detail<=2-a.currentLOD))continue;const key=p.mat.uuid+(p.mat.transparent?'|'+a.instanceId:'');const list=groups.get(key)??{mat:p.mat,parts:[]};list.parts.push({...p,g:a.lodGeometry?a.lodGeometry(p):p.g,matrix:p.matrix.clone().premultiply(poseMatrix(a,p))});groups.set(key,list);}}for(const {mat,parts} of groups.values()){const mesh=new T.Mesh(mergeParts(parts),mat);mesh.userData.ownedGeometry=true;mesh.receiveShadow=true;s.structure.add(mesh);}s.structureDirty=false;}
   if(s.stockDirty){clear(s.stock);const packed=new Map(),produce=new Map(),fronts=new Map();for(const r of s.assets)if(r.shelving&&r.asset.currentLOD===2)fronts.set(r,new Set(r.asset.visualSlots(2).map(slot=>slot.id)));for(const r of s.stockRows){r.mesh=null;r.index=-1;if(fronts.has(r.record)&&!fronts.get(r.record).has(r.slot.id))continue;const a=r.record.asset,slot=r.slot,l=a.currentLOD,key=slot.kind==='produce'?slot.produceIndex+'|'+l+'|'+Math.round(a.config.deterioration*4):(l===2?'box':slot.kind)+'|'+l,map=slot.kind==='produce'?produce:packed,list=map.get(key)??[];list.push(r);map.set(key,list);}
@@ -82,7 +115,7 @@ export function makeMarketRetail(m){
  const dynamic=()=>assets.flatMap(r=>{const a=r.asset;if(!a.getLocalCollision)return [];return a.getLocalCollision().slice(a.colliders.length).map(b=>coll(a,b,r.zone,r.owner));});
  const stockVisualListeners=new Set(),notifyStockVisual=()=>{for(const fn of stockVisualListeners)fn();};
  let lastContents=null;const stockGroups=new Map();for(const row of rows){const list=stockGroups.get(row.cid)??[];list.push(row);stockGroups.set(row.cid,list);}const signatures=new Map();
- function syncStock(contents=lastContents,force=false){let dirty=force;if(contents)lastContents=contents;for(const [cid,list] of stockGroups){const inv=contents?.[cid],signature=JSON.stringify(inv??null);if(!force&&signatures.get(cid)===signature)continue;signatures.set(cid,signature);for(const r of list){const visible=inv===undefined?r.slot.occupied:r.ordinal<(inv[r.item]??0);if(force||r.slot.occupied!==visible){const changed=r.slot.occupied!==visible;dirty||=changed;r.slot.occupied=visible;if(changed&&r.record.shelving&&r.record.asset.currentLOD===2){r.record.sec.stockDirty=true;}else if(r.mesh){r.mesh.setMatrixAt(r.index,visible&&(!r.nativeReplacement||r.record.asset.currentLOD===2)?r.baseMatrix:zero);r.mesh.instanceMatrix.needsUpdate=true;}}}}flush();if(dirty)notifyStockVisual();}
+ function syncStock(contents=lastContents,force=false){const changedRows=[];let dirty=force;if(contents)lastContents=contents;for(const [cid,list] of stockGroups){const inv=contents?.[cid],signature=JSON.stringify(inv??null);if(!force&&signatures.get(cid)===signature)continue;signatures.set(cid,signature);for(const r of list){const visible=inv===undefined?r.slot.occupied:r.ordinal<(inv[r.item]??0);if(force||r.slot.occupied!==visible){const changed=r.slot.occupied!==visible;dirty||=changed;r.slot.occupied=visible;if(changed&&r.record.shelving&&r.record.asset.currentLOD===2){r.record.sec.stockDirty=true;}else if(r.mesh){changedRows.push(r);}}}}repackStock(changedRows);flush();if(dirty)notifyStockVisual();}
 
  const controls=[];
  function control(r,key,pos,label,read,write){const a=r.asset;controls.push({id:a.instanceId+':'+key,owner:r.owner,pos:point(a,pos),label,read,write(v,actor=null){const before=[...a.motion.values()].map(p=>({p,target:p.target,value:p.value})),was=a.animated,ok=write(v);if(ok&&actor&&a.getLocalCollision&&before.some(({p,target})=>p.target!==target)){const pose=(p,v)=>{if(p.axis[0]==='p'){const ax=p.axis[1];p.g.position[ax]=p.base['xyz'.indexOf(ax)]+v;}else p.g.rotation[p.axis]=v;};let blocked=false;for(let k=1;k<=12&&!blocked;k++){for(const {p,value} of before)pose(p,value+(p.target-value)*k/12);for(const b of a.getLocalCollision().slice(a.colliders.length).map(b=>coll(a,b,r.zone,r.owner))){const dx=actor[0]-b.x,dz=actor[2]-b.z,co=Math.cos(b.ry),si=Math.sin(b.ry);if(actor[1]+1.68>b.y-b.h/2&&actor[1]+.025<b.y+b.h/2&&Math.abs(dx*co-dz*si)<b.w/2+.23&&Math.abs(dx*si+dz*co)<b.d/2+.23){blocked=true;break;}}}for(const {p,value,target} of before){pose(p,value);if(blocked)p.target=target;}if(blocked){a.animated=was;return false;}}if(ok&&!r.active){r.active=true;a.renderStructure();flush();}return ok;},record:r,key});}
@@ -104,7 +137,7 @@ export function makeMarketRetail(m){
  const shelves=assets.filter(r=>r.shelving);
  let lastLOD=-Infinity;function view(local,quality='auto',now=performance.now()){if(now-lastLOD<650)return;lastLOD=now;let dirty=false;for(const r of shelves){const a=r.asset,d=Math.hypot(local[0]-a.position.x,local[2]-a.position.z),l=a.currentLOD,next=quality==='high'&&d<(l===0?8:6)?0:d>(l===2?10:14)?2:1;if(next!==l){dirty=true;a.currentLOD=next;r.sec.structureDirty=true;r.sec.stockDirty=true;}}flush();if(dirty)notifyStockVisual();}
  function dispose(){stockVisualListeners.clear();for(const s of sections.values()){clear(s.structure);clear(s.stock);}for(const r of assets)r.asset.dispose();root.removeFromParent();root.clear();factory.dispose();shelfFactory.dispose();}
- return {root,assets,rows,sections,controls,replaced,dynamic,syncStock,subscribeStockVisual(fn){stockVisualListeners.add(fn);return ()=>stockVisualListeners.delete(fn);},update,setPower,capture,restore,canUse,canLoot,visible,view,dispose,stats:()=>({fixtures:assets.length,shelves:assets.filter(r=>r.shelving).length,shelfDefinitions:SHELF_IDS.length,checkouts:assets.filter(r=>r.assetId==='SMI_A08').length,sourceStock:rows.length,definitions:[...new Set(assets.map(r=>r.assetId))],staticBatches:[...sections.values()].reduce((n,s)=>n+s.structure.children.length,0),stockBatches:[...sections.values()].reduce((n,s)=>n+s.stock.children.length,0)})};
+ return {root,assets,rows,sections,controls,replaced,dynamic,syncStock,repackStock,subscribeStockVisual(fn){stockVisualListeners.add(fn);return ()=>stockVisualListeners.delete(fn);},update,setPower,capture,restore,canUse,canLoot,visible,view,dispose,stats:()=>({fixtures:assets.length,shelves:assets.filter(r=>r.shelving).length,shelfDefinitions:SHELF_IDS.length,checkouts:assets.filter(r=>r.assetId==='SMI_A08').length,sourceStock:rows.length,definitions:[...new Set(assets.map(r=>r.assetId))],staticBatches:[...sections.values()].reduce((n,s)=>n+s.structure.children.length,0),stockBatches:[...sections.values()].reduce((n,s)=>n+s.stock.children.length,0)})};
 }
 export function mountMarketRetail(g,r){
  g.add(r.root);g.retail=r;g.userData.marketRevision=5;const collision=g.getCollision.bind(g),animate=g.animate.bind(g),power=g.setPowerState.bind(g),stock=g.syncMarketStock.bind(g),refresh=g.refreshVisibility.bind(g),dispose=g.dispose.bind(g),stats=g.marketStats.bind(g),restore=g.restoreMarketState.bind(g);
