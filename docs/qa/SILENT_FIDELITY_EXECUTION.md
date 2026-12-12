@@ -212,3 +212,17 @@ Matched native High 1920×1080 tests used the same camera, readiness, light and 
 | Apartment landing | `33a5c5ffd0dde553b1085f67e78e6840c40dae8627ff5acafbe5dd3d5e9e9f7a` | same | 711 / 732,194 |
 
 Public audit: 450 files / 31,178,122 bytes, manifest `4cb2ee6608eacbf775981f4d0f7cfe38aa69985bc0bf992221d15f1764f7f24f`. Draw and triangle measurements in these High views do not certify performance on physical hardware.
+
+## Phase VIII: D01 sales tile and entrance notice
+
+The D01 sales tile now has warmer worn paths and softer grout contrast rather than a cold, uniform checkerboard. The adaptation uses the original albedo, normal and roughness maps; no slab, wall, floor level, door route, stock quantity or merchandise fixture moved. At the entrance, the existing store-hours notice is 39 cm farther along the same wall bay so the mullion no longer bisects it. The material remains local to D01 and uses the existing draw batches. No new lighting or visible stock was added.
+
+Matched High native 1920×1080 under the same weather, camera, sites and lighting retained all draw, triangle and texture counts; there is one additional shader program. Each sampled view still registers 927 native market slots. Separate native state tests covered fully stocked, partially depleted and empty shelf presentations and confirmed that restoration uses the original inventory ledger. The test exercises simulated stock state, not every aisle's appearance while playing.
+
+| View | Before PNG SHA-256 at `24670db` | After PNG SHA-256 | Draws / triangles unchanged |
+| --- | --- | --- | ---: |
+| Entrance | `362987ecbdf766acda1950129fc1e802b93fc5b230a5c8862c4cf6c1a4a9b925` | `4d4307e271b3bd744f5e53ca419037f0c187a39a6c034112e5a59c665654849d` | 454 / 349,928 |
+| Aisle | `7043bceefb22bd0fbb318bd2057256fd124b8c47a356c2626fb799c5fda063c5` | `ac2293e320008566dfe1376527c3c121090f13376b7eefbec8ae0b4d0718c2a9` | 440 / 527,401 |
+| Shelves | `d7282f6a76242d383ec7ac875239b96286ae0a57b56e003ebc67e61c1ddd9e89` | `2a44506ea5eccd53592b6aa129940ff8c58033eafcf24c97030f7a8892721b2f` | 283 / 347,870 |
+
+M68 regeneration changed only the market adapter source SHA-256, not the authored floor or geometry. Exact public audit: 450 files / 31,179,589 bytes, manifest `9a9613ef7de0c8ac2fc10f2383ff4a48969e4ee650f378ff7781fa8c8ae1a10e`. The worn tile and notice do not resolve the sparse stock composition or broad REF013/014 forecourt and interior differences, and software-rendered workload is not physical GPU certification.

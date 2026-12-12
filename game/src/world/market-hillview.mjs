@@ -81,9 +81,35 @@ export function prepareHillviewMarket(seed){
  return m;
 }
 const zero=new T.Matrix4().makeScale(0,0,0);
+function fitSalesTile(group){
+ // Keep the donor textures and the exact walkable slab. Only this host's
+ // tiled sales floor gets a finish; other modules keep their library mat.
+ const materialFor=group.mat.bind(group),source=materialFor('tile'),finish=source.clone();
+ finish.name='D01 worn sales tile';
+ finish.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 d01Floor;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   #include <begin_vertex>
+   d01Floor=(modelMatrix*vec4(transformed,1.)).xyz;
+  `);
+  shader.fragmentShader='varying vec3 d01Floor;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   #include <map_fragment>
+   vec2 pzTile=d01Floor.xz;
+   float pzTraffic=smoothstep(.17,.86,.5+.29*sin(dot(pzTile,vec2(.56,1.07)))+.21*cos(dot(pzTile,vec2(1.91,-.67))));
+   // Pale dust in the grout and a slightly more compacted path through
+   // the cold tile. No puddle, extra decal, or inventory-dependent tint.
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.319,.294,.260),.15+.24*pzTraffic);
+  `).replace('#include <roughnessmap_fragment>',`
+   #include <roughnessmap_fragment>
+   roughnessFactor=mix(roughnessFactor,.59,.22*pzTraffic);
+  `);
+ };
+ group.localMats.salesTile=finish;
+ group.mat=name=>name==='tile'?finish:materialFor(name);
+ group.traverse(mesh=>{if(mesh.material===source)mesh.material=finish;});
+}
 export function registerHillviewMarket(factory,m){
  const retail=makeMarketRetail(m);
- const g=factory.register(m);g.name='D01';g.userData.fixtureSockets=m.fixtureSockets;g.userData.marketRevision=3;
+ const g=factory.register(m);fitSalesTile(g);g.name='D01';g.userData.fixtureSockets=m.fixtureSockets;g.userData.marketRevision=3;
  const getNav=g.getNavigation.bind(g);g.getNavigation=()=>({...getNav(),surfaces:m.walkSurfaces});
  const rawDoor=g.setDoorState.bind(g),rawWindow=g.setWindowState.bind(g),rawFixture=g.setFixtureState.bind(g);g.setDoorState=(id,state)=>{const c=g.getComponent(id);if(c&&['locked','barricaded'].includes(c.state)&&state==='open')return false;return rawDoor(id,state);};
  const stock=g.productMeshes.map(batch=>({batch,base:batch.mesh.instanceMatrix.array.slice(),mask:new Uint8Array(batch.ps.length).fill(255)}));let lastContents=null,lastSignature='';const matrix=new T.Matrix4();

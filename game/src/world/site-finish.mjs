@@ -382,9 +382,11 @@ export function siteFinish(site){
   }
   block(-13,3.388,-12.115,3.81,.105,.249,bronze);
   // Glazed sliding entry in the east bay of the south facade.
-  sign('STORE  HOURS',-10.93,1.61,-12.04,.63,.19,'#813f34');
-  block(-10.93,.84,-12.037,.61,.66,.031,cream);
-  for(let i=0;i<6;i++)block(-10.93,.98+i*.075,-12.055,.47,.022,.009,bronze);
+  // Keep the notice in the solid bay beside, not behind, the upright.
+  const hours=-10.54;
+  sign('STORE  HOURS',hours,1.61,-12.04,.63,.19,'#813f34');
+  block(hours,.84,-12.037,.61,.66,.031,cream);
+  for(let i=0;i<6;i++)block(hours,.98+i*.075,-12.055,.47,.022,.009,bronze);
  }else if(root.floorStats){
   // Match both facades to each donor balcony's actual slab and return.
   for(const part of root.model.parts.filter(p=>p.kind==='balcony'&&p.w>2)){
