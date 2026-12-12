@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
-import {townPlan,yardPlan,createTownDressing} from '../game/src/world/town-dressing.mjs';
+import {townPlan,yardPlan,createTownDressing,compact} from '../game/src/world/town-dressing.mjs';
 import {makeSurfaceTexture,createGroundMaterials,createFarGround,markingPlan,createMarkingLayer} from '../game/src/world/surface-detail.mjs';
 import {sites,scale,physicalRoadBounds,roads} from '../game/src/world/layout.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
@@ -19,3 +19,79 @@ import {grassPatchPlan} from '../game/src/world/hillview-terrain-dressing.mjs';
 test('rich grass density extends the original budget without altering the low quality plan or crossing parcels',()=>{let low=0,rich=0;for(let i=0;i<10;i++)for(let j=0;j<10;j++){const id=i+':'+j,a=grassPatchPlan(id),b=grassPatchPlan(id,144);assert.ok(a.points.length<=64);assert.ok(b.points.length<=144);assert.deepEqual(b.points.slice(0,a.points.length),a.points);low+=a.points.length;rich+=b.points.length;for(const p of b.points)for(const q of sites.map(s=>s.bounds.map(v=>v*scale)).concat(roads.map(physicalRoadBounds)))assert.ok(p.x+1.2<=q[0]||p.x-1.2>=q[2]||p.z+1.2<=q[1]||p.z-1.2>=q[3]);}assert.ok(rich>low*1.5);console.log('Grass placement budget',low,rich);});
 
 test('native infrastructure mounts real authored factory geometry across varied cells and disposes each lease',async()=>{const reset=installCanvasDouble(),errors=[],d=createTownDressing({onError:(kind,id,error)=>errors.push({kind,id,message:error.message})});try{const cells=Array.from({length:100},(_,i)=>Math.floor(i/10)+':'+i%10);const all=cells.flatMap(id=>townPlan(id).map(p=>({...p,cell:id})));const keys=['street','electrical','traffic','drainage'];const selected=[...new Set(keys.map(key=>all.find(p=>p.key===key).cell))];for(const id of selected){const tile={id,group:new T.Group()};d.registerTile(tile);for(let i=0;i<townPlan(id).length+1;i++){d.tick([tile],[]);await d.whenIdle();}}assert.deepEqual(errors,[]);for(const key of keys)assert.ok(d.stats().models.some(id=>all.find(p=>p.key===key&&p.id===id)),key);assert.ok(d.stats().placed>=keys.length);for(const id of selected)d.removeTile(id);assert.equal(d.stats().placed,0);}finally{await d.close();reset();}});
+
+
+import {createStreetFurnitureKit} from '../game/src/assets/infrastructure/street.mjs';
+test('only the static roadside hydrant opts into batching, preserving triangles, UVs, bounds and shadows',()=>{
+ const kit=createStreetFurnitureKit(T),source=kit.create('URBAN_FireHydrant',{lod:2});
+ let packed;
+ try{
+  const before=[];source.root.traverse(o=>{if(o.isMesh)before.push(o);});
+  assert.equal(before.length,4);
+  assert.equal(compact(source.root),null);
+  packed=compact(source.root,true);
+  assert.equal(packed.root.children.length,1);
+  const [mesh]=packed.root.children;
+  for(const o of before){
+   assert.equal(o.material,mesh.material);
+   assert.equal(o.castShadow,mesh.castShadow);
+   assert.equal(o.receiveShadow,mesh.receiveShadow);
+  }
+  assert.ok(mesh.castShadow&&mesh.receiveShadow);
+  assert.equal(mesh.geometry.index.count,before.reduce((n,o)=>n+o.geometry.index.count,0));
+  const worldTriangles=root=>{
+   root.updateMatrixWorld(true);const values=[];
+   root.traverse(o=>{
+    if(!o.isMesh)return;
+    const {index,attributes:a}=o.geometry;
+    const normalMatrix=new T.Matrix3().getNormalMatrix(o.matrixWorld);
+    for(let j=0;j<index.count;j++){
+     const i=index.getX(j);
+     values.push(...new T.Vector3().fromBufferAttribute(a.position,i).applyMatrix4(o.matrixWorld),
+      ...new T.Vector3().fromBufferAttribute(a.normal,i).applyNormalMatrix(normalMatrix),a.uv.getX(i),a.uv.getY(i));
+    }
+   });
+   return values;
+  };
+  for(const root of [source.root,packed.root]){root.position.set(42,2,108);root.rotation.y=1.72;}
+  const expected=worldTriangles(source.root),actual=worldTriangles(packed.root);
+  assert.equal(actual.length,expected.length);
+  assert.ok(actual.every((v,i)=>Math.abs(v-expected[i])<1e-6));
+  const oldBounds=new T.Box3().setFromObject(source.root,true),newBounds=new T.Box3().setFromObject(packed.root,true);
+  assert.ok(oldBounds.min.distanceTo(newBounds.min)<1e-6&&oldBounds.max.distanceTo(newBounds.max)<1e-6);
+  let packedDisposals=0,sourceDisposals=0;
+  mesh.geometry.addEventListener('dispose',()=>packedDisposals++);
+  before[0].geometry.addEventListener('dispose',()=>sourceDisposals++);
+  packed.dispose();packed=null;
+  assert.equal(packedDisposals,1);
+  assert.equal(sourceDisposals,0);
+  assert.equal(source.release(),true);
+  assert.equal(sourceDisposals,1);
+  assert.equal(kit.stats().geometries,0);
+ }finally{packed?.dispose();kit.dispose();}
+});
+
+import {heightAt} from '../game/src/world/civil-mesh.mjs';
+test('woodland roadside hydrants retain collision and release their batches on tile reload',async()=>{
+ const reset=installCanvasDouble(),errors=[],d=createTownDressing({onError:(kind,id,error)=>errors.push({kind,id,error})});
+ const tile={id:'1:3',group:new T.Group()},hydrants=townPlan(tile.id).filter(p=>p.id==='URBAN_FireHydrant');
+ assert.equal(hydrants.length,2);
+ try{
+  for(let run=0;run<2;run++){
+   d.registerTile(tile);
+   for(let i=0;i<townPlan(tile.id).length+4;i++){d.tick([tile],[]);await d.whenIdle();}
+   assert.deepEqual(errors,[]);
+   let disposed=0;
+   for(const p of hydrants){
+    const root=tile.group.children[0].children.find(o=>o.name.startsWith(p.identity+':'));
+    assert.equal(root.userData.assetId,p.id);
+    assert.equal(root.children.length,1);
+    root.children[0].geometry.addEventListener('dispose',()=>disposed++);
+    assert.equal(d.obstructs([tile],[],[p.x,heightAt(p.x,p.z),p.z],{radius:.28,height:1.8}),true);
+   }
+   d.removeTile(tile.id);
+   assert.equal(disposed,hydrants.length);
+   assert.equal(tile.group.children.length,0);
+  }
+ }finally{await d.close();reset();}
+});

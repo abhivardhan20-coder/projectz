@@ -102,16 +102,18 @@ export function yardPlan(site){
 }
 // Merge non-animated factory meshes by material and attribute layout. Keep native materials
 // (including generated textures) and leases alive. Unsupported mesh types stay untouched.
-export function compact(group){
+export function compact(group,staticHydrant=false){
  group.updateMatrixWorld(true);const meshes=[];let supported=true;
  group.traverse(o=>{if(!o.isMesh)return;if(o.isInstancedMesh||o.isSkinnedMesh||Array.isArray(o.material)||!o.geometry?.getAttribute('position')||o.geometry.drawRange.count!==Infinity){supported=false;return;}meshes.push(o);});
- if(!supported||meshes.length<8)return null;
+ if(!supported||meshes.length<(staticHydrant?4:8))return null;
+ if(staticHydrant&&meshes.some(o=>o.material.transparent||!o.castShadow||!o.receiveShadow))return null;
  const buckets=new Map(),inverse=group.matrixWorld.clone().invert();
  for(const o of meshes){const a=o.geometry.attributes,names=Object.keys(a).sort();if(names.some(k=>!['position','normal','uv','color'].includes(k)))return null;
   const key=o.material.uuid+'|'+names.join(',');if(!buckets.has(key))buckets.set(key,{material:o.material,entries:[],names});buckets.get(key).entries.push(o);
  }
  if(buckets.size>=meshes.length)return null;
  const root=new T.Group(),owned=[];
+ if(staticHydrant){root.name=group.name;root.userData=group.userData;}
  for(const b of buckets.values()){
   const arrays=Object.fromEntries(b.names.map(k=>[k,[]])),index=[];let offset=0,valid=true;
   for(const o of b.entries){const geo=o.geometry.clone();geo.applyMatrix4(new T.Matrix4().multiplyMatrices(inverse,o.matrixWorld));const pos=geo.attributes.position;
@@ -119,7 +121,7 @@ export function compact(group){
    if(geo.index){for(const n of geo.index.array)index.push(n+offset);}else{for(let i=0;i<pos.count;i++)index.push(i+offset);}offset+=pos.count;geo.dispose();if(!valid)break;
   }
   if(!valid){for(const g of owned)g.dispose();return null;}
-  const geo=new T.BufferGeometry();for(const k of b.names){const src=b.entries[0].geometry.attributes[k];geo.setAttribute(k,new T.Float32BufferAttribute(arrays[k],src.itemSize,src.normalized));}geo.setIndex(index);geo.computeBoundingSphere();owned.push(geo);const mesh=new T.Mesh(geo,b.material);mesh.receiveShadow=true;root.add(mesh);
+  const geo=new T.BufferGeometry();for(const k of b.names){const src=b.entries[0].geometry.attributes[k];geo.setAttribute(k,new T.Float32BufferAttribute(arrays[k],src.itemSize,src.normalized));}geo.setIndex(index);geo.computeBoundingSphere();owned.push(geo);const mesh=new T.Mesh(geo,b.material);mesh.castShadow=staticHydrant;mesh.receiveShadow=true;root.add(mesh);
  }
  return {root,dispose(){for(const g of owned)g.dispose();root.clear();}};
 }
@@ -192,7 +194,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    const release=()=>{packed?.dispose();(h.release??h.dispose)?.call(h);};
    if(closed||o.cancelled){release();return;}
    let root=h.root??h.group;if(!root?.isObject3D){release();throw Error('Native model has no root');}
-   if(!p.key.startsWith('wave:')&&!p.signal){packed=compact(root);if(packed)root=packed.root;}
+   if(!p.key.startsWith('wave:')&&!p.signal){packed=compact(root,p.id==='URBAN_FireHydrant');if(packed)root=packed.root;}
    const ground=p.trafficFixture?(roadSurface?.(p.x,p.z)??heightAt(p.x,p.z)):heightAt(p.x,p.z);
    root.position.set(p.x,ground+(p.offset??0),p.z);root.rotation.y=p.yaw;root.updateWorldMatrix(true,true);
    const b=new T.Box3().setFromObject(root,true);

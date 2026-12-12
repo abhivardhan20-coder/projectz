@@ -28,3 +28,11 @@ Across four tile sizes (32, 64, 128 and 256) and three seeds (482917, 31 and 234
 The exact public artifact passed its audit and unchanged size cap: 429 files, 31,291,617 bytes, manifest `4d3d73bb572cd840add38ac4adda4cf74a23ce5693fb27045e826a2688ced747`.
 
 Eight focused terrain tests and deterministic extraction passed. The packaged native WebGL2 smoke passed New Game, walk, door, save, reload, and module worker checks; that baseline smoke disables dressing. A separate canonical woodland profile with dressing enabled exercised the optimized texture at native 1920 × 1080 and verified inventory input with no page/request errors: 230/230 calls and 129,684/152,449 triangles. The call budget has no spare margin in that sample. Streaming residency varied; the sample does not establish a change in draw workload or hardware GPU performance.
+
+## Roadside hydrant batching
+
+Town dressing now packs the four same-material LOD2 hydrant meshes into one opaque mesh per placed hydrant. It preserves the original material (including painted-metal color and bump maps), vertex normals, UVs, triangles, shadow flags, placement/collision and chunk ownership. Standalone and interactive hydrant factories retain their independent parts. A two-cycle tile test confirms both roadside hydrants in woodland-adjacent cell `1:3` obstruct movement and release their packed geometry on unload.
+
+Native WebGL2 asset verification (Chromium 141 / SwiftShader, 1920 × 1080): swapping the original and packed hydrant at three rotations with directional shadows off and on produced byte-identical rendered PNGs in all six pairs. Each frame submitted 738 triangles including the fixture floor, and per-hydrant calls fell from four to one. These are equivalent-work comparisons, not a physical-GPU FPS benchmark.
+
+All 677 Node tests passed. The audited public artifact passed the existing ceiling at 31,291,887 of 31,292,043 bytes across 429 files (manifest `b84e6b7ff8b10855500de8cb37478e91a7c4399e7d5afb60e309ab730741e07c`). The scoped canonical woodland browser sample at native 1080p passed its absolute ceilings: 224/230 calls and 129,724/152,449 triangles. Inventory opened via the real keyboard input, with no page or request errors. This is a scoped check, not the full nine-district release gate.
