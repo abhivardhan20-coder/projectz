@@ -184,3 +184,17 @@ Matched High 1920×1080 native studies used the same camera, frame seed and weat
 All seven paired captures retain the original hydraulic and wildlife diagnostics (excluding wall-clock timing counters).
 
 Exact public audit: 450 files / 31,175,349 bytes, manifest `e51aadcfa21bbcd74d8a9942dceb4b0028ebb897009b8112669608ca17699349`. The distant bank treatment and broader REF020/021 composition are still separate work; no physical GPU acceptance.
+
+## Phase VIII: C01 exterior plaster and glazing
+
+The clinic's blank masonry read as a uniform block. A metre-scale exterior plaster variation and irregular splash marks now shade the existing walls; neither affects the clean inner faces. The existing glazing borrows a restrained sky/ground tint from the active hemisphere light while keeping its previous angle-dependent opacity, depth behavior and power wiring. This is an approximation, not a scene reflection. No façade geometry, texture or light source was added.
+
+Direct factory comparison with `212ac2f` found identical C01 size, entry, colliders, rooms, furnishing positions and navigation surfaces with the glazed leaf both open and closed. The generated M68 changes only the extension module's source digest. In the three matched native 1920×1080 High views, the baseline C01 renders used `a903961`, before the unrelated estuary shader change; identical cameras, weather, streaming and wall geometry were registered. The candidate adds one shader program in each view, no textures and no draw submissions.
+
+| View | Before PNG SHA-256 | After PNG SHA-256 | Draws / triangles unchanged |
+| --- | --- | --- | ---: |
+| Clinic apron | `683062b806e7203337b426048a61e5a0e07d8d694899e3ad4a7f5728b3ba90ef` | `51012e4ef66eda62d68764ec34910f0c65fc15c2399091418089abbe57cb56bf` | 519 / 216,217 |
+| Reception | `a4040b705b474ae9034815b6cbf9aa300ce120ed06da2ec550b9f77002fea8c1` | `b2748ef19f43ab51f9f945ee99e57ba338e9bc69c15ff8cd18164ef112c72371` | 413 / 175,515 |
+| Street | `a6e8e694e8e748857533f42037de86bb4b0a4eb548640408d08fb2f0d9cd4130` | `12ba2bf559d680ab79b58209e2bd4914cb2de64bcbd2e93d0ce186cd84e9d2e7` | 475 / 224,306 |
+
+Public audit: 450 files / 31,177,063 bytes, manifest `2531f44e1a7ac0caa146220be154b0f82f712339ce522db45c3503fc72c9c49b`. The plaster change is deliberately quiet. Reception furniture and fixture variety and the wider REF011/012 composition remain unresolved.

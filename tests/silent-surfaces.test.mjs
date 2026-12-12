@@ -141,3 +141,21 @@ test('High views retain the complete estuary at the same geographic observer',as
   actor.camera.position.y=5;w.tick(.1,actor);assert.equal(patches.children.length,0);
  }finally{w.dispose();}
 });
+
+test('Clinic plaster and glazed windscreen finish the existing shell without adding light or geometry',async()=>{
+ const {createClinic}=await import('../game/src/world/district-extensions.mjs');
+ const site=await createClinic();
+ try{
+  const {group}=site,wall=group.getObjectByName('side wall'),glass=group.getObjectByName('Lobby windscreen');
+  const clean=()=>({children:group.children.length,collision:structuredClone(site.collision()),surface:structuredClone(site.navigation())});
+  const before=clean(),program=()=>({...T.ShaderLib.standard,uniforms:{}}),opaque=program(),transmissive=program();
+  wall.material.onBeforeCompile(opaque);glass.material.onBeforeCompile(transmissive);
+  assert.equal(opaque.uniforms.clinicOrigin.value,group.position);
+  assert.match(opaque.fragmentShader,/pzSplash/);
+  assert.match(transmissive.fragmentShader,/NUM_HEMI_LIGHTS > 0/);
+  assert.equal(glass.material.depthWrite,false);
+  assert.equal(glass.material.opacity,.31);
+  assert.equal(glass.material.emissive.getHex(),0);
+  assert.deepEqual(clean(),before);
+ }finally{site.dispose();}
+});

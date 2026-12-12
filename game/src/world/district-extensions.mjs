@@ -98,10 +98,38 @@ export async function createClinic(){
   // Use the existing periodic panel map, without additional texture leases.
   floor.roughness=.48;floor.bumpMap=floor.map;floor.bumpScale=.0017;
   mat.trim.roughness=.41;mat.trim.metalness=.17;
+  // Coherent metre-scale finish across the native blocks. The same stain
+  // continues over the sill subdivisions; no extra façade surface or map.
+  mat.wall.onBeforeCompile=shader=>{
+   shader.uniforms.clinicOrigin={value:group.position};
+   shader.vertexShader='varying vec3 clinicMasonryPoint,clinicMasonryNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    #include <begin_vertex>
+    clinicMasonryPoint=(modelMatrix*vec4(transformed,1.)).xyz;
+    clinicMasonryNormal=mat3(modelMatrix)*objectNormal;
+   `);
+   shader.fragmentShader='varying vec3 clinicMasonryPoint,clinicMasonryNormal; uniform vec3 clinicOrigin;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    vec3 pzWall=clinicMasonryPoint;
+    vec3 pzRelative=pzWall-clinicOrigin;
+    float pzWallH=pzRelative.y;
+    float pzExterior=smoothstep(0.,.65,dot(pzRelative.xz,clinicMasonryNormal.xz));
+    float pzPlaster=sin(dot(pzWall,vec3(2.4,.9,1.93)))*cos(dot(pzWall,vec3(4.18,3.,-2.19)));
+    float pzRunoff=.5+.5*sin(dot(pzWall,vec3(4.9,.08,4.2))+1.6*sin(dot(pzWall.xz,vec2(1.43,-1.17))));
+    float pzSplash=(1.-smoothstep(.20,.69,pzWallH))*(.34+.66*pzRunoff);
+    diffuseColor.rgb*= mix(vec3(1.),(1.+.042*pzPlaster)*(vec3(1.)-pzSplash*vec3(.14,.19,.24)),pzExterior);
+   `);
+  };
   mat.glass.onBeforeCompile=shader=>{
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-    float clinicEdge=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),4.);
+    vec3 clinicEye=normalize(vViewPosition);
+    float clinicEdge=pow(1.-clamp(abs(dot(normal,clinicEye)),0.,1.),4.);
     diffuseColor.a=clamp(diffuseColor.a+clinicEdge*.44,0.,.84);
+    // Broad sky/ground reflection follows the existing day/night lights.
+    // This leaves normal-incidence glass transmissive and adds no source.
+    #if NUM_HEMI_LIGHTS > 0
+     vec3 clinicHemi=getHemisphereLightIrradiance(hemisphereLights[0],reflect(-clinicEye,normal));
+     outgoingLight=mix(outgoingLight,clinicHemi*vec3(.62,.72,.76),.09+.21*clinicEdge);
+    #endif
     #include <opaque_fragment>
    `);
   };
