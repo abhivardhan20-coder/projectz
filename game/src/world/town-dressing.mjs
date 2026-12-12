@@ -6,7 +6,7 @@ import {heightAt,surfaceAt} from './civil-mesh.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
-import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubGroundAllowed,shrubRect,shrubOverlap} from './shrub-layout.mjs';
+import {yardHedgePlan,plantGrassClearance,yardShrubAllowed,shrubGroundAllowed,shrubRect,shrubOverlap} from './shrub-layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
 import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal,prepareTrafficDisplayVariants} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
@@ -164,7 +164,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  walkwayMaterial.bumpMap=walkwayMaterial.map;
  walkwayMaterial.bumpScale=.014;
  function registerSite(site){
-  const id='site:'+site.id,plan=yardPlan(site),grass=yardGrassPlan(site).map(g=>({...g,points:excludePlantGrass(g.points,plan.filter(p=>p.key==='wave:shrubs-r02'))})).filter(g=>g.points.length),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...shrubTasks(id,plan,site)],true);
+  const id='site:'+site.id,plan=yardPlan(site),clear=plantGrassClearance(plan.filter(p=>p.key==='wave:shrubs-r02')),grass=yardGrassPlan(site,{clear}).map(g=>({...g,points:g.points.filter(clear)})).filter(g=>g.points.length),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...shrubTasks(id,plan,site)],true);
   const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||!site.entry||!s)return;
   const service=s.id==='C01'||s.id==='E01'||s.id==='F01'||s.id==='D01';
   if(s.family!=='house'&&!service)return;

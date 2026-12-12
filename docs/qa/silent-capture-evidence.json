@@ -13556,6 +13556,13 @@
     },
     {
       "id": "a01-clay-roof",
+      "ownerDecision": {
+        "status": "original_dark_shingles_selected",
+        "decisionDate": "2026-12-12",
+        "selectedAppearanceCaptureSHA256": "2fc8105a582015b0ae57524815fd65221a0baf8be0b08a1b656ae94adca24b99",
+        "restoredRevision": "54f6a5471f89d4ec54261021e1a6552c7f55003f",
+        "appliesTo": "A01 roof only; clay trial remains historical and is not bundled"
+      },
       "status": "verified_local_capture_not_parity",
       "references": [
         "PZ_REF_005",
@@ -13680,6 +13687,435 @@
         "changedOutsideBounds": 0
       },
       "notes": "Matched local native 1080p gameplay; candidate captured before commit from the audited package. Counters are workload evidence, not physical GPU frame rates or artistic signoff."
+    },
+    {
+      "id": "phase-viii-frontage-porch",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_005",
+        "PZ_REF_006"
+      ],
+      "driverCommand": "PZ_REPORT=qa-artifacts/silent/phase-viii-frontages node tools/qa/silent-tour.cjs porch",
+      "before": {
+        "revision": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "b9c4b33eda6cd6eb63ddcb1b18e8626edea538126a1d8e28e6476ab90d74fd12",
+        "bytes": 3437922,
+        "renderer": {
+          "geometries": 358,
+          "textures": 215,
+          "programs": 63,
+          "calls": 275,
+          "triangles": 197358
+        },
+        "hostSHA256": "26b7783ae3a6c3036d1a088b59ced751e6f2eecf1823f45fe1c91a72c8e96acb",
+        "tourSHA256": "d4250b83af4982e9b447f20585f114e4b7439c4db8caa0762d0277a36e485058",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "position": [
+          65.06,
+          8.04203133041642,
+          99.60724684930399
+        ],
+        "rotation": [
+          -0.16,
+          0,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "horizontalFov": 70,
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "sites": [
+          "A01",
+          "A02",
+          "A04",
+          "A05",
+          "A03",
+          "A06"
+        ],
+        "ready": [
+          "2:3",
+          "1:3",
+          "2:2",
+          "1:2",
+          "2:4",
+          "3:3",
+          "1:4",
+          "3:2",
+          "3:4"
+        ],
+        "hour": 16.25,
+        "profile": "auto",
+        "cameraKind": "gameplay-shoulder",
+        "spawn": [
+          64.5,
+          6.132957175925926,
+          97
+        ],
+        "lighting": {
+          "directionalShadows": true,
+          "shadowMapSize": 1024,
+          "shaderProfile": "standard",
+          "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      "after": {
+        "checkoutParent": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "0142d0baf6d369fb3121833010e854af342b7840d972f300fd78d1ec6cefefed",
+        "bytes": 3442648,
+        "renderer": {
+          "geometries": 358,
+          "textures": 215,
+          "programs": 63,
+          "calls": 274,
+          "triangles": 197226
+        },
+        "sourceFileSHA256": {
+          "game/src/world/yard-landscape.mjs": "71759e9440668c2f6fa41ff0b3f3d0b4a3d1a0e31b47a9b77c70d0b60420edb1",
+          "game/src/world/shrub-layout.mjs": "6738f56016020c00c1e6c26d893a6de492ec7aea8ac0894fa178548af8fbf078",
+          "game/src/world/town-dressing.mjs": "b681fe493105dc122c9f9e655218266789ed2b20c9404235203642ac89064190"
+        },
+        "buildManifestSHA256": "f46785278883df3d3d3ddd9d0fd14285a00a86e2243c84caf8c728738f105b54"
+      },
+      "afterInheritsMatchedFieldsFromBefore": false,
+      "matchedFields": [
+        "hostSHA256",
+        "tourSHA256",
+        "resolution",
+        "engine",
+        "position",
+        "rotation",
+        "projection",
+        "horizontalFov",
+        "weather",
+        "quality",
+        "sites",
+        "ready",
+        "hour",
+        "profile",
+        "cameraKind",
+        "spawn",
+        "lighting"
+      ],
+      "changedPixels": 14202,
+      "notes": "Phase VIII local native 1080p gameplay pair. Artist and physical GPU acceptance are separate.",
+      "a01DarkRoofReferenceRegionPixelsChanged": 0
+    },
+    {
+      "id": "phase-viii-frontage-street",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_004",
+        "PZ_REF_005",
+        "PZ_REF_026"
+      ],
+      "driverCommand": "PZ_REPORT=qa-artifacts/silent/phase-viii-frontages node tools/qa/silent-tour.cjs street",
+      "before": {
+        "revision": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "6e097596944a6167461142ab7089ea41e6a17001e9da6dc306963055b6e3d716",
+        "bytes": 4048462,
+        "renderer": {
+          "geometries": 469,
+          "textures": 208,
+          "programs": 66,
+          "calls": 407,
+          "triangles": 282817
+        },
+        "hostSHA256": "26b7783ae3a6c3036d1a088b59ced751e6f2eecf1823f45fe1c91a72c8e96acb",
+        "tourSHA256": "d4250b83af4982e9b447f20585f114e4b7439c4db8caa0762d0277a36e485058",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "position": [
+          50.39003528849379,
+          8.50278903462467,
+          100.95541813138989
+        ],
+        "rotation": [
+          -0.21000000000000002,
+          -1.6110185243599717,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "horizontalFov": 70,
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "sites": [
+          "A01",
+          "A04",
+          "A02",
+          "A05"
+        ],
+        "ready": [
+          "1:3",
+          "2:3",
+          "1:2",
+          "2:2",
+          "1:4",
+          "0:3",
+          "2:4",
+          "0:2",
+          "0:4"
+        ],
+        "hour": 16.25,
+        "profile": "auto",
+        "cameraKind": "gameplay-shoulder",
+        "spawn": [
+          53,
+          6.463768115942029,
+          100.5
+        ],
+        "lighting": {
+          "directionalShadows": true,
+          "shadowMapSize": 1024,
+          "shaderProfile": "standard",
+          "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      "after": {
+        "checkoutParent": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "6d1f4f8d638993a16bac3e6ddbae3b35fd80c8c4ae3f634caafdcb28dc009099",
+        "bytes": 4054380,
+        "renderer": {
+          "geometries": 469,
+          "textures": 208,
+          "programs": 66,
+          "calls": 408,
+          "triangles": 282883
+        },
+        "sourceFileSHA256": {
+          "game/src/world/yard-landscape.mjs": "71759e9440668c2f6fa41ff0b3f3d0b4a3d1a0e31b47a9b77c70d0b60420edb1",
+          "game/src/world/shrub-layout.mjs": "6738f56016020c00c1e6c26d893a6de492ec7aea8ac0894fa178548af8fbf078",
+          "game/src/world/town-dressing.mjs": "b681fe493105dc122c9f9e655218266789ed2b20c9404235203642ac89064190"
+        },
+        "buildManifestSHA256": "f46785278883df3d3d3ddd9d0fd14285a00a86e2243c84caf8c728738f105b54"
+      },
+      "afterInheritsMatchedFieldsFromBefore": false,
+      "matchedFields": [
+        "hostSHA256",
+        "tourSHA256",
+        "resolution",
+        "engine",
+        "position",
+        "rotation",
+        "projection",
+        "horizontalFov",
+        "weather",
+        "quality",
+        "sites",
+        "ready",
+        "hour",
+        "profile",
+        "cameraKind",
+        "spawn",
+        "lighting"
+      ],
+      "changedPixels": 12374,
+      "notes": "Phase VIII local native 1080p gameplay pair. Artist and physical GPU acceptance are separate."
+    },
+    {
+      "id": "phase-viii-frontage-hero",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_026"
+      ],
+      "driverCommand": "PZ_REPORT=qa-artifacts/silent/phase-viii-frontages node tools/qa/silent-tour.cjs hero",
+      "before": {
+        "revision": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "b46de8ee8a59ccafa2fdc8533d62d43ae70dfc5ffb2d4417bed9488d1ce40017",
+        "bytes": 4109405,
+        "renderer": {
+          "geometries": 486,
+          "textures": 286,
+          "programs": 82,
+          "calls": 642,
+          "triangles": 332625
+        },
+        "hostSHA256": "26b7783ae3a6c3036d1a088b59ced751e6f2eecf1823f45fe1c91a72c8e96acb",
+        "tourSHA256": "d4250b83af4982e9b447f20585f114e4b7439c4db8caa0762d0277a36e485058",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "position": [
+          149.3252972286413,
+          5.661114727000669,
+          178.6064410193265
+        ],
+        "rotation": [
+          -0.185,
+          -0.013332543294145394,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "horizontalFov": 70,
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "sites": [
+          "E01",
+          "A06",
+          "D01",
+          "A05"
+        ],
+        "ready": [
+          "4:5",
+          "5:5",
+          "4:6",
+          "5:6",
+          "4:4",
+          "5:4",
+          "3:5",
+          "3:6",
+          "3:4"
+        ],
+        "hour": 16.25,
+        "profile": "auto",
+        "cameraKind": "gameplay-shoulder",
+        "spawn": [
+          148.8,
+          3.6869565217391305,
+          176
+        ],
+        "lighting": {
+          "directionalShadows": true,
+          "shadowMapSize": 1024,
+          "shaderProfile": "standard",
+          "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      },
+      "after": {
+        "checkoutParent": "ad678bf75a0f7f155eefc10d01e84712e03d1df9",
+        "sha256": "928aa1f67386f8ab5b5822f0b10a79b33090de588965c8a98c2fe2e6ae225a3a",
+        "bytes": 4109307,
+        "renderer": {
+          "geometries": 486,
+          "textures": 286,
+          "programs": 82,
+          "calls": 642,
+          "triangles": 332625
+        },
+        "sourceFileSHA256": {
+          "game/src/world/yard-landscape.mjs": "71759e9440668c2f6fa41ff0b3f3d0b4a3d1a0e31b47a9b77c70d0b60420edb1",
+          "game/src/world/shrub-layout.mjs": "6738f56016020c00c1e6c26d893a6de492ec7aea8ac0894fa178548af8fbf078",
+          "game/src/world/town-dressing.mjs": "b681fe493105dc122c9f9e655218266789ed2b20c9404235203642ac89064190"
+        },
+        "buildManifestSHA256": "f46785278883df3d3d3ddd9d0fd14285a00a86e2243c84caf8c728738f105b54"
+      },
+      "afterInheritsMatchedFieldsFromBefore": false,
+      "matchedFields": [
+        "hostSHA256",
+        "tourSHA256",
+        "resolution",
+        "engine",
+        "position",
+        "rotation",
+        "projection",
+        "horizontalFov",
+        "weather",
+        "quality",
+        "sites",
+        "ready",
+        "hour",
+        "profile",
+        "cameraKind",
+        "spawn",
+        "lighting"
+      ],
+      "changedPixels": 93,
+      "notes": "Phase VIII local native 1080p gameplay pair. Artist and physical GPU acceptance are separate."
     }
   ],
   "supplementalViews": [

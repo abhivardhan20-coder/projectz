@@ -16,7 +16,7 @@ export function yardPointAllowed(site,x,z,pad=.65){
  }
  return ['grass','woodland'].includes(surfaceAt(x,z))&&terrainAllowsVegetation(x,z)&&heightAt(x,z)>.2;
 }
-export function yardGrassPlan(site,{limit=320}={}){
+export function yardGrassPlan(site,{limit=320,clear=()=>true,frontageDrifts=true}={}){
  const spec=sites.find(s=>s.id===site.id);if(!spec||spec.family!=='house'||!site.bounds)return [];
  const [x0,z0,x1,z1]=spec.bounds.map(v=>v*scale),b=site.bounds,r=seeded(site.id+':native-gardens');
  const types=['G2-04','G5-02','G8-01','G3-02'],points=new Map(types.map(id=>[id,[]]));let count=0;
@@ -33,6 +33,42 @@ export function yardGrassPlan(site,{limit=320}={}){
   const type=border?(r()<.64?'G8-01':'G3-02'):(r()<.76?'G2-04':'G5-02');
   points.get(type).push({x:xx,y:heightAt(xx,zz)-.007,z:zz,yaw:r()*Math.PI*2,size:(border?.82:.70)+r()*(border?.55:.42),tint:.83+r()*.22});
   count++;
+ }
+ if(frontageDrifts&&spec.district==='A'&&site.entry){
+  // Redistribute decorative grass from the open rear lawn into small front
+  // drifts. Keep each native batch and instance count; no extra draws or
+  // resources. Deliberately leave open lawn and gaps between drifts.
+  const [ex,,ez]=site.entry.position,[dx,,dz]=site.entry.direction;
+  const anchor=site.group?.userData?.anchors?.find(a=>a.id==='DRIVEWAY');
+  const drive=anchor&&site.localToWorld(anchor.position);
+  const clearDrive=(x,z)=>!drive||(x-drive[0])*dx+(z-drive[2])*dz<-.70
+   ||Math.abs((x-drive[0])*dz-(z-drive[2])*dx)>=2.42;
+  const distance=p=>(p.x-ex)*dx+(p.z-ez)*dz;
+  const random=seeded(site.id+':frontage-drifts');
+  const frontage=dz>0?z1-ez:dz<0?ez-z0:dx>0?x1-ex:ex-x0;
+  const used=[...points.values()].flat();
+  const place=(rows,kind,lateral,out)=>{
+   const slot=rows.findLastIndex(p=>distance(p)<-3&&!p.frontage&&clear(p));
+   if(slot<0)return false;
+   const x=ex+dx*out+dz*lateral,z=ez+dz*out-dx*lateral;
+   // Allow a soft tapered edge, but never stack a pair of root crowns.
+   const spacing=kind==='G8-01'?.50:.38;
+   if(!clear({x,z})||!clearDrive(x,z)||!yardPointAllowed(site,x,z,.70)||used.some(p=>Math.hypot(p.x-x,p.z-z)<spacing))return false;
+   const p={x,y:heightAt(x,z)-.007,z,yaw:random()*Math.PI*2,
+    size:kind==='G8-01'?.98+random()*.46:.72+random()*.28,
+    tint:.67+random()*.25,frontage:true};
+   used.splice(used.indexOf(rows[slot]),1,p);
+   rows[slot]=p;
+   return true;
+  };
+  for(const side of [-1,1]){
+   const mid=side*(4.35+random()*1.5),near=frontage*(.55+random()*.12);
+   for(let j=0,added=0;j<80&&added<22;j++){
+    const a=random()*Math.PI*2,d=Math.sqrt(random()),l=mid+Math.cos(a)*d*2.9,
+     out=near+Math.sin(a)*d*1.8,kind=j%3===0?'G5-02':'G8-01';
+    if(place(points.get(kind),kind,l,out))added++;
+   }
+  }
  }
  return [...points].filter(([,rows])=>rows.length).map(([id,rows])=>({key:'grass-batch',id,points:rows,x:rows.reduce((s,p)=>s+p.x,0)/rows.length,z:rows.reduce((s,p)=>s+p.z,0)/rows.length,pad:0,yaw:0,identity:'yard-grass:'+site.id+':'+id}));
 }

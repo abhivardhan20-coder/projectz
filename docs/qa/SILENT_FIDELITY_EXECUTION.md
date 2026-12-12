@@ -88,3 +88,19 @@ The [latest capture run](https://github.com/abhivardhan20-coder/projectz/actions
 - **Water.** The short wildlife shot shows a resting animal with zero active solver patches. A separate 450-tick test used a real patrol and a matched still-water control. It registered 14 impulses after rest and a peak sampled height difference of 3.83 mm. Hydraulic mass, wetting, rain and drainage checks remain separate. The High gust study reached 88,071 triangles at 33 draws, above the numerical 86,038 Low scene limit by 2,033. High studies use another lens and detail policy. Keep this load visible in hardware testing. No limit was changed.
 - **Source identity.** 1,480 rows in 21 groups, 239 explicit fetch paths and 1,156 primary Wave 2 exports reconciled. Of these rows, 41 have scoped comparisons across 15 asset families, 1,215 retain individual review pending, 152 stay historical and 72 retain alternate status with the prior owner digest recorded. Pending rows include sources, specifications and unsupported variants. The count does not measure missing placements. The 72 and the Bath package refer to the earlier recorded hash matches and current catalog sizes. Neither private original was available for a new byte comparison. No rights or production status changed. Road SHA-256 remains `88235c9f7af395896ec5d2ebaa5268cd287c005448034aba3f46e534066c69e3`.
 - **Approval.** The accepted signature and budget files remain unchanged. Review the [nine canonical images](presentation/silent-v1/README.md) and [in-play views](silent-comparisons/README.md) before any promotion. For the next art pass, prioritize the dark E bench and distant H/I crowns at the same eye poses, plus the 5.415 m/s High gust view. Keep the 21 surveyed locations and the exact C01 access route. Repeat the locked checks and physical soak on the actual selected release revision.
+
+## Phase VIII: residential front drifts
+
+At ad678bf, the hosted baseline passed 796 tests, all 12 capture groups and 14 of 15 release jobs. The historical presentation comparison is still the red gate; it was not rebaselined. The 31,169,621-byte baseline package and seven hosted estuary captures were reviewed. The high gust fixture used 33 draws and 81,771 triangles, not a Low-profile or physical-GPU result.
+
+Moved 133 existing decorative grass instances (G8-01 fresh dense, G5-02 plantain) into low asymmetrical drifts across A01–A06 while retaining each lot's grass prototypes, visible instance counts and all gameplay authority. Entrance, parcel, terrain, existing shrub and exact world-space driveway guards determine placement; the farm is unchanged. A heavier native shrub trial was not shipped: it added 21 High street draws for 3,222 changed pixels, with an identical hero image. Owner-selected A01 dark shingles are recorded independently of the clay trial.
+
+Matched 70° High shoulder captures in pinned Chromium SwiftShader (1920 × 1080):
+
+| View | Before draws / triangles | After draws / triangles | Changed pixels |
+| --- | ---: | ---: | ---: |
+| porch | 275 / 197,358 | 274 / 197,226 | 14,202 |
+| street | 407 / 282,817 | 408 / 282,883 | 12,374 |
+| hero | 642 / 332,625 | 642 / 332,625 | 93 |
+
+Exact public audit: 450 files, 31,171,615 bytes (1,994 more than baseline), with 120,428 bytes left under the unchanged 31,292,043-byte cap. No new textures, runtime downloads or asset source changes. This is a scoped landscaping correction; full frontage and long-distance appearance, survivor, infected and all other outstanding ref deviations remain distinct. No hardware claim or release approval.

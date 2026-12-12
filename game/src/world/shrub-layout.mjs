@@ -21,9 +21,12 @@ export function shrubGroundAllowed(p,{parcel=null,reserved=[]}={}){
  if((parcel?roads.map(physicalRoadBounds):roadsAndParcels).some(r=>shrubOverlap(rect,r,.12))||protectedMasks.some(r=>shrubOverlap(rect,r,.10))||reserved.some(r=>shrubOverlap(rect,r,.08)))return false;
  return samples(rect).every(([x,z])=>heightAt(x,z)>.23&&terrainAllowsVegetation(x,z)&&['grass','woodland','verge'].includes(surfaceAt(x,z))&&!districtBSurfaceAt(x,z)&&normalAt(x,z)[1]>.96);
 }
-export function excludePlantGrass(points,rows,{margin=.40}={}){
+export function plantGrassClearance(rows,{margin=.40}={}){
  const boxes=rows.filter(r=>r.pad>0).map(r=>shrubRect(r,margin));
- return points.filter(p=>!boxes.some(([a,b,c,d])=>p.x>=a&&p.x<=c&&p.z>=b&&p.z<=d));
+ return ({x,z})=>!boxes.some(([a,b,c,d])=>x>=a&&x<=c&&z>=b&&z<=d);
+}
+export function excludePlantGrass(points,rows,options){
+ return points.filter(plantGrassClearance(rows,options));
 }
 // Real exterior door corridors, including rear/garage/patio exits. The
 // primary entry's existing exclusion remains enforced by yardPointAllowed.
