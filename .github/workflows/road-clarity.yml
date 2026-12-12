@@ -1,0 +1,92 @@
+name: Road clarity and world artifact reconciliation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/road-clarity.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[verify-road-coverage-20261212]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Regenerate exact world artifacts and verify focused regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-artifacts
+          node tools/validation/forge-world.mjs
+          node tools/validation/forge-world.mjs --check
+          node --test tests/hillview-modular-roads.test.mjs tests/hillview-smooth-presentation.test.mjs tests/hillview-apartments.test.mjs 2>&1 | tee qa-artifacts/road-unit-tests.log
+          git diff --name-only | tee qa-artifacts/generated-files.txt
+          if git diff --name-only | grep -vE '^authoring/blueprints/forge/world/M(68-hillview-world|69-(houses|apartments|civic)|70-scale-reference)\.(json|svg)$'; then
+            echo 'Unexpected tracked output'; exit 1
+          fi
+          git diff --binary -- authoring/blueprints/forge/world/ > qa-artifacts/generated-world.patch
+          git diff --check
+          npm run validate:assets
+          npm run build:public
+          npm run audit:public
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-world-and-public
+          path: |
+            qa-artifacts/generated-world.patch
+            qa-artifacts/generated-files.txt
+            qa-artifacts/road-unit-tests.log
+            dist/
+          if-no-files-found: error
+          retention-days: 7
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Capture actual native Full HD residential road
+        run: node tools/qa/road-clarity-browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: road-clarity-evidence
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+  publish-generated:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-world-and-public
+          path: verified-output
+      - name: Publish only regenerated artifacts, never modify code or branch topology
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          if [ ! -s verified-output/qa-artifacts/generated-world.patch ]; then exit 0; fi
+          git apply --check verified-output/qa-artifacts/generated-world.patch
+          git apply verified-output/qa-artifacts/generated-world.patch
+          if git diff --name-only | grep -vE '^authoring/blueprints/forge/world/M(68-hillview-world|69-(houses|apartments|civic)|70-scale-reference)\.(json|svg)$'; then
+            echo 'Unexpected tracked output'; exit 1
+          fi
+          git diff --check
+          git add -- authoring/blueprints/forge/world/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate verified Hillview world and floor-plan artifacts'
+          git -c credential.helper='!f() { printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; }; f' push origin HEAD:refs/heads/main
+          git ls-remote --heads origin
