@@ -3,8 +3,8 @@
 import * as T from '../vendor/three.mjs';
 import {RK,MaterialLibrary,RoadAssetFactory} from '../assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../assets/infrastructure/road-junction-core.mjs';
-import {roads,roadNodes,roadSection,scale} from './layout.mjs';
-import {meshHeightAt} from './civil-mesh.mjs';
+import {roads,roadNodes,roadSection,scale,sites} from './layout.mjs';
+import {meshHeightAt,surfaceAt,terrainAllowsVegetation,WORLD_METRES} from './civil-mesh.mjs';
 import {stopBarPlan} from './traffic-dressing.mjs';
 import {roadPaintUV,appendPaintTriangles,buildRoadPaintAtlas,installRoadPaintLayer,roadSurfaceUV} from './road-paint-atlas.mjs';
 const HALF=roadSection.total/2,ASPHALT=roadSection.asphalt/2,VERGE=ASPHALT+roadSection.verge;
@@ -40,6 +40,54 @@ export function transformRoadPoint(q,p,key='asphalt2'){
  const x=cross(p[0],key),z=q.junction?cross(p[2],key):p[2]*q.length/10;
  const [dx,dz]=RK.rotateXZ(x,z,q.rotation),X=q.x+dx,Z=q.z+dz;
  return [X,meshHeightAt(X,Z)+OFFSET+p[1],Z];
+}
+// Reuse only existing donor vegetation slots. The kit puts them just
+// inside its sidewalk skin, where they read as grass sprouting from intact
+// slabs. Find exposed terrain immediately outside the paved footprint.
+const TUFT_PAD=.125; // Bounds the full horizontal leaf extent, not just roots.
+const tuftProbes=[0,-TUFT_PAD,TUFT_PAD];
+const parcels=sites.map(s=>s.bounds.map(v=>v*scale));
+// Preserve a conservative gap for yard walks and garage approaches where
+// a parcel-front path meets the public sidewalk outside the terrain mask.
+const houseAprons=sites.filter(s=>s.family==='house').map(s=>{
+ const [left,north,right,south]=s.bounds.map(v=>v*scale),x=(left+right)*.5,half=6.2;
+ if(s.entry==='N')return [x-half,north-13,x+half,north];
+ if(s.entry==='S')return [x-half,south,x+half,south+13];
+ const z=(north+south)*.5;
+ return s.entry==='W'?[left-13,z-half,left,z+half]:[right,z-half,right+13,z+half];
+});
+function vergeRootAllowed(x,z,roadHeight){
+ if(x-TUFT_PAD<0||z-TUFT_PAD<0||x+TUFT_PAD>WORLD_METRES||z+TUFT_PAD>WORLD_METRES)return false;
+ const intersects=([a,b,c,d])=>x-TUFT_PAD<c&&x+TUFT_PAD>a&&z-TUFT_PAD<d&&z+TUFT_PAD>b;
+ if(parcels.some(intersects)||houseAprons.some(intersects))return false;
+ for(const dx of tuftProbes)for(const dz of tuftProbes){
+  const a=x+dx,b=z+dz;
+  if(!['grass','woodland'].includes(surfaceAt(a,b))||!terrainAllowsVegetation(a,b)||roadHeight(a,b)!==null)return false;
+ }
+ return meshHeightAt(x,z)>.16;
+}
+export function roadTuft(q,plant,roadHeight){
+ const [ax,,az]=transformRoadPoint(q,plant.p,'concrete');
+ const a=ax-q.x,b=az-q.z,lon=Math.hypot(a,b)||1,sx=Math.sign(a),sz=Math.sign(b);
+ // On a straight adapter the donor lateral axis is authoritative; a
+ // junction corner may need both axes to clear the intersecting sidewalks.
+ const directions=q.junction?[[a/lon,b/lon],...(Math.abs(a)>=Math.abs(b)?[[sx,0],[0,sz]]:[[0,sz],[sx,0]])]
+  :[RK.rotateXZ(Math.sign(plant.p[0]),0,q.rotation)];
+ const seedTone=.5+.5*Math.sin(plant.angle*3.17+ax*.71);
+ let root;
+ search:for(const d of [.18,.31,.44,.58]){
+  for(const [u,v] of directions){
+   if(!u&&!v)continue;
+   const shift=d+seedTone*.072,x=ax+shift*u,z=az+shift*v;
+   if(vergeRootAllowed(x,z,roadHeight)){root=[x,meshHeightAt(x,z)-.009,z];break search;}
+  }
+ }
+ if(!root)return null; // No reachable soil: keep a clear, unplanted gap.
+ const [x,,z]=root,patch=.5+.5*Math.sin(x*1.36+z*1.07+1.6*Math.sin(z*.73-x*.39));
+ const tint=.79+.18*patch+.13*seedTone;
+ const h=Math.min(.225,plant.h*(.99+.65*patch)),w=Math.min(.04,plant.w*(1.08+.30*patch));
+ return {...plant,p:root,h,w,angle:plant.angle+q.rotation,
+  color:plant.color.map((v,k)=>v*tint*(k===0?.91+.24*seedTone:k===2?.83+.14*seedTone:1))};
 }
 export function roadPorts(q){
  const data=q.junction?JunctionKit.portsFor(q.asset,{openPorts:q.openPorts}):RK.portsFor(q.asset);
@@ -188,7 +236,7 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
     if(record&&(k==='asphalt2'||k==='gutter'))record.surfaces.push({dst,first:off,count:p.length/3});
     for(let i=0;i<p.length;i+=3){dst.p.push(p[i],p[i+1],p[i+2]);dst.uv.push(p[i],p[i+2]);}for(const v of b.c)dst.c.push(v);for(const i of b.i)dst.i.push(i+off);
    }
-   for(const v of data.vegetation){sector.veg.push({...v,p:transformRoadPoint(q,v.p,'concrete'),angle:v.angle+q.rotation});plantCount++;}
+   for(const v of data.vegetation)sector.veg.push({q,v});
    yield {message,measurement:{completed:++completed,total,label}};
   }
   yield {message:'Assembling road sectors…'};
@@ -229,7 +277,11 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
    if(b.paintUV&&b.paintUV.some(v=>!Number.isFinite(v)))throw Error('Incomplete road paint UVs '+k);
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
    const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
-  }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);
+  }s.buffers.clear();
+   // Check the full pavement index, including that of adjoining modules,
+   // before publishing any relocated visual-only instances.
+   const vegetation=s.veg.map(({q,v})=>roadTuft(q,v,heightAt)).filter(Boolean);plantCount+=vegetation.length;
+   if(factory&&vegetation.length){const v=factory.makeVegetation(vegetation);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);
    // A sector can be long and thin. Its enclosing sphere reaches far
    // behind a viewer on the opposite bank. Include the plants and wind.
    s.bounds=new T.Box3().setFromObject(s.group).expandByScalar(.15);

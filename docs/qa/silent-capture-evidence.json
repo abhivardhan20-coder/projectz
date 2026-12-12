@@ -5444,6 +5444,178 @@
         }
       },
       "notes": "Same registered camera and save seed, not a matched world-residency workload. Candidate identity uses exact changed source and audited manifest hashes; not hosted capture or artistic approval."
+    },
+    {
+      "id": "phase-iv-grounded-verge",
+      "status": "verified_local_capture_not_parity",
+      "references": [
+        "PZ_REF_001",
+        "PZ_REF_026"
+      ],
+      "reproduction": {
+        "spawnXZ": [
+          154.28,
+          175
+        ],
+        "aimXZ": [
+          154.91,
+          168
+        ],
+        "seconds": 58500,
+        "profile": "clear",
+        "quality": "low",
+        "infected": "off"
+      },
+      "before": {
+        "revision": "6122617f619c9c241db606eed7bccaba2cfb9a00",
+        "browser": "141.0.7390.37",
+        "bytes": 2893938,
+        "sha256": "f351a0d1d3979f0756c57167aab665dbdb630a55606b23fae36ddba6d6d14da3",
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9959744388432288,
+            0,
+            0.08963769949588994,
+            0,
+            0.008948837801036358,
+            0.9950041652780258,
+            -0.09943153112262693,
+            0,
+            -0.08918988436435048,
+            0.09983341664682815,
+            0.990998715159457,
+            0,
+            154.60290483980347,
+            5.485328780185145,
+            177.65953984448143,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "position": [
+          154.28,
+          3.7331157700565987,
+          175
+        ],
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "renderMode": "webgl2",
+        "errors": []
+      },
+      "after": {
+        "checkoutParent": "6122617f619c9c241db606eed7bccaba2cfb9a00",
+        "buildManifestSHA256": "100417ecb03e3e990b7e081c65dad7e9dde01489edbb0b443b40d5f1b58a2cf7",
+        "sourceFileSHA256": {
+          "game/src/assets/infrastructure/roads.mjs": "a51242934161677558e0f4b062be2fe59eef414f5adf10b5f3d663b82fd4e5cb",
+          "game/src/world/modular-roads.mjs": "f641a5a32c62a3b6596c4b1060c8836f1466184a5b5d29a247ca978a28ba6ad2"
+        },
+        "browser": "141.0.7390.37",
+        "bytes": 2894265,
+        "sha256": "59de77344251369983ec69577343cbcca989cf4155c77e99caa22247dc65a5e9",
+        "camera": {
+          "fov": 42.99566141876367,
+          "aspect": 1.7777777777777777,
+          "world": [
+            0.9959744388432288,
+            0,
+            0.08963769949588994,
+            0,
+            0.008948837801036358,
+            0.9950041652780258,
+            -0.09943153112262693,
+            0,
+            -0.08918988436435048,
+            0.09983341664682815,
+            0.990998715159457,
+            0,
+            154.60290483980347,
+            5.485328780185145,
+            177.65953984448143,
+            1
+          ],
+          "projection": [
+            1.4281480067421146,
+            0,
+            0,
+            0,
+            0,
+            2.5389297897637593,
+            0,
+            0,
+            0,
+            0,
+            -1.001305199042854,
+            -1,
+            0,
+            0,
+            -0.3001957798564281,
+            0
+          ]
+        },
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "compliant": true
+        },
+        "position": [
+          154.28,
+          3.7331157700565987,
+          175
+        ],
+        "survivor": {
+          "profile": "civilian",
+          "eyeView": false,
+          "visible": true,
+          "reach": 1,
+          "bones": 19
+        },
+        "renderMode": "webgl2",
+        "errors": []
+      },
+      "roadLayer": {
+        "before": {
+          "plants": 4042,
+          "draws": 184,
+          "triangles": 136346
+        },
+        "after": {
+          "plants": 3839,
+          "draws": 184,
+          "triangles": 134519
+        },
+        "paintCoverage": 0.9999999998831146,
+        "modules": 156
+      },
+      "notes": "Both images isolate the verge delta on the starting runtime, not later art changes. Whole-scene streaming differed; only the static road layer costs are comparable."
     }
   ],
   "supplementalViews": [

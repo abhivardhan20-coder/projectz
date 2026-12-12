@@ -3,9 +3,9 @@ import * as T from '../game/src/vendor/three.mjs';
 import {RK} from '../game/src/assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../game/src/assets/infrastructure/road-junction-core.mjs';
 import {deriveConnectedRoadCore} from '../tools/extraction/derive-road-junction-core.mjs';
-import {roadModulePlan,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint,GameplayRoadMaterials,ROAD_TEXTURE_POLICY} from '../game/src/world/modular-roads.mjs';
+import {roadModulePlan,roadTuft,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint,GameplayRoadMaterials,ROAD_TEXTURE_POLICY} from '../game/src/world/modular-roads.mjs';
 import {roads,roadNodes,scale,roadSection} from '../game/src/world/layout.mjs';
-import {heightAt} from '../game/src/world/civil-mesh.mjs';
+import {heightAt,surfaceAt,terrainAllowsVegetation} from '../game/src/world/civil-mesh.mjs';
 import {movePlayer} from '../game/src/player/navigation.mjs';
 import {installCanvasDouble} from './fixtures/canvas-double.mjs';
 import {roadPaintUV,rasterPaintCoverage,createRoadPaintAtlas,roadSurfaceUV} from '../game/src/world/road-paint-atlas.mjs';
@@ -158,4 +158,67 @@ test('Road sectors leave the forward view beyond the east kerb and reappear when
    assert.equal(s.stats().connected,156);
   }
  }finally{s.dispose();restore();}
+});
+
+
+test('Roadside grass grows outside exact pavement, including turning junctions',()=>{
+ const restore=installCanvasDouble(),r=createModularRoadSystem(),directions=new Set(),midApproaches=new Set(),rows=[];
+ const [midX,midZ]=roadNodes.MID.map(v=>v*scale);
+ let seedCount=0,pavedOld=0;
+ try{
+  for(const q of r.plan){
+   const model=(q.junction?JunctionKit:RK).build(q.asset,{seed:q.seed,lod:q.lod,wearLevel:2,markingStyle:'double-yellow',potholes:true,
+    stormDrains:q.stormDrains,vegetationDensity:.7,rotation:q.rotation,worldX:q.x,worldZ:q.z,openPorts:q.openPorts});
+   for(const v of model.vegetation){
+    seedCount++;
+    const [px,,pz]=transformRoadPoint(q,v.p,'concrete');
+    if(r.heightAt(px,pz)!==null)pavedOld++;
+    const tuft=roadTuft(q,v,r.heightAt);
+    assert.deepEqual(roadTuft(q,v,r.heightAt),tuft);
+    if(!tuft)continue;
+    rows.push(tuft);
+    const [x,y,z]=tuft.p;
+    assert.ok(Math.hypot(x-px,z-pz)<=.65201);
+    assert.equal(y,heightAt(x,z)-.009);
+    for(const dx of [-.125,0,.125])for(const dz of [-.125,0,.125]){
+     assert.equal(r.heightAt(x+dx,z+dz),null);
+     assert.ok(['grass','woodland'].includes(surfaceAt(x+dx,z+dz)));
+     assert.ok(terrainAllowsVegetation(x+dx,z+dz));
+    }
+    assert.ok(tuft.h>0&&tuft.h<=.225&&tuft.w>0&&tuft.w<=.04);
+    if(!q.junction){
+     directions.add(Math.abs(Math.sin(q.rotation))>.5?(z>pz?'south':'north'):(x>px?'east':'west'));
+     if(q.road.split('-').includes('MID')&&Math.hypot(q.x-midX,q.z-midZ)<13)midApproaches.add(q.road);
+    }
+   }
+  }
+  for(const side of ['north','east','south','west'])assert.ok(directions.has(side),side);
+  assert.deepEqual([...midApproaches].sort(),roads.filter(q=>q.a==='MID'||q.b==='MID').map(q=>q.id).sort());
+  assert.ok(pavedOld>seedCount*.95);
+  assert.equal(rows.length,r.stats().plants);
+  assert.ok(rows.length<=seedCount&&rows.length>=seedCount*.9);
+  assert.ok(new Set(rows.map(x=>x.color.join(','))).size>50);
+  assert.equal(roadTuft(r.plan[0],{p:[4.9,.15,4.9],h:.1,w:.03,angle:0,color:[.55,.65,.39]},()=>.14),null);
+  const b=new T.Box3(),m=new T.Matrix4(),p=new T.Vector3(),center=new T.Vector3();
+  let mounted=0;
+  r.root.traverse(mesh=>{
+   if(!mesh.isInstancedMesh)return;mounted+=mesh.count;
+   assert.equal(mesh.geometry.index.count/3,9);assert.equal(mesh.castShadow,false);
+   const positions=mesh.geometry.attributes.position;
+   for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m);center.setFromMatrixPosition(m);b.makeEmpty();
+    for(let j=0;j<positions.count;j++){
+     p.fromBufferAttribute(positions,j).applyMatrix4(m);
+     assert.ok(Math.hypot(p.x-center.x,p.z-center.z)<=.125);
+     assert.equal(r.heightAt(p.x,p.z),null);
+     b.expandByPoint(p);
+    }
+    assert.ok(Math.abs(b.min.y-center.y)<1e-5&&b.max.y-b.min.y<=.22501);
+   }
+  });
+  assert.equal(mounted,rows.length);
+  assert.equal(r.stats().draws,184);
+  assert.ok(r.stats().triangles<=136346);
+  console.log('Grounded foliage',rows.length,'/',seedCount,'legacy paved roots:',pavedOld,'road draws:',r.stats().draws);
+ }finally{r.dispose();restore();}
 });
