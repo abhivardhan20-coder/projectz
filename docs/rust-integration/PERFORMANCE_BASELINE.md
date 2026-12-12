@@ -18,7 +18,7 @@ Compare paired runs in BENCHMARK_RESULTS.md to control for contention. The uncha
 
 ## Software WebGL2 observations
 
-First completed windows of the nine-scene run, unchanged reference, Chromium 156.0.8078.79, ANGLE SwiftShader on AMD EPYC 7763, four CPUs. Startup includes the menu click to initialization. The first row is New Game and the others use Continue. Frame values are milliseconds after warmup. P95 and P99 both select the maximum with eight observations. Simulation and GC are inclusive CDP sample totals across the initial and stable windows. Other workloads ran concurrently. Use for diagnosis only.
+All nine scene windows, unchanged reference, Chromium 156.0.8078.79, ANGLE SwiftShader on AMD EPYC 7763, four CPUs. Startup includes the menu click to initialization. The first row is New Game and the others use Continue. Frame values are milliseconds after warmup. P95 and P99 both select the maximum with eight observations. Simulation and GC are inclusive CDP sample totals across the initial and stable windows. Other workloads ran concurrently. Use for diagnosis only.
 
 | Scene | Startup | P50 | P95/P99 | Sim | GC | Calls | Triangles | Geometries / textures / programs | V8 heap MiB before / after |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -27,5 +27,9 @@ First completed windows of the nine-scene run, unchanged reference, Chromium 156
 | clinic | 14189.8 | 183.4 | 6733.0 | 21.7 | 144.5 | 316 | 117200 | 330 / 132 / 45 | 39.0 / 70.4 |
 | supermarket | 23780.8 | 1116.7 | 40531.8 | 5.9 | 1048.6 | 452 | 575139 | 424 / 310 / 51 | 61.4 / 69.4 |
 | workshop-night | 35395.3 | 7666.4 | 12116.2 | 27.1 | 2576.3 | 301 | 216141 | 287 / 134 / 33 | 63.2 / 54.7 |
+| utility-compound | 40541.4 | 1083.2 | 14316.1 | 16.7 | 269.7 | 370 | 199884 | 360 / 248 / 52 | 62.8 / 43.5 |
+| farm | 20639.9 | 2316.5 | 12266.2 | 10.6 | 428.4 | 205 | 146207 | 157 / 113 / 35 | 54.1 / 61.9 |
+| woodland | 9365.0 | 2183.3 | 4066.5 | 3.3 | 472.7 | 165 | 118858 | 181 / 173 / 45 | 29.1 / 52.9 |
+| estuary-wildlife | 14696.7 | 2516.6 | 5249.8 | 58.1 | 489.9 | 30 | 73075 | 29 / 26 / 14 | 70.2 / 33.9 |
 
 The initial residence console check failed on a 404. All listed framebuffers reported 1920 × 1080. The nine-district CI performance gate uses its own fixed viewport and observation counts. It remains independently required.

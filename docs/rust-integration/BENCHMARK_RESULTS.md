@@ -27,3 +27,25 @@ The alternatives ran after the pinned variant on a contended host. JIT order and
 ## Interpreting game profiles
 
 The JS baseline has high shader and scheduling stalls on SwiftShader. Its long frame intervals cannot certify any physical hardware tier. The extended engine profiler reports long-task quantiles, optional GPU intervals with disjoint rejection (append &gpuProfile=1 to PZ_PROFILE_QUERY), backend counters and CDP sampling categories. Distinguish sampled inclusive cost from actual per-call durations. Keep the renderer, authored camera, time, save and graphics configuration fixed across runs. Never use these microbenchmarks to infer FPS.
+
+## GitHub-hosted Node cross-check
+
+[Reproducibility job](https://github.com/abhivardhan20-coder/projectz/actions/runs/48927380827/job/150481061172), Node 22.24.0, same binary and benchmark harness. Median microseconds per operation including the adapters.
+
+| Work | JS | WASM |
+|---|---:|---:|
+| D01 occupancy |40.27|55.58|
+| D01 sight |62.78|86.70|
+| Civil chunk |123.81|59.18|
+| 32-subdivision field |71.32|25.21|
+| V100 step |309.01|397.75|
+
+Only the two terrain workloads exceeded the proposed reduction on this runner. The renewed browser check during two concurrent SwiftShader profiles measured 19.7 vs 24.3 ms for 100 chunks, reversing the earlier improvement. This variation is an additional reason to retain JS defaults until representative end-to-end reference measurements are available.
+
+## Final local verification
+
+After both software rendering runs exited, three fresh Chromium 141 processes measured 18.7 / 8.4, 17.5 / 10.0 and 16.9 / 10.7 ms for JS / WASM per 100 warmed chunks. The medians across those trials were 17.5 and 10.0 ms (42.9% reduction). Each performed 1,000 accelerated chunks and ten exact worker comparisons. First worker response was 49.4–53.5 ms, subsequent responses 2.6–6.1 ms.
+
+The first full game trial discovered a load timeout during synchronous scene preparation. It completed via JS with zero kernel calls. The follow-up starts the requested kernels before building geometry and asserts actual execution. The same Full HD A01 pose then reported 185 calls, one view and no errors, including inventory input. Render counters matched the original 347 calls, 242,880 triangles, 669 geometries, 214 textures and 33 programs.
+
+The final A01 software run recorded startup 24,998 ms, P50 4,333 ms and P95/P99 13,266 ms, versus 10,321 / 2,717 / 8,416 ms at baseline. The final run overlapped a second SwiftShader process and used the optional GPU timer. This is a slower observation under different load, not a controlled improvement. CDP sampled 13.58 ms in simulation and 41,708 ms in render submission including 41,249 ms in shader-related calls. The 16 GPU intervals had a 4,322 ms median. The 45 long tasks had a 551 ms median. These timings do not meet the activation gate.

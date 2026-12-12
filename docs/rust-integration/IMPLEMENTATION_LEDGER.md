@@ -1,6 +1,6 @@
 # Implementation ledger
 
-Starting main was 84d56daeec715cf928ad346d992d486709ee2a8c. All work is on main. The compared browser artifact derives from d3c11120260448999b02e23c7ed70f9aab1d5454. Subsequent test and documentation files are excluded from the artifact.
+Starting main was 84d56daeec715cf928ad346d992d486709ee2a8c. All work is on main. The first preview was af455966a8e95d8c14cf278aa9853e8f8485ee79. The follow-up gates the optional QA loader before world construction and uses the approved title WebP as the tab icon.
 
 | Stage | Disposition |
 |---|---|
@@ -33,3 +33,5 @@ A future bounded A* request would identify session, navigation revision, source 
 * 401c729 integrated Rust checks into the main workflow.
 * d3c1112 removed machine-specific registry paths discovered on the GitHub runner.
 * a6fa44d extended profiling, compiler comparisons and package tamper tests.
+* af45596 recorded the initial engineering assessment and was deployed as a protected preview.
+* 0014148 addressed the measured opt-in initialization race, asserted real kernel calls during terrain profiling and corrected the tab icon request. The final report commit contains no runtime changes.
