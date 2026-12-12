@@ -18,13 +18,15 @@ const coll=(a,b,zone,owner)=>{const [x,y,z]=point(a,b.center),[w,h,d]=b.size;ret
 export const retailDefinitionIds=Object.freeze(Object.keys(ASSET_REGISTRY));
 export function makeMarketRetail(m){
  const shelfFactory=new RetailShelvingFactory({seed:m.cfg.seed}),factory=new SupermarketInteriorAssetFactory({seed:m.cfg.seed,quality:'balanced',retailFactory:shelfFactory}),root=new T.Group();root.name='D01 R02.1 equipment';const assets=[],sections=new Map(),rows=[],replaced=new Set(),containers=new Map();
- function section(zone,x,z,shelf){const key=zone==='Aisles'&&shelf?zone+':'+Math.floor((x+10)/8)+':'+Math.floor((z+5.3)/8):zone;if(!sections.has(key)){const group=new T.Group(),structure=new T.Group(),stock=new T.Group();group.name=key;group.add(structure,stock);root.add(group);sections.set(key,{zone,group,structure,stock,assets:[],stockRows:[],structureDirty:true,stockDirty:true});}return sections.get(key);}
+ // Batch along the length of each aisle strip. Keep transverse culling
+ // and rebuild only the affected strip when a fixture changes LOD.
+ function section(zone,x,shelf){const key=zone==='Aisles'&&shelf?zone+':'+Math.floor((x+10)/8):zone;if(!sections.has(key)){const group=new T.Group(),structure=new T.Group(),stock=new T.Group();group.name=key;group.add(structure,stock);root.add(group);sections.set(key,{zone,group,structure,stock,assets:[],stockRows:[],structureDirty:true,stockDirty:true});}return sections.get(key);}
  function add(assetId,owner,suffix,zone,x,y,z,yaw=0,opts={}){
   const instanceId='D01:'+owner+':'+suffix,asset=assetId.startsWith('SH')?shelfFactory.create(assetId,{instanceId,lod:1,seed:m.cfg.seed+assets.length*101,stockingLevel:.24,deterioration:.35,...opts}):factory.create(assetId,{instanceId,lod:1,seed:m.cfg.seed+assets.length*101,stockingLevel:.36,deterioration:.35,...opts});
   // Trim overlapping proxy seam volumes without merging independent fixtures.
   if(assetId==='SMI_A08'){const a=asset.colliders[0],b=asset.colliders[3];a.size[0]-=.035;a.center[0]-=.0175;b.size[0]-=.015;b.center[0]+=.0075;const c=asset.colliders[1];c.size[1]=.814;c.center[1]=.407;}
   if(assetId==='SMI_A11'){const pole=asset.colliders[1];pole.size[1]-=.046;pole.center[1]+=.023;}
-  asset.position.set(x,y,z);asset.rotation.y=yaw;asset.updateMatrix();asset.name=instanceId;const sec=section(zone,x,z,assetId.startsWith('SH')),record={asset,assetId,owner,suffix,zone,sec,container:null,active:false,shelving:assetId.startsWith('SH')};assets.push(record);sec.assets.push(record);sec.group.add(asset);
+  asset.position.set(x,y,z);asset.rotation.y=yaw;asset.updateMatrix();asset.name=instanceId;const sec=section(zone,x,assetId.startsWith('SH')),record={asset,assetId,owner,suffix,zone,sec,container:null,active:false,shelving:assetId.startsWith('SH')};assets.push(record);sec.assets.push(record);sec.group.add(asset);
   return record;
  }
  for(const f of m.fixtures){const {id,x,z,w,d,zone}=f;

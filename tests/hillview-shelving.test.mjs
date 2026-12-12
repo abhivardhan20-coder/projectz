@@ -49,3 +49,28 @@ test('D01 rebuilds only section-local stock while preserving order, masks, and d
   assert.ok(section.stockRows.length<r.rows.length/3);
  }finally{a?.dispose();lib.dispose();reset();}
 });
+
+test('D01 aisle batching preserves stock and keeps the low aisle view within its geometry budget',async()=>{
+ const T=await import('../game/src/vendor/three.mjs');
+ const {updateSiteView}=await import('../game/src/world/site-view.mjs');
+ const reset=installCanvasDouble(),lib=makeSiteLibrary({textureSize:64});let site;
+ try{
+  site=lib.instantiate('D01');const g=site.group,r=g.retail;
+  const ids=r.rows.map(row=>[row.cid,row.item,row.ordinal,row.slot.occupied]);
+  const camera=new T.PerspectiveCamera(66,16/9,.15,230);
+  camera.position.fromArray(site.localToWorld([-6.89,1.77,-6.25]));
+  camera.lookAt(...site.localToWorld([-6.9,1.77,3.6]));camera.updateMatrixWorld();
+  updateSiteView(site,camera,'low');g.updateMatrixWorld(true);
+  const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  let calls=0,triangles=0;
+  g.traverseVisible(o=>{
+   if(!o.isMesh||o.frustumCulled&&!frustum.intersectsObject(o))return;
+   calls++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);
+  });
+  assert.ok(calls>0&&calls<=165,'D01 local mesh submissions '+calls);
+  assert.ok(triangles>=220000&&triangles<=230000,'D01 local triangles '+triangles);
+  assert.equal(ids.length,5807);
+  assert.deepEqual(r.rows.map(row=>[row.cid,row.item,row.ordinal,row.slot.occupied]),ids);
+  console.log('D01 low frustum',JSON.stringify({calls,triangles}));
+ }finally{site?.dispose();lib.dispose();reset();}
+});
