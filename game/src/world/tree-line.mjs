@@ -18,11 +18,14 @@ function crownDetail(){
  }
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const i=(y*n+x)*4,cluster=field(x,y,5)*.52+field(x,y,12)*.31+field(x,y,24)*.17;
-  const k=Math.round(198+57*cluster);
-  bytes[i]=bytes[i+1]=bytes[i+2]=k;bytes[i+3]=255;
+  const k=Math.round(136+119*cluster);
+  bytes[i]=bytes[i+1]=bytes[i+2]=k;
+  // Filter canopy openings along with the colour signal to reduce
+  // distant sparkle. Stems and soil sample the opaque neutral texel.
+  bytes[i+3]=cluster<.352?0:255;
  }
  // Non-foliage vertices use this neutral texel, with zero UV derivatives.
- bytes[0]=bytes[1]=bytes[2]=255;
+ bytes[0]=bytes[1]=bytes[2]=bytes[3]=255;
  const map=new T.DataTexture(bytes,n,n);
  map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;
  map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;
@@ -30,7 +33,7 @@ function crownDetail(){
  return map;
 }
 export function treeLine(parent){
- const limit=size*scale,map=crownDetail(),mat=new T.MeshStandardMaterial({map,vertexColors:true,side:T.DoubleSide,roughness:1});
+ const limit=size*scale,map=crownDetail(),mat=new T.MeshStandardMaterial({map,alphaTest:.49,vertexColors:true,side:T.DoubleSide,roughness:1});
  const meshes=[],color=new T.Color();
  let seed=21816;
  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
@@ -40,7 +43,7 @@ export function treeLine(parent){
    const x=dx?-d:t,z=dx?t:dz<0?-d:limit+d;
    p.push(x,grade(Math.max(0,x)/scale,Math.max(0,z)/scale)+y,z);
    color.setHex(tint).multiplyScalar(k);c.push(color.r,color.g,color.b);
-   uv.push(...(foliage?[(t+.24*d)/8,(y+.33*d)/8]:[1/128,1/128]));
+   uv.push(...(foliage?[(t+.34*d)/5.8,(y+.41*d)/5.8]:[1/128,1/128]));
    return p.length/3-1;
   }
   // Connect successive uneven rings without caps at hidden joins.
@@ -50,9 +53,9 @@ export function treeLine(parent){
   const ridge=t=>3.1*Math.sin(t*.043)+1.37*Math.sin(t*.099);
   for(let i=0;i<=20;i++){
    const t=tile*60+i*3,k=point(t,0,-.20,0x473d2f,.65);
-   point(t,11,1.9+ridge(t)*.29,0x39462c,.76);
-   point(t,37,14.5+ridge(t)*.73,0x364831,.68);
-   point(t,53,20+ridge(t)*.73,0x43523e,.81);
+   point(t,11,1.9+ridge(t)*.29,0x53653c,.89);
+   point(t,37,14.5+ridge(t)*.73,0x4a6037,.79);
+   point(t,53,20+ridge(t)*.73,0x556949,.82);
    if(i)for(let j=k;j<k+3;j++)ix.push(j-4,j-3,j,j,j-3,j+1);
   }
   function ring(t,d,y,r,n,tint,k,angle){
@@ -65,7 +68,7 @@ export function treeLine(parent){
   }
   for(let layer=0;layer<2;layer++)for(let i=0;i<10;i++){
    const t=tile*60+i*6+random()*4,d=layer?36+random()*10:9+random()*7;
-   const h=(layer?21:10)+ridge(t)*.73+random()*5,w=3.2+random()*2.5;
+   const h=(layer?20:9)+ridge(t)*.73+random()*6.6,w=3.2+random()*2.5;
    const tint=(layer?[0x4a584d,0x3e4e40,0x566650]:[0x405233,0x4e5c32,0x6e7039,0x394e32])[Math.floor(random()*(layer?3:4))];
    const lean=random()*1.6-.8;
    foliage=false;

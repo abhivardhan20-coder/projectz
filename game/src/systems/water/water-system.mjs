@@ -105,10 +105,10 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
   // Bias submerged by millimetres to avoid z-fighting at the dry line.
   const x=right+.015;shoreline.set(z,x);return x;
  }
- function display(z){
+ function display(z,viewHeight){
   const [nx,nz,,distance]=PRESETS[quality],descriptors=[];
   for(let z0=0;z0<zMax;z0+=30){
-   if(z<z0-distance||z>z0+30+distance)continue;
+   if(z<z0-distance-viewHeight||z>z0+30+distance+viewHeight)continue;
    descriptors.push({id:body.id+':'+z0+':'+quality,west:westAt,east,z0,z1:Math.min(zMax,z0+30),nx,nz,ground:heightAt,level:body.level});
   }
   render.present(descriptors,sampleEstuary,true);loaded=true;
@@ -186,7 +186,10 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
   if(!render)return;
   const [x,,z]=actor.position??[];
   if(!Number.isFinite(x)||!Number.isFinite(z))return;
-  if(x<west-80){
+  // Keep the physical observer unchanged. A high camera needs the full
+  // length of the channel, even if the observer is west of the bank.
+  const viewHeight=Math.max(0,(actor.camera?.position?.y??0)-24);
+  if(x<west-80-viewHeight){
    if(loaded){render.present([],sampleEstuary,false);loaded=false;}
    return;
   }
@@ -194,7 +197,7 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
   render.climate(phase,Array.isArray(w.wind)?w.wind:[w.windSpeed??1,0],w.rain??0,w.daylight??1);
   renderTime+=delta;
   if(!loaded||renderTime>=PRESETS[quality][2]){
-   const time=performance.now();display(z);renderMs=performance.now()-time;renderTime=0;
+   const time=performance.now();display(z,viewHeight);renderMs=performance.now()-time;renderTime=0;
   }
  }
  function configure({level=body.level,current=body.current,direction=body.direction}={}){

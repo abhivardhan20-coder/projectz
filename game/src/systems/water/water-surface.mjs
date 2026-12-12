@@ -1,12 +1,60 @@
 import * as T from '../../vendor/three.mjs';
 
+// The simulation stops at the surveyed east edge. A distant, non-walkable
+// bank beyond it prevents looking under the sky dome from the waterline.
+// All folds, trunks and crown rings share one opaque, fogged submission.
+function oppositeBank(east){
+ const xyz=[],rgb=[],index=[],tone=new T.Color();
+ let seed=22461;
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const crest=z=>3.5+1.4*Math.sin(.076*z)+.92*Math.sin(.155*z)+.48*Math.sin(.31*z);
+ function point(x,y,z,color,gain){
+  xyz.push(east+x,y,z);
+  tone.setHex(color).multiplyScalar(gain);rgb.push(tone.r,tone.g,tone.b);
+  return xyz.length/3-1;
+ }
+ for(let i=0;i<=204;i++){
+  const z=i*2-54,h=crest(z);
+  const a=point(0,-1.55,z,0x403929,.58);
+  point(.12+rand()*.38,.06+rand()*.24,z,0x716852,.7+rand()*.44);
+  point(1.4+rand(),.32+.64*rand(),z,0x595b37,.65+rand()*.44);
+  point(5+rand()*2,.8+h*.19,z,0x525f32,.72+rand()*.39);
+  point(14,h,z,0x394d35,.8+rand()*.25);
+  point(30,h*1.38,z,0x455c49,1);
+  if(i)for(let b=a;b<a+5;b++)index.push(b-6,b-5,b,b,b-5,b+1);
+ }
+ const palette=[0x475431,0x4f6638,0x5f6b3a,0x2f4a36,0x647142,0x3e5c43];
+ for(let j=0;j<232;j++){
+  const z=-50+400*rand(),far=j%3===0;
+  const x=far?17+rand()*10:6+rand()*8,h=crest(z)*.7+(far?6:2.2)+rand()*(far?6:4);
+  const w=1.3+rand()*2.25,tint=palette[Math.floor(rand()*palette.length)];
+  const sway=rand()*1.24-.62;
+  for(let k=0;k<5;k++){
+   const r=[.14,.12,w*.53,w,w*.49][k],y=[.15,h-2.1,h-2,h-.33,h+.84][k];
+   const base=xyz.length/3;
+   for(let n=0;n<7;n++){
+    const a=n*2*Math.PI/7+.23*k,l=r*(.72+.56*rand());
+    const v=point(x+l*Math.cos(a),y+(k<2?0:rand()*.93),z+l*Math.sin(a)+sway*k*.25,k<2?0x544536:tint,(.43+k*.123)*(.71+rand()*.62));
+    const next=base+(n+1)%7;
+    if(k)index.push(v-7,v,next,next,next-7,v-7);
+    if(k===4&&n>1)index.push(base,v,v-1);
+   }
+  }
+ }
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+ g.setIndex(index);g.computeVertexNormals();
+ const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}));
+ mesh.name='Beyond the east bank';return mesh;
+}
+
 /**
  * Existing Three renderer, lights and fog only. Vertices consume the CPU
  * surface and foam; no offscreen pass or visual simulation is authoritative.
  */
 export function createWaterSurface(parent){
  const group=new T.Group();group.name='Hillview water surfaces';parent?.add(group);
- const patches=new Map();
+ const patches=new Map();let bank=null;
  const deep=new T.Color(0x213e40),shallow=new T.Color(0x736546),froth=new T.Color(0xbfd4cd),color=new T.Color();
  const mat=new T.MeshStandardMaterial({transparent:true,opacity:.73,depthWrite:false,vertexColors:true,roughness:.31,metalness:0});
  const uniforms={rainRate:{value:0},waveTime:{value:0},chop:{value:.4},skyLight:{value:.8},flow:{value:new T.Vector2(1,.3)}};
@@ -24,7 +72,7 @@ export function createWaterSurface(parent){
    vec2 wave=vec2(dot(xy,flow),dot(xy,side));
    // Oblique wave trains break up the repeated straight ripples.
    vec2 eddy=vec2(sin(xy.x*.81+xy.y*.4+waveTime*.51),cos(xy.y*.67-xy.x*.29-waveTime*.39));
-   wave+=.18*eddy+.061*sin(wave.yx*2.17+eddy.yx);
+   wave+=.29*eddy+.086*sin(wave.yx*2.17+eddy.yx)+.28*vec2(sin(xy.y*.53),cos(xy.x*.46));
    float swell=sin(wave.x*8.+wave.y*2.3-waveTime*2.9);
    float ripple=cos(wave.y*16.-wave.x*19.+waveTime*4.9+.93*swell);
    vec2 dd=flow*(.64*swell+.32*ripple)+side*.43*cos(wave.x*24.+wave.y*5.2-waveTime*4.);
@@ -54,7 +102,10 @@ export function createWaterSurface(parent){
    float sediment=(1.-smoothstep(.055,.79,column))*(.71*bars+.29*bedNoise);
    vec3 deposit=mix(vec3(.024,.042,.028),vec3(.168,.111,.048),bars);
    float lace=smoothstep(.06,.68,foamMass*(1.5+bedNoise*2.4));
-   float horizon=smoothstep(-.02,.22,reflected.y);
+   // Grazing rays sample the dark opposite tree belt. Broken wave
+   // normals expose slivers of sky between the reflected banks.
+   float skyline=.107+.034*sin(reflected.z*18.)+.026*cos(reflected.z*47.);
+   float horizon=smoothstep(skyline-.05,skyline+.09,reflected.y);
    vec3 sky=mix(vec3(.085,.122,.096),vec3(.65,.74,.81),horizon)*skyLight;
    outgoingLight=mix(outgoingLight+skyLight*deposit*sediment,sky,pzFresnel);
    outgoingLight=mix(outgoingLight,skyLight*vec3(.72,.79,.73),lace*.69);
@@ -63,7 +114,7 @@ export function createWaterSurface(parent){
    #include <opaque_fragment>
   `);
  };
- mat.customProgramCacheKey=()=> 'pz-estuary-wind-depth-v3';
+ mat.customProgramCacheKey=()=> 'pz-estuary-wind-depth-v4';
  function build({id,west,east,z0,z1,nx,nz,ground,level}){
   const p=new Float32Array((nx+1)*(nz+1)*3),rgb=new Float32Array(p.length),bed=new Float32Array(p.length/3),indices=[];
   for(let j=0;j<=nz;j++){
@@ -86,6 +137,9 @@ export function createWaterSurface(parent){
   return {mesh,geom:g,bed};
  }
  function present(descriptors,reading,animate){
+  const estuary=descriptors.find(d=>d.id.startsWith('I:estuary:'));
+  if(estuary&&!bank){bank=oppositeBank(estuary.east);parent?.add(bank);}
+  if(bank)bank.visible=!!estuary;
   const wanted=new Set(descriptors.map(d=>d.id));
   for(const [id,p] of patches)if(!wanted.has(id)){p.mesh.removeFromParent();p.geom.dispose();patches.delete(id);}
   for(const d of descriptors){
@@ -113,6 +167,7 @@ export function createWaterSurface(parent){
  }
  return {present,climate,dispose(){
   for(const {geom,mesh} of patches.values()){geom.dispose();mesh.removeFromParent();}
+  if(bank){bank.removeFromParent();bank.geometry.dispose();bank.material.dispose();bank=null;}
   patches.clear();mat.dispose();group.removeFromParent();
  }};
 }

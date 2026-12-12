@@ -104,3 +104,31 @@ test('Asphalt uses one shared weather field with a bounded kerb-biased film dist
   assert.doesNotMatch(ground.shader.fragmentShader,/float damp=/);
  }finally{p.dispose();materials.forEach(m=>m.dispose());}
 });
+
+test('The far bank stays outside the solver, unloads and retires with native water',async()=>{
+ const {createWaterSystem}=await import('../game/src/systems/water/water-system.mjs');
+ const root=new T.Group(),water=createWaterSystem({parent:root,quality:'low'});
+ const tick=x=>water.tick(1/30,{position:[x,0,152]});
+ tick(275);
+ const bank=root.getObjectByName('Beyond the east bank'),p=bank.geometry.attributes.position;
+ for(let i=0;i<p.count;i++)assert.ok(p.getX(i)>=300);
+ assert.ok(bank.geometry.index.count/3<17000);
+ let disposed=0;bank.geometry.addEventListener('dispose',()=>disposed++);
+ tick(120);assert.equal(bank.visible,false);
+ tick(276);assert.equal(root.getObjectByName(bank.name),bank);
+ assert.ok(bank.visible);water.dispose();water.dispose();
+ assert.equal(disposed,1);assert.equal(bank.parent,null);
+});
+
+test('High views retain the complete estuary at the same geographic observer',async()=>{
+ const {createWaterSystem}=await import('../game/src/systems/water/water-system.mjs');
+ const root=new T.Group(),w=createWaterSystem({parent:root,quality:'high'});
+ const actor={position:[148.8,3.68,170],camera:new T.PerspectiveCamera()};
+ try{
+  const patches=root.getObjectByName('Hillview water surfaces');
+  w.tick(.1,actor);assert.equal(patches.children.length,0);
+  actor.camera.position.y=380;w.tick(.1,actor);assert.equal(patches.children.length,10);
+  assert.equal(w.sample(148.8,170).wet,false);
+  actor.camera.position.y=5;w.tick(.1,actor);assert.equal(patches.children.length,0);
+ }finally{w.dispose();}
+});
