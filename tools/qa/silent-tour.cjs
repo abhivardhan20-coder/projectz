@@ -11,6 +11,8 @@ const plans=[
  ['clinic-apron','clinic',-.064,[201.5,147,212,133]],
  ['hero-clinic','residential-street',-.045,[196,159,211.5,135.4]],
  ['stair','apartment-b01-floor-1',-.065],
+ ['b02-stair','apartment-b02-floor-3',-.065],['b02-landing','apartment-b02-floor-3',-.15],
+ ['b02-plan','apartment-b02-floor-3',-.15],
  ['wading','estuary-wildlife',-.27,[276.5,140,287,141]],
  ['serving','residential-kitchen',-.33],
  ['street','residential-street',-.11],['porch','residential-street',-.06,[64.5,97,64.5,75]],
@@ -68,7 +70,8 @@ function reviewBoot(host){
     for(let n=0;n<12;n++){snapshot=await world.update(x,z);if(snapshot.ready.length===snapshot.requested.length)break;}
     if(snapshot.ready.length!==snapshot.requested.length)throw Error('Unsettled stream');
     const streamMs=performance.now()-began;captureContainers();host.pitch=angle;camera.rotation.x=angle;adventurer?.project?.(camera,angle,state.player.yaw);
-    await activateWater(x);activateWildlife(x);activateInfected();
+    const aerial=name==='plan'||name==='overview';
+    await activateWater(aerial?270:x);activateWildlife(x);activateInfected();
     await Promise.all([host.wildlifeLoading?.pending,host.infectedLoading?.pending,host.waterLoading?.pending]);
     const {water,wildlife,infected}=host;
     const {weather,day}=projectEnvironment(performance.now(),renderBudget.stats());
@@ -101,11 +104,15 @@ function reviewBoot(host){
      if(name==='overview')aim([150,392,358],[150,0,161],55);
      if(name==='residences')aim([96,72,164],[96,0,96],52);
     }
-    if(name==='floor-plan'||name==='house-plan'){
-     const apt=name==='floor-plan',a=site(apt?'B01':'A01'),g=a.group;
+    if(aerial){
+     water.tick(.10,{position:state.player.position,camera:lens,weather:{...weather,daylight:day}});
+     if(scene.getObjectByName('Hillview water surfaces')?.children.length!==10)throw Error('Incomplete estuary');
+    }
+    if(name==='floor-plan'||name==='house-plan'||name==='b02-plan'){
+     const apt=name!=='house-plan',floor=name==='b02-plan'?3:1,a=site(!apt?'A01':floor===3?'B02':'B01'),g=a.group;
      if(apt){
-      Object.assign(g,{interior:true,furniture:true,isolate:true,planWalls:true,lod:0,explore:true,exploreFloor:1});
-      g.setActiveFloor(1);g.setRoofVisible(false);g.refreshVisibility();
+      Object.assign(g,{interior:true,furniture:true,isolate:true,planWalls:true,lod:0,explore:true,exploreFloor:floor});
+      g.setActiveFloor(floor);g.setRoofVisible(false);g.refreshVisibility();
      }else{g.setLOD(0);g.setRoofVisible(false);g.setActiveFloor(0);}
      const c=a.localToWorld([0,0,0]),u=a.localToWorld([0,0,-1]);
      scene.fog=null;plan(c[0],c[2],apt?20:16,[u[0]-c[0],0,u[2]-c[2]]);
@@ -138,7 +145,7 @@ function reviewBoot(host){
      subject={position:p,yaw:actor.rotation.y,angle:a};
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
     }
-    if(name==='stair'||name==='wading'){
+    if(name==='stair'||name==='b02-stair'||name==='wading'){
      const p=state.player,start=p.position.slice(),frames=[];
      host.keys.press('KeyW','KeyW');
      try{
@@ -151,8 +158,8 @@ function reviewBoot(host){
      adventurer.place(camera.position,p.yaw,1.62);
      adventurer.project(camera,angle,p.yaw,0);
      subject={start,frames};
-     if(name==='stair'&&p.position[1]-start[1]<.28)throw Error('Did not ascend '+JSON.stringify(subject));
-     if(name==='wading'&&p.position[0]-start[0]<.2)throw Error('No displacement in shallows');
+     if((name==='stair'||name==='b02-stair')&&p.position[1]-start[1]<.28)throw Error('Did not ascend '+JSON.stringify(subject));
+     if(name==='wading'&&(!frames.some(f=>f.mode==='wade')||p.position[0]-start[0]<.2))throw Error('No displacement in shallows');
     }
     if(name==='serving'){
      const before=state.player.inventory.beans;
@@ -191,7 +198,7 @@ function reviewBoot(host){
       const t=performance.now();renderer.render(scene,lens);
       const shot=canvas.toDataURL('image/png');
       if(gl.isContextLost()||gl.drawingBufferWidth!==1920||gl.drawingBufferHeight!==1080)throw Error('Invalid study');
-      const meta={name:id,simulationSteps:ticks,held,seconds:state.world.time,position:p.position.slice(),yaw:p.yaw,
+      const meta={name:id,cameraKind:'diagnostic',quality:'high',resolution:[canvas.width,canvas.height],weather,renderer:{...renderer.info.memory,programs:renderer.info.programs.length,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles},simulationSteps:ticks,held,seconds:state.world.time,position:p.position.slice(),yaw:p.yaw,
        view:lens.matrixWorld.toArray(),projection:lens.projectionMatrix.toArray(),draws:renderer.info.render.calls,
        triangles:renderer.info.render.triangles,ms:performance.now()-t,meleeCooldown:p.meleeCooldown,
        crouch:host.crouched,joints:b.map(j=>[j.name,...j.getWorldPosition(new T.Vector3()).toArray()])};
@@ -278,6 +285,10 @@ async function run(){
    if(name==='stair'){
     // Same lower B01 flight used by the bidirectional navigation test.
     state.player.position=[183.14999990463258,2.908695652173913,67.78];state.player.yaw=Math.PI;
+   }
+   if(name==='b02-stair'){
+    // Same local lower-flight start (-2.72, .30, 2.825) in the west-facing block.
+    state.player.position=[239.85000009536742,1.4304347826086954,73.22];state.player.yaw=0;
    }
    if(name==='serving')state.player.hunger=56;
    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'}),errors=[];

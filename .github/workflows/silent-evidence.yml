@@ -27,6 +27,7 @@ jobs:
           - {group: weather, shots: 'morning noon overcast rain night'}
           - {group: actors, shots: 'encounter infected-study power service'}
           - {group: movement, shots: 'motion stair wading serving'}
+          - {group: apartments, shots: 'b02-plan b02-landing b02-stair'}
           - {group: approach, shots: 'concrete clinic-apron hero-clinic'}
           - {group: survivor, shots: 'turn'}
     steps:
