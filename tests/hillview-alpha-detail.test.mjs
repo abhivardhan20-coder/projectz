@@ -125,3 +125,35 @@ test('all added grove roots have clear footprints and permit supported legacy sa
   }
  }finally{await v.close();restore();}
 });
+
+test('all 21 grove placements keep rotated wood and foliage clear of parcels, parking and street envelopes',async()=>{
+ const restore=installCanvasDouble(),parent=new T.Group(),vista=createVista({parent});
+ try{
+  vista.tick();await vista.whenIdle();
+  const {terrainRegions}=await import('../game/src/world/terrain-regions.mjs');
+  const exclusions=[...roads.map(physicalRoadBounds),...sites.map(s=>s.bounds.map(x=>x*scale)),
+   ...terrainRegions.filter(t=>t.type==='parking').map(t=>t.bounds)];
+  const trees=vista.placements().filter(t=>t.identity?.startsWith('vista:grove:'));
+  const placed=new Map(trees.map(t=>[t,new Set()]));
+  assert.equal(placed.size,21);
+  const m=new T.Matrix4(),p=new T.Vector3(),box=new T.Box3();
+  for(const mesh of parent.getObjectByName('Native woodland skyline').children){
+   for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m);p.setFromMatrixPosition(m);
+    const tree=trees.find(t=>Math.hypot(t.x-p.x,t.z-p.z)<1e-4);
+    if(!tree)continue;
+    assert.ok(Math.abs(p.y-heightAt(tree.x,tree.z))<1e-5);
+    placed.get(tree).add(mesh);
+    const xyz=mesh.geometry.attributes.position;
+    box.makeEmpty();
+    for(let j=0;j<xyz.count;j++)box.expandByPoint(p.fromBufferAttribute(xyz,j).applyMatrix4(m));
+    assert.ok(!box.isEmpty());
+    for(const [x0,z0,x1,z1] of exclusions){
+     assert.ok(box.max.x<=x0||box.min.x>=x1||box.max.z<=z0||box.min.z>=z1,tree.identity+' '+mesh.name);
+    }
+   }
+  }
+  for(const [t,parts] of placed)assert.equal(parts.size,2,t.identity);
+ }finally{await vista.close();restore();}
+ assert.equal(parent.children.length,0);
+});

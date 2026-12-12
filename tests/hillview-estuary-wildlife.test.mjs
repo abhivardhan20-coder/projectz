@@ -40,3 +40,35 @@ test('estuary simulation rejects a malformed existing actor rather than replacin
  assert.throws(()=>ensureCrocodile(s,h),/Invalid estuary actor/);
  assert.deepEqual(s,bad);
 });
+
+test('a real patrol leaves local waves in calm water after its initial rest',()=>{
+ const s=newGame([266,1,habitats[1].z]),water=createWaterSystem(),control=createWaterSystem();
+ const v=createEstuaryWildlife({atlasWorker:false}),accepted=[];
+ const live={...water,impulse(x,z,opts){
+  const ok=water.impulse(x,z,opts);
+  if(ok)accepted.push([x,z]);
+  return ok;
+ }};
+ const frame={position:s.player.position,velocity:[0,0,0],weather:{rain:0,wind:[0,0]}};
+ let peak=0;
+ try{
+  for(let i=0;i<450;i++){
+   v.step(1/30,s,live);
+   water.tick(1/30,frame);
+   control.tick(1/30,frame);
+   if(i===84){
+    assert.equal(v.markers()[0].mode,'rest');
+    assert.equal(accepted.length,0);
+   }
+   if(accepted.length){
+    const [x,z]=accepted.at(-1);
+    peak=Math.max(peak,Math.abs(water.sample(x,z).surface-control.sample(x,z).surface));
+   }
+  }
+  assert.equal(v.markers()[0].mode,'patrol');
+  assert.ok(accepted.length>1);
+  assert.ok(peak>1e-6);
+  assert.equal(control.diagnostics().waveFields,0);
+  console.log('R04 accepted wake impulses and peak local displacement (m)',accepted.length,peak);
+ }finally{v.close();water.dispose();control.dispose();}
+});

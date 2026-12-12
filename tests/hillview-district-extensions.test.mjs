@@ -42,3 +42,36 @@ test('C01 approach ascends to the landing and the entire glazed leaf opens for e
   nearestDoor(world,pos).toggle();assert.equal(canOccupy(world,threshold),false);
  }finally{clinic.dispose();}
 });
+
+test('C01 concrete top follows the navigation plane and the whole entry swings on one jamb',async()=>{
+ const clinic=await createClinic();
+ try{
+  const g=clinic.group,mesh=g.getObjectByName('Apron incline');
+  const {ramp}=clinic.navigation().surfaces.find(s=>s.id==='clinic-ramp');
+  const {start,end,y0,y1}=ramp;
+  assert.ok(Math.abs(end-start-1.95)<1e-6&&Math.abs(y1-y0-.11)<1e-6);
+  const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));
+  for(const x of [-1.32,0,1.32])for(let i=1;i<20;i++){
+   const t=i/20,z=start+(end-start)*t;
+   ray.ray.origin.fromArray(clinic.localToWorld([x,1,z]));
+   const [hit]=ray.intersectObject(mesh,false);
+   assert.ok(hit);
+   const y=clinic.worldToLocal(hit.point.toArray())[1];
+   assert.ok(Math.abs(y-(y0+(y1-y0)*t))<.001);
+  }
+  const leaf=g.getObjectByName('MAIN_ENTRY leaf'),glass=g.getObjectByName('MAIN_ENTRY glazing');
+  function measure(open){
+   assert.ok(g.setDoorState('MAIN_ENTRY',open?'open':'closed'));
+   g.updateMatrixWorld(true);
+   const boxes=[leaf,glass].map(part=>new T.Box3().setFromObject(part,true));
+   assert.ok(boxes[0].containsBox(boxes[1]));
+   assert.equal(clinic.collision().some(c=>c.id==='MAIN_ENTRY'),!open);
+   return boxes.map(b=>b.getCenter(new T.Vector3()));
+  }
+  const closed=measure(false),open=measure(true),again=measure(false);
+  for(let i=0;i<2;i++){
+   assert.ok(closed[i].distanceTo(open[i])>1);
+   assert.ok(closed[i].distanceTo(again[i])<1e-5);
+  }
+ }finally{clinic.dispose();}
+});
