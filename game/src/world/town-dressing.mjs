@@ -8,7 +8,7 @@ import {createMarkingLayer,makeSurfaceTexture} from './surface-detail.mjs';
 import {yardGrassPlan,yardPointAllowed} from './yard-landscape.mjs';
 import {yardHedgePlan,excludePlantGrass,yardShrubAllowed,shrubGroundAllowed,shrubRect,shrubOverlap} from './shrub-layout.mjs';
 import {B_EXTERIOR,districtBSurfaceAt} from './district-b-exterior.mjs';
-import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal} from './traffic-dressing.mjs';
+import {trafficFixturePlan,createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal,prepareTrafficDisplayVariants} from './traffic-dressing.mjs';
 import {wasteReserved} from './waste-layout.mjs';
 import {terrainClutterZones,siteClutterZones,populateClutterZones} from './clutter-layout.mjs';
 import {createClutterWorld} from './clutter-world.mjs';
@@ -173,6 +173,16 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  }
  function remove(id){const o=owners.get(id);if(!o)return;o.cancelled=true;owners.delete(id);shrubs?.remove(id.startsWith('cell:')?'town:'+id.slice(5):id);clutter.remove(id);resources.remove(id);for(const f of o.leases)f();o.root.removeFromParent();o.root.clear();}
  const kitFor=key=>{if(!kits.has(key))kits.set(key,loaders[key]());return kits.get(key);};
+ async function prepareTrafficDisplays(checkpoint){
+  if(closed||!enabled)return 0;
+  const kit=await kitFor('traffic');
+  if(closed)return 0;
+  return prepareTrafficDisplayVariants(kit,async measurement=>{
+   if(closed)throw Error('Traffic preparation cancelled');
+   await checkpoint(measurement);
+   if(closed)throw Error('Traffic preparation cancelled');
+  });
+ }
  async function mount(o,p){
   let h,packed,appliedSignalPatch;
   try{
@@ -229,5 +239,5 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
    if(from&&d>Math.hypot(from[0]-b.x,from[2]-b.z)+1e-6)continue;return true;
   }return false;
  }
- return {clutter,resources,naturalClutterReservations,registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({clutter:clutter.stats(),resources:resources.stats(),traffic:{mounted:signals.size,phase:signalState?.phase??'unpowered',power:signalState?.powered??false,ns:signalState?.ns??'off',ew:signalState?.ew??'off',pedestrian:signalState?.pedestrian??'off'},yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;clutter.close();resources.close();await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
+ return {clutter,resources,prepareTrafficDisplays,naturalClutterReservations,registerTile,registerSite,removeTile:id=>remove('cell:'+id),removeSite:id=>remove('site:'+id),tick,obstructs,whenIdle:()=>current??Promise.resolve(),shadowCasters:(tiles,sites)=>[...tiles.map(t=>'cell:'+t.id),...sites.map(s=>'site:'+s.id)].flatMap(id=>owners.get(id)?.shadows??[]),stats:()=>({clutter:clutter.stats(),resources:resources.stats(),traffic:{mounted:signals.size,phase:signalState?.phase??'unpowered',power:signalState?.powered??false,ns:signalState?.ns??'off',ew:signalState?.ew??'off',pedestrian:signalState?.pedestrian??'off'},yardGrass:[...owners.values()].reduce((n,o)=>n+o.grass,0),owners:owners.size,placed:[...owners.values()].reduce((n,o)=>n+o.ids.length,0),models:[...new Set([...owners.values()].flatMap(o=>o.ids))]}),async close(){closed=true;for(const id of [...owners.keys()])remove(id);await current;clutter.close();resources.close();await wave.close();for(const p of kits.values()){try{(await p).dispose();}catch{}}for(const m of Object.values(materials))m.dispose();walkwayMaterial.map.dispose();walkwayMaterial.dispose();}};
 }

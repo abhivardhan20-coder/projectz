@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from '../game/src/vendor/three.mjs';
 import {CAT,createRawInstance,createTrafficInfrastructureKit} from '../game/src/assets/infrastructure/traffic.mjs';
 import {townPlan,createTownDressing} from '../game/src/world/town-dressing.mjs';
-import {createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal,stopBarPlan} from '../game/src/world/traffic-dressing.mjs';
+import {createTrafficVisualClock,trafficVisualPatch,mountTrafficSignal,prepareTrafficDisplayVariants,stopBarPlan} from '../game/src/world/traffic-dressing.mjs';
 import {roadNodes,roadSection,scale,sites} from '../game/src/world/layout.mjs';
 import {surfaceAt,heightAt} from '../game/src/world/civil-mesh.mjs';
 import {createModularRoadSystem,roadModulePlan,validateRoadPlan} from '../game/src/world/modular-roads.mjs';
@@ -99,4 +99,18 @@ test('deferred traffic creation samples the latest phase and never records unapp
  let finish,cancelled=false;const wait=new Promise(r=>finish=r);
  const retired=mountTrafficSignal(wait,'TRAFFIC_PedestrianSignal',{},'pedestrian',()=>phase,()=>cancelled);
  cancelled=true;finish(kit);assert.equal(await retired,null);assert.equal(calls,1);
+});
+
+test('traffic display preparation covers exactly the actual visible phases and retires every temporary instance',async()=>{
+ const prepared=[],progress=[],live=new Set(),kit={create(id,opts){
+  assert.equal(id,'TRAFFIC_PedestrianDisplay');assert.ok(!live.has(opts.instanceId));live.add(opts.instanceId);prepared.push(opts);
+  return {dispose(){assert.ok(live.delete(opts.instanceId));}};
+ }};
+ assert.equal(await prepareTrafficDisplayVariants(kit,async p=>{assert.equal(live.size,0);progress.push(p);}),7);
+ assert.deepEqual(progress.map(p=>p.completed),[0,1,2,3,4,5,6,7]);assert.ok(progress.every(p=>p.total===7));
+ assert.equal(new Set(prepared.map(p=>JSON.stringify([p.power,p.pedestrian,p.countdown]))).size,7);
+ assert.deepEqual(prepared.filter(p=>p.pedestrian==='clearance').map(p=>p.countdown).sort(),[1,2,3,4]);
+ let calls=0;
+ await assert.rejects(prepareTrafficDisplayVariants(kit,async p=>{calls++;if(p.completed===2)throw Error('cancelled');}),/cancelled/);
+ assert.equal(calls,3);assert.equal(live.size,0);
 });

@@ -83,6 +83,28 @@ export async function mountTrafficSignal(kitPromise,id,options,signal,readState,
  const patch=trafficVisualPatch(signal,readState());
  return {handle:kit.create(id,{...options,...patch}),patch};
 }
+// Prepare the exact donor canvases before the first native frame. The
+// authored display-only component uses the same graphic material key as the
+// full pedestrian assembly. No dummy world fixtures or altered pixels.
+// Every canonical powered state and the unpowered state is prepared.
+export async function prepareTrafficDisplayVariants(kit,checkpoint=async()=>{}){
+ const clock=createTrafficVisualClock(),states=new Map();
+ for(const power of [false,true])for(let second=0;second<45;second++){
+  const patch=trafficVisualPatch('pedestrian',clock(second*48,power));
+  states.set(JSON.stringify(patch),patch);
+ }
+ const total=states.size;let completed=0;
+ await checkpoint({completed,total,label:'Traffic display variants'});
+ for(const patch of states.values()){
+  const handle=kit.create('TRAFFIC_PedestrianDisplay',{instanceId:'hillview:traffic-prepare:'+completed,lod:1,condition:'weathered',wear:.35,...patch});
+  try{
+   // The kit owns its shared material/texture caches. Retire the temporary
+   // display instance immediately; the eventual real assembly reuses them.
+  }finally{handle.dispose();}
+  completed++;await checkpoint({completed,total,label:'Traffic display variants'});
+ }
+ return completed;
+}
 export function stopBarPlan(){
  return [...directions.map(d=>({node:'MID',d})),...['WR','MR'].map((node,i)=>({node,d:directions.find(q=>q.name===(i===0?'E':'W'))}))].map(({node,d})=>({id:'traffic:stopbar:'+node+':'+d.name,node,approach:d.name,f:d.f,center:roadNodes[node].map(v=>v*scale),distance:roadSection.total/2+.48,near:.22,far:3.05,depth:.32}));
 }

@@ -374,6 +374,13 @@ async function startGame(saved,graphicsOptions={},continuation=null){
   }
  }}finally{construction.return();}
  checkStartup(id);
+ if(world.town){
+  loadingPresentation.stage(id,'Preparing traffic display artwork…');
+  await world.town.prepareTrafficDisplays(async measurement=>{
+   checkStartup(id);loadingPresentation.stage(id,'Preparing traffic display artwork…',measurement);
+   await yieldLoadingPaint(document);checkStartup(id);
+  });
+ }
  if(saved)loadingPresentation.screen(id,'continue','Restoring saved world state…');
  else loadingPresentation.stage(id,'Creating survival session…');
  state=saved??newGame([start[0],heightAt(start[0],start[2]),start[2]]);if(saved&&(state.world.sites?.D01?.marketRevision??0)<4){for(const id of Object.keys(state.world.containers)){const suffix=/^D01:stock:REF_0[1-5]$/.test(id)?':freezer2':/^D01:stock:PRODUCE_[0-3]$/.test(id)?':stand2':null;if(suffix&&!Object.hasOwn(state.world.containers,id+suffix))state.world.containers[id+suffix]={};}}world.climbing?.bindState(state);world.shrubs?.bindState(state);world.waste?.bindState(state);world.town?.clutter.bindState(state);world.town?.resources.bindState(state);world.workshop?.bindState(state);world.medical?.bindState(state);world.wearables?.bindState(state);flashlightView=createPortableLightingView(camera,{scene,world,render:true,onError:(...e)=>console.error(...e)});flashlightView.bindState(state);world.stream.loadSnapshot(state.world.sites);
