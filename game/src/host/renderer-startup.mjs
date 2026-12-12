@@ -30,7 +30,7 @@ export function selectGameRenderer(original,{makeWebGL,lowMemory=false,validate=
 // Three.js owns restoration of its GPU resources on the original canvas.
 // Ignore events from retired canvases; preventDefault permits browser recovery.
 export function watchWebGLRecovery(canvas,{isCurrent,onLost,onRestored}){
- const lost=event=>{if(!isCurrent()||event.target!==canvas)return;event.preventDefault();onLost();};
+ const lost=event=>{if(!isCurrent()||event.target!==canvas)return;event.preventDefault();onLost(event.statusMessage??'');};
  const restored=event=>{if(isCurrent()&&event.target===canvas)onRestored();};
  canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored);
  return ()=>{canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored);};
@@ -42,9 +42,9 @@ export function watchWebGLRecovery(canvas,{isCurrent,onLost,onRestored}){
 export function createGraphicsRecoveryPolicy({now=()=>performance.now(),restoreWait=15000,replacementCooldown=60000}={}){
  if(!Number.isFinite(restoreWait)||restoreWait<0||!Number.isFinite(replacementCooldown)||replacementCooldown<restoreWait)throw Error('Invalid graphics recovery bounds');
  let incident=null,nextReplacement=-Infinity,incidents=0,repairs=0,replacements=0,last=null;
- function begin(kind,lost=false){
+ function begin(kind,lost=false,reason=''){
   if(incident)return false;
-  const at=now();incident={kind,lossAt:lost?at:null,wasLost:lost,observedLost:lost,repairTried:false,replacementTried:false};incidents++;last={kind,outcome:'pending'};return true;
+  const at=now();incident={kind,lossAt:lost?at:null,wasLost:lost,observedLost:lost,repairTried:false,replacementTried:false};incidents++;last={kind,outcome:'pending',...(reason?{reason:String(reason).slice(0,300)}:{})};return true;
  }
  function take({lost,blocked=false}={}){
   if(!incident||blocked)return null;
@@ -58,8 +58,11 @@ export function createGraphicsRecoveryPolicy({now=()=>performance.now(),restoreW
   return null;
  }
  function waiting(lost){return !!(incident&&lost&&!incident.replacementTried&&now()<incident.lossAt+restoreWait);}
- function exhausted(lost){return !!(incident&&(incident.replacementTried||(!lost&&incident.repairTried&&now()<nextReplacement)||(lost&&!waiting(lost)&&now()<nextReplacement)));}
- function complete(action){if(incident)last={kind:incident.kind,outcome:action};incident=null;}
+ function exhausted(lost){return !!(incident&&incident.replacementTried);}
+ function cooldownRemaining(){return Math.max(0,nextReplacement-now());}
+ function recordFailure(action,error){if(!incident||!last)return;last.failure={action,message:String(error?.message??error).slice(0,300),...(Array.isArray(error?.attempts)?{attempts:error.attempts.map(a=>({profile:String(a.profile),message:String(a.message).slice(0,180)}))}:{})};}
+ function failureMessage(){const failure=last?.failure;return failure?'Reason: '+failure.message+(failure.attempts?.length?' ('+failure.attempts.map(a=>a.profile+': '+a.message).join('; ')+')':'')+'.':'';}
+ function complete(action){if(incident)last={...last,outcome:action};incident=null;}
  function clear(){incident=null;}
- return {begin,take,waiting,exhausted,complete,clear,get wasLost(){return incident?.wasLost??false;},stats:()=>({incidents,repairs,replacements,last:last?{...last}:null})};
+ return {begin,take,waiting,exhausted,cooldownRemaining,recordFailure,failureMessage,complete,clear,get wasLost(){return incident?.wasLost??false;},stats:()=>({incidents,repairs,replacements,last:last?structuredClone(last):null})};
 }

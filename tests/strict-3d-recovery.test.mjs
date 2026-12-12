@@ -35,7 +35,7 @@ test('live framebuffer faults repair without a browser restore event and only on
  assert.equal(p.take({lost:false,blocked:true}),null);assert.equal(p.take({lost:false}),'repair');
  assert.equal(p.take({lost:false}),'replace');assert.equal(p.take({lost:false}),null);assert.equal(p.exhausted(false),true);
  p.complete('replace');assert.deepEqual(p.stats(),{incidents:1,repairs:1,replacements:1,last:{kind:'framebuffer',outcome:'replace'}});
- p.begin('context-lost',true);t=15000;assert.equal(p.take({lost:true}),null);assert.equal(p.exhausted(true),true);
+ p.begin('context-lost',true);t=15000;assert.equal(p.take({lost:true}),null);assert.equal(p.exhausted(true),false);assert.equal(p.cooldownRemaining(),45000);
  t=60000;assert.equal(p.take({lost:true}),'replace');p.clear();assert.equal(p.take({lost:false}),null);
 });
 test('real loss gives native restoration priority and otherwise uses one bounded fresh context',()=>{
@@ -45,10 +45,19 @@ test('real loss gives native restoration priority and otherwise uses one bounded
  p.begin('context-lost',true);t+=15000;assert.equal(p.waiting(true),false);assert.equal(p.take({lost:true}),'replace');
  assert.equal(p.take({lost:true}),null);assert.equal(p.exhausted(true),true);p.complete('replace');
  p.begin('framebuffer',false);assert.equal(p.take({lost:false}),'repair');
- assert.equal(p.take({lost:false}),null);assert.equal(p.exhausted(false),true);
+ assert.equal(p.take({lost:false}),null);assert.equal(p.exhausted(false),false);assert.ok(p.cooldownRemaining()>0);
 });
 test('a repair which subsequently loses the context can still accept a native restore',()=>{
  let t=0;const p=createGraphicsRecoveryPolicy({now:()=>t});p.begin('framebuffer');assert.equal(p.take({lost:false}),'repair');
  t=10;assert.equal(p.take({lost:true}),null);assert.equal(p.wasLost,true);
  t=20;assert.equal(p.take({lost:false}),'repair');p.complete('repair');assert.equal(p.stats().repairs,2);
+});
+
+test('recovery records real causes and profile failures instead of a generic waiting message',()=>{
+ const p=createGraphicsRecoveryPolicy({now:()=>0});p.begin('framebuffer',false,'Drawing buffer undersized');
+ const error=Error('No native framebuffer');error.attempts=[{profile:'low-power',message:'Allocation denied'}];p.recordFailure('replace',error);
+ assert.match(p.failureMessage(),/No native framebuffer.*Allocation denied/);
+ assert.equal(p.stats().last.reason,'Drawing buffer undersized');
+ const snapshot=p.stats();snapshot.last.failure.message='mutated';assert.equal(p.stats().last.failure.message,'No native framebuffer');
+ p.complete('repair');assert.equal(p.stats().last.outcome,'repair');assert.equal(p.stats().last.failure.action,'replace');
 });

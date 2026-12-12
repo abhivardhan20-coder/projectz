@@ -40,3 +40,7 @@ test('recovered Auto starts with conservative detail while Full HD and explicit 
   assert.equal(b.stats().width,1920);assert.equal(b.stats().height,1080);assert.equal(b.stats().sampledFrames,0);
  }
 });
+
+test('sustained GPU backpressure affects Auto detail only, never framebuffer dimensions',()=>{
+ for(const q of ['auto','low','high']){const b=createRenderBudget(1,q);b.gpuPressure(120);assert.equal(b.stats().detail,q==='auto'?'low':q);assert.equal(b.stats().width,1920);assert.equal(b.stats().height,1080);}
+});
