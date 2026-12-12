@@ -101,3 +101,27 @@ test('cloud banks retain the existing filtered sample budget and weather authori
  }finally{atmosphere.dispose();}
  assert.equal(retired,1);assert.equal(scene.children.length,0);
 });
+
+test('all added grove roots have clear footprints and permit supported legacy save recovery',async()=>{
+ const restore=installCanvasDouble(),v=createVista();
+ try{
+  const {terrainRegions}=await import('../game/src/world/terrain-regions.mjs');
+  const bounds=[...roads.map(physicalRoadBounds),...sites.map(s=>s.bounds.map(x=>x*scale)),
+   ...terrainRegions.filter(r=>r.type==='parking').map(r=>r.bounds)];
+  v.tick();await v.whenIdle();
+  const groves=v.placements().filter(p=>p.identity?.startsWith('vista:grove:'));
+  assert.equal(groves.length,21);assert.equal(v.stats().draws,6);
+  const supported=p=>!v.obstructs(p,{height:1.68,radius:.23});
+  for(const {x,y,z,pad,identity} of groves){
+   assert.ok(bounds.every(([l,t,r,b])=>x+pad<=l||x-pad>=r||z+pad<=t||z-pad>=b),identity);
+   const p=[x,y,z];assert.equal(y,heightAt(x,z));
+   assert.ok(v.nearbyRoadsideRoot(p)&&!supported(p));
+   for(const yaw of [0,1.34,3,5.7]){
+    const safe=await v.restoreRoadsidePosition(p,yaw,supported);
+    assert.ok(safe&&supported(safe)&&terrainAllowsVegetation(safe[0],safe[2]),identity);
+    assert.equal(await v.restoreRoadsidePosition(safe,yaw,supported),null);
+   }
+   assert.equal(await v.restoreRoadsidePosition(p,0,()=>false),null);
+  }
+ }finally{await v.close();restore();}
+});
