@@ -57,11 +57,25 @@ if(require.main===module)(async()=>{
     await page.locator('#continue').click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});
     assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());
     await page.waitForFunction(site=>{const d=window.hillviewEnvironmentDiagnostics();return d?.renderer?.calls>0&&d?.modularRoads?.paintAtlas?.mode==='mipmapped-coverage'&&(!site||d.activeSites.some(s=>s.id===site));},view.site??null,{timeout});
+    // The ordinary camera now defaults to the shoulder. Select the real
+    // first-person view before measuring paint against the eye projection.
+    const initial=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().survivor);
+    assert.equal(initial.eyeView,false);
+    await page.keyboard.press('KeyO');
+    await page.waitForFunction(()=>{const s=window.hillviewEnvironmentDiagnostics().survivor;return s.eyeView&&s.reach===0&&!s.visible;},null,{timeout});
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#overlay').hidden&&document.querySelector('#overlay-title').textContent==='Paused',null,{timeout});
     const image=await page.evaluate(()=>window.hillviewWildlifeCapture('eye'));
     assert.ok(image?.startsWith('data:image/jpeg;base64,'));await fs.writeFile(path.join(out,view.name+'.jpg'),Buffer.from(image.split(',')[1],'base64'));
     row.capture=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return {width:img.width,height:img.height};},image);
+    row.camera=await page.evaluate(()=>window.hillviewEnvironmentDiagnostics().cameraProjection);
     if(view.projection){
+     const {world,projection,fov,aspect}=row.camera;
+     const [x,y,z]=view.state.player.position;
+     assert.equal(fov,66);assert.equal(aspect,16/9);
+     const expected=[-1,0,0,0,0,1,0,0,0,0,-1,0,x,y+1.62,z,1];
+     assert.ok(expected.every((v,i)=>Math.abs(world[i]-v)<.001),'A01 eye world matrix changed');
+     assert.ok(Math.abs(projection[5]-1/Math.tan(33*Math.PI/180))<1e-6&&
+      Math.abs(projection[0]*aspect-projection[5])<1e-6&&projection[8]===0&&projection[9]===0,'Unregistered lens');
      const pixels=await page.evaluate(async url=>{
       const img=new Image();img.src=url;await img.decode();
       const ctx=new OffscreenCanvas(1920,1080).getContext('2d');
