@@ -19,6 +19,21 @@ export function cameraReach(world,eye,delta){
  }
  return 1;
 }
+// The canonical hoodie, shorts and sneakers use identical fabric shaders
+// for trim, lining and panels. Preserve disconnected vertices, UVs, weights,
+// dye and hard seams. Keep metal, thread and rubber separate from fabric.
+export function batchGarment(data){
+ const parts={};
+ for(const [key,source] of Object.entries(data.parts)){
+  const id=({trim:'main',lining:'main',panel:'main',midsole:'sole'})[key]??key;
+  const target=parts[id]??=Object.fromEntries(Object.keys(source).map(k=>[k,[]]));
+  const offset=target.position.length/3;
+  for(const [channel,values] of Object.entries(source)){
+   target[channel]=target[channel].concat(channel==='index'?values.map(i=>i+offset):values);
+  }
+ }
+ return {...data,parts};
+}
 export function createSurvivor(world,state){
  const rig=createRig(T),pool=createMaterialPool(T),root=rig.group,parts=[];
  root.name='Hillview survivor';
@@ -29,7 +44,7 @@ export function createSurvivor(world,state){
    const y=part.position[i+1],v=.93+.05*Math.sin(43*y)+.025*Math.sin(i*.12);
    part.color[i]=.50*v;part.color[i+1]=.274*v;part.color[i+2]=.17*v;
   }
-  for(const m of [skin,...outfit.garments])parts.push(createSkinnedAsset(T,m,rig,pool));
+  for(const m of [skin,...outfit.garments.map(batchGarment)])parts.push(createSkinnedAsset(T,m,rig,pool));
   parts.push(civilianFeatures(rig));
   const pack=world.wearables?.survivorPack(rig);if(pack)parts.push(pack);
   const eye=new T.Vector3(),delta=new T.Vector3();

@@ -230,6 +230,9 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
    const mat=mats.get(k);if(!mat)throw Error('Missing native road material '+k);
    const mesh=new T.Mesh(geometry(b),mat);mesh.name='Modular road '+k;mesh.receiveShadow=true;mesh.castShadow=false;mesh.matrixAutoUpdate=false;s.group.add(mesh);if(['iron','rust','grateTexture','tactileDome'].includes(k))details.push({mesh,bounds:mesh.geometry.boundingBox});triangles+=b.i.length/3;draws++;
   }s.buffers.clear();if(factory&&s.veg.length){const v=factory.makeVegetation(s.veg);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);
+   // A sector can be long and thin. Its enclosing sphere reaches far
+   // behind a viewer on the opposite bank. Include the plants and wind.
+   s.bounds=new T.Box3().setFromObject(s.group).expandByScalar(.15);
    yield {message:'Assembling road sectors…',measurement:{label:'Road sectors',completed:++assembled,total:sectors.size}};
   }
   paintIndex.clear();
@@ -238,7 +241,14 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
  function heightAt(x,z){
   let best=null;for(const {p,a,b,c,den} of heightIndex.get(binKey(x,z))??[]){const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den,w=1-u-v;if(u>=-1e-5&&v>=-1e-5&&w>=-1e-5){const y=u*p[a+1]+v*p[b+1]+w*p[c+1];if(best===null||y>best)best=y;}}return best;
  }
+ const frustum=new T.Frustum(),clip=new T.Matrix4(),sectorBox=new T.Box3();
+ function prepareCamera(camera){
+  frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  for(const {group,bounds} of sectors.values()){
+   group.visible=frustum.intersectsBox(sectorBox.copy(bounds).applyMatrix4(root.matrixWorld));
+  }
+ }
  function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;if(!weather)library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
  function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();paintModules.length=0;details.length=0;paintAtlas?.dispose();library?.dispose();}
- return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,paintAtlas:paintAtlas?.stats()??null,wet}),dispose};
+ return {root,plan,heightAt,update,prepareCamera,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,paintAtlas:paintAtlas?.stats()??null,wet}),dispose};
 }

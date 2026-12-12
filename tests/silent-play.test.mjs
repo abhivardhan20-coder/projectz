@@ -62,3 +62,27 @@ test('Clinic power follows the circuit, and passive trim does not change collisi
   assert.deepEqual(a.collision(),boxes);release();assert.equal(g.children.length,n);
  }finally{a.dispose();}
 });
+
+test('Canonical garment batching preserves every joint, normal seam and labelled surface',async()=>{
+ const {batchGarment}=await import('../game/src/host/shoulder.mjs');
+ const {buildOutfit,validateSkinnedData}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const {garments}=buildOutfit([{id:'HD-01'},{id:'SH-02'},{id:'SN-02'}],{lod:1});
+ let saved=0;
+ for(const g of garments){
+  const b=batchGarment(g),before=validateSkinnedData(g),after=validateSkinnedData(b);
+  assert.deepEqual(after,{...before,parts:Object.keys(b.parts).length});
+  saved+=before.parts-after.parts;
+  const cursors={};
+  for(const [id,part] of Object.entries(g.parts)){
+   const name=({trim:'main',lining:'main',panel:'main',midsole:'sole'})[id]??id;
+   const dst=b.parts[name],cursor=cursors[name]??={vertex:0,index:0};
+   for(const [channel,size] of Object.entries({position:3,color:3,skinWeight:4,skinIndex:4,uv:2})){
+    const start=cursor.vertex*size;
+    assert.deepEqual(dst[channel].slice(start,start+part[channel].length),part[channel]);
+   }
+   assert.deepEqual(dst.index.slice(cursor.index,cursor.index+part.index.length),part.index.map(i=>i+cursor.vertex));
+   cursor.vertex+=part.position.length/3;cursor.index+=part.index.length;
+  }
+ }
+ assert.equal(saved,7);
+});

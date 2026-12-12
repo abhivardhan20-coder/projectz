@@ -145,3 +145,17 @@ test('independent road mip chains keep a blank pattern clear next to solid paint
   }
  }finally{atlas.dispose();}
 });
+
+test('Road sectors leave the forward view beyond the east kerb and reappear when turning back',()=>{
+ const restore=installCanvasDouble();
+ const s=createModularRoadSystem({renderer:{capabilities:{getMaxAnisotropy:()=>16}}});
+ try{
+  const c=new T.PerspectiveCamera(43,16/9,.1,260);
+  c.position.set(269.38,1.873,150.56);
+  for(const sign of [-1,1,-1]){
+   c.rotation.set(-.1,sign*Math.PI/2,0,'YXZ');c.updateMatrixWorld();s.prepareCamera(c);
+   assert.equal(s.root.children.some(g=>g.visible),sign>0);
+   assert.equal(s.stats().connected,156);
+  }
+ }finally{s.dispose();restore();}
+});
