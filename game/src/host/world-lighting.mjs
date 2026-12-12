@@ -29,8 +29,10 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   hemi.groundColor?.setRGB(.22,.20,.16);
   // Restrained exposure compensation as daylight fades. Cloud extinguishes
   // direct light while increasing diffuse sky irradiance.
-  sun.intensity*=1-.18*cloud;
-  hemi.intensity*=1+diffuseDay*(.16+.15*cloud);
+  const cover=T.MathUtils.smoothstep(cloud,.49,.98);
+  sun.intensity*=1-.16*cloud-.63*cover;
+  sun.color.lerp(warm,.29*(1-cover)*v.day*(1-v.day));
+  hemi.intensity*=1+diffuseDay*(.14+.19*cloud+.11*cover);
   renderer.toneMappingExposure=1.03+.22*(1-v.day)*diffuseDay+.07*cloud;
   hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
   // Real sunlight on devices with demonstrated headroom, not every software

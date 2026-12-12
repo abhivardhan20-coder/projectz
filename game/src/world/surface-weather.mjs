@@ -44,14 +44,19 @@ export function createSurfaceWeather(){
     float curb=min(${distance(xAxes,'pzP.x')},${distance(zAxes,'pzP.z')});
     float tire=1.-smoothstep(.06,.24,abs(abs(curb-1.56)-.79));
     diffuseColor.rgb*=1.-.105*tire;
+    // Grit concentrates against the kerb outside the lane markings.
+    float seam=smoothstep(2.92,3.23,curb);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.104,.077,.046),seam*.46*grain.g);
+    float aggregate=texture2D(pzRelief,pzP.xz*1.38).g;
+    diffuseColor.rgb*=.89+.22*aggregate;
     pool+=.13*smoothstep(2.35,3.16,curb)+.04*tire;`:'';
    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`
     #include <normal_fragment_maps>
     vec3 grain=texture2D(pzRelief,pzP.xz*.118).rgb;
     float drift=texture2D(pzRelief,mat2(.045,.022,-.022,.045)*pzP.xz).r;
-    float pool=grain.r*.74+drift*.26;
+    float pool=grain.r*.59+drift*.28+texture2D(pzRelief,pzP.xz*.57).r*.13;
     ${track}
-    float film=smoothstep(.66,.74,pool+pzWet*.29)*smoothstep(.015,.27,pzWet)*${terrain?'clamp(vTer0.z+vTer1.x*.38,0.,1.)':kind==='concrete'?'.44':'1.'};
+    float film=smoothstep(.665,.774,pool+pzWet*.294)*smoothstep(.015,.27,pzWet)*${terrain?'clamp(vTer0.z+vTer1.x*.38,0.,1.)':kind==='concrete'?'.44':'1.'};
     float retained=pzWet*${terrain?'.26':'.39'};
     diffuseColor.rgb*=clamp(.83+drift*.34-retained-.21*film,.39,1.08);
     roughnessFactor=mix(max(.29,roughnessFactor-retained*.6),.165,film);
@@ -62,12 +67,12 @@ export function createSurfaceWeather(){
     vec3 skyRay=inverseTransformDirection(reflect(-viewRay,normal),viewMatrix);
     float fresnel=.025+.72*pow(1.-clamp(dot(normal,viewRay),0.,1.),5.);
     float edge=smoothstep(.015,.19,skyRay.y+drift*.11);
-    vec3 reflected=pzSky*mix(.20,1.,edge)+pzSky*vec3(1.,.78,.49)*pow(max(0.,dot(skyRay,pzSun)),38.)*1.3;
+    vec3 reflected=pzSky*mix(.18,.86,edge)+pzSky*vec3(1.,.78,.49)*pow(max(0.,dot(skyRay,pzSun)),44.)*1.65;
     outgoingLight=mix(outgoingLight,reflected,fresnel*(film*.73+retained*.22));
     #include <opaque_fragment>
    `);
   };
-  material.customProgramCacheKey=()=>key+'-weather-1-'+kind;
+  material.customProgramCacheKey=()=>key+'-weather-2-'+kind;
   material.needsUpdate=true;
  }
  return {coat,update,dispose:()=>field.dispose()};

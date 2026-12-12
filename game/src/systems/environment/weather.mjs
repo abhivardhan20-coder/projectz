@@ -23,7 +23,9 @@ export function weatherAt(worldSeconds,mode='auto'){
   const t=i*.5;
   wetness=Math.max(wetness,clamp((pressure(h-t)-.58)*2.64,0,1)*Math.exp(-t/9)*(1-Math.pow(t/14,4)));
  }
- const cloud=mode==='auto'?clamp(.34+.38*front+rain*.7,.08,1):rain;
+ // A dry front may still obscure the solar disc before or after rain.
+ const stratus=clamp((front-.27)/.31,0,1);
+ const cloud=mode==='auto'?clamp(.34+.38*front+.39*stratus*stratus*(3-2*stratus)+rain*.7,.08,1):Math.min(1,rain*1.8);
  return {profile:mode,visualOvercast:rain,cloudCover:cloud,wind:[Math.cos(angle)*speed*gust,Math.sin(angle)*speed*gust],windSpeed:speed*gust,rain,wetness};
 }
 

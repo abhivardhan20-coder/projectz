@@ -15,7 +15,8 @@ float cover=smoothstep(.425-.16*overcast,.63-.12*overcast,n)*smoothstep(.0,.12,d
 float lit=clamp(daylight*2.4,0.,1.);
 vec3 cloud=mix(vec3(.024,.034,.05),mix(vec3(.84,.82,.77),vec3(.24,.30,.37),smoothstep(.46,.74,n+overcast*.11)),lit);
 cloud+=sunColor*lit*(1.-overcast)*glow*(1.-smoothstep(.48,.59,n))*.6;
-col=mix(col,cloud,cover*.91);
+float mantle=smoothstep(.56,.98,overcast)*smoothstep(.012,.24,altitude);
+col=mix(col,cloud,max(cover*.91,.87*mantle));
 col+=vec3(.24,.115,.032)*lit*(1.-daylight)*(1.-overcast)*exp(-6.*altitude);
 gl_FragColor=vec4(col,1.0);
 #include <tonemapping_fragment>
@@ -27,15 +28,20 @@ export function createAtmosphere(scene){
  const u={drift:{value:new T.Vector2()},cloudMap:{value:cloudMap},horizon:{value:new T.Color(0xc6d2d0)},zenith:{value:new T.Color(0x6799ba)},sunColor:{value:new T.Color(0xffd2a0)},sunDirection:{value:new T.Vector3(-.45,.65,-.28).normalize()},daylight:{value:.8},overcast:{value:0}};
  const material=new T.ShaderMaterial({uniforms:u,vertexShader:vertex,fragmentShader:fragment,side:T.BackSide,depthTest:false,depthWrite:false});
  const geo=new T.SphereGeometry(75,24,12),mesh=new T.Mesh(geo,material);mesh.name='Hillview atmosphere';mesh.renderOrder=-10000;mesh.frustumCulled=false;scene.add(mesh);
- const dayH=new T.Color(0xc0cbd2),dayZ=new T.Color(0x496f9b),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
+ const dayH=new T.Color(0xbfc9ca),dayZ=new T.Color(0x45678f),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
  const drops=createRain(scene);
- function update(camera,hour,weather={},seconds=0,active=[]){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(Math.cos(angle),Math.sin(angle),.42).normalize();u.drift.value.set(.50+hour*.028,.37+hour*.012);
+ function update(camera,hour,weather={},seconds=0,active=[]){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);const veil=T.MathUtils.smoothstep(u.overcast.value,.48,.96);
+  u.zenith.value.lerp(rainZ,day*veil*.81);
+  u.horizon.value.lerp(rainH,day*veil*.65);
+  const lowSun=day*(1-day)*(1-u.overcast.value);
+  u.horizon.value.r+=lowSun*.29;u.horizon.value.g+=lowSun*.079;
+  u.sunDirection.value.set(Math.cos(angle),Math.sin(angle),.42).normalize();u.drift.value.set(.50+hour*.028,.37+hour*.012);
   drops.update(camera,weather,day,seconds,active);
   mesh.position.copy(camera.position);
   if(scene.fog){
    scene.fog.color.copy(u.horizon.value).multiplyScalar(.73+.12*day);
-   scene.fog.near=16-8*rain;
-   scene.fog.far=216-76*rain-20*(1-day);
+   scene.fog.near=22-9*rain-5*veil;
+   scene.fog.far=252-87*rain-28*veil-29*(1-day);
   }}
  return {update,dispose(){drops.dispose();mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
 }

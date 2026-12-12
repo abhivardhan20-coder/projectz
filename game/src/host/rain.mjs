@@ -2,7 +2,7 @@ import * as T from '../vendor/three.mjs';
 // World-anchored drops in a camera-relative volume. Recycle on a 24 m grid,
 // keep their travel tied to saved time and let opaque geometry occlude them.
 export function createRain(parent){
- const count=1080,p=new Float32Array(count*6),along=new Float32Array(count*2);
+ const count=1650,p=new Float32Array(count*6),along=new Float32Array(count*2);
  let seed=412;
  for(let i=0;i<count;i++){
   for(let c=0;c<3;c++){
@@ -19,7 +19,7 @@ export function createRain(parent){
   void main(){
    vec3 offset=mod(position+speed*clock-cameraPosition+12.,24.)-12.;
    fade=(.18+.82*along)*smoothstep(.8,2.,length(offset))*(1.-smoothstep(8.,12.,length(offset)));
-   gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+offset+speed*along*.016,1.);
+   gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+offset+speed*along*.023,1.);
   }`,
   fragmentShader:`uniform float strength;varying float fade;
   void main(){
@@ -33,7 +33,7 @@ export function createRain(parent){
   if(!lines.visible)return;
   const [x,z]=weather.wind??[0,0];
   uniforms.speed.value.set(x*.43,-9.6,z*.43);
-  uniforms.clock.value=seconds;uniforms.strength.value=Math.min(.27,rain*1.5)*(.14+.86*day);
+  uniforms.clock.value=seconds;uniforms.strength.value=Math.min(.41,rain*1.4)*(.18+.82*day);
   g.setDrawRange(0,2*Math.ceil(count*rain));
  },dispose(){lines.removeFromParent();g.dispose();m.dispose();}};
 }

@@ -61,3 +61,11 @@ test('Estuary shading consumes local hydraulic foam and responds to current rain
  assert.ok(m.geometry.attributes.localFoam.array.every(x=>x===0));s.dispose();
  assert.equal(root.children.length,0);
 });
+
+test('The registered overcast front blocks sunlight before dry-down without false rainfall',()=>{
+ const wet=weatherAt(10.25*3600),later=weatherAt(16.25*3600);
+ assert.equal(wet.rain,0);assert.equal(later.rain,0);
+ assert.ok(wet.cloudCover>.9&&later.cloudCover<.5);
+ assert.ok(wet.wetness>later.wetness&&later.wetness>0);
+ assert.equal(weatherAt(12*3600,'clear').cloudCover,0);
+});

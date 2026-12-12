@@ -25,7 +25,13 @@ function donor(){
    for(let k=0;k<position.count;k++){
     a.fromBufferAttribute(position,k).applyMatrix4(m.matrixWorld).toArray(p,p.length);
     a.fromBufferAttribute(normal,k).applyNormalMatrix(nm).toArray(n,n.length);
-    if(kind!=='paint')c.push(mat.color.r,mat.color.g,mat.color.b);
+    // Road grime gathers below the sill. Keep the original body colour
+    // and glass response under a shared, metre-space wear pattern.
+    if(kind==='paint'){
+     const [x,y,z]=p.slice(-3);
+     const dirt=(1-T.MathUtils.smoothstep(y,.17,.84))*(.18+.09*Math.sin(9*x+4*z)+.07*Math.sin(z*36));
+     c.push(1-dirt*.62,1-dirt*.78,1-dirt);
+    }else c.push(mat.color.r,mat.color.g,mat.color.b);
    }
    for(let k=0;k<(g.index?.count??position.count);k++)i.push(first+(g.index?g.index.getX(k):k));
   });
@@ -35,7 +41,7 @@ function donor(){
   for(const [k,v] of [['position',p],['normal',n],['color',c]])if(v.length)g.setAttribute(k,new T.Float32BufferAttribute(v,3));
   g.setIndex(i);g.computeBoundingSphere();
   const glass=kind==='glass',paint=kind==='paint';
-  const mat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:!paint,metalness:paint?.29:kind==='metal'?.51:0,
+  const mat=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,metalness:paint?.29:kind==='metal'?.51:0,
    roughness:glass?.21:paint?.49:kind==='metal'?.55:.86,transparent:glass,opacity:glass?.45:1,depthWrite:!glass});
   return {g,mat,paint};
  });
