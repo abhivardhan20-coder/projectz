@@ -5916,6 +5916,374 @@
         "errors": []
       },
       "notes": "This normal-play A/B has identical saved position and camera matrices. Weather is the same auto seed and save time, not a sampled atmospheric measurement. Render counters were sampled just before the forced screenshot, so are not a matched submission or performance benchmark. The underlying established high reference lens and all release gates are unchanged."
+    },
+    {
+      "id": "fidelity-distant-woodland-silhouette",
+      "references": [
+        "PZ_REF_001",
+        "PZ_REF_026"
+      ],
+      "status": "verified_local_capture_not_parity",
+      "reproduction": {
+        "command": "npm run build:public; npm run audit:public; node tools/qa/silent-tour.cjs hero",
+        "fixture": "existing registered hero unchanged",
+        "settings": "Chromium 141 SwiftShader, native 1920×1080 high diagnostic, canonical time and weather"
+      },
+      "before": {
+        "revision": "46b3f31c55ab9b83a9708b93e4ee8e081e9d43b8",
+        "buildManifestSHA256": "85be80ae9e6d33bbd8eeb521f6135117e638c66810c0ec78b65c8f23ec4cb550",
+        "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+        "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7",
+        "sha256": "9c7f9a8a7d350b1d3ad989f9569430e0d8aa1e98ce0283dc07bfe0e87bd62e46",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "cameraKind": "gameplay-shoulder",
+        "horizontalFov": 70,
+        "spawn": [
+          148.8,
+          3.6869565217391305,
+          176
+        ],
+        "position": [
+          149.3252972286413,
+          5.661114727000669,
+          178.6064410193265
+        ],
+        "rotation": [
+          -0.185,
+          -0.013332543294145394,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "bytes": 3797280,
+        "renderer": {
+          "geometries": 483,
+          "textures": 285,
+          "programs": 81,
+          "calls": 639,
+          "triangles": 317245
+        },
+        "startMs": 14862
+      },
+      "after": {
+        "checkoutParent": "46b3f31c55ab9b83a9708b93e4ee8e081e9d43b8",
+        "buildManifestSHA256": "3c3ab5eef3930eb9d2e181906436089213f05dfe7b419ddee214f2653e478bb4",
+        "sourceFileSHA256": {
+          "game/src/world/tree-line.mjs": "957add8f6812ba58b69de1d27763a8e4890578b0c21a8175444bc6ea7651d58e"
+        },
+        "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+        "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7",
+        "sha256": "e7b5935f0488efc8db5a430a5aafa6cc388cc98ba6ef87a56af296b85d769f20",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "cameraKind": "gameplay-shoulder",
+        "horizontalFov": 70,
+        "spawn": [
+          148.8,
+          3.6869565217391305,
+          176
+        ],
+        "position": [
+          149.3252972286413,
+          5.661114727000669,
+          178.6064410193265
+        ],
+        "rotation": [
+          -0.185,
+          -0.013332543294145394,
+          0,
+          "YXZ"
+        ],
+        "projection": [
+          1.4281480067421146,
+          0,
+          0,
+          0,
+          0,
+          2.5389297897637593,
+          0,
+          0,
+          0,
+          0,
+          -1.001305199042854,
+          -1,
+          0,
+          0,
+          -0.3001957798564281,
+          0
+        ],
+        "weather": {
+          "profile": "auto",
+          "visualOvercast": 0,
+          "cloudCover": 0.43066118409203025,
+          "wind": [
+            2.236271949599895,
+            -0.035671397487664305
+          ],
+          "windSpeed": 2.2365564337092048,
+          "rain": 0,
+          "wetness": 0.3296361477761389
+        },
+        "quality": "high",
+        "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+        "bytes": 3805718,
+        "renderer": {
+          "geometries": 483,
+          "textures": 286,
+          "programs": 81,
+          "calls": 639,
+          "triangles": 319005
+        },
+        "startMs": 14397
+      },
+      "isolatedNativeFactory": {
+        "driverSHA256": "5389430eb66c1d6fc92315b0a3acee81ed72375571c607adb340c3cb8ffe524f",
+        "before": {
+          "width": 1920,
+          "height": 1080,
+          "webgl": true,
+          "samples": [
+            {
+              "name": "mid",
+              "camera": [
+                0.9999586802470745,
+                -2.710505431213761e-20,
+                0.009090533456791587,
+                0,
+                -0.00035919369524441754,
+                0.9992190588856774,
+                0.039511306476885937,
+                0,
+                -0.009083434285464055,
+                -0.03951293914176863,
+                0.9991777714010458,
+                0,
+                149,
+                5.65,
+                98,
+                1
+              ],
+              "projection": [
+                1.4281480585997366,
+                0,
+                0,
+                0,
+                0,
+                2.5389298819550867,
+                0,
+                0,
+                0,
+                0,
+                -1.000937939659215,
+                -1,
+                0,
+                0,
+                -0.3001406909488823,
+                0
+              ],
+              "counts": {
+                "frame": 1,
+                "calls": 5,
+                "triangles": 6000,
+                "points": 0,
+                "lines": 0
+              },
+              "sha256": "a9a3719453c0b53b00b1c7d8b8a74e11f202735bbca06d53ae83f3f3569d94e1"
+            },
+            {
+              "name": "far",
+              "camera": [
+                0.9999855477754406,
+                2.710505431213761e-20,
+                0.0053762663858894656,
+                0,
+                -0.00012569907483882286,
+                0.9997266418847712,
+                0.023380027920021054,
+                0,
+                -0.00537479673984325,
+                -0.02338036581831814,
+                0.9997121936108446,
+                0,
+                149,
+                5.65,
+                174,
+                1
+              ],
+              "projection": [
+                1.4281480585997366,
+                0,
+                0,
+                0,
+                0,
+                2.5389298819550867,
+                0,
+                0,
+                0,
+                0,
+                -1.000937939659215,
+                -1,
+                0,
+                0,
+                -0.3001406909488823,
+                0
+              ],
+              "counts": {
+                "frame": 2,
+                "calls": 8,
+                "triangles": 9600,
+                "points": 0,
+                "lines": 0
+              },
+              "sha256": "979e1f75a7979e9aac6aeee6f254116ec3d8102502e85d7d9f5da0253224eb50"
+            }
+          ],
+          "retired": 0,
+          "errors": [],
+          "browser": "141.0.7390.37"
+        },
+        "after": {
+          "width": 1920,
+          "height": 1080,
+          "webgl": true,
+          "samples": [
+            {
+              "name": "mid",
+              "camera": [
+                0.9999586802470745,
+                -2.710505431213761e-20,
+                0.009090533456791587,
+                0,
+                -0.00035919369524441754,
+                0.9992190588856774,
+                0.039511306476885937,
+                0,
+                -0.009083434285464055,
+                -0.03951293914176863,
+                0.9991777714010458,
+                0,
+                149,
+                5.65,
+                98,
+                1
+              ],
+              "projection": [
+                1.4281480585997366,
+                0,
+                0,
+                0,
+                0,
+                2.5389298819550867,
+                0,
+                0,
+                0,
+                0,
+                -1.000937939659215,
+                -1,
+                0,
+                0,
+                -0.3001406909488823,
+                0
+              ],
+              "counts": {
+                "frame": 1,
+                "calls": 5,
+                "triangles": 7100,
+                "points": 0,
+                "lines": 0
+              },
+              "sha256": "894d3b0bc9bc04ddcbb3b0fd58a23b23905c52560006cbaf3a48901230dc6603"
+            },
+            {
+              "name": "far",
+              "camera": [
+                0.9999855477754406,
+                2.710505431213761e-20,
+                0.0053762663858894656,
+                0,
+                -0.00012569907483882286,
+                0.9997266418847712,
+                0.023380027920021054,
+                0,
+                -0.00537479673984325,
+                -0.02338036581831814,
+                0.9997121936108446,
+                0,
+                149,
+                5.65,
+                174,
+                1
+              ],
+              "projection": [
+                1.4281480585997366,
+                0,
+                0,
+                0,
+                0,
+                2.5389298819550867,
+                0,
+                0,
+                0,
+                0,
+                -1.000937939659215,
+                -1,
+                0,
+                0,
+                -0.3001406909488823,
+                0
+              ],
+              "counts": {
+                "frame": 2,
+                "calls": 8,
+                "triangles": 11360,
+                "points": 0,
+                "lines": 0
+              },
+              "sha256": "b6d742c84d96ef50a741798c08f7f13af93b3472b5afd88952c031068c477a7b"
+            }
+          ],
+          "retired": 0,
+          "errors": [],
+          "browser": "141.0.7390.37"
+        }
+      },
+      "scope": "Distant exterior silhouettes only. No geometry or placement change to any on-map vegetation, building or road. Capture workload, not RTX 2050 FPS or artistic acceptance."
     }
   ],
   "supplementalViews": [

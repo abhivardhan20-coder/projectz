@@ -33,19 +33,34 @@ test('Distant exteriors retire for loaded sites and remain inside canonical parc
  layer.dispose();assert.equal(root.children.length,0);
 });
 
-test('Distant canopy stays outside level bounds within the previous section cost',async()=>{
+test('Distant canopy stays off-map with one shared opaque material and a deterministic bounded crest',async()=>{
  const {treeLine}=await import('../game/src/world/tree-line.mjs');
- const root=new T.Group(),edge=treeLine(root);
+ const root=new T.Group(),edge=treeLine(root),repeatRoot=new T.Group(),repeat=treeLine(repeatRoot);
  assert.equal(root.children.length,21);
- for(const {geometry:g} of root.children){
+ const {material}=root.children[0],{map}=material;
+ assert.equal(material.transparent,false);
+ assert.ok(map.isDataTexture&&map.generateMipmaps&&map.minFilter===T.LinearMipmapLinearFilter);
+ assert.deepEqual([map.image.width,map.image.height,map.image.data.byteLength],[64,64,16384]);
+ assert.deepEqual(map.image.data,repeatRoot.children[0].material.map.image.data);
+ assert.ok(new Set(map.image.data).size>10);
+ let mapsDisposed=0;map.addEventListener('dispose',()=>mapsDisposed++);
+ for(const [i,{geometry:g,material:m,castShadow}] of root.children.entries()){
+  assert.equal(m,material);assert.equal(castShadow,false);
   assert.ok(g.index.count/3<=1440);
-  const p=g.attributes.position;
+  const p=g.attributes.position,uv=g.attributes.uv;
+  assert.equal(uv.count,p.count);
+  assert.ok(uv.array.every(Number.isFinite));
+  assert.deepEqual(p.array,repeatRoot.children[i].geometry.attributes.position.array);
+  assert.deepEqual(g.index.array,repeatRoot.children[i].geometry.index.array);
   for(let i=0;i<p.count;i++){
    const x=p.getX(i),z=p.getZ(i);assert.ok(Number.isFinite(p.getY(i)));
    assert.ok(x<=0||z<=0||z>=300);
   }
  }
- edge.dispose();assert.equal(root.children.length,0);
+ edge.dispose();edge.dispose();repeat.dispose();
+ assert.equal(mapsDisposed,1);
+ assert.equal(root.children.length,0);
+ assert.equal(repeatRoot.children.length,0);
 });
 
 test('Estuary shading consumes local hydraulic foam and responds to current rain',async()=>{
