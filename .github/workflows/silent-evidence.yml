@@ -1,0 +1,72 @@
+name: Hillview reference captures
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        required: true
+        type: choice
+        options: [audited, archive, current]
+        default: current
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: identity, shots: 'hero crossing street overview plan residences'}
+          - {group: homes, shots: 'porch kitchen living house-plan oak asphalt'}
+          - {group: civic, shots: 'court landing floor-plan clinic reception'}
+          - {group: industry, shots: 'parking aisle shelves garage steel gate'}
+          - {group: land, shots: 'farm forest trees'}
+          - {group: water, shots: 'bank calm gusts squall shallows outflow wildlife'}
+          - {group: weather, shots: 'morning noon overcast rain night'}
+          - {group: actors, shots: 'encounter infected-study'}
+          - {group: survivor, shots: 'turn'}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.revision == 'archive' && '343327a02f60040dd2090b2cfd9fd064fd8f3176' || inputs.revision == 'audited' && '3add7d126a89aee3c56632894278e6312f42e8c4' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - name: Build and audit unmodified revision
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:public
+          npm run audit:public
+          bash tools/ci/install-chromium.sh
+      - if: inputs.revision != 'current'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: tools/qa/silent-tour.cjs
+          sparse-checkout-cone-mode: false
+          path: driver
+      - name: Register frozen gameplay and diagnostic views at native Full HD
+        env:
+          SHOTS: ${{ matrix.shots }}
+          PZ_REPORT: qa-artifacts/silent
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [[ "$REVISION" != current ]]; then cp driver/tools/qa/silent-tour.cjs tools/qa/; fi
+          if [[ "$REVISION" == archive && "$SHOTS" == turn ]]; then
+            mkdir -p "$PZ_REPORT"
+            echo 'No public survivor at 343327a. See the audited build turnaround.' > "$PZ_REPORT/unavailable.txt"
+          else
+            read -ra names <<< "$SHOTS"
+            node tools/qa/silent-tour.cjs "${names[@]}"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: silent-${{ inputs.revision }}-${{ matrix.group }}
+          path: qa-artifacts/
+          if-no-files-found: error
+          retention-days: 60

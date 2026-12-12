@@ -14,26 +14,51 @@ const plans=[
  ['gate','utility-compound',-.09],['farm','farm',-.21],['forest','woodland',-.14],
  ['bank','estuary-wildlife',-.26],['encounter','infected-road',-.23],
  ['rain','residential-street',-.11,[148.8,170,151,127],16.25,'rain'],
- ['night','residential-street',-.11,[148.8,170,151,127],22,'clear']
+ ['night','residential-street',-.11,[148.8,170,151,127],22,'clear'],
+ ['morning','residential-street',-.11,[148.8,170,151,127],6.6,'clear'],
+ ['noon','residential-street',-.11,[148.8,170,151,127],12,'clear'],
+ ['overcast','residential-street',-.11,[148.8,170,151,127],10.25,'auto'],
+ ['overview','residential-street',-.11,[148.8,170,151,127]],
+ ['plan','residential-street',-.11,[148.8,170,151,127]],
+ ['house-plan','residential-kitchen',-.22],['floor-plan','apartment-b01-floor-1',-.15],
+ ['living','residential-kitchen',-.16],['residences','residential-street',-.1],
+ ['asphalt','residential-street',-.65],['oak','residential-kitchen',-.63],
+ ['steel','utility-workshop',-.42],['shelves','supermarket',-.15],
+ ['hero','residential-street',-.085,[148.8,176,149.6,116]],
+ ['turn','residential-street',-.11,[148.8,170,151,127]],
+ ['infected-study','infected-road',-.11],['trees','woodland',-.07],
+ ['calm','estuary-wildlife',-.26,null,12,'clear'],
+ ['squall','estuary-wildlife',-.26,null,16.25,'rain'],
+ ['gusts','estuary-wildlife',-.26,null,12,'wind'],
+ ['shallows','estuary-wildlife',-.32,[279,150,287,151]],
+ ['outflow','estuary-wildlife',-.25,null,16.25,'rain'],['wildlife','estuary-wildlife',-.26]
 ];
-async function run(){
- const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
- const revision=git('rev-parse','HEAD'),out=path.resolve(process.env.PZ_REPORT||'qa-artifacts/silent/current');
- await fs.mkdir(out,{recursive:true});
- const host='/game/src/host/game.mjs',source=await fs.readFile(host.slice(1),'utf8');
- const serve=servePublic(path.resolve(process.env.PZ_DIST??'dist')),server=createServer((req,res)=>{
-  if(req.url!==host)return serve(req,res);
-  res.writeHead(200,{...headers,'Content-Type':'text/javascript'});
-  res.end(source+`
-   new MutationObserver(()=>{if(menu.hidden){cancelAnimationFrame(frame);paused=true;}}).observe(menu,{attributes:true,attributeFilter:['hidden']});
-   window.reviewScene=async(angle)=>{
-    cancelAnimationFrame(frame);paused=true;await streaming;
+// Obtain the host's lexical names without substituting a source build.
+// Fail closed if even one emitted byte differs from the audited host.
+async function appendReview(host,source){
+ const {minify}=require('terser'),nameCache={};
+ source=source.replace(/(oakQA|adventurerQA)\?\(await import\([^\n]+?\)\)\.[^(?:]+(?:\(T\))?:null/g,'null');
+ const result=await minify(source,{nameCache,module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
+ assert.ok(result.code===host,'Public host does not match source and locked compiler');
+ const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting'.split(' ');
+ const ref=id=>nameCache.vars.props['$'+id]??id;
+ const props=bindings.map(id=>'get '+id+'(){return '+ref(id)+'}');
+ for(const id of ['pitch','paused'])props.push('set '+id+'(value){'+ref(id)+'=value}');
+ return host+'\n;('+reviewBoot.toString()+')({'+props.join(',')+'});';
+}
+function reviewBoot(host){
+   new MutationObserver(()=>{if(host.menu.hidden){cancelAnimationFrame(host.frame);host.paused=true;}}).observe(host.menu,{attributes:true,attributeFilter:['hidden']});
+   window.reviewScene=async({name,angle,view})=>{
+    const {state,world,T,camera,adventurer,renderer,scene,renderBudget,sampling,canvas,FIXED,worldFrameEnvironment,lighting}=host;
+    cancelAnimationFrame(host.frame);host.paused=true;await host.streaming;
     const [x,,z]=state.player.position;
     const began=performance.now();let snapshot;
     for(let n=0;n<12;n++){snapshot=await world.update(x,z);if(snapshot.ready.length===snapshot.requested.length)break;}
     if(snapshot.ready.length!==snapshot.requested.length)throw Error('Unsettled stream');
-    const streamMs=performance.now()-began;captureContainers();pitch=angle;camera.rotation.x=pitch;adventurer?.project?.(camera,pitch,state.player.yaw);
-    activateWildlife(x);activateInfected();await Promise.all([wildlifeLoading?.pending,infectedLoading?.pending]);
+    const streamMs=performance.now()-began;captureContainers();host.pitch=angle;camera.rotation.x=angle;adventurer?.project?.(camera,angle,state.player.yaw);
+    await activateWater(x);activateWildlife(x);activateInfected();
+    await Promise.all([host.wildlifeLoading?.pending,host.infectedLoading?.pending,host.waterLoading?.pending]);
+    const {water,wildlife,infected}=host;
     const {weather,day}=projectEnvironment(performance.now(),renderBudget.stats());
     const env=worldFrameEnvironment(weather,state,camera,'high',1080,day);
     const producers=[world.dressing,world.town,world.interiors,world.climbing,world.vista];
@@ -41,19 +66,67 @@ async function run(){
      world.tick(1/60,camera,env);
      await Promise.all(producers.map(p=>p?.whenIdle?.()));
     }
-    for(let i=0;i<10;i++){
-     water?.tick(FIXED,{position:state.player.position,velocity:[0,0,0],weather:{...weather,daylight:day},camera});
+    for(let i=0;i<(name==='wildlife'?85:name==='infected-study'?10+view*16:['shallows','squall','outflow'].includes(name)?60:10);i++){
+     water?.tick(FIXED,{position:state.player.position,velocity:name==='shallows'?[.9,0,.1]:[0,0,0],weather:{...weather,daylight:day},camera});
      wildlife?.step(FIXED,state,water,0);infected?.tick(state,world,FIXED,0);
      for(const a of world.stream.activeBuildings())a.group.hens?.step(state,FIXED);
     }
     infected?.render(0);wildlife?.render(state,water,camera,FIXED,{quality:'high',viewportHeight:1080});
     world.tick(.16,camera,env);sampling.tune(scene);
     projectEnvironment(performance.now()+1000,renderBudget.stats());
+    let lens=camera,subject=null;
+    const aim=(pos,target,fov=45)=>{
+     lens=new T.PerspectiveCamera(fov,16/9,.035,1250);lens.position.fromArray(pos);lens.lookAt(...target);
+    };
+    const plan=(cx,cz,h,up=[0,0,-1])=>{
+     const w=h*16/9;lens=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,900);
+     lens.up.fromArray(up);lens.position.set(cx,380,cz);lens.lookAt(cx,0,cz);
+    };
+    const site=id=>world.stream.activeBuildings().find(a=>a.id===id);
+    if(name==='plan'||name==='overview'||name==='residences'){
+     scene.fog=null;
+     if(name==='plan')plan(150,150,310);
+     if(name==='overview')aim([150,338,346],[150,0,130],49);
+     if(name==='residences')aim([96,52,157],[96,0,96],48);
+    }
+    if(name==='floor-plan'||name==='house-plan'){
+     const apt=name==='floor-plan',a=site(apt?'B01':'A01'),g=a.group;
+     if(apt){
+      Object.assign(g,{interior:true,furniture:true,isolate:true,planWalls:true,lod:0,explore:true,exploreFloor:1});
+      g.setActiveFloor(1);g.setRoofVisible(false);g.refreshVisibility();
+     }else{g.setLOD(0);g.setRoofVisible(false);g.setActiveFloor(0);}
+     const c=a.localToWorld([0,0,0]),u=a.localToWorld([0,0,-1]);
+     scene.fog=null;plan(c[0],c[2],apt?20:16,[u[0]-c[0],0,u[2]-c[2]]);
+    }
+    if(name==='living'){
+     const a=site('A01');aim(a.localToWorld([-.2,1.68,2.8]),a.localToWorld([-2.5,1.24,-2.7]),68);
+    }
+    if(['asphalt','oak','steel','shelves'].includes(name)){
+     lens=camera.clone();lens.fov=26;lens.updateProjectionMatrix();
+     if(name==='asphalt')aim([53,.87,100.5],[56,0,103.48],32);
+    }
+    if(name==='turn'||name==='infected-study'){
+     const turn=name==='turn',actor=turn?adventurer?.root:scene.getObjectByName('Native infected patrols')?.children[0];
+     if(!actor)throw Error('Study actor not mounted');
+     const a=actor.rotation.y+(turn?view*Math.PI/4:.3),r=turn?3.1:view===0?.96:3.3;
+     const p=actor.position.toArray(),h=turn?.91:view===0?1.48:.9;
+     subject={position:p,yaw:actor.rotation.y,angle:a};
+     aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
+    }
+    if(name==='trees'){
+     const tree=world.vista.placements().filter(t=>t.x>7&&t.x<26&&t.z>95&&t.z<138).sort((a,b)=>b.z-a.z)[0];
+     if(!tree)throw Error('No native tree');
+     const r=[8,22,46][view];subject={x:tree.x,z:tree.z,distance:r};
+     aim([tree.x+2.5,2,tree.z+r],[tree.x,4.1,tree.z],54);
+    }
+    if(name==='outflow')aim([282,1.38,167],[277,.24,163.87],45);
+    if(name==='wildlife')aim([276,4,157],[284,0,149],43);
+    if(lens!==camera&&name!=='turn'&&adventurer)adventurer.root.visible=false;
     const gl=renderer.getContext(),pixel=new Uint8Array(4);
     const settleMs=performance.now()-began;
     const frames=[];
-    for(let i=0;i<4;i++){
-     const t=performance.now();renderer.render(scene,camera);const submit=performance.now()-t;
+    for(let i=0;i<3;i++){
+     const t=performance.now();renderer.render(scene,lens);const submit=performance.now()-t;
      gl.readPixels(960,540,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
      frames.push({submit,total:performance.now()-t});
     }
@@ -71,10 +144,22 @@ async function run(){
     });
     const counters={streamMs,settleMs,visibleGraphGeometries:geos.size,geometryBytes:[...arrays].reduce((n,a)=>n+a.byteLength,0),
      longTasks:window.reviewLongTasks};
-    return {png,counters,survivor:adventurer?.stats(),position:camera.position.toArray(),rotation:camera.rotation.toArray(),fov:camera.fov,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],quality:d.presentation.quality,
+    return {png,counters,survivor:adventurer?.stats(),cameraKind:lens===camera?(adventurer?.stats()?.visible?'gameplay-shoulder':'gameplay-eye'):'diagnostic',subject,position:lens.position.toArray(),rotation:lens.rotation.toArray(),projection:lens.projectionMatrix.toArray(),fov:lens.fov??null,horizontalFov:lens.fov?2*Math.atan(Math.tan(lens.fov*Math.PI/360)*lens.aspect)*180/Math.PI:null,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],quality:d.presentation.quality,
      sites:d.activeSites.map(s=>s.id),town:d.town.models,grass:d.town.yardGrass,ready:snapshot.ready,renderer:d.renderer,weather,seconds:state.world.time,market:d.interiors?.marketSlots,table:d.interiors?.tableStock,
-     infected:d.infected?.active,wildlife:d.wildlife?.active,lighting:lighting.stats(),memory:renderer.info.memory,heap:performance.memory?.usedJSHeapSize,frames};
-   };`);
+     infected:d.infected?.active,wildlife:d.wildlife?.active,water:d.water,actors:d.infected,lighting:lighting.stats(),memory:renderer.info.memory,heap:performance.memory?.usedJSHeapSize,frames};
+   };
+}
+async function run(){
+ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
+ const revision=git('rev-parse','HEAD'),out=path.resolve(process.env.PZ_REPORT||'qa-artifacts/silent/current');
+ await fs.mkdir(out,{recursive:true});
+ const host='/game/src/host/game.mjs',source=await fs.readFile(host.slice(1),'utf8');
+ const root=path.resolve(process.env.PZ_DIST??'dist'),raw=await fs.readFile(path.join(root,host),'utf8');
+ const payload=await appendReview(raw,source),digest=x=>createHash('sha256').update(x).digest('hex');
+ const serve=servePublic(root),server=createServer((req,res)=>{
+  if(req.url!==host)return serve(req,res);
+  res.writeHead(200,{...headers,'Content-Type':'text/javascript'});
+  res.end(payload);
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
@@ -83,6 +168,8 @@ async function run(){
   browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--enable-precise-memory-info']});
   for(const [name,fixture,angle,point,hour=16.25,profile='auto'] of plans){
    if(process.argv.length>2&&!process.argv.slice(2).includes(name))continue;
+   for(let view=0;view<({turn:8,'infected-study':3,trees:3}[name]??1);view++){
+   const shot=['turn','infected-study','trees'].includes(name)?name+'-'+view:name;
    const seed=seeds.find(s=>s.name===fixture),state=structuredClone(seed.state);state.world.time=Math.round(hour*3600);
    if(point){const [x,z,a,b]=point;state.player.position=[x,heightAt(x,z),z];state.player.yaw=Math.atan2(x-a,z-b);}
    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'}),errors=[];
@@ -100,18 +187,20 @@ async function run(){
     await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'));
     assert.ok(await page.isHidden('#menu'),await page.textContent('#status'));
     const startMs=Date.now()-start;
-    const {png,...data}=await page.evaluate(a=>window.reviewScene(a),angle);
+    const {png,...data}=await page.evaluate(a=>window.reviewScene(a),{angle,name,view});
     const bytes=Buffer.from(png.split(',')[1],'base64');
     assert.equal(data.quality,'high');assert.deepEqual(data.resolution,[1920,1080]);assert.ok(data.renderer.calls>0&&data.renderer.triangles>0);
     if(seed.site&&!point)assert.ok(data.sites.includes(seed.site));
     if(fixture==='supermarket')assert.ok(data.market>=12);
     if(fixture==='residential-kitchen')assert.ok(data.table>=2);
     assert.deepEqual(errors,[]);
-    const meta={revision,name,fixture,hour,seed:'Authored Hillview Alpha / district-tour newGame',spawn:state.player.position,engine:'Three.js WebGL2 / Chromium '+browser.version()+' SwiftShader',startMs,...data,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
-    await fs.writeFile(out+'/'+name+'.png',bytes);
-    await fs.writeFile(out+'/'+name+'.json',JSON.stringify(meta,null,2)+'\n');console.log(name,bytes.length,data.sites,data.frames);
+    const meta={revision,hostSHA256:digest(raw),tourSHA256:digest(await fs.readFile(__filename)),name:shot,fixture,hour,view,profile,seed:'Authored Hillview Alpha / district-tour newGame',spawn:state.player.position,engine:'Three.js WebGL2 / Chromium '+browser.version()+' SwiftShader',startMs,...data,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+    await fs.writeFile(out+'/'+shot+'.png',bytes);
+    await fs.writeFile(out+'/'+shot+'.json',JSON.stringify(meta,null,2)+'\n');console.log(name,bytes.length,data.sites,data.frames);
    }catch(e){console.error(name,e,errors);process.exitCode=1;}finally{await page.close();}
+   }
   }
  }finally{await browser?.close();server.close();}
 }
+module.exports={plans,appendReview};
 if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1;});

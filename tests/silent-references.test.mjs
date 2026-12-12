@@ -29,3 +29,15 @@ test('Every Hillview art target is real, hashed, authoring only and linked to ru
   if(r.visualVerificationStatus.startsWith('reviewed'))assert.ok(r.runtimeEvidence.length&&r.knownDeviations.length);
  }
 });
+
+test('tour covers every named view once in CI and registers a single weather camera',async()=>{
+ const {plans}=await import('../tools/qa/silent-tour.cjs');
+ const ci=readFileSync('.github/workflows/silent-evidence.yml','utf8');
+ const names=[...ci.matchAll(/shots: '([^']+)'/g)].flatMap(m=>m[1].split(' '));
+ assert.deepEqual(names.sort(),plans.map(p=>p[0]).sort());
+ assert.equal(new Set(names).size,names.length);
+ for(const name of ['morning','noon','overcast','rain','night']){
+  assert.deepEqual(plans.find(p=>p[0]===name).slice(1,4),plans[0].slice(1,4));
+ }
+ assert.ok(!readFileSync('game/src/host/game.mjs','utf8').includes('reviewScene'));
+});
