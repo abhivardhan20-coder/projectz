@@ -87,9 +87,14 @@ export async function createClinic(){
   door('MAIN_ENTRY',0,-d/2,'x',1.7);for(const [i,x] of centers.entries())door('ROOM_'+(i+1),x,.15,'x',1.12);door('STAFF_ENTRY',staffX,.15,'x',.88);
   box('roof slab',[0,3.12,0],[w+.35,.18,d+.35],mat.roof);
   box('Suspended clinic ceiling',[0,2.99,0],[w-.25,.08,d-.25],ceiling);
-  for(const x of [-w/2,w/2])box('roof parapet',[x,3.42,0],[.14,.42,d+.35],mat.metal);
+  for(const x of [-w/2,w/2])box('roof parapet',[x,3.42,0],[.14,.42,d-.14],mat.metal);
   for(const z of [-d/2,d/2])box('roof parapet',[0,3.42,z],[w+.35,.42,.14],mat.metal);
-  box('entrance canopy',[0,2.63,-d/2-.62],[4,.13,1.4],mat.trim);box('entry step',[0,.07,-d/2-.47],[2.9,.14,.78],mat.concrete);
+  box('entrance canopy',[0,2.63,-d/2-.62],[4,.13,1.4],mat.trim);
+  // The slab projects 14 cm beyond the wall. Butt the landing against
+  // that edge, retaining the original outer edge and supporting the threshold.
+  const front=-d/2-.86,join=-d/2-.14;
+  box('entry step',[0,.07,(front+join)/2],[2.9,.14,join-front],mat.concrete);
+  surfaces.push({id:'clinic-landing',x0:-1.45,x1:1.45,z0:front,z1:-d/2,y:.14});
   box('clinic sign backing',[0,2.91,-d/2-.135],[1.1,.63,.045],mat.white);
   box('red cross vertical',[0,2.91,-d/2-.169],[.15,.48,.04],mat.sign);box('red cross horizontal',[0,2.91,-d/2-.171],[.48,.15,.04],mat.sign);
   for(const x of [-6.75,-2.25,2.25,6.75])for(const z of [-2.4,2.55]){
