@@ -7,6 +7,7 @@ assert.equal(current.browser,visual.browser,'Visual baseline browser differs');a
 assert.deepEqual(current.viewport,baseline.viewport);assert.equal(current.quality,baseline.quality);assert.equal(current.renderer,'webgl2');
 assert.equal(current.browser,budgets.renderWorkEvidence.browser);assertBudgetCoverage(budgets.viewpointBudgets,[...'ABCDEFGHI']);
 assert.equal(current.cases.length,9);assert.equal(new Set(current.cases.map(r=>r.district)).size,9);
+const visualFailures=[];
 for(const expected of baseline.cases){
  const row=current.cases.find(c=>c.district===expected.district);assert.ok(row?.pass,'Missing/pending district '+expected.district);
  assert.equal(row.name,expected.scenario);assert.deepEqual(row.position,expected.position);assert.equal(row.yaw,expected.yaw);assert.equal(row.time,expected.worldTime);
@@ -14,9 +15,14 @@ for(const expected of baseline.cases){
  assert.equal(row.renderMode,'webgl2');assert.deepEqual(row.errors,[]);assert.deepEqual(row.failed,[]);
  assert.ok(row.capture?.bytes>512&&row.capture.mean>2&&row.capture.deviation>.75,'Invalid screenshot '+row.district);
  assertRenderWork(row.renderer,budgets.viewpointBudgets[row.district],row.district);
- const comparison=compareVisualSignature(row.capture.signature,visual,row.district,row.name);
+ // Preserve the exact full-HD capture requirement independently of the
+ // historical signature's lower-resolution source dimensions.
+ assert.equal(row.capture.width,1920,'Full-HD eye capture width '+row.district);
+ assert.equal(row.capture.height,1080,'Full-HD eye capture height '+row.district);
+ const comparison=compareVisualSignature(row.capture.signature,visual,row.district,row.name,{captureSize:[1920,1080]});
  console.log(row.district,'visual delta',comparison.mean.toFixed(3),comparison.p90.toFixed(3));
- assert.ok(comparison.passed,'Spatial color regression '+row.district);
+ if(!comparison.passed)visualFailures.push({district:row.district,mean:comparison.mean,p90:comparison.p90});
  if(row.district==='E')assert.ok(row.capture.mean>=budgets.nightWorkshop.minMean&&row.capture.mean<=budgets.nightWorkshop.maxMean,'Workshop night readability regression');
 }
+assert.equal(visualFailures.length,0,'Spatial color regressions: '+JSON.stringify(visualFailures));
 console.log('PASS: nine canonical camera views, nonblank captures, all nine render-work ceilings, spatial color comparisons and bounded night luminance');

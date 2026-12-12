@@ -21,3 +21,18 @@ test('small color rounding variation passes; broad material shift and invalid si
  assert.throws(()=>compareVisualSignature(a,baseline,'A','wrong-camera'),/scenario/);
  assert.throws(()=>compare(a,'A',{...baseline,limits:{}}),/Missing visual limits/);
 });
+
+test('full-HD capture uses the same normalized spatial grid and unchanged color tolerances',()=>{
+ const a=signature('A'),full={...a,width:1920,height:1080};
+ const compareHD=(s,b=baseline,size=[1920,1080])=>compareVisualSignature(s,b,'A',baseline.cases.A.scenario,{captureSize:size});
+ assert.deepEqual(compareHD(full),{mean:0,p90:0,passed:true});
+ assert.equal(compareHD({...full,cells:full.cells.map(v=>Math.min(255,v+16))}).passed,false);
+ assert.throws(()=>compareHD(a),/width differs/);
+ assert.throws(()=>compareHD({...full,width:1919}),/width differs/);
+ assert.throws(()=>compareHD({...full,height:1079}),/height differs/);
+ assert.throws(()=>compareHD({...full,columns:15}),/columns differs/);
+ assert.throws(()=>compareHD(full,{...baseline,height:350}),/aspect ratio/);
+ assert.throws(()=>compareHD({...full,width:1280,height:800},baseline,[1280,800]),/aspect ratio/);
+ // Legacy strict callers still reject a different capture size.
+ assert.throws(()=>compare(full),/width differs/);
+});
