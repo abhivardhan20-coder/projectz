@@ -47,7 +47,13 @@ export function createEstuaryWildlife({parent,onError=()=>{},atlasWorker=typeof 
    if(!nearby){remove(h.id);continue;}
    let v=live.get(h.id),a0;try{a0=ensureCrocodile(state,h);if(!v)v=create(h);}catch(e){failed=true;onError('estuary wildlife',h.id,e);return;}
    v.acc+=dt;const dist=Math.hypot(x-a0.x,z-a0.z),stride=dist<18?1/30:.1;let a=a0;
-   while(v.acc>=stride-1e-9){v.acc=Math.max(0,v.acc-stride);a=advanceCrocodile(state,h,water,stride,{playerNoise,active:true})??a;steps++;}
+   while(v.acc>=stride-1e-9){v.acc=Math.max(0,v.acc-stride);const x=a.x,z=a.z;
+    a=advanceCrocodile(state,h,water,stride,{playerNoise,active:true})??a;steps++;
+    const dx=a.x-x,dz=a.z-z,d=Math.hypot(dx,dz);
+    if(d>.0001&&d<1&&water.sample(x,z)?.depth>.25){
+     v.wake=(v.wake??0)+d;
+     if(v.wake>.42){v.wake%=.42;water.impulse?.(x-.64*dx/d,z-.64*dz/d,{radius:.38,strength:Math.min(.14,d/stride*.048),foamGain:.012});}
+    }}
    if(['alert','approach','bite'].includes(a.mode))lastWarning=a.mode==='bite'?'Crocodile strike — move away!':'Crocodile nearby — retreat to land';
   }
  }

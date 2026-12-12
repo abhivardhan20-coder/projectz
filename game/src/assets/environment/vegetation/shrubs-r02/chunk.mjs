@@ -1,6 +1,7 @@
 /* Native donor buffer leases, chunk instancing and fit envelopes. The
  * extracted R02 generator and shader remain byte-identical to the donor. */
 import {Structure,Geometry,Runtime} from './index.mjs';
+import {HostedPlantLibrary} from './hosted-realism.mjs';
 const hash=s=>[...String(s)].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261).toString(16).padStart(8,'0');
 export const shrubIdentity=(owner,p)=>'shrub:r02:'+owner+':'+hash(p.identity);
 export function shrubLOD(distance,quality='auto',prior=null){
@@ -10,7 +11,7 @@ export function shrubLOD(distance,quality='auto',prior=null){
 }
 export const shrubSeason=time=>['summer','autumn','winter','spring'][Math.floor(Math.max(0,time||0)/(90*86400))%4];
 export function createShrubPool(T){
- const lib=new Runtime.PlantLibrary(T),footprints=new Map(),live=new Set();let closed=false;
+ const lib=new HostedPlantLibrary(T),footprints=new Map(),live=new Set();let closed=false;
  const dummy=new T.Object3D(),up=new T.Vector3(0,1,0);
  function envelope(id,dimensions){
   const key=JSON.stringify([id,dimensions]);let cached=footprints.get(key);if(cached)return cached;

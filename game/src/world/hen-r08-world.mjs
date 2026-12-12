@@ -56,7 +56,7 @@ export async function createHenFlock(site,library){
   function step(s,dt){if(closed)return;state=s;ensureHens(s);const p=site.worldToLocal(s.player.position);if(Math.hypot(p[0],p[2])>40)return;acc+=dt;while(acc>=.1-1e-9){acc=Math.max(0,acc-.1);stepHens(s,.1,{player:p,canStand:(x,z,lift)=>henStand(site,x,z,lift),sample});updates++;}}
   function render(camera,viewport=700,dt=.016){if(closed||!state)return;renderAt-=dt;const far=renderAt<=0;if(far)renderAt=.2;
    for(const v of actors){const a=state.world.actors[v.id],pos=site.localToWorld([a.x,HEN_GROUND,a.z]);const d=camera?camera.position.distanceTo(new T.Vector3(...pos)):10;
-    if(d>45){v.wrapper.visible=false;continue;}if(far||d<8){pose(v,a);if(far){const px=.38*viewport/(2*Math.tan((camera?.fov??60)*Math.PI/360)*Math.max(.15,d)),lod=chooseHenLOD(px,v.lod);if(lod!==v.lod){v.mesh.geometry=tiers[lod].geometry;v.mesh.material=tiers[lod].material;v.lod=lod;}}}
+    if(d>45){v.wrapper.visible=false;continue;}v.mesh.castShadow=d<11;if(far||d<8){pose(v,a);if(far){const px=.38*viewport/(2*Math.tan((camera?.fov??60)*Math.PI/360)*Math.max(.15,d)),lod=chooseHenLOD(px,v.lod);if(lod!==v.lod){v.mesh.geometry=tiers[lod].geometry;v.mesh.material=tiers[lod].material;v.lod=lod;}}}
    }syncProps();
   }
   function nearbyEgg(p,best=null){if(!state)return best;const local=site.worldToLocal(p);if(!inHenRun(local[0],local[2],0)||Math.abs(local[1]-HEN_GROUND)>.55)return best;

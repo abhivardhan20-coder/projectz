@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from '../game/src/vendor/three.mjs';
+import {createSurvivor,shoulderFov,cameraReach} from '../game/src/host/shoulder.mjs';
+import {createWearableWorld} from '../game/src/world/wearable-world.mjs';
+import {newGame} from '../game/src/gameplay/survival-state.mjs';
+import {createParking,parkedCars} from '../game/src/world/parking.mjs';
+import {heightAt} from '../game/src/world/civil-mesh.mjs';
+import {undergrowth} from '../game/src/world/undergrowth.mjs';
+import {createRain} from '../game/src/host/rain.mjs';
+import {createClinic} from '../game/src/world/district-extensions.mjs';
+import {siteFinish} from '../game/src/world/site-finish.mjs';
+
+test('Shoulder camera sweeps to an obstruction, releases smoothly and never moves the save',()=>{
+ const scene=new T.Scene(),eye=new T.Vector3(148,5.45,170),camera=new T.PerspectiveCamera(66,16/9,.15,230);
+ let wall=200;
+ const world={stream:{activeBuildings:()=>[],canEnterCell:()=>true},obstructs:p=>p[2]>wall,wearables:createWearableWorld({parent:scene})};
+ const state=newGame([148,3.83,170]);world.wearables.bindState(state);
+ const copy=structuredClone(state),v=createSurvivor(world,state);
+ try{
+  scene.add(v.root);
+  for(const options of [{},{sprinting:true},{crouched:true},{swimming:true},{melee:true}]){
+   v.step(state.player,{...options,velocity:[1,0,-2],dt:1/30});v.place(eye,0,1.62);v.project(camera,0,0,.016);
+   v.root.updateMatrixWorld(true);v.root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
+  }
+  assert.deepEqual(state,copy);assert.equal(camera.fov,shoulderFov(16/9));
+  assert.ok(Math.abs(2*Math.atan(Math.tan(camera.fov*Math.PI/360)*16/9)*180/Math.PI-70)<.001);
+  assert.ok(v.root.visible&&camera.position.x>eye.x);
+  v.switchView();v.project(camera,0,0,.016);assert.deepEqual(camera.position,eye);
+  assert.equal(camera.fov,66);assert.equal(v.root.visible,false);assert.ok(v.stats().eyeView);
+  v.switchView();v.project(camera,0,0,.016);assert.equal(v.stats().reach,1);
+  wall=171.5;v.project(camera,0,0,.016);assert.ok(camera.position.z<wall);
+  wall=170.1;v.project(camera,0,0,.016);assert.deepEqual(camera.position,eye);assert.ok(!v.root.visible);
+  wall=200;v.project(camera,0,0,.016);assert.ok(v.stats().reach<.5);
+  assert.equal(cameraReach(world,eye,new T.Vector3(0,0,2)),1);
+ }finally{v.dispose();world.wearables.close();}
+ assert.equal(scene.children.length,0);
+});
+test('Existing save overlapping a new parking space can load and leave before car appears',()=>{
+ const g=new T.Group(),lot=createParking(g),[x,z]=parkedCars[0],p=[x,heightAt(x,z),z],capsule={radius:.23,height:1.68};
+ lot.update([],{actorPosition:p});assert.ok(!lot.obstructs(p,capsule));
+ lot.update([],{actorPosition:[x+6,p[1],z]});assert.ok(lot.obstructs(p,capsule));
+ lot.dispose();assert.equal(g.children.length,0);
+});
+test('Rain is suppressed in occupied rooms and edge batches release their resources',()=>{
+ const g=new T.Group(),cc=new T.PerspectiveCamera(),rain=createRain(g);
+ const wet={wind:[1,0],rain:.5};rain.update(cc,wet,1,3,[]);assert.ok(g.children[0].visible);
+ rain.update(cc,wet,1,4,[{id:'C01',bounds:new T.Box3().setFromCenterAndSize(cc.position,new T.Vector3(3,3,3))}]);
+ assert.ok(!g.children[0].visible);rain.dispose();
+ for(const id of ['0:4','9:5']){
+  const h=undergrowth({group:g,id});h.tick({...wet,camera:cc},1);
+  assert.ok(g.children[0].count>0);assert.ok(g.children[0].instanceMatrix.array.every(Number.isFinite));h.dispose();
+ }
+ assert.equal(g.children.length,0);
+});
+test('Clinic power follows the circuit, and passive trim does not change collision',async()=>{
+ const a=await createClinic();
+ try{
+  const g=a.group,n=g.children.length,boxes=structuredClone(a.collision()),release=siteFinish(a);
+  g.clinicPower(false);assert.equal(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity,0);
+  g.clinicPower(true);assert.ok(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity>0);
+  assert.deepEqual(a.collision(),boxes);release();assert.equal(g.children.length,n);
+ }finally{a.dispose();}
+});

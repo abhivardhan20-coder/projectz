@@ -29,10 +29,10 @@ async function run(){
    window.reviewScene=async(angle)=>{
     cancelAnimationFrame(frame);paused=true;await streaming;
     const [x,,z]=state.player.position;
-    let snapshot;
+    const began=performance.now();let snapshot;
     for(let n=0;n<12;n++){snapshot=await world.update(x,z);if(snapshot.ready.length===snapshot.requested.length)break;}
     if(snapshot.ready.length!==snapshot.requested.length)throw Error('Unsettled stream');
-    captureContainers();pitch=angle;camera.rotation.x=pitch;
+    const streamMs=performance.now()-began;captureContainers();pitch=angle;camera.rotation.x=pitch;adventurer?.project?.(camera,pitch,state.player.yaw);
     activateWildlife(x);activateInfected();await Promise.all([wildlifeLoading?.pending,infectedLoading?.pending]);
     const {weather,day}=projectEnvironment(performance.now(),renderBudget.stats());
     const env=worldFrameEnvironment(weather,state,camera,'high',1080,day);
@@ -42,7 +42,7 @@ async function run(){
      await Promise.all(producers.map(p=>p?.whenIdle?.()));
     }
     for(let i=0;i<10;i++){
-     water?.tick(FIXED,{position:state.player.position,velocity:[0,0,0],weather,camera});
+     water?.tick(FIXED,{position:state.player.position,velocity:[0,0,0],weather:{...weather,daylight:day},camera});
      wildlife?.step(FIXED,state,water,0);infected?.tick(state,world,FIXED,0);
      for(const a of world.stream.activeBuildings())a.group.hens?.step(state,FIXED);
     }
@@ -50,6 +50,7 @@ async function run(){
     world.tick(.16,camera,env);sampling.tune(scene);
     projectEnvironment(performance.now()+1000,renderBudget.stats());
     const gl=renderer.getContext(),pixel=new Uint8Array(4);
+    const settleMs=performance.now()-began;
     const frames=[];
     for(let i=0;i<4;i++){
      const t=performance.now();renderer.render(scene,camera);const submit=performance.now()-t;
@@ -58,7 +59,19 @@ async function run(){
     }
     const png=canvas.toDataURL('image/png'),d=window.hillviewEnvironmentDiagnostics();
     if(gl.isContextLost()||!(gl instanceof WebGL2RenderingContext)||!d.shading?.patches)throw Error('Invalid scene');
-    return {png,position:camera.position.toArray(),rotation:camera.rotation.toArray(),fov:camera.fov,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],quality:d.presentation.quality,
+    // CPU-side array sizes are a lower bound on the geometry payload.
+    // Textures, frame buffers, shadows, programs and driver overhead excluded.
+    const arrays=new Set(),geos=new Set();
+    const add=a=>{const b=a?.array??a?.data?.array;if(b)arrays.add(b);};
+    scene.traverseVisible(o=>{
+     if(!o.geometry)return;
+     const g=o.geometry;geos.add(g);
+     add(g.index);Object.values(g.attributes).forEach(add);
+     add(o.instanceMatrix);add(o.instanceColor);
+    });
+    const counters={streamMs,settleMs,visibleGraphGeometries:geos.size,geometryBytes:[...arrays].reduce((n,a)=>n+a.byteLength,0),
+     longTasks:window.reviewLongTasks};
+    return {png,counters,survivor:adventurer?.stats(),position:camera.position.toArray(),rotation:camera.rotation.toArray(),fov:camera.fov,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],quality:d.presentation.quality,
      sites:d.activeSites.map(s=>s.id),town:d.town.models,grass:d.town.yardGrass,ready:snapshot.ready,renderer:d.renderer,weather,seconds:state.world.time,market:d.interiors?.marketSlots,table:d.interiors?.tableStock,
      infected:d.infected?.active,wildlife:d.wildlife?.active,lighting:lighting.stats(),memory:renderer.info.memory,heap:performance.memory?.usedJSHeapSize,frames};
    };`);
@@ -77,6 +90,10 @@ async function run(){
    page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
    try{
+    await page.addInitScript(()=>{
+     window.reviewLongTasks=[];
+     new PerformanceObserver(l=>window.reviewLongTasks.push(...l.getEntries().map(e=>[Math.round(e.startTime),Math.round(e.duration)]))).observe({type:'longtask',buffered:true});
+    });
     await page.goto('http://127.0.0.1:'+server.address().port+'/?envDiagnostics=1&quality=high&weather='+profile);
     await page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs'),store=createSaveStore();await store.save(state);await store.close();},state);
     const start=Date.now();await page.click('#continue');

@@ -20,6 +20,11 @@ const server=createServer(require('./public-http.cjs').servePublic(root));
     await page.evaluate(async state=>{const {createSaveStore}=await import('/game/src/persistence/save-store.mjs');const store=createSaveStore();try{await store.save(state);}finally{await store.close();}},seed.state);
     const start=Date.now();await page.locator('#continue').click({timeout});await page.waitForFunction(()=>document.querySelector('#menu').hidden||document.querySelector('#status').classList.contains('danger'),null,{timeout});assert.ok(await page.locator('#menu').isHidden(),await page.locator('#status').textContent());row.startMs=Date.now()-start;
     await page.waitForFunction(id=>{const d=window.hillviewEnvironmentDiagnostics();return d.renderMode==='webgl2'&&d.renderer.calls>0&&(!id||d.activeSites.some(s=>s.id===id));},seed.site,{timeout});
+    // The historical suite is an eye-level comparison. Exercise the live
+    // camera toggle and retain all nine original poses and thresholds.
+    await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().survivor?.eyeView===false,null,{timeout});
+    await page.keyboard.press('KeyO');
+    await page.waitForFunction(()=>{const s=window.hillviewEnvironmentDiagnostics().survivor;return s.eyeView&&s.reach===0&&!s.visible;},null,{timeout});
     // The same readiness gates apply to both captures. Record measured counters,
     // never infer hardware performance from this software-rendered viewport.
     if(district==='D')await page.waitForFunction(()=>window.hillviewEnvironmentDiagnostics().interiors?.marketSlots>=12,null,{timeout});

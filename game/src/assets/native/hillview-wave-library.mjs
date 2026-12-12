@@ -46,6 +46,11 @@ export function createWaveLibrary({grassTrail=null,loadModule=loadPack}={}){
    h=m.createBambooAsset(T,{id,...settings,lod});blocks=h.colliders.filter(c=>!c.fallen&&!c.inspectionOnly);
   }else if(key.startsWith('climbing')){
    h=m.createClimbingAsset(T,{id,...settings,lod});
+  }else if(key==='conifer-r02'&&primary&&primary.species==='pine'&&primary.family!=='C6'&&settings.presentation==='pine-v1'){
+   const {createPinePresentationPool}=await import('../environment/vegetation/conifer-r02/pine-v1-hosted.mjs');
+   if(closed)throw Error('Wave library closed');
+   const pool=getPool('pine-v1-hosted',()=>createPinePresentationPool(T));h=pool.create(id,level,settings);
+   blocks=[{base:[0,0,0],radius:primary.diameter/2,height:Math.min(primary.height,2.2)}];
   }else if(key==='conifer-r02'||key==='shrubs-r02'||key==='ground-clutter'){
    const C=m.Runtime.ConiferLibrary??m.Runtime.PlantLibrary??m.Runtime.ClutterLibrary;
    const lib=getPool(key,()=>new C(T));h=lib.create(id,level,settings);

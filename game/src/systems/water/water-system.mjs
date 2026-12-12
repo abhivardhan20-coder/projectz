@@ -1,4 +1,5 @@
 import {districts,scale} from '../../world/layout.mjs';
+import {terrainRegions} from '../../world/terrain-regions.mjs';
 import {heightAt} from '../../world/civil-mesh.mjs';
 import {createPhysicsCore,DEFAULT_SETTINGS} from './donor-v100.mjs';
 import {createWaterSurface} from './water-surface.mjs';
@@ -12,6 +13,7 @@ const west=districts.find(d=>d.id==='I').bounds[0]*scale;
 export const HILLVIEW_WATER_BODIES=Object.freeze([Object.freeze({
  id:'I:estuary',west,east,z0:0,z1:zMax,level:.04,current:.13,direction:0
 })]);
+const outlets=terrainRegions.filter(r=>r.type==='drainage'&&r.variant==='outlet').map(r=>(r.bounds[1]+r.bounds[3])/2);
 const DT=1/30, STRIDE=24, HALF=16, CENTER_X=(east+west)/2, SHORE_MIN=.018;
 const PRESETS={low:[7,13,.115,66],medium:[12,22,.068,80],high:[16,28,.055,94],ultra:[19,34,.045,100]};
 const limit=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -148,6 +150,9 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
    rainTime+=DT*rain;
    if(rainTime>.15){
     rainTime-=.15;
+    for(const out of outlets)if(Math.abs(z-out)<40){
+     impulse(westAt(out)+.58,out,{radius:.6,strength:.11*rain,foamGain:.08*rain});
+    }
     for(let i=0;i<3;i++){
      const rz=limit(z+(random()-.5)*25,0,zMax),rx=westAt(rz)+.8+random()*Math.max(0,east-westAt(rz)-1.4);
      impulse(rx,rz,{radius:.16+random()*.14,strength:.03+random()*.045,foamGain:.006});
@@ -185,6 +190,8 @@ export function createWaterSystem({parent=null,enabled=true,quality='medium',sta
    if(loaded){render.present([],sampleEstuary,false);loaded=false;}
    return;
   }
+  const w=actor.weather??{};
+  render.climate(phase,Array.isArray(w.wind)?w.wind:[w.windSpeed??1,0],w.rain??0,w.daylight??1);
   renderTime+=delta;
   if(!loaded||renderTime>=PRESETS[quality][2]){
    const time=performance.now();display(z);renderMs=performance.now()-time;renderTime=0;

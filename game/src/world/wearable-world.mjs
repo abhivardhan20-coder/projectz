@@ -155,6 +155,31 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
  function rope(id,attach){const ok=ropeAttachment(state,id,attach);if(ok&&held?.id===id)clearHeld();return ok;}
  function rows(){return carriedWearables(state).map(([id,r])=>({id,name:requireBag(r.visual.assetId).name,mass:wearableMass(r),mount:r.visual.mount,definition:requireBag(r.visual.assetId),visual:r.visual,detached:r.detached}));}
  function stats(){return {plans:[...plans.values()].filter(Boolean).map(p=>({id:p.id,site:p.site,room:p.roomId,support:p.support,center:p.center,approach:p.approach})),visible:[...live].map(([id,x])=>({id,lod:x.lod,draws:x.batch.draws,site:x.site,center:x.center,rope:!!x.gear})),carried:rows().map(({id,mass,mount})=>({id,mass,mount})),held:held?.id??null,actorMounts:[...actorMounts.keys()],failed:[...failed],kit:kit?.stats?.()??null};}
+ // A cosmetic daypack carries no inventory. An equipped record always
+ // supersedes it. Mount in the canonical rest pose even on a mid-walk swap.
+ function survivorPack(rig){
+  let current=null,key=null;
+  function clear(){
+   if(!current)return;
+   current.cancelled=true;current.gear?.release();current.root.removeFromParent();
+   current.batch.release();current.handle.release();current=null;
+  }
+  const cosmetic=initialBagState(requireBag('BAG_SmallCivilianBackpack'),{instanceId:'survivor:daypack',seed:35,fullness:.26,mount:'rear',wear:.32,durability:79});
+  const anchors=new Map();
+  for(const bone of rig.bones)anchors.set(bone.name,bone.matrixWorld.clone().invert());
+  function sync(){
+   const equipped=state&&equippedWearable(state),visual=equipped?.[1].visual??cosmetic;
+   const next=visual.instanceId+':'+visual.mount+':'+visual.revision;
+   if(next===key)return;
+   clear();key=next;
+   if(visual.mount==='hand')return;
+   const name=['waist','leftHip','rightHip'].includes(visual.mount)?'hips':'chest';
+   const bone=rig.bones.find(b=>b.name===name),pivot=new T.Group(),pose=wearableMount(requireBag(visual.assetId),visual);
+   pivot.position.fromArray(pose.position).applyMatrix4(anchors.get(name));
+   pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot);bone.add(pivot);
+  }
+  sync();return {sync,dispose:clear};
+ }
  function mountActor(id,rig){
   // One existing road-patrol actor has an empty, non-lootable worn daypack.
   // Its stable cosmetic identity is distinct from all collectible records.
@@ -168,5 +193,5 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
   }catch(e){pivot?.removeFromParent();batch?.release();h?.release();report(id,e);return null;}
  }
  function close(){closed=true;for(const release of actorMounts.values())release();clearHeld();for(const id of [...live.keys()])release(id);sites.clear();plans.clear();kit?.dispose();kit=null;}
- return {registerSite,removeSite,bindState,tick,nearby,take,drop,equip,adjust,rope,rows,stats,mountActor,close};
+ return {registerSite,removeSite,bindState,tick,nearby,take,drop,equip,adjust,rope,rows,stats,mountActor,survivorPack,close};
 }

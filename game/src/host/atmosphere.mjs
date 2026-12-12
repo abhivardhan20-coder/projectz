@@ -1,5 +1,6 @@
 /* Small procedural atmospheric dome, no additional network dependency or postprocess. */
 import * as T from '../vendor/three.mjs';
+import {createRain} from './rain.mjs';
 import {daylightAngle} from '../systems/environment/weather.mjs';
 const vertex=`varying vec3 direction;
 void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_Position.z=gl_Position.w*.999999;}`;
@@ -27,12 +28,14 @@ export function createAtmosphere(scene){
  const material=new T.ShaderMaterial({uniforms:u,vertexShader:vertex,fragmentShader:fragment,side:T.BackSide,depthTest:false,depthWrite:false});
  const geo=new T.SphereGeometry(75,24,12),mesh=new T.Mesh(geo,material);mesh.name='Hillview atmosphere';mesh.renderOrder=-10000;mesh.frustumCulled=false;scene.add(mesh);
  const dayH=new T.Color(0xc0cbd2),dayZ=new T.Color(0x496f9b),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
- function update(camera,hour,weather={}){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(Math.cos(angle),Math.sin(angle),.42).normalize();u.drift.value.set(.50+hour*.028,.37+hour*.012);
+ const drops=createRain(scene);
+ function update(camera,hour,weather={},seconds=0,active=[]){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(Math.cos(angle),Math.sin(angle),.42).normalize();u.drift.value.set(.50+hour*.028,.37+hour*.012);
+  drops.update(camera,weather,day,seconds,active);
   mesh.position.copy(camera.position);
   if(scene.fog){
    scene.fog.color.copy(u.horizon.value).multiplyScalar(.73+.12*day);
    scene.fog.near=16-8*rain;
    scene.fog.far=216-76*rain-20*(1-day);
   }}
- return {update,dispose(){mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
+ return {update,dispose(){drops.dispose();mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
 }

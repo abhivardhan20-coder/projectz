@@ -242,7 +242,7 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  }
  function tick(tiles,activeSites,environment){
   if(closed||!enabled)return;
-  currentEnvironment=environment??{};signalState=trafficClock(environment?.worldTime,environment?.power);wave.setGroundClutterMoisture(environment?.rain??0);
+  currentEnvironment=environment??{};signalState=trafficClock(environment?.worldTime,environment?.power);wave.setGroundClutterMoisture(environment?.wetness??environment?.rain??0);
   for(const v of signals.values()){const patch=trafficVisualPatch(v.signal,signalState),key=JSON.stringify(patch);if(v.last!==key){const result=v.h.command({type:'patch',patch});if(result.ok)v.last=key;else onError('traffic signal',v.h.id,new Error(result.reason));}}
   const active=[...tiles.map(t=>'cell:'+t.id),...activeSites.map(s=>'site:'+s.id)];actor=environment?.actorPosition;
   if(current)return;clutter.tick(active,environment);resources.tick(active,environment);

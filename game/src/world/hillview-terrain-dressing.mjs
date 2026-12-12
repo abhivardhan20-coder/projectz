@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.mjs';
+import {undergrowth} from './undergrowth.mjs';
 import {createWaveLibrary} from '../assets/native/hillview-wave-library.mjs';
 import {createHostYield} from '../core/host-yield.mjs';
 import {terrainShrubPlan,excludePlantGrass} from './shrub-layout.mjs';
@@ -52,7 +53,7 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
  function register(tile){if(closed)throw Error('Terrain dressing closed');if(byCell.has(tile.id))throw Error('Duplicate terrain dressing '+tile.id);byCell.set(tile.id,{tile,assets:[],blocks:[],motion:[],batch:null,natural:null,naturalRows:[],naturalDetail:null,loaded:false,cancelled:false,controller:new AbortController()});}
  function remove(id){
   const c=byCell.get(id);if(!c)return;c.cancelled=true;c.controller.abort();byCell.delete(id);
-  const errors=[];try{shrubs?.remove('terrain:'+id);}catch(error){errors.push(error);}for(const m of c.motion)try{m.dispose();}catch(error){errors.push(error);}c.motion.length=0;
+  const errors=[];try{c.edge?.dispose();}catch(error){errors.push(error);}try{shrubs?.remove('terrain:'+id);}catch(error){errors.push(error);}for(const m of c.motion)try{m.dispose();}catch(error){errors.push(error);}c.motion.length=0;
   for(const a of c.assets)try{a.dispose();}catch(error){errors.push(error);}c.assets.length=0;c.blocks.length=0;c.batch=null;c.natural=null;c.naturalRows=[];
   if(errors.length)throw new AggregateError(errors,'Terrain dressing cell disposal failed: '+id);
  }
@@ -60,8 +61,11 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   if(closed)return;
   const cells=active.map(tile=>byCell.get(tile.id)).filter(Boolean);activeCells=new Set(cells.map(c=>c.tile.id));
   ecology?.advance(dt,environment,cells,library);
-  elapsed+=Math.max(0,Math.min(.25,dt??0));const rain=Number.isFinite(environment?.rain)?Math.max(0,Math.min(1,environment.rain)):0;wetness+=(rain-wetness)*Math.min(1,Math.max(0,dt??0)*.6);library.setGroundClutterMoisture?.(wetness);
+  for(const cell of cells)cell.edge?.tick(environment,elapsed);
+  elapsed+=Math.max(0,Math.min(.25,dt??0));const rain=Number.isFinite(environment?.rain)?Math.max(0,Math.min(1,environment.rain)):0;wetness+=((environment?.wetness??rain)-wetness)*Math.min(1,Math.max(0,dt??0)*.6);library.setGroundClutterMoisture?.(wetness);
   if(current)return;
+  const camera=environment?.camera?.position,actor=environment?.actorPosition;
+  if(camera||actor){const x=camera?.x??actor[0],z=camera?.z??actor[2];for(const cell of cells){const a=cell.assets.find(a=>a.handle?.needsDetail?.(Math.hypot(a.group.position.x-x,a.group.position.z-z)));if(a){try{a.handle.setView(Math.hypot(a.group.position.x-x,a.group.position.z-z));}catch(error){onError("pine detail",cell.tile.id,error);}break;}}}
   const c=cells.find(c=>!c.loaded&&!c.cancelled);
   if(!c){
    if(naturalModule&&elapsed>=nextDetail){
@@ -74,6 +78,9 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   }c.loaded=true;
   // Yield before building one cell.
   current=(async()=>{if(!await yieldTask(c.controller.signal))return;
+   if(naturalClutter&&c.tile.group?.isObject3D){
+    c.edge=undergrowth(c.tile);
+   }
    const base=dressingPlan(c.tile.id),trees=c.trees=[],climbTrees=[];let reserved=[],extraTrees=[],shrubRows=[];
    for(const p of base){
     // Generic clutter anchors are reserved, not rendered twice.
@@ -84,9 +91,9 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
     if(paintBetweenAssets&&!await yieldTask(c.controller.signal,{afterPaint:true}))break;
     if(c.cancelled||closed)break;
     try{
-     const h=await library.create(p.key,p.id,{lod:p.lod,...(p.key==='woodland-r03'?{season:woodlandSeason}:{})});if(c.cancelled||closed){h.dispose();break;}
+     const h=await library.create(p.key,p.id,{lod:p.lod,...(p.key==='woodland-r03'?{season:woodlandSeason}:p.key==='conifer-r02'?{presentation:'pine-v1'}:{})});if(c.cancelled||closed){h.dispose();break;}
      h.group.position.set(p.x,p.y,p.z);h.group.rotation.y=p.yaw;h.group.updateWorldMatrix(true,true);
-     const bounds=p.key==='woodland-r03'&&h.handle?.placementBounds?h.handle.placementBounds(h.group.matrixWorld):new T.Box3().setFromObject(h.group,true);
+     const bounds=h.handle?.placementBounds?h.handle.placementBounds(h.group.matrixWorld):new T.Box3().setFromObject(h.group,true);
      if(bounds.isEmpty()||bounds.min.x<0||bounds.min.z<0||bounds.max.x>300||bounds.max.z>300||
        envelopes.some(([x0,z0,x1,z1])=>bounds.min.x<x1+.15&&bounds.max.x>x0-.15&&bounds.min.z<z1+.15&&bounds.max.z>z0-.15)){
       h.dispose();continue;
