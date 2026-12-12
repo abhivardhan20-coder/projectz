@@ -137,11 +137,11 @@ function reviewBoot(host){
       aim([x,state.player.position[1]+1.45,z],a.localToWorld([p[0],1.13,p[2]]),54);
      }
     }
-    if(name==='turn'||name==='infected-study'){
-     const turn=name==='turn',actor=turn?adventurer?.root:scene.getObjectByName('Native infected patrols')?.children[0];
+    if(['turn','survivor-face','infected-study'].includes(name)){
+     const turn=name==='turn',face=name==='survivor-face',actor=turn||face?adventurer?.root:scene.getObjectByName('Native infected patrols')?.children[0];
      if(!actor)throw Error('Study actor not mounted');
-     const a=actor.rotation.y+(turn?view*Math.PI/4:.3),r=turn?3.1:view===0?.96:3.3;
-     const p=actor.position.toArray(),h=turn?.91:view===0?1.48:.9;
+     const a=actor.rotation.y+(turn?view*Math.PI/4:face?-.48:.3),r=turn?3.1:face?.84:view===0?.96:3.3;
+     const p=actor.position.toArray(),h=turn?.91:face?1.57:view===0?1.48:.9;
      subject={position:p,yaw:actor.rotation.y,angle:a};
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
     }
@@ -230,7 +230,7 @@ function reviewBoot(host){
     }
     if(name==='outflow')aim([282,1.38,167],[277,.24,163.87],45);
     if(name==='wildlife')aim([276,4,157],[284,0,149],43);
-    if(lens!==camera&&name!=='turn'&&adventurer)adventurer.root.visible=false;
+    if(lens!==camera&&!['turn','survivor-face'].includes(name)&&adventurer)adventurer.root.visible=false;
     const gl=renderer.getContext(),pixel=new Uint8Array(4);
     const settleMs=performance.now()-began;
     const frames=[];
@@ -258,6 +258,8 @@ function reviewBoot(host){
      infected:d.infected?.active,wildlife:d.wildlife?.active,water:d.water,actors:d.infected,lighting:lighting.stats(),memory:renderer.info.memory,heap:performance.memory?.usedJSHeapSize,frames};
    };
 }
+// Optional local close-ups are not part of the fixed archival CI matrix.
+const localPlans=[['survivor-face','residential-street',-.11,[148.8,170,151,127]]];
 async function run(){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
  const revision=git('rev-parse','HEAD'),out=path.resolve(process.env.PZ_REPORT||'qa-artifacts/silent/current');
@@ -272,12 +274,13 @@ async function run(){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
-  for(const name of process.argv.slice(2))assert.ok(plans.some(p=>p[0]===name),'Unknown view '+name);
+  const names=process.argv.slice(2),views=names.length?[...plans,...localPlans]:plans;
+  for(const name of names)assert.ok(views.some(p=>p[0]===name),'Unknown view '+name);
   const seeds=await scenarios({includeUtility:true});
   const {heightAt}=await import('../../game/src/world/civil-mesh.mjs');
   browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--enable-precise-memory-info']});
-  for(const [name,fixture,angle,point,hour=16.25,profile='auto'] of plans){
-   if(process.argv.length>2&&!process.argv.slice(2).includes(name))continue;
+  for(const [name,fixture,angle,point,hour=16.25,profile='auto'] of views){
+   if(names.length&&!names.includes(name))continue;
    for(let view=0;view<({turn:8,'infected-study':3,trees:3}[name]??1);view++){
    const shot=['turn','infected-study','trees'].includes(name)?name+'-'+view:name;
    const seed=seeds.find(s=>s.name===fixture),state=structuredClone(seed.state);state.world.time=Math.round(hour*3600);
@@ -319,7 +322,7 @@ async function run(){
     if(name==='overcast')assert.ok(data.weather.cloudCover>=.85&&data.weather.rain===0&&data.weather.wetness<=.15,'Expected a dry overcast front: '+JSON.stringify(data.weather));
     if(name==='crossing')assert.ok(data.weather.rain===0&&data.weather.wetness>=.2&&data.weather.cloudCover<.65,'Expected partly cloudy post-rain conditions: '+JSON.stringify(data.weather));
     if(name==='rain')assert.ok(data.weather.rain>=.45&&data.weather.wetness>=.75,'Expected sustained rainfall: '+JSON.stringify(data.weather));
-    if(name==='turn'||name==='hero')assert.ok(data.survivor?.visible||!data.survivor&&name==='hero');
+    if(['turn','survivor-face','hero'].includes(name))assert.ok(data.survivor?.visible||!data.survivor&&name==='hero');
     if(name==='trees')assert.ok(data.subject.parts.every(p=>p[1]>0));
     if(fixture==='estuary-wildlife')assert.ok(data.water&&data.wildlife>0);
     if(seed.site&&!point)assert.ok(data.sites.includes(seed.site));

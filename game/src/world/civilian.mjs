@@ -29,31 +29,37 @@ const head=[
  [73,79,87,100],[80,80,87,101],[92,80,86,103],[108,78,82,102],
  [123,73,76,96],[138,62,64,87],[151,47,49,71],[161,27,25,51],[165,2,-6,15]
 ];
-function profile(x,y,front,side){
+function profile(x,y,front,side,survivor=false){
  const d=Math.abs(x),eye=gauss(d-32,17);
  const nose=gauss(x,9.5)*(13*gauss(y-42,25)+11*gauss(y-33,8));
  const ala=6.8*gauss(d-10,5)*gauss(y-30,5);
  const cheek=4.6*gauss(d-43,17)*gauss(y-40,13);
  const brow=eye*(4.1*gauss(y-74,7)-4.7*gauss(y-59,8));
  const muzzle=gauss(x,27)*(2.8*gauss(y-8,11)+3*gauss(y+21,9)-1.5*gauss(y+6,4));
- return front*side+(nose+ala+cheek+brow+muzzle)*Math.min(1,side*2);
+ // Give the survivor a broad cheek plane tapering into the lower jaw,
+ // with a shallower lower orbit and a soft hollow beside the mouth.
+ const plane=survivor?(4.0*gauss(d-49,25)*gauss(y-37,23)
+  -2.9*gauss(d-46,17)*gauss(y-4,19)
+  +1.8*gauss(d-29,18)*gauss(y-49,10)):0;
+ return front*side+(nose+ala+cheek+brow+muzzle+plane)*Math.min(1,side*2);
 }
-function surface(x,y){
+function surface(x,y,survivor){
  const i=Math.max(1,head.findIndex(row=>row[0]>=y)),a=head[i-1],b=head[i],t=(y-a[0])/(b[0]-a[0]);
- return profile(x,y,a[2]+(b[2]-a[2])*t,Math.sqrt(Math.max(0,1-(x/(a[1]+(b[1]-a[1])*t))**2)));
+ return profile(x,y,a[2]+(b[2]-a[2])*t,Math.sqrt(Math.max(0,1-(x/(a[1]+(b[1]-a[1])*t))**2)),survivor);
 }
 function sculptHead(part,rgb,variant){
  const {loft}=skinWriter(part,4,rgb);
  loft(head,variant?32:48,([y,w,f,b],a)=>{
   // Put more samples through the centre of the face.
   const theta=a-.38*Math.sin(a),side=Math.cos(theta),x=w*Math.sin(theta);
-  const z=side>0?profile(x,y,f,side):side*b;
+  const z=side>0?profile(x,y,f,side,!variant):side*b;
   const eye=side>0?gauss(Math.abs(x)-32,18)*gauss(y-58,11):0;
   const beard=side>0?gauss(y+14,19)*Math.min(1,Math.abs(x*.044)+.41):0;
   const freckles=Math.sin(x*7.1+y)*Math.sin(y*3.71-x*.81);
   const orbit=gauss(y-51,4)*gauss(Math.abs(x)-31,16);
-  const tint=1-.35*eye-(variant?.23:.09)*orbit-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
-  return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)];
+  const cheekWarm=variant||side<0?0:gauss(Math.abs(x)-47,21)*gauss(y-36,18);
+  const tint=1-(variant?.35:.24)*eye-(variant?.23:.09)*orbit-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
+  return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)+.019*cheekWarm];
  });
  for(const s of [-1,1]){
   loft([[13,3,3],[17,7,7],[28,9,12],[42,10,14],[58,9,13],[67,6,8],[69,1,2]],12,([y,w,d],a)=>
@@ -132,9 +138,12 @@ export function civilianFeatures(rig,variant=0){
    const fringe=Math.max(0,Math.cos(a))**3;
    const y=.075+.107*Math.cos(t)-.005*u*u+.008*Math.sin(6*u+i)+.023*fringe*u;
    const width=(.016+.003*Math.cos(i*13))*(1-u*u*u)+.0011;
+   // Darker edges and a shallower ridge prevent broad locks reading
+   // as glossy plastic plates. Leave the infected variants as authored.
+   const edgeTone=variant?.77:.88,middleTone=variant?1.16:1.05;
    for(const side of [-1,0,1]){
-    const edge=width*side,depth=r-.005*side*side;
-    const k=vertex(Math.sin(a)*depth+edge*Math.cos(a),y,-.012+1.14*Math.cos(a)*depth-edge*Math.sin(a),dye,shade*(side===0?1.16:.77));
+    const edge=width*side,depth=r-(variant?.005:.003)*side*side;
+    const k=vertex(Math.sin(a)*depth+edge*Math.cos(a),y,-.012+1.14*Math.cos(a)*depth-edge*Math.sin(a),dye,shade*(side===0?middleTone:edgeTone));
     if(j&&side!==-1)join(k-4,k-3,k,k-1);
    }
   }
@@ -146,7 +155,7 @@ export function civilianFeatures(rig,variant=0){
    const u=j*2/n-1,px=x+w*u;
    for(const sign of [-1,1]){
     const [v,h]=section(u,sign),py=y+v;
-    const k=vertex(px*.001,py*.001,(surface(px,py)+h)*.001,tint);
+    const k=vertex(px*.001,py*.001,(surface(px,py,!variant)+h)*.001,tint);
     if(j&&sign===1)join(k-3,k-1,k,k-2);
    }
   }

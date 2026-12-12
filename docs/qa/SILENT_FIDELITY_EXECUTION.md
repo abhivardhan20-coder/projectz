@@ -104,3 +104,16 @@ Matched 70° High shoulder captures in pinned Chromium SwiftShader (1920 × 1080
 | hero | 642 / 332,625 | 642 / 332,625 | 93 |
 
 Exact public audit: 450 files, 31,171,615 bytes (1,994 more than baseline), with 120,428 bytes left under the unchanged 31,292,043-byte cap. No new textures, runtime downloads or asset source changes. This is a scoped landscaping correction; full frontage and long-distance appearance, survivor, infected and all other outstanding ref deviations remain distinct. No hardware claim or release approval.
+
+## Phase VIII: survivor face and hair fitting
+
+Against REF022 the survivor's eyelids looked too dark and the cheek blended into the lower face without a convincing contour. The existing native head now has a fuller cheek plane, a soft hollow near the mouth, less pronounced orbital shading and a localized warm tint. The existing hair ribbons have a slightly shallower ridge and reduced contrast across each ribbon. Facial overlays use the same surface equation as the skin. No texture, skeleton, geometry count, gameplay camera or asset ID changed. In the exact previous native module comparison, infected variants 1–7 retained identical skin and feature mesh data; the survivor kept identical UVs, triangle indices, skin weights and bone assignments.
+
+Matched `survivor-face` diagnostic: High, native 1920×1080, Chromium 141 SwiftShader WebGL2, existing residential street fixture at 16:15 post-rain with identical camera/lighting/stream configuration. The published baseline was `da4136b`. Candidate capture was taken on that checkout with the changed native module (SHA-256 `5ac21a020f9934bdddfdfdfab9f8b95589c334a31741a5290d6bcee42cb6ee04`). Both used driver SHA-256 `c45db13bb213b01d5c9894ff60b0b85a389851c265b18f495419e19ca67a9e52`.
+
+| Paired capture | PNG SHA-256 | Draws | Triangles | Visible geometry bytes |
+| --- | --- | ---: | ---: | ---: |
+| Before | `88b13f7643070c1f01ec9b9bb01fbe5cfebfd4ef9b99d935ad073882be2c637e` | 271 | 191,878 | 18,347,100 |
+| After | `d439e32e068d43bb2869b3141b1bc63cd87146feb2046e4a2e2f81562967900b` | 271 | 191,878 | 18,347,100 |
+
+All 114,155 changed pixels fall within the head crop [700,100–1240,640). The separate native motion capture exercised walk, turn, sprint and crouch on the existing controller and produced its 15 diagnostic checkpoints. These are visible/workload comparisons, not physical-GPU results. Exact public audit: 450 files, 31,172,284 bytes, manifest `a64dfbb07e495ee4eb236d35f317d2a0cd1f545d4b3e93b7e1a2d612a2946036`. This pass does not establish REF022 parity; the chunky hair silhouette, eye and mouth detailing, hands, and garment folds remain open.

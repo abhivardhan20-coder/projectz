@@ -204,3 +204,32 @@ test('Cosmetic batching preserves native per-vertex albedo, fabric maps and meta
   }
  }finally{merged.release();original.release();bag.release();kit.dispose();}
 });
+
+test('Fitted survivor cheeks and hair retain the existing weighted body and head attachment',async()=>{
+ const {finishBody,civilianFeatures}=await import('../game/src/world/civilian.mjs');
+ const {generateMannequin,createRig,validateSkinnedData}=await import('../game/src/assets/characters/clothing/clothing-r01/index.mjs');
+ const skin=generateMannequin();
+ finishBody(skin);
+ const p=skin.parts.skin,{triangles,maxWeightError}=validateSkinnedData(skin);
+ assert.equal(skin.triangles,p.index.length/3);
+ assert.ok(triangles>=skin.triangles);
+ assert.ok(maxWeightError<1e-12);
+ let cheek=0;
+ for(let i=0;i<p.position.length/3;i++){
+  if(p.skinIndex[4*i]!==4)continue;
+  assert.equal(p.skinWeight[4*i],1);
+  const [x,y,z]=p.position.slice(i*3,i*3+3);
+  if(Math.abs(x)>.038&&Math.abs(x)<.060&&y>1.609&&y<1.645&&z>.055)cheek++;
+ }
+ assert.ok(cheek>20);
+ const rig=createRig(T),features=civilianFeatures(rig);
+ try{
+  const mesh=rig.bones[4].getObjectByName('Civilian profile');
+  assert.equal(mesh.parent,rig.bones[4]);
+  assert.equal(mesh.geometry.index.count,features.triangles*3);
+  for(const channel of ['position','normal','color']){
+   assert.ok(mesh.geometry.getAttribute(channel).array.every(Number.isFinite));
+  }
+ }finally{features.dispose();rig.skeleton.dispose();}
+ assert.equal(rig.bones[4].getObjectByName('Civilian profile'),undefined);
+});
