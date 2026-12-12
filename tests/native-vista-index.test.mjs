@@ -43,3 +43,23 @@ test('actual native woodland index owns collision only for its live placement li
  }finally{await v.close();reset();}
  assert.equal(v.placements().length,0);assert.equal(v.obstructs(first,{radius:.23,height:1.68}),false);assert.equal(root.children.length,0);
 });
+
+test('failed woodland instance allocation never publishes invisible colliders or leaks partially built meshes',async()=>{
+ const reset=installCanvasDouble(),root=new T.Group(),errors=[],v=createVista({parent:root,onError:(...e)=>errors.push(e)});
+ const compute=T.InstancedMesh.prototype.computeBoundingSphere,dispose=T.InstancedMesh.prototype.dispose;let created=0,released=0;
+ T.InstancedMesh.prototype.computeBoundingSphere=function(){if(this.name.startsWith('Vista ')){created++;if(created===2)throw Error('Injected vista bounding failure');}return compute.call(this);};
+ T.InstancedMesh.prototype.dispose=function(){if(this.name.startsWith('Vista '))released++;return dispose.call(this);};
+ try{
+  v.tick();await v.whenIdle();
+  assert.equal(created,2);assert.equal(released,2);assert.equal(errors.length,1);assert.match(errors[0][2].message,/Injected vista bounding failure/);
+  assert.deepEqual(v.stats(),{trees:0,draws:0});assert.deepEqual(v.placements(),[]);
+  assert.equal(root.children[0].children.length,0);
+  // No published collision can remain anywhere in the failed plan.
+  for(let x=1;x<300;x+=3)for(let z=1;z<300;z+=3)assert.equal(v.obstructs([x,heightAt(x,z),z],{radius:.23,height:1.68}),false);
+ }finally{await v.close();T.InstancedMesh.prototype.computeBoundingSphere=compute;T.InstancedMesh.prototype.dispose=dispose;reset();}
+ assert.equal(root.children.length,0);assert.equal(released,created);
+});
+test('closing vista during asynchronous construction never publishes late geometry',async()=>{
+ const reset=installCanvasDouble(),root=new T.Group(),errors=[],v=createVista({parent:root,onError:(...e)=>errors.push(e)});
+ try{v.tick();await v.close();await v.whenIdle();assert.deepEqual(v.stats(),{trees:0,draws:0});assert.equal(root.children.length,0);assert.deepEqual(errors,[]);}finally{await v.close();reset();}
+});

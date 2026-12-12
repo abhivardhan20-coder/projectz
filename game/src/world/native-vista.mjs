@@ -35,18 +35,28 @@ export function vistaPlan(specs){
 export function createVista({parent,onError=()=>{}}={}){
  let closed=false,job=null,plan=[],leases=[],instanced=[],collisionIndex=createDiscIndex();const group=new T.Group();group.name='Native woodland skyline';parent?.add(group);
  async function build(){
-  const {createBlueprintWoodlandTree}=await import('../assets/environment/vegetation/woodland-r03/index.mjs');
-  if(closed)return;
-  const specs=[];
-  for(const id of ids){
-   await new Promise(resolve=>setTimeout(resolve,0));if(closed)return;
-   const lease=createBlueprintWoodlandTree(T,{id,lod:3,season:'summer'});leases.push(lease);
-   const b=new T.Box3().setFromObject(lease.group,true),pad=Math.max(Math.abs(b.min.x),Math.abs(b.max.x),Math.abs(b.min.z),Math.abs(b.max.z));
-   specs.push({id,pad,radius:lease.collider.radius,height:lease.collider.height,lease});
-  }
-  if(closed)return;const next=vistaPlan(specs),index=createDiscIndex();for(const row of next)index.add(row);plan=next;collisionIndex=index;
-  for(const spec of specs){const rows=plan.filter(p=>p.id===spec.id);if(!rows.length)continue;const dummy=new T.Object3D();
-   for(const src of spec.lease.group.children){if(!src.isMesh)continue;const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length);mesh.name='Vista '+spec.id+' '+src.name;mesh.receiveShadow=true;mesh.castShadow=false;for(const [i,p] of rows.entries()){dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();group.add(mesh);instanced.push(mesh);}
+  // Collision, rendered instances and source leases belong to the same
+  // publication. Do not publish any of them until all batches are valid.
+  const pendingLeases=[],pendingMeshes=[];let published=false;
+  try{
+   const {createBlueprintWoodlandTree}=await import('../assets/environment/vegetation/woodland-r03/index.mjs');
+   if(closed)return;
+   const specs=[];
+   for(const id of ids){
+    await new Promise(resolve=>setTimeout(resolve,0));if(closed)return;
+    const lease=createBlueprintWoodlandTree(T,{id,lod:3,season:'summer'});pendingLeases.push(lease);
+    const b=new T.Box3().setFromObject(lease.group,true),pad=Math.max(Math.abs(b.min.x),Math.abs(b.max.x),Math.abs(b.min.z),Math.abs(b.max.z));
+    specs.push({id,pad,radius:lease.collider.radius,height:lease.collider.height,lease});
+   }
+   if(closed)return;const next=vistaPlan(specs),index=createDiscIndex();for(const row of next)index.add(row);
+   for(const spec of specs){const rows=next.filter(p=>p.id===spec.id);if(!rows.length)continue;const dummy=new T.Object3D();
+    for(const src of spec.lease.group.children){if(!src.isMesh)continue;const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length);pendingMeshes.push(mesh);mesh.name='Vista '+spec.id+' '+src.name;mesh.receiveShadow=true;mesh.castShadow=false;for(const [i,p] of rows.entries()){dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}
+   }
+   if(closed)return;
+   for(const mesh of pendingMeshes)group.add(mesh);
+   plan=next;collisionIndex=index;leases=pendingLeases;instanced=pendingMeshes;published=true;
+  }finally{
+   if(!published){const errors=[];for(const mesh of pendingMeshes)try{mesh.removeFromParent();mesh.dispose();}catch(error){errors.push(error);}for(const lease of pendingLeases)try{lease.dispose();}catch(error){errors.push(error);}if(errors.length)onError('vista','rollback',new AggregateError(errors,'Vista allocation rollback failed'));}
   }
  }
  function tick(){if(!closed&&!job)job=build().catch(error=>onError('vista','woodland',error));}
