@@ -73,14 +73,26 @@ export function batchWearable(handle,materialFor=null){
  if(!source)throw Error('Wearable visual missing');
  for(const m of source.children){
   if(!m.isMesh||Array.isArray(m.material))continue;
-  const mat=materialFor?.(surfaces.get(m.name))??m.material,k=mat.uuid;
-  let row=sets.get(k);if(!row)sets.set(k,row={mat,meshes:[]});
-  row.meshes.push(m);
+  const mat=materialFor?.(surfaces.get(m.name))??m.material;
+  // Only the cosmetic adapter has fixed dyes. All other handles retain
+  // their material identity for later wear and equipment changes.
+  const k=materialFor&&mat.vertexColors&&mat.map&&mat.bumpMap?
+   [mat.map.uuid,mat.bumpMap.uuid,mat.bumpScale,mat.roughness,mat.metalness,mat.side].join(':'):mat.uuid;
+  let row=sets.get(k);if(!row)sets.set(k,row={mat,meshes:[],dyes:[]});
+  // Retain the canonical olive shell as the primary fabric material.
+  if(surfaces?.get(m.name)==='charcoal')row.mat=mat;
+  row.meshes.push(m);row.dyes.push(mat.color);
  }
- for(const {mat,meshes} of sets.values()){
+ for(const {mat,meshes,dyes} of sets.values()){
   let vertices=0,indices=0;for(const m of meshes){vertices+=m.geometry.attributes.position.count;indices+=m.geometry.index.count;}
   const a={position:new Float32Array(vertices*3),normal:new Float32Array(vertices*3),uv:new Float32Array(vertices*2),color:new Float32Array(vertices*3)},ix=new (vertices>65535?Uint32Array:Uint16Array)(indices);
-  let v=0,i=0;for(const m of meshes){const geo=m.geometry;for(const k of attrs){const src=geo.attributes[k];if(!src)throw Error('Missing native bag attribute '+k);a[k].set(src.array,v*src.itemSize);}for(const n of geo.index.array)ix[i++]=n+v;v+=geo.attributes.position.count;}
+  let v=0,i=0;for(const [part,m] of meshes.entries()){const geo=m.geometry;for(const k of attrs){const src=geo.attributes[k];if(!src)throw Error('Missing native bag attribute '+k);a[k].set(src.array,v*src.itemSize);}
+   if(dyes[part]!==mat.color){
+    // Keep linear albedo identical after the shared material multiply.
+    const ratio=dyes[part].toArray().map((x,j)=>x/mat.color.toArray()[j]);
+    for(let j=v*3;j<(v+geo.attributes.position.count)*3;j++)a.color[j]*=ratio[j%3];
+   }
+   for(const n of geo.index.array)ix[i++]=n+v;v+=geo.attributes.position.count;}
   const geo=new T.BufferGeometry();for(const k of attrs)geo.setAttribute(k,new T.BufferAttribute(a[k],k==='uv'?2:3));geo.setIndex(new T.BufferAttribute(ix,1));geo.computeBoundingBox();geo.computeBoundingSphere();
   const mesh=new T.Mesh(geo,mat);mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);
  }

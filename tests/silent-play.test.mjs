@@ -178,3 +178,29 @@ test('The fitted sole keeps support during a full walk cycle and at a saved road
   assert.deepEqual(state,snapshot);
  }finally{actor.dispose();}
 });
+
+test('Cosmetic batching preserves native per-vertex albedo, fabric maps and metal response',async()=>{
+ const {batchWearable}=await import('../game/src/world/wearable-world.mjs');
+ const {createWearableStorageKit}=await import('../game/src/assets/equipment/wearable.mjs');
+ const kit=createWearableStorageKit(T),bag=kit.create('BAG_SmallCivilianBackpack',{mount:'rear',wear:.32,lod:1});
+ const original=batchWearable(bag),merged=batchWearable(bag,()=>null);
+ function read(batch){
+  const rows=[];
+  for(const {geometry:g,material:m} of batch.group.children){
+   const p=g.attributes.position,c=g.attributes.color;
+   for(let i=0;i<p.count;i++){
+    const key=[p.getX(i),p.getY(i),p.getZ(i),m.map.uuid,m.bumpMap.uuid,m.bumpScale,m.roughness,m.metalness].join(',');
+    rows.push([key,c.getX(i)*m.color.r,c.getY(i)*m.color.g,c.getZ(i)*m.color.b]);
+   }
+  }
+  return rows.sort((a,b)=>a[0].localeCompare(b[0]));
+ }
+ try{
+  const a=read(original),b=read(merged);assert.equal(a.length,b.length);
+  assert.ok(merged.draws<original.draws);
+  for(let i=0;i<a.length;i++){
+   assert.equal(a[i][0],b[i][0]);
+   for(let j=1;j<4;j++)assert.ok(Math.abs(a[i][j]-b[i][j])<1e-6);
+  }
+ }finally{merged.release();original.release();bag.release();kit.dispose();}
+});
