@@ -3,7 +3,7 @@ import * as T from '../game/src/vendor/three.mjs';
 import {MODEL,STATE,ADAPTER} from '../game/src/assets/equipment/portable-lighting.mjs';
 import {LIGHT_HOMES,LIGHT_DEFS,LIGHT_MASS,BATTERY_ITEMS,makeLightRecord,seedLight,migrateLegacyLights,validatePortableState,takeLight,dropLight,storeLight,mountLight,controlLight,controlPlacedLight,replaceLightCells,chargeLight,tickPortableLights,carriedLights,portableHudText} from '../game/src/gameplay/portable-light-state.mjs';
 import {newGame,carriedWeight,validateSave,registerContainer,transfer} from '../game/src/gameplay/survival-state.mjs';
-import {clipPortableRange,batchStoredLamp,PORTABLE_BUDGET,createPortableLightingView} from '../game/src/host/portable-lighting-view.mjs';
+import {clipPortableRange,batchStoredLamp,PORTABLE_BUDGET,createPortableLightingView,softenHeldTorchHotspot} from '../game/src/host/portable-lighting-view.mjs';
 import {lightPlans,lightBounds} from '../game/src/world/portable-light-layout.mjs';
 import {makeSiteLibrary} from '../game/src/world/native-sites.mjs';
 import {createHomeFurnisher} from '../game/src/world/home-furnishings.mjs';
@@ -118,4 +118,33 @@ test('portable metric bounds reuse identical poses without sharing mutable retur
   assert.ok(b.box.equals(expectedBox.clone().applyMatrix4(new T.Matrix4().makeRotationY(Math.PI/2))));assert.equal(builds,1);
   const articulated=STATE.transition(s,{type:'setStandAngle',value:83}).state;const c=lightBounds(asset,articulated,1);assert.equal(builds,2);assert.ok(!c.box.equals(expectedBox));
  }finally{MODEL.buildModel=original;}
+});
+
+test('Held AA optics soften only a nearby clipped hotspot without extending the cone',()=>{
+ const scene=new T.Scene(),manager=new ADAPTER.PortableLightManager(T,scene,{budget:3,shadowBudget:0});
+ const kit=ADAPTER.createPortableLightingKit({THREE:T,mode:'host',lightManager:manager});
+ try{
+  const position=new T.Vector3(),asset=kit.create('LIGHT_HandheldFlashlight',{instanceId:'torch:near-test',lod:2});
+  scene.add(asset.root);
+  assert.ok(asset.syncHostState(STATE.transition(asset.state,{type:'setMode',mode:'high'}).state));
+  const record=asset.serialize(),policy={host:true,clipRange:()=>.70};
+  manager.update(position,null,policy);
+  const node=manager.active.get(asset),light=node.light,nominal=light.intensity,angle=light.angle,forward=light.target.position.clone();
+  manager.update(position,asset,policy);softenHeldTorchHotspot(manager,asset,record.range);
+  assert.equal(manager.active.get(asset),node);
+  assert.equal(light.distance,.70);
+  assert.equal(light.angle,angle);
+  assert.ok(light.target.position.equals(forward));
+  assert.ok(light.intensity>0&&light.intensity<nominal);
+  assert.ok(light.penumbra>.55);
+  assert.equal(manager.stats.active,1);
+  assert.equal(manager.stats.shadows,0);
+  manager.update(position,asset,{host:true,clipRange:()=>2});softenHeldTorchHotspot(manager,asset,record.range);
+  assert.equal(light.intensity,nominal);
+  assert.equal(light.penumbra,.55);
+  manager.update(position,asset,{host:true,clipRange:()=>0});softenHeldTorchHotspot(manager,asset,record.range);
+  assert.equal(light.distance,.01);
+  assert.equal(light.intensity,0);
+  assert.deepEqual(asset.serialize(),record);
+ }finally{kit.dispose();manager.dispose();}
 });

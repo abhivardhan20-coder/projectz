@@ -144,3 +144,13 @@ Native 1920×1080 WebGL2 with Chromium 141 SwiftShader, comparing `fe2a9e6` with
 | Motion B | `5cfceb2e15fcd427efad6260b5b4dcf68861aa76ab320fb4162b4ced8413ead9` | `719eca4067807267bc89b0eceaa76d7a407d45ae53ed25c6e4277b401e38e749` | 601 / 225,927 |
 
 Public audit: 450 files, 31,174,209 bytes, manifest `b2274493631f00a29452d65d9dabd81415802b7de290796bc8190d4054caa347`. The face and temple changes are visible, but broad hair shapes, hand finish and detailed fabrics still fall short of the reference. This is not reference approval or physical GPU acceptance.
+
+## Phase VIII: near-field handheld torch
+
+The legacy AA torch washed out a hard disk on the E01 cabinet at arm's length. A host-only optical adjustment softens the hotspot when the held torch's conservative cutoff falls inside 1.70 m. It leaves the donor, emitter direction, cutoff geometry, batteries, stored lamps and long-range beam unchanged. A brighter casing trial was rejected: it barely lifted the casing and added a submission.
+
+Reproduce with the opt-in `node tools/qa/silent-tour.cjs workshop-torch` at High, 01:00 simulation time. Both 1920×1080 images used the same seed, game camera, fixture, light instance and renderer. On the same cabinet crop (x 930–1214, y 550–801), near-white pixels (any RGB channel ≥245) fell from **13,035 to 7,851**; the texture was still readable, with no room-wide fill added. Conservative cutoff was 1.09748 m and the angle 10° half-width before and after. Both captures used 551 calls, 317,968 triangles, one spot and zero portable shadows. This is a close-range exposure correction, not a material-parity or hardware sign-off.
+
+- Before (`33339b0`) PNG SHA-256: `757e0f21a14a57bce7b78fd4157e1b8ce2860d60f03744b6e786fc4025bc4f8c`.
+- After PNG SHA-256: `a55f20b237fad9c57fe8c821a4e5c2da6d9ec5dec16a92fac88194a7b57789c8`.
+- Exact audited public bundle: 450 files, 31,174,583 bytes, manifest `07471a85ccdcd78c961aba52edf98a2106cfecbc0c288be593efd66e35be2e90`.

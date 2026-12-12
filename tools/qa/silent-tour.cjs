@@ -54,7 +54,7 @@ async function appendReview(host,source){
  source=source.replace(/(oakQA|adventurerQA)\?\(await import\([^\n]+?\)\)\.[^(?:]+(?:\(T\))?:null/g,'null');
  const result=await minify(source,{nameCache,module:true,compress:false,mangle:{keep_fnames:true,keep_classnames:true}});
  assert.ok(result.code===host,'Public host does not match source and locked compiler');
- const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting keys simulate meleeIntent crouched consume locomotion'.split(' ');
+ const bindings='T menu frame streaming state world camera adventurer renderer scene renderBudget water infected wildlife wildlifeLoading infectedLoading waterLoading sampling canvas FIXED worldFrameEnvironment lighting flashlightView keys simulate meleeIntent crouched consume locomotion'.split(' ');
  const ref=id=>nameCache.vars.props['$'+id]??id;
  const props=bindings.map(id=>'get '+id+'(){return '+ref(id)+'}');
  for(const id of ['pitch','paused'])props.push('set '+id+'(value){'+ref(id)+'=value}');
@@ -90,6 +90,17 @@ function reviewBoot(host){
     world.tick(.16,camera,env);sampling.tune(scene);
     projectEnvironment(performance.now()+1000,renderBudget.stats());
     let lens=camera,subject=null;
+    if(name==='workshop-torch'){
+     const torch=host.flashlightView;
+     if(!torch?.switch())throw Error('The authored night fixture cannot equip its torch');
+     adventurer?.project?.(camera,angle,state.player.yaw);
+     torch.update(state,.31);
+     const stats=torch.stats();
+     if(!stats.on||stats.active!==1||stats.spots!==1||stats.failed.length)throw Error('Expected one active handheld torch');
+     const spot=scene.children.find(o=>o.isSpotLight&&o.visible&&o.intensity>0);
+     if(!spot)throw Error('No real spot light');
+     subject={...stats,range:spot.distance,angle:spot.angle,intensity:spot.intensity,penumbra:spot.penumbra};
+    }
     const aim=(pos,target,fov=45)=>{
      lens=new T.PerspectiveCamera(fov,16/9,.035,1250);lens.position.fromArray(pos);lens.lookAt(...target);
     };
@@ -259,7 +270,7 @@ function reviewBoot(host){
    };
 }
 // Optional local close-ups are not part of the fixed archival CI matrix.
-const localPlans=[['survivor-face','residential-street',-.11,[148.8,170,151,127]]];
+const localPlans=[['workshop-torch','workshop-night',0,null,1,'clear'],['survivor-face','residential-street',-.11,[148.8,170,151,127]]];
 async function run(){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
  const revision=git('rev-parse','HEAD'),out=path.resolve(process.env.PZ_REPORT||'qa-artifacts/silent/current');

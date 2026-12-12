@@ -68,6 +68,15 @@ export function batchStoredLamp(handle){
  }
  root.add(batch);return {dispose(){for(const m of hidden)m.visible=true;for(const m of batch.children)m.geometry.dispose();batch.removeFromParent();}};
 }
+// Host-only near-field response for the held AA torch. The native donor
+// has already set the exact cutoff, angle and base intensity for this update.
+export function softenHeldTorchHotspot(manager,torch,sourceRange){
+ if(!torch||torch.assetId!=='LIGHT_HandheldFlashlight'||!Number.isFinite(sourceRange))return;
+ const light=manager.active.get(torch)?.light,r=light?.distance;
+ if(!light?.isSpotLight||r<=.02||r>=sourceRange-.02||r>=1.70)return;
+ const close=1-T.MathUtils.smoothstep(r,.40,1.70);
+ light.intensity*=1-.57*close;light.penumbra+=.25*close;
+}
 export function createPortableLightingView(camera,{scene,world,onError=()=>{},render=true}={}){
  const manager=render?new ADAPTER.PortableLightManager(T,scene,{budget:PORTABLE_BUDGET,shadowBudget:0}):null;
  const kit=render?ADAPTER.createPortableLightingKit({THREE:T,mode:'host',lightManager:manager}):null;
@@ -149,7 +158,7 @@ export function createPortableLightingView(camera,{scene,world,onError=()=>{},re
    manager.update(camera.getWorldPosition(new T.Vector3()),held?.handle,{host:true,maxDistance:18,clipRange:(h,p,f,range,angle)=>{
     const old=occlusionCache.get(h.instanceId);if(old&&old.inputRange===range&&old.angle===angle&&elapsed-old.at<.10&&old.p.distanceToSquared(p)<.0025&&(!f&&!old.f||f&&old.f&&f.dot(old.f)>.999))return old.range;
     const r=clipPortableRange(world,p,f,range,angle);occlusionCache.set(h.instanceId,{at:elapsed,p:p.clone(),f:f?.clone(),inputRange:range,angle,range:r});if(r<range-.02)clipped++;return r;
-   }});peak=Math.max(peak,manager.stats.active);
+   }});softenHeldTorchHotspot(manager,held?.mount==='hand'?held.handle:null,held?.visual?.range);peak=Math.max(peak,manager.stats.active);
   }
  }
  function nearby(){
