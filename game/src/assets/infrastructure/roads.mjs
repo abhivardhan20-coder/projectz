@@ -140,22 +140,7 @@ class MaterialLibrary{
 }
 function smoothLocal(a,b,x){let t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
 function bufferGeometry(b){let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.setAttribute('uv1',new THREE.Float32BufferAttribute(b.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3));g.setIndex(b.i);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g}
-function bladeGeometry(){
- const p=[],ix=[],c=[];
- // Three independently leaning leaves from tightly grouped roots. Unequal
- // heights and outward tips retain the nine-triangle clump budget.
- for(const [yaw,height,lean,tone] of [[.1,1,.92,1],[2.28,.83,1.12,.91],[4.59,.72,1.27,1.04]]){
-  const dx=Math.cos(yaw),dz=Math.sin(yaw),ux=-dz,uz=dx,i=p.length/3;
-  for(const [run,y,lateral] of [[.06,0,-.16],[.06,0,.16],[lean*.40,height*.58,-.34],[lean*.40,height*.58,.34],[lean,height,0]])
-   p.push(dx*run+ux*lateral,y,dz*run+uz*lateral);
-  ix.push(i,i+1,i+3,i,i+3,i+2,i+2,i+3,i+4);
-  for(const value of [.48,.52,.72,.83,.98])c.push(value*tone,value*tone,value*(1-.08*(1-tone)));
- }
- const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
- g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
- g.setIndex(ix);g.computeVertexNormals();return g;
-}
+function bladeGeometry(){let p=[],ix=[],c=[];for(let a of [0,1.57,2.6]){let ux=Math.cos(a),uz=Math.sin(a),i=p.length/3;p.push(-ux*.5,0,-uz*.5,ux*.5,0,uz*.5,-ux*.26+.1,.48,-uz*.26,ux*.26+.1,.48,uz*.26,.25,1,.13);ix.push(i,i+1,i+3,i,i+3,i+2,i+2,i+3,i+4);for(let h of [.55,.62,.85,.9,1])c.push(h,h,h)}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);g.computeVertexNormals();return g}
 const blade=bladeGeometry();
 class RoadAssetFactory{
  constructor(lib){this.lib=lib;this.ownsLib=false}

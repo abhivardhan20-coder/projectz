@@ -207,6 +207,7 @@
     "game/src/world/resource-layout.mjs",
     "game/src/world/resource-world.mjs",
     "game/src/world/road-paint-atlas.mjs",
+    "game/src/world/roadside-vegetation.mjs",
     "game/src/world/service-waste.mjs",
     "game/src/world/shrub-layout.mjs",
     "game/src/world/shrub-world.mjs",

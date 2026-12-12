@@ -1,12 +1,13 @@
 /* Native 32-module road kit adapter. Keep the existing Hillview graph,
  * parcels and physical corridor dimensions authoritative. */
 import * as T from '../vendor/three.mjs';
-import {RK,MaterialLibrary,RoadAssetFactory} from '../assets/infrastructure/roads.mjs';
+import {RK,MaterialLibrary} from '../assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../assets/infrastructure/road-junction-core.mjs';
 import {roads,roadNodes,roadSection,scale,sites} from './layout.mjs';
 import {meshHeightAt,surfaceAt,terrainAllowsVegetation,WORLD_METRES} from './civil-mesh.mjs';
 import {stopBarPlan} from './traffic-dressing.mjs';
 import {roadPaintUV,appendPaintTriangles,buildRoadPaintAtlas,installRoadPaintLayer,roadSurfaceUV} from './road-paint-atlas.mjs';
+import {createRoadsideBladeGeometry,createRoadsideVegetation} from './roadside-vegetation.mjs';
 const HALF=roadSection.total/2,ASPHALT=roadSection.asphalt/2,VERGE=ASPHALT+roadSection.verge;
 const BOUNDARY=new Set(['NR','SR']),EPS=1e-6,OFFSET=.055;
 const pos=id=>roadNodes[id].map(v=>v*scale);
@@ -215,8 +216,8 @@ export function createModularRoadSystem(...args){
 export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weather=null}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';
- const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
- const sectors=new Map(),heightIndex=new Map(),paintIndex=new Map(),features={},details=[],paintModules=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0,paintSourceArea=0,paintCoveredArea=0,paintAtlas=null;
+ const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials;
+ const sectors=new Map(),heightIndex=new Map(),paintIndex=new Map(),features={},details=[],paintModules=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0,paintSourceArea=0,paintCoveredArea=0,paintAtlas=null,roadsideGeometry=null;
  let published=false;
  try{
   parent?.add(root);
@@ -281,7 +282,11 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
    // Check the full pavement index, including that of adjoining modules,
    // before publishing any relocated visual-only instances.
    const vegetation=s.veg.map(({q,v})=>roadTuft(q,v,heightAt)).filter(Boolean);plantCount+=vegetation.length;
-   if(factory&&vegetation.length){const v=factory.makeVegetation(vegetation);v.computeBoundingBox();v.matrixAutoUpdate=false;s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*9;draws++;}s.veg.length=0;root.add(s.group);
+   if(library&&vegetation.length){
+    roadsideGeometry??=createRoadsideBladeGeometry();
+    const v=createRoadsideVegetation(roadsideGeometry,mats.get('vegetation'),vegetation);
+    s.group.add(v);details.push({mesh:v,bounds:v.boundingBox});triangles+=v.count*roadsideGeometry.index.count/3;draws++;
+   }s.veg.length=0;root.add(s.group);
    // A sector can be long and thin. Its enclosing sphere reaches far
    // behind a viewer on the opposite bank. Include the plants and wind.
    s.bounds=new T.Box3().setFromObject(s.group).expandByScalar(.15);
@@ -301,6 +306,6 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weathe
   }
  }
  function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;if(!weather)library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
- function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();paintModules.length=0;details.length=0;paintAtlas?.dispose();library?.dispose();}
+ function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();paintModules.length=0;details.length=0;roadsideGeometry?.dispose();roadsideGeometry=null;paintAtlas?.dispose();library?.dispose();}
  return {root,plan,heightAt,update,prepareCamera,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,paintAtlas:paintAtlas?.stats()??null,wet}),dispose};
 }

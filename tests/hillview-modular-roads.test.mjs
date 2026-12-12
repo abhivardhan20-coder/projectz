@@ -1,9 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import * as T from '../game/src/vendor/three.mjs';
-import {RK} from '../game/src/assets/infrastructure/roads.mjs';
+import {RK,RoadAssetFactory} from '../game/src/assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../game/src/assets/infrastructure/road-junction-core.mjs';
 import {deriveConnectedRoadCore} from '../tools/extraction/derive-road-junction-core.mjs';
-import {roadModulePlan,roadTuft,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint,GameplayRoadMaterials,ROAD_TEXTURE_POLICY} from '../game/src/world/modular-roads.mjs';
+import {roadModulePlan,roadTuft,validateRoadPlan,createModularRoadSystem,buildRoads,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint,GameplayRoadMaterials,ROAD_TEXTURE_POLICY} from '../game/src/world/modular-roads.mjs';
 import {roads,roadNodes,scale,roadSection} from '../game/src/world/layout.mjs';
 import {heightAt,surfaceAt,terrainAllowsVegetation} from '../game/src/world/civil-mesh.mjs';
 import {movePlayer} from '../game/src/player/navigation.mjs';
@@ -221,4 +222,70 @@ test('Roadside grass grows outside exact pavement, including turning junctions',
   assert.ok(r.stats().triangles<=136346);
   console.log('Grounded foliage',rows.length,'/',seedCount,'legacy paved roots:',pavedOld,'road draws:',r.stats().draws);
  }finally{r.dispose();restore();}
+});
+
+
+test('Roadside instances use separate host geometry without changing the selected donor',()=>{
+ const source=fs.readFileSync(new URL('../game/src/assets/infrastructure/roads.mjs',import.meta.url));
+ assert.equal(createHash('sha256').update(source).digest('hex'),'88235c9f7af395896ec5d2ebaa5268cd287c005448034aba3f46e534066c69e3');
+ const donorMaterial=new T.MeshBasicMaterial(),donor=new RoadAssetFactory({materials:new Map([['vegetation',donorMaterial]])});
+ const seed={p:[1,2,3],angle:.5,w:.02,h:.15,color:[.2,.3,.4]},donorMesh=donor.makeVegetation([seed]);
+ let donorDisposals=0;
+ const onDonorDispose=()=>donorDisposals++;
+ donorMesh.geometry.addEventListener('dispose',onDonorDispose);
+ const restore=installCanvasDouble(),parent=new T.Group(),jobs=buildRoads({parent});
+ try{
+  let step;
+  do{step=jobs.next();}while(!step.done&&!parent.getObjectByName('batched vegetation'));
+  assert.equal(step.done,false);
+  const batches=[];
+  parent.traverse(mesh=>{if(mesh.isInstancedMesh)batches.push(mesh);});
+  assert.ok(batches.length>0);
+  const geometry=batches[0].geometry,roadTexture=parent.getObjectByName('Modular road asphalt2').material.map;
+  let geometryDisposals=0,meshDisposals=0,textureDisposals=0;
+  geometry.addEventListener('dispose',()=>geometryDisposals++);
+  roadTexture.addEventListener('dispose',()=>textureDisposals++);
+  for(const mesh of batches){
+   assert.equal(mesh.geometry,geometry);
+   assert.notEqual(mesh.geometry,donorMesh.geometry);
+   assert.equal(mesh.geometry.index.count,27);
+   assert.equal(mesh.geometry.attributes.position.count,15);
+   assert.ok(mesh.boundingBox&&!mesh.boundingBox.isEmpty()&&mesh.boundingSphere.radius>0);
+   assert.ok(mesh.instanceColor&&mesh.frustumCulled&&!mesh.castShadow);
+   mesh.addEventListener('dispose',()=>meshDisposals++);
+  }
+  // Resume this same build and verify all later batches borrow the same geometry.
+  let next;do{next=jobs.next();}while(!next.done);
+  const roads=next.value;
+  const finalBatches=[];
+  roads.root.traverse(mesh=>{if(mesh.isInstancedMesh)finalBatches.push(mesh);});
+  assert.ok(finalBatches.length>batches.length);
+  for(const mesh of finalBatches)assert.equal(mesh.geometry,geometry);
+  roads.dispose();roads.dispose();
+  assert.equal(geometryDisposals,1);
+  assert.equal(meshDisposals,batches.length);
+  assert.equal(textureDisposals,1);
+  assert.equal(donorDisposals,0);
+  assert.equal(parent.children.length,0);
+ }finally{jobs.return();donorMesh.geometry.removeEventListener('dispose',onDonorDispose);donorMesh.dispose();donorMaterial.dispose();restore();}
+});
+
+test('Canceling a partially assembled road retires its foliage buffers and shared geometry once',()=>{
+ const restore=installCanvasDouble(),parent=new T.Group(),jobs=buildRoads({parent});
+ try{
+  let mesh;
+  for(const progress of jobs){
+   if(progress.measurement?.label!=='Road sectors')continue;
+   mesh=parent.getObjectByName('batched vegetation');if(!mesh)continue;
+   let meshes=0,geometries=0;
+   mesh.addEventListener('dispose',()=>meshes++);
+   mesh.geometry.addEventListener('dispose',()=>geometries++);
+   jobs.return();jobs.return();
+   assert.equal(meshes,1);
+   assert.equal(geometries,1);
+   assert.equal(parent.children.length,0);
+   break;
+  }
+  assert.ok(mesh,'the cancellation must occur after a foliage batch exists');
+ }finally{jobs.return();restore();}
 });
