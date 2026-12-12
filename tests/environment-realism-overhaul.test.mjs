@@ -11,3 +11,11 @@ test('live Pine V1 mesh with shared prototypes and independent distance detail',
  finally{m?.dispose();a?.dispose();b?.dispose();await lib.close();}
 });
 test('woody leaves are reconstructed without changing persisted graph',()=>{const lib=new HostedPlantLibrary(T);try{for(const id of ['SW-01-01','SW-02-01','SW-03-01','SW-04-01','SW-08-01']){const e=lib.acquire(id,0);try{assert.equal(e.hostedRealism,true);assert.deepEqual(e.graph,Structure.createStructure(id));assert.notEqual(e.data.detail.triangles,Geometry.createPlantMesh(e.graph,0).detail.triangles);for(const g of Object.values(e.geometries))finite(g);}finally{lib.release(e);}}}finally{lib.dispose();}});
+
+test('Low preset retains close pine needles and switches to the authored distance canopy',async()=>{
+ const {pineViewDistance}=await import('../game/src/world/hillview-terrain-dressing.mjs');
+ const {choosePineDetail}=await import('../game/src/assets/environment/vegetation/conifer-r02/pine-v1-hosted.mjs');
+ for(const d of [1,5,8,9,10])assert.equal(pineViewDistance(d,'low'),d);
+ for(const quality of ['auto','high'])assert.equal(pineViewDistance(15,quality),15);
+ for(const prior of [0,1,2])assert.equal(choosePineDetail(pineViewDistance(15,'low'),prior),2);
+});

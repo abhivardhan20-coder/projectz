@@ -11,6 +11,12 @@ const span=scale*chunkSize, roadEnvelopes=roads.map(physicalRoadBounds),envelope
 const hits=(x,z,pad,[x0,z0,x1,z1])=>x+pad>x0&&x-pad<x1&&z+pad>z0&&z-pad<z1;
 function rng(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
 const cover=[['grassland','G2-02',.7],['grassland','G7-01',.6],['grassland','G8-01',.8],['ground-clutter','GC-09-01',.4],['ground-clutter','GC-02-01',.7],['shrubs-r02','SW-05-01',1.05]];
+// Keep the near tree unchanged. A 15 m mid-tier pine used 118,696
+// triangles on the low preset. Reuse the authored 39,765-triangle
+// variant once fine sprays are small in the eye or shoulder projection.
+export function pineViewDistance(distance,quality){
+ return quality==='low'?distance+Math.max(0,distance-10)*2.7:distance;
+}
 export function dressingPlan(cell){
  const [ix,iz]=cell.split(':').map(Number);if(![ix,iz].every(v=>Number.isInteger(v)&&v>=0&&v<10))throw Error('Invalid decoration cell '+cell);
  const rand=rng(0x5179+137*ix+3497*iz);
@@ -65,7 +71,14 @@ export function createTerrainDressing({onError=()=>{},library=null,interactive=t
   elapsed+=Math.max(0,Math.min(.25,dt??0));const rain=Number.isFinite(environment?.rain)?Math.max(0,Math.min(1,environment.rain)):0;wetness+=((environment?.wetness??rain)-wetness)*Math.min(1,Math.max(0,dt??0)*.6);library.setGroundClutterMoisture?.(wetness);
   if(current)return;
   const camera=environment?.camera?.position,actor=environment?.actorPosition;
-  if(camera||actor){const x=camera?.x??actor[0],z=camera?.z??actor[2];for(const cell of cells){const a=cell.assets.find(a=>a.handle?.needsDetail?.(Math.hypot(a.group.position.x-x,a.group.position.z-z)));if(a){try{a.handle.setView(Math.hypot(a.group.position.x-x,a.group.position.z-z));}catch(error){onError("pine detail",cell.tile.id,error);}break;}}}
+  if(camera||actor){
+   const x=camera?.x??actor[0],z=camera?.z??actor[2];
+   const distance=a=>pineViewDistance(Math.hypot(a.group.position.x-x,a.group.position.z-z),environment.quality);
+   for(const cell of cells){
+    const a=cell.assets.find(a=>a.handle?.needsDetail?.(distance(a)));
+    if(a){try{a.handle.setView(distance(a));}catch(error){onError('pine detail',cell.tile.id,error);}break;}
+   }
+  }
   const c=cells.find(c=>!c.loaded&&!c.cancelled);
   if(!c){
    if(naturalModule&&elapsed>=nextDetail){
