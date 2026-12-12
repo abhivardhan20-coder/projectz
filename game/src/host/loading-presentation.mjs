@@ -84,12 +84,18 @@ export function createLoadingPresentation(doc,observe=()=>{}){
   doc.getElementById('session-loading-status-slot').append(status);
   status.classList.remove('danger');progress.hidden=false;stage(id,message);layer.hidden=false;layer.focus({preventScroll:true});return true;
  }
+ // The panel controller has relinquished its focus trap. Keep this same
+ // generation mounted and restore the resulting menu state on exit.
+ function reclaim(id){
+  if(!current(id))return false;
+  priorInert=menu.inert;menu.inert=true;layer.focus({preventScroll:true});return true;
+ }
  function finish(id){
   if(!current(id))return false;
   settle(id,'cancelled');layer.hidden=true;active=null;progress.hidden=true;progress.removeAttribute('value');progress.removeAttribute('max');progress.setAttribute('aria-label','Loading game resources');home.append(status,progress);menu.inert=priorInert;return true;
  }
  function location(id,text){if(!current(id))return false;if(locationLabel&&locationLabel.textContent!==text)locationLabel.textContent=text;return true;}
- return {prepare,begin,screen,stage,settle,finish,current,location,get latest(){return event;},get active(){return active;}};
+ return {prepare,begin,screen,stage,settle,reclaim,finish,current,location,get latest(){return event;},get active(){return active;}};
 }
 
 // A visible document gets a paint opportunity before synchronous startup

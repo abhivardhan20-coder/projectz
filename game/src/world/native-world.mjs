@@ -9,7 +9,7 @@ import {createTerrainDressing} from './hillview-terrain-dressing.mjs';
 import {makeSiteLibrary,nativeSiteIds} from './native-sites.mjs';
 import {createGroundMaterials,makeSurfaceTexture} from './surface-detail.mjs';
 import {createBExterior} from './district-b-exterior.mjs';
-import {createTiledFarGround} from './far-ground-tiles.mjs';
+import {buildFarGround} from './far-ground-tiles.mjs';
 import {createTownDressing,yardPlan} from './town-dressing.mjs';
 import {createClimbingWorld} from './climbing-world.mjs';
 import {createShrubWorld} from './shrub-world.mjs';
@@ -18,7 +18,7 @@ import {createInteriorDetail} from './interior-detail.mjs';
 import {createVista} from './native-vista.mjs';
 import {updateSiteView} from './site-view.mjs';
 import {createGroundShading} from './ground-shading.mjs';
-import {createModularRoadSystem} from './modular-roads.mjs';
+import {buildRoads} from './modular-roads.mjs';
 import {createServiceWaste} from './service-waste.mjs';
 import {createWorkshopWorld} from './workshop-world.mjs';
 const palette={grass:0x687c50,woodland:0x46563a,asphalt:0x42464a,verge:0x778557,sidewalk:0xb1aea5,shore:0x938367,'estuary-bed':0x53696b};
@@ -43,14 +43,24 @@ function restore(id,a,save){
  if(save.kind==='utility'&&g.restoreState){g.restoreState(save.state);return;}
  if(save.kind!=='static')throw Error('Site state kind mismatch: '+id);
 }
-export function createNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,interactiveVegetation=true,woodlandSeason='summer',richTown=false,districtExtensions=false,nativeAssetLibrary=null,richInteriors=false,workshopTools=false,medicalProps=false,wearableStorage=false,woodlandVista=false,adaptiveVisibility=false,groundShading=false,roadRenderer=null,terrainRenderer=null,onError=()=>{}}={}){
+// Synchronous callers drain exactly the same deterministic construction steps.
+export function createNativeWorld(...args){
+ const jobs=buildNativeWorld(...args);
+ let result;
+ do{result=jobs.next();}while(!result.done);
+ return result.value;
+}
+export function* buildNativeWorld({parent=null,civilMaterials=null,siteOptions={},streamOptions={},decorateSite=null,dressTerrain=false,interactiveVegetation=true,woodlandSeason='summer',richTown=false,districtExtensions=false,nativeAssetLibrary=null,richInteriors=false,workshopTools=false,medicalProps=false,wearableStorage=false,woodlandVista=false,adaptiveVisibility=false,groundShading=false,roadRenderer=null,terrainRenderer=null,onError=()=>{}}={}){
  const root=new T.Group();root.name='HillviewAlphaWorld';parent?.add(root);
+ if(richTown)yield {message:'Preparing ground materials…'};
  const foundry=richTown&&terrainRenderer&&!civilMaterials?createFoundryGround({renderer:terrainRenderer}):null;
  const surface=richTown&&!civilMaterials&&!foundry?createGroundMaterials():null;
  const mats=civilMaterials??surface?.materials??MATERIALS.map(name=>new T.MeshStandardMaterial({name,color:palette[name],roughness:.94}));
  if(mats.length!==MATERIALS.length)throw Error('Civil materials must match the canonical material table');
- const far=richTown?createTiledFarGround(mats,{foundry}):null;if(far)root.add(far.group);
- const modularRoads=richTown&&roadRenderer?createModularRoadSystem({parent:root,renderer:roadRenderer}):null;
+ const far=richTown?(yield* buildFarGround(mats,{foundry})):null;if(far)root.add(far.group);
+ if(richTown&&roadRenderer)yield {message:'Creating road materials…'};
+ const modularRoads=richTown&&roadRenderer?(yield* buildRoads({parent:root,renderer:roadRenderer})):null;
+ yield {message:'Preparing buildings and interiors…'};
  const bExterior=richTown?createBExterior(T,heightAt,makeSurfaceTexture('sidewalk',256)):null;if(bExterior)root.add(bExterior.group);
  const climbing=dressTerrain?createClimbingWorld({onError}):null,shrubs=dressTerrain||richTown?createShrubWorld({onError}):null;
  const town=richTown?createTownDressing({onError,climbing,shrubs,modularRoads:!!modularRoads,roadSurface:modularRoads?.heightAt,naturalClutter:dressTerrain,groundTrees:async()=>{if(vista){vista.tick();await vista.whenIdle();}return vista?.placements()??[];}}):null;

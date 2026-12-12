@@ -6,10 +6,20 @@ import {MATERIALS,makeCivilChunk} from './civil-mesh.mjs';
 import {size,chunkSize} from './layout.mjs';
 import {foundryAttributes,foundryFarChunk} from './foundry-render.mjs';
 
-export function createTiledFarGround(materials,{span=2,foundry=null}={}){
+// Synchronous callers drain exactly the same deterministic construction steps.
+export function createTiledFarGround(...args){
+ const jobs=buildFarGround(...args);
+ let result;
+ do{result=jobs.next();}while(!result.done);
+ return result.value;
+}
+export function* buildFarGround(materials,{span=2,foundry=null}={}){
  const count=size/chunkSize;
  if(!Number.isInteger(span)||span<1||span>count||materials.length!==MATERIALS.length)throw Error('Invalid far terrain configuration');
  const group=new T.Group();group.name='Spatial distant terrain';const tiles=[];let disposed=false,coarseCells=0,savedTriangles=0,maxSampleError=0;
+ const total=Math.ceil(count/span)**2;
+ const message='Building distant terrain…',label='Terrain tiles';
+ yield {message,measurement:{completed:0,total,label}};
  for(let z=0;z<count;z+=span)for(let x=0;x<count;x+=span){
   const p=[],n=[],uv=[],cells=[],fields={terrainMat0:[],terrainMat1:[],terrainMat2:[],terrainAux:[]};
   for(let j=z;j<Math.min(z+span,count);j++)for(let i=x;i<Math.min(x+span,count);i++){
@@ -26,6 +36,7 @@ export function createTiledFarGround(materials,{span=2,foundry=null}={}){
   const index=new T.BufferAttribute(new Uint32Array(length),1).setUsage(T.DynamicDrawUsage);geo.setIndex(index);geo.computeBoundingBox();geo.computeBoundingSphere();
   const mesh=new T.Mesh(geo,foundry?.material??materials);mesh.name='Far ground '+x+':'+z;mesh.receiveShadow=true;group.add(mesh);
   tiles.push({mesh,cells,mask:null,triangles:0});
+  yield {message,measurement:{completed:tiles.length,total,label}};
  }
  function setActiveCells(ids){
   if(disposed)return;const active=new Set(ids??[]);

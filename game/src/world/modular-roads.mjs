@@ -82,12 +82,22 @@ function addHeightTriangles(index,p,ids){
   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){const k=x+':'+z;if(!index.has(k))index.set(k,[]);index.get(k).push(t);}
  }
 }
-export function createModularRoadSystem({parent,renderer,materials=null,sectorSize=75}={}){
+// Synchronous callers drain exactly the same deterministic construction steps.
+export function createModularRoadSystem(...args){
+ const jobs=buildRoads(...args);
+ let result;
+ do{result=jobs.next();}while(!result.done);
+ return result.value;
+}
+export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';parent?.add(root);
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
  const sectors=new Map(),heightIndex=new Map(),features={},details=[];let disposed=false,wet=false,triangles=0,plantCount=0,draws=0;
  try{
+  const message='Preparing road geometry…',label='Road modules',total=plan.length;
+  let completed=0;
+  yield {message,measurement:{completed,total,label}};
   for(const q of plan){
    const key=Math.floor(q.x/sectorSize)+':'+Math.floor(q.z/sectorSize);let sector=sectors.get(key);if(!sector){sector={buffers:new Map(),veg:[],group:new T.Group()};sector.group.name='Road sector '+key;sectors.set(key,sector);}
    const kit=q.junction?JunctionKit:RK,data=kit.build(q.asset,{seed:q.seed,lod:q.lod,wearLevel:2,markingStyle:'double-yellow',potholes:true,stormDrains:q.stormDrains,vegetationDensity:.7,rotation:q.rotation,worldX:q.x,worldZ:q.z,openPorts:q.openPorts});
@@ -99,7 +109,9 @@ export function createModularRoadSystem({parent,renderer,materials=null,sectorSi
     for(let i=0;i<p.length;i+=3){dst.p.push(p[i],p[i+1],p[i+2]);dst.uv.push(p[i],p[i+2]);}for(const v of b.c)dst.c.push(v);for(const i of b.i)dst.i.push(i+off);
    }
    for(const v of data.vegetation){sector.veg.push({...v,p:transformRoadPoint(q,v.p,'concrete'),angle:v.angle+q.rotation});plantCount++;}
+   yield {message,measurement:{completed:++completed,total,label}};
   }
+  yield {message:'Assembling road sectors…'};
   // Existing crosswalks and road top geometry remain canonical. Add only the
   // approach stop bars missing from the junction donor, sampled on real road triangles.
   for(const bar of stopBarPlan()){

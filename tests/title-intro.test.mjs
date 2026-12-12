@@ -43,3 +43,7 @@ test('failed game graph releases title and presents safe reload without enabling
  for(const id of ['new','continue','settings'])assert.equal(x.nodes.get(id).disabled,true);
  assert.match(x.nodes.get('status').textContent,/existing saves are unchanged/);assert.equal(x.nodes.get('reload').textContent,'Reload game');assert.equal(x.scheduled.size,0);
 });
+test('late intro cleanup cannot release the loading or settings focus trap',()=>{
+ const x=fixture();x.intro.ready();assert.equal(x.menu.inert,false);
+ x.menu.inert=true;x.transition();assert.equal(x.menu.inert,true);
+});

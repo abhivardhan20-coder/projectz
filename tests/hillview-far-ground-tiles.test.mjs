@@ -19,3 +19,15 @@ test('far terrain preserves canonical map coverage while excluding streamed cell
   const submitted=far.group.children.filter(m=>frustum.intersectsObject(m)).reduce((n,m)=>n+m.geometry.drawRange.count/3,0);assert.ok(submitted<expected*.75,`${submitted} / ${expected}`);console.log('Far terrain triangles in test camera',submitted,'of',expected);
  }finally{far.dispose();far.dispose();materials.forEach(m=>m.dispose());}
 });
+test('cooperative build counts constructed tiles, with the same geometry as synchronous preparation',async()=>{
+ const {buildFarGround}=await import('../game/src/world/far-ground-tiles.mjs');
+ const materials=MATERIALS.map(()=>new T.MeshBasicMaterial()),jobs=buildFarGround(materials,{span:4});
+ let result=jobs.next(),n=0;
+ while(!result.done){
+  assert.deepEqual(result.value.measurement,{total:9,completed:n++,label:'Terrain tiles'});
+  await Promise.resolve();result=jobs.next();
+ }
+ const sync=createTiledFarGround(materials,{span:4});
+ try{assert.equal(n,10);assert.deepEqual(result.value.stats(),sync.stats());}
+ finally{sync.dispose();result.value.dispose();materials.forEach(m=>m.dispose());}
+});

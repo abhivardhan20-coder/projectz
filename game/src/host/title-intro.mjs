@@ -17,7 +17,7 @@ export function createTitleIntro(doc,win){
   if(finished)return;finished=true;
   if(timer!==null)win.clearTimeout(timer);
   const restore=focus||title.contains(doc.activeElement);
-  lifetime.abort();title.remove();menu.inert=false;
+  lifetime.abort();title.remove();if(!ready)menu.inert=false;
   if(restore)doc.getElementById('game-title')?.focus({preventScroll:true});
  }
  function artwork(loaded){
@@ -29,11 +29,10 @@ export function createTitleIntro(doc,win){
   fallback.hidden=branded;
  }
  function menuReady(){
-  if(finished||ready)return;ready=true;
+  if(finished||ready)return;ready=true;menu.inert=false;
   // Never hold up a ready application for slow artwork or reduced motion.
   if(reduced()||title.dataset.art==='pending'){finish();return;}
   stage('Main menu ready.');
-  menu.inert=false;
   title.classList.add('leaving');
   // Transition events normally complete this; a bounded cleanup guard also
   // handles disabled CSS transitions, canceled animation or background tabs.

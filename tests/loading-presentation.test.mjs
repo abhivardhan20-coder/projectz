@@ -84,3 +84,9 @@ test('Continue preserves the same layer, inert menu and session until a validate
  release();await task;ui.settle(5);ui.finish(5);assert.equal(events.at(-1).status,'completed');
  assert.equal(n.menu.inert,false);assert.ok(events.every(e=>e.generation===5));
 });
+test('Continue reclaims the menu after a preceding panel ends without unmounting',()=>{
+ const {ui,nodes:n}=fixture();n.menu.inert=true;ui.begin(7,{screen:'continue'});
+ n.menu.inert=false;assert.equal(ui.reclaim(6),false);assert.ok(ui.reclaim(7));
+ assert.equal(n.menu.inert,true);assert.equal(n['session-loading'].hidden,false);
+ ui.finish(7);assert.equal(n.menu.inert,false);
+});

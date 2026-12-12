@@ -10,7 +10,7 @@ import {seedWorkshopStock} from '../gameplay/resource-stock.mjs';
 import {migrateWorkshopStock,isWorkshopItem,hasRepairTool,controlsFor,workshopChannels,TOOL_ITEMS,validToolContainer} from '../gameplay/workshop-state.mjs';
 /* Local development host. No production certification or fallback substitute assets. */
 import * as T from '../vendor/three.mjs';
-import {createNativeWorld} from '../world/native-world.mjs';
+import {buildNativeWorld} from '../world/native-world.mjs';
 import {sites,scale,roads,cellAt,districts} from '../world/layout.mjs';
 import {heightAt,terrainTypeAt} from '../world/civil-mesh.mjs';
 import {terrainTypeDefinitions} from '../world/terrain-regions.mjs';
@@ -249,7 +249,7 @@ async function startGame(saved,graphicsOptions={},continuation=null){
  menu.hidden=false;hud.hidden=true;panelNavigation.end({restore:false});
  $('settings').disabled=$('new').disabled=$('continue').disabled=true;clearPlayerInput();
  try{
-  if(continuation!==null)loadingPresentation.screen(id,'initial','Preparing session…');
+  if(continuation!==null){loadingPresentation.reclaim(id);loadingPresentation.screen(id,'initial','Preparing session…');}
   else if(!loadingPresentation.begin(id,{message:'Preparing session…'}))throw Error('Another initialization is active');
   if(saveJob){loadingPresentation.stage(id,'Waiting for pending save…');await saveJob;}
   if(streaming){loadingPresentation.stage(id,'Finishing previous stream…');await streaming.catch(()=>{});}
@@ -283,12 +283,29 @@ async function startGame(saved,graphicsOptions={},continuation=null){
   if(completed%32===0||completed===total)loadingPresentation.stage(id,'Validating native asset metadata…',
    {completed,total,label:'Registry records'},{resource});
  }});
+ if(!library.entries.size)throw Error('Invalid native registry');
  if((registry.oakKitchenQA===true)!==oakQA)throw Error('Oak QA build marker mismatch');
  loadingPresentation.stage(id,'Preparing required world resources…');
  await yieldLoadingPaint(document);checkStartup(id);
  const oakLibrary=oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null;
  furnisher=createHomeFurnisher(library,{oakLibrary,useConverted:params.get('nativeFurnishings')==='on',useWave:new URLSearchParams(location.search).get('dressing')!=='off'});
- world=createNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});
+ const construction=buildNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});
+ // Coalesce cheap adjacent steps. Never use elapsed time as a work count.
+ let checkpoint=performance.now(),lastMessage='';
+ for(;;){
+  const job=construction.next();
+  if(job.done){world=job.value;break;}
+  const {message,measurement=null}=job.value;
+  const overBudget=performance.now()-checkpoint>=14;
+  if(overBudget||lastMessage!==message||measurement?.completed===measurement?.total){
+   loadingPresentation.stage(id,message,measurement);lastMessage=message;
+  }
+  if(overBudget){
+   await yieldLoadingPaint(document);
+   checkpoint=performance.now();
+  }
+ }
+ checkStartup(id);
  if(saved)loadingPresentation.screen(id,'continue','Restoring saved world state…');
  else loadingPresentation.stage(id,'Creating survival session…');
  state=saved??newGame([start[0],heightAt(start[0],start[2]),start[2]]);if(saved&&(state.world.sites?.D01?.marketRevision??0)<4){for(const id of Object.keys(state.world.containers)){const suffix=/^D01:stock:REF_0[1-5]$/.test(id)?':freezer2':/^D01:stock:PRODUCE_[0-3]$/.test(id)?':stand2':null;if(suffix&&!Object.hasOwn(state.world.containers,id+suffix))state.world.containers[id+suffix]={};}}world.climbing?.bindState(state);world.shrubs?.bindState(state);world.waste?.bindState(state);world.town?.clutter.bindState(state);world.town?.resources.bindState(state);world.workshop?.bindState(state);world.medical?.bindState(state);world.wearables?.bindState(state);flashlightView=createPortableLightingView(camera,{scene,world,render:true,onError:(...e)=>console.error(...e)});flashlightView.bindState(state);world.stream.loadSnapshot(state.world.sites);
