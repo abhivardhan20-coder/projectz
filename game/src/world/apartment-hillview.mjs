@@ -143,9 +143,11 @@ function finishApartments(m){
      const x=.5*(start+end);
      m.box('toeKick',x,h+.083,z-side*.095,end-start,.16,.046);
      // Recessed wainscot and narrow floor edging reuse the floor kit.
+     // The 8 mm paint layer ends 85 mm from the partition centre.
+     // The terrazzo surface ends 12 mm above the slab.
      const finish=(f+(m.cfg.seed%3)+Number(side>0))%3;
-     m.box(['wood','concrete','metal'][finish],x,h+.527,z-side*.077,end-start,.723,.012);
-     m.box('toeKick',x,h+.006,z-side*.173,end-start,.009,.09);
+     m.box(['wood','concrete','metal'][finish],x,h+.527,z-side*.099,end-start,.723,.016);
+     m.box('toeKick',x,h+.014,z-side*.173,end-start,.006,.09);
      m.box('wood',x,h+.971,z-side*.101,end-start,.093,.055);
      // Capped handrail with recessed clips, ending at each jamb.
      m.box('wood',x,h+1.033,z-side*.115,end-start,.027,.078);

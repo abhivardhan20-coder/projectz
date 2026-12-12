@@ -128,6 +128,13 @@ function reviewBoot(host){
      const c=a.localToWorld([0,0,0]),u=a.localToWorld([0,0,-1]);
      scene.fog=null;plan(c[0],c[2],apt?20:16,[u[0]-c[0],0,u[2]-c[2]]);
     }
+    if(name==='exam-lit'||name==='exam-outage'){
+     const a=site('C01');
+     aim(a.localToWorld([.47,1.68,.76]),a.localToWorld([2.32,1.25,3.69]),58);
+     const assets=a.group.medical.records.filter(r=>r.spec.room==='exam-1'&&r.root.visible).map(r=>r.spec.id);
+     if(!assets.some(id=>id.endsWith('exam-bed-1')))throw Error('Exam room did not stream');
+     subject={power:state.world.power,assets};
+    }
     if(name==='desk'){const a=site('C01');aim(a.localToWorld([2.2,1.67,-3.24]),a.localToWorld([6.4,1.18,-2.4]),51);}
     if(name==='arrival')aim([116,9,236],[86,8,221],47);
     if(name==='power')aim([249,5.7,231],[238,3,207],51);
@@ -155,6 +162,30 @@ function reviewBoot(host){
      const p=actor.position.toArray(),h=turn?.91:face?1.57:view===0?1.48:.9;
      subject={position:p,yaw:actor.rotation.y,angle:a};
      aim([p[0]+r*Math.sin(a),p[1]+h+.06,p[2]+r*Math.cos(a)],[p[0],p[1]+h,p[2]],37);
+    }
+    if(name==='trail-walk'){
+     const p=state.player,start=p.position.slice(),frames=[];
+     host.keys.press('KeyW','KeyW');
+     try{
+      for(let i=0;i<180;i++){
+       host.simulate(FIXED);
+       frames.push({position:p.position.slice(),mode:host.locomotion.mode});
+       if((i+1)%60===0){
+        camera.position.fromArray(p.position);camera.position.y+=1.62;
+        adventurer.place(camera.position,p.yaw,1.62);
+        adventurer.project(camera,angle,p.yaw,0);
+        world.tick(FIXED,camera,env);
+        await Promise.all(producers.map(q=>q?.whenIdle?.()));
+        renderer.render(scene,camera);
+        const image=canvas.toDataURL('image/png');
+        await window.writeStudy(image,{name:String(i+1),position:camera.position.toArray(),actor:p.position.slice(),
+         projection:camera.projectionMatrix.toArray(),world:camera.matrixWorld.toArray(),
+         resolution:[canvas.width,canvas.height],renderer:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}});
+       }
+      }
+     }finally{host.keys.release('KeyW');}
+     if(!(start[2]-p.position[2]>3))throw Error('No forward trail travel');
+     subject={start,frames};
     }
     if(name==='stair'||name==='b02-stair'||name==='wading'){
      const p=state.player,start=p.position.slice(),frames=[];
@@ -270,7 +301,10 @@ function reviewBoot(host){
    };
 }
 // Optional local close-ups are not part of the fixed archival CI matrix.
-const localPlans=[['workshop-torch','workshop-night',0,null,1,'clear'],['survivor-face','residential-street',-.11,[148.8,170,151,127]]];
+const localPlans=[
+ ['exam-lit','clinic',-.12,null,22,'clear'],['exam-outage','clinic',-.12,null,22,'clear'],
+ ['trail-walk','woodland',-.14],
+ ['workshop-torch','workshop-night',0,null,1,'clear'],['survivor-face','residential-street',-.11,[148.8,170,151,127]]];
 async function run(){
  const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
  const revision=git('rev-parse','HEAD'),out=path.resolve(process.env.PZ_REPORT||'qa-artifacts/silent/current');
@@ -304,18 +338,25 @@ async function run(){
     // Same local lower-flight start (-2.72, .30, 2.825) in the west-facing block.
     state.player.position=[239.85000009536742,1.4304347826086954,73.22];state.player.yaw=0;
    }
+   if(name==='exam-outage'||name==='exam-lit'){
+    // Player and lens both in exam 1. The medical system uses the
+    // player's room on the far side of the closed reception partition.
+    state.world.power=name==='exam-lit';
+    state.player.position=[210.98,2.009565217391305,129.74];
+    state.player.yaw=Math.atan2(1.8,2.93);
+   }
    if(name==='serving')state.player.hunger=56;
    const page=await browser.newPage({viewport:{width:1920,height:1080},reducedMotion:'reduce'}),errors=[];
    page.setDefaultTimeout(150000);console.log('Starting',name,new Date().toISOString());
    page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
    try{
-    if(name==='motion')await page.exposeFunction('writeStudy',async(image,data)=>{
+    if(['motion','trail-walk'].includes(name))await page.exposeFunction('writeStudy',async(image,data)=>{
      const bytes=Buffer.from(image.split(',')[1],'base64');
-     const stem=path.join(out,'motion-'+data.name);
+     const stem=path.join(out,name+'-'+data.name);
      await fs.writeFile(stem+'.png',bytes);
      await fs.writeFile(stem+'.json',JSON.stringify({...data,revision,hostSHA256:digest(raw),tourSHA256:digest(await fs.readFile(__filename)),sha256:digest(bytes)},null,2)+'\n');
-     console.log('Study',data.name,data.draws,data.triangles);
+     console.log('Study',data.name,data.draws??data.renderer.calls,data.triangles??data.renderer.triangles);
     });
     await page.addInitScript(()=>{
      window.reviewLongTasks=[];

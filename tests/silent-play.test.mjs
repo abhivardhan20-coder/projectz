@@ -67,8 +67,19 @@ test('Clinic power follows the circuit, and passive trim does not change collisi
  const a=await createClinic();
  try{
   const g=a.group,n=g.children.length,boxes=structuredClone(a.collision()),release=siteFinish(a);
-  g.clinicPower(false);assert.equal(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity,0);
-  g.clinicPower(true);assert.ok(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity>0);
+  const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <opaque_fragment>'};
+  g.getObjectByName('Clinic slab').material.onBeforeCompile(shader);
+  const trim=g.getObjectByName('Parcel trim C01').geometry.attributes.position;
+  let rails=0;
+  for(let i=0;i<trim.count;i++){
+   if(trim.getZ(i)<4.41||trim.getY(i)<1.05||trim.getY(i)>2.22)continue;
+   rails++;
+   for(const x of [-6.6,-2.2,2.2,6.6])assert.ok(Math.abs(trim.getX(i)-x)>.825);
+  }
+  assert.ok(rails>0);
+  g.clinicPower(false);assert.equal(shader.uniforms.pzClinicalPower.value,0);
+  assert.equal(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity,0);
+  g.clinicPower(true);assert.equal(shader.uniforms.pzClinicalPower.value,1);assert.ok(g.getObjectByName('Fluorescent diffuser').material.emissiveIntensity>0);
   assert.deepEqual(a.collision(),boxes);release();assert.equal(g.children.length,n);
  }finally{a.dispose();}
 });

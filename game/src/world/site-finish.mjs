@@ -296,18 +296,19 @@ export function siteFinish(site){
   for(let i=0;i<4;i++)block(6.746,.89+.023*i,-2.413+i*.014,.354,.022,.245,i===2?0x97846a:cream);
   for(let i=0;i<7;i++)block(6.746,.983,-2.434+i*.024,.211,.002,.004,steel);
   // Wall-mounted diagnostic rails, vacuum ports, tubing and task heads.
-  // Each set sits behind its own bed, above the adjustable backrest.
-  for(const [i,x] of [7.3,2.65,-1.7,-6.2].entries()){
-   block(x,1.565,4.647,1.62,.223,.091,teal);
-   block(x,1.60,4.592,1.54,.144,.039,cream);
+  // The rear windows start at 1.05 m. Mount on the solid return
+  // of treatment and the two exam rooms, clear of the sashes.
+  for(const [i,x] of [8.12,.63,-.817].entries()){
+   block(x,1.565,4.647,.941,.223,.091,teal);
+   block(x,1.60,4.592,.91,.144,.039,cream);
    for(let j=0;j<3;j++){
-    const u=x-.46+j*.19;
+    const u=x-.38+j*.156;
     block(u,1.625,4.565,.084,.087,.031,[0x466c60,0xb69746,steel][j]);
     block(u,1.646,4.531,.033,.047,.043,bronze);
    }
-   block(x+.478,1.426,4.522,.394,.479,.147,0x979d94);
-   block(x+.478,1.501,4.439,.352,.349,.021,0x293732);
-   for(let k=0;k<3;k++)block(x+.368+.084*k,1.448,4.437,.056,.023,.02,k===i?teal:cream);
+   block(x+.248,1.426,4.522,.394,.479,.147,0x979d94);
+   block(x+.248,1.501,4.439,.352,.349,.021,0x293732);
+   for(let k=0;k<3;k++)block(x+.138+.084*k,1.448,4.437,.056,.023,.02,k===i?teal:cream);
   }
   // Wall files, a hand-rub dispenser and chart trays above the chair line.
   for(const x of [-7.94,-4.39,2.83]){

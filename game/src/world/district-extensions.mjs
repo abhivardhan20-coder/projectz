@@ -133,7 +133,29 @@ export async function createClinic(){
     #include <opaque_fragment>
    `);
   };
+  // Reuse the sealed floor and partition materials to catch fluorescent
+  // bounce. The electrical grid controls these surfaces and the diffusers
+  // together. No ambient change outside C01 or additional light passes.
+  const bounce={value:0};
+  for(const receiver of [floor,mat.partition]){
+   const compile=receiver.onBeforeCompile,key=receiver.customProgramCacheKey();
+   receiver.onBeforeCompile=function(shader,renderer){
+    compile.call(this,shader,renderer);
+    shader.uniforms.pzClinicalPower=bounce;
+    shader.uniforms.pzClinicCentre={value:group.position};
+    shader.vertexShader='varying vec3 pzClinicPoint;\n'+shader.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n pzClinicPoint=(modelMatrix*vec4(transformed,1.)).xyz;');
+    shader.fragmentShader='uniform vec3 pzClinicCentre; uniform float pzClinicalPower; varying vec3 pzClinicPoint;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     vec3 pos=pzClinicCentre-pzClinicPoint;
+     vec2 delta=vec2(mod(pos.x,4.5)-2.25,mod(pos.z-.075,4.95)-2.475);
+     float shape=1.-smoothstep(0.,3.45,length(delta));
+     outgoingLight+=pzClinicalPower*diffuseColor.rgb*vec3(.074,.087,.083)*(.32+.68*shape);
+     #include <opaque_fragment>`);
+   };
+   receiver.customProgramCacheKey=()=>key+'-clinic-bounce-1';
+  }
   group.clinicPower=power=>{
+   bounce.value=power?1:0;
    ceiling.emissiveIntensity=power?.34:0;
    light.emissiveIntensity=power?1.15:0;
   };
