@@ -15,7 +15,7 @@ test('market recipe has three checkout lanes and real product and navigation dat
 test('furnished apartment and market geometry exposes native collision, door actions, and navigation metadata',()=>{
  const restore=installCanvasDouble(),l=makeSiteLibrary({textureSize:64,utilityQuality:'mobile'});try{for(const id of ['B01','B02','D01']){const a=l.instantiate(id);assert.ok(a.collision().length>100);const nav=a.navigation();assert.ok(nav.nodes.length>100);assert.ok(a.group.model.components.some(c=>c.id==='MAIN_ENTRY'));const door=a.group.model.components.find(c=>c.id==='MAIN_ENTRY');assert.equal(a.group.setDoorState('MAIN_ENTRY','open'),true);assert.equal(door.state,'open');assert.equal(a.group.setDoorState('MAIN_ENTRY','closed'),true);assert.equal(door.state,'closed');assert.ok(a.group.children.length>0);if(id.startsWith('B')){assert.equal(a.group.model.units.length,id==='B01'?12:16);assert.equal(a.group.model.parts.some(p=>['ground','landscape'].includes(p.zone)),false);}else{assert.equal(a.group.model.cfg.checkoutCount,3);assert.equal(a.group.model.products.length,0);assert.ok(a.group.retail.rows.length>100);assert.equal(a.group.model.parts.some(p=>p.zone==='Site'&&['ground','asphalt'].includes(p.mat)),false);}a.dispose();}assert.deepEqual(l.liveIds(),[]);}finally{l.dispose();restore();}});
 
-test('A01 clay is a shared native presentation finish with exact donor geometry and states',()=>{
+test('A01 retains the original in-game shingle finish; archived clay candidate keeps exact geometry and states',()=>{
  const a=new SuburbanHouseFactory(THREE,{textureSize:64});
  const b=new HillviewHouseFactory(THREE,{textureSize:64});
  const sites=makeSiteLibrary({textureSize:64,utilityQuality:'mobile'});
@@ -24,7 +24,12 @@ test('A01 clay is a shared native presentation finish with exact donor geometry 
   const placed=sites.instantiate('A01'),neighbor=sites.instantiate('A02');
   const meshes=group=>{const result=[];group.traverse(o=>{if(o.isMesh)result.push(o);});return result;};
   const oldMeshes=meshes(old),newMeshes=meshes(current),roof=newMeshes.find(o=>o.material.name==='A01 rolled clay roof').material;
-  assert.equal(meshes(placed.group).some(o=>o.material.name===roof.name),true);
+  assert.equal(meshes(placed.group).some(o=>o.material.name===roof.name),false);
+  const originalRoof=a.material('roof',placed.group.userData.houseModel.config);
+  assert.ok(meshes(placed.group).some(o=>o.material.map?.repeat.equals(originalRoof.map.repeat)
+   &&o.material.color.equals(originalRoof.color)
+   &&o.material.map.image.width===originalRoof.map.image.width
+   &&Buffer.from(o.material.map.image.data).equals(Buffer.from(originalRoof.map.image.data))));
   assert.equal(meshes(neighbor.group).some(o=>o.material.name===roof.name),false);
   assert.deepEqual(current.serialize(),old.serialize());
   assert.deepEqual(current.getCollisionShapes(),old.getCollisionShapes());

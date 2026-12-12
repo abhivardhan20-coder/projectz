@@ -54,7 +54,9 @@ Paired native 1080p in-engine comparisons at the same 70° shoulder camera cover
 
 A separate hosted startup failure named the A01 sofa but did not print a nested cause. Local fault injection on the same exact native sofa verified that a dropped binary response after valid headers previously failed at one request. With the bounded read retry, the same actual Chromium WebGL2 loader recovered at two requests and rendered its 15,300 triangles. Invalid, oversized, redirected and intentionally cancelled bodies still fail closed; the retry does not replace an asset or change geometry. The earlier hosted failure is not attributed conclusively to this transport condition.
 
-## A01 exterior: weathered clay roof finish
+## A01 exterior: weathered clay roof trial
+
+Owner chose the earlier dark shingle look from the matched porch pair. Live A01 uses the original donor material; the clay candidate stays in source for inspection and is not in the public runtime bundle. The comparison below records the earlier trial, not the selected look.
 
 The registered gameplay view toward A01 showed a dark, nearly flat roof where refs 005 and 006 call for warm, overlapping tile courses. The Hillview house presentation factory now binds slope-aligned 28 cm clay tiles on A01 only. Three small procedural maps express rolled crests, lap shadows, restrained aging and varied roughness. The original selected house factory remains byte-identical; no geometry, positions, collision, entry state or save data changed, and neighboring palettes are untouched. The gables and garage remain where the approved map and donor put them, rather than following a composition difference in ref 006.
 
