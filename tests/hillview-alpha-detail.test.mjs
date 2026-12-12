@@ -80,3 +80,24 @@ test('MID south-east birch has one stable planted root, clear road geometry and 
  }finally{await v.close();restore();}
  assert.equal(parent.children.length,0);
 });
+
+test('cloud banks retain the existing filtered sample budget and weather authority',()=>{
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(),atmosphere=createAtmosphere(scene);
+ scene.fog=new T.Fog(0xffffff,22,250);
+ const sky=scene.getObjectByName('Hillview atmosphere'),mat=sky.material,map=mat.uniforms.cloudMap.value;
+ let retired=0;map.addEventListener('dispose',()=>retired++);
+ try{
+  assert.equal((mat.fragmentShader.match(/texture2D\(cloudMap/g)??[]).length,3);
+  const states=[Object.freeze({cloudCover:0,rain:0}),Object.freeze({cloudCover:.43,rain:0,wetness:.33}),Object.freeze({cloudCover:.95,rain:0,wetness:.024}),Object.freeze({cloudCover:.90,rain:.5,wetness:.825})];
+  const fog=[];
+  for(const w of states){
+   atmosphere.update(camera,16.25,w,58500);
+   assert.equal(mat.uniforms.overcast.value,w.cloudCover);
+   assert.equal(mat.uniforms.cloudMap.value,map);
+   assert.equal(scene.getObjectByName('Hillview atmosphere'),sky);
+   fog.push([scene.fog.near,scene.fog.far]);
+  }
+  assert.equal(fog[0][0],22);assert.deepEqual(fog[0],fog[1]);assert.ok(fog[2][1]<fog[1][1]);assert.ok(fog[3][1]<fog[2][1]);
+ }finally{atmosphere.dispose();}
+ assert.equal(retired,1);assert.equal(scene.children.length,0);
+});

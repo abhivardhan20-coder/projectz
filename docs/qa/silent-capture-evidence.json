@@ -6284,6 +6284,930 @@
         }
       },
       "scope": "Distant exterior silhouettes only. No geometry or placement change to any on-map vegetation, building or road. Capture workload, not RTX 2050 FPS or artistic acceptance."
+    },
+    {
+      "id": "fidelity-six-state-cloud-separation",
+      "references": [
+        "PZ_REF_001",
+        "PZ_REF_024",
+        "PZ_REF_026"
+      ],
+      "status": "verified_local_capture_not_parity",
+      "reproduction": {
+        "command": "node tools/qa/silent-tour.cjs morning noon crossing overcast rain night",
+        "camera": "registered original crossing shoulder, unchanged",
+        "engine": "Chromium 141.0.7390.37 SwiftShader WebGL2 / native 1920x1080"
+      },
+      "source": {
+        "baselineRevision": "a5ae8a7189e8b074d883e15fb294b3c680aeb7fd",
+        "baselinePackageManifestSHA256": "3c3ab5eef3930eb9d2e181906436089213f05dfe7b419ddee214f2653e478bb4",
+        "isolatedCandidatePackageManifestSHA256": "9504bcb00716318fe7c7501854f9d0812f7e7cd3cf90dc4cae5563c86d5068a7",
+        "atmosphereSourceSHA256": "e1f8c7551cb672e29616aba3c902f6dbe3fee1177395a6ed33fad0aa4d156cf8"
+      },
+      "pairs": [
+        {
+          "state": "morning",
+          "before": {
+            "name": "morning",
+            "hour": 6.6,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.23927902910548782,
+                0.577478693061755
+              ],
+              "windSpeed": 0.6250888694497587,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "ddd0d6dcdf0fd511bce2f417834555978c1a62a3de3fb359d95ae31f9f435749",
+            "bytes": 3486291,
+            "renderer": {
+              "geometries": 474,
+              "textures": 237,
+              "programs": 78,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 11936,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "morning",
+            "hour": 6.6,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.23927902910548782,
+                0.577478693061755
+              ],
+              "windSpeed": 0.6250888694497587,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "61825b20e8ed12fe13e5eb96efeb9224204f97898db88c82ca7841745291acc5",
+            "bytes": 3540027,
+            "renderer": {
+              "geometries": 474,
+              "textures": 237,
+              "programs": 78,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 12603,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": false
+        },
+        {
+          "state": "noon",
+          "before": {
+            "name": "noon",
+            "hour": 12,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.7505558974535536,
+                0.18737755167662112
+              ],
+              "windSpeed": 0.7735919480414942,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "0b40aee2c23f5a056f99567f05791e2830969504ed4af716ce6e583a6cbe9b10",
+            "bytes": 4050234,
+            "renderer": {
+              "geometries": 392,
+              "textures": 235,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 12705,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "noon",
+            "hour": 12,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.7505558974535536,
+                0.18737755167662112
+              ],
+              "windSpeed": 0.7735919480414942,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "ab59ba6a4fcf64e0b593a6d09702f32f3a896da7df59ff079f6bcfa226f8fcdf",
+            "bytes": 4084214,
+            "renderer": {
+              "geometries": 392,
+              "textures": 235,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 13280,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": false
+        },
+        {
+          "state": "crossing",
+          "before": {
+            "name": "crossing",
+            "hour": 16.25,
+            "profile": "auto",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "auto",
+              "visualOvercast": 0,
+              "cloudCover": 0.43066118409203025,
+              "wind": [
+                2.236271949599895,
+                -0.035671397487664305
+              ],
+              "windSpeed": 2.2365564337092048,
+              "rain": 0,
+              "wetness": 0.3296361477761389
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "28db9f6bdcd03dc01fb9114b4f072591ee08efb817caaeaa00d31388be6735a1",
+            "bytes": 3921756,
+            "renderer": {
+              "geometries": 431,
+              "textures": 236,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 13673,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "crossing",
+            "hour": 16.25,
+            "profile": "auto",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "auto",
+              "visualOvercast": 0,
+              "cloudCover": 0.43066118409203025,
+              "wind": [
+                2.236271949599895,
+                -0.035671397487664305
+              ],
+              "windSpeed": 2.2365564337092048,
+              "rain": 0,
+              "wetness": 0.3296361477761389
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "589203cacd9a428c6ff504a20ae7ca68a7e203333ed9c13f4e67eff8c44c1c94",
+            "bytes": 3951919,
+            "renderer": {
+              "geometries": 431,
+              "textures": 236,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 14162,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": false
+        },
+        {
+          "state": "overcast",
+          "before": {
+            "name": "overcast",
+            "hour": 85.58333333333333,
+            "profile": "auto",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "auto",
+              "visualOvercast": 0,
+              "cloudCover": 0.9493792516858094,
+              "wind": [
+                0.8582830027114579,
+                2.501950425963244
+              ],
+              "windSpeed": 2.6450719549231656,
+              "rain": 0,
+              "wetness": 0.02372315004784662
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "4f58b452517a6f4e14231aa03c144c5542bb7acecefa3beacf3252b35d1023eb",
+            "bytes": 3857741,
+            "renderer": {
+              "geometries": 377,
+              "textures": 235,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 12702,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "overcast",
+            "hour": 85.58333333333333,
+            "profile": "auto",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "auto",
+              "visualOvercast": 0,
+              "cloudCover": 0.9493792516858094,
+              "wind": [
+                0.8582830027114579,
+                2.501950425963244
+              ],
+              "windSpeed": 2.6450719549231656,
+              "rain": 0,
+              "wetness": 0.02372315004784662
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "4f58b452517a6f4e14231aa03c144c5542bb7acecefa3beacf3252b35d1023eb",
+            "bytes": 3857741,
+            "renderer": {
+              "geometries": 377,
+              "textures": 235,
+              "programs": 76,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 11939,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": true
+        },
+        {
+          "state": "rain",
+          "before": {
+            "name": "rain",
+            "hour": 16.25,
+            "profile": "rain",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "rain",
+              "visualOvercast": 0.5,
+              "cloudCover": 0.9,
+              "wind": [
+                2.236271949599895,
+                -0.035671397487664305
+              ],
+              "windSpeed": 2.2365564337092048,
+              "rain": 0.5,
+              "wetness": 0.825
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "15476c5b1033757873bed924aa138e540a1afc94341a6bada7a5bb16e382633e",
+            "bytes": 3575040,
+            "renderer": {
+              "geometries": 432,
+              "textures": 236,
+              "programs": 77,
+              "calls": 508,
+              "triangles": 317834
+            },
+            "startMs": 13855,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "rain",
+            "hour": 16.25,
+            "profile": "rain",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "rain",
+              "visualOvercast": 0.5,
+              "cloudCover": 0.9,
+              "wind": [
+                2.236271949599895,
+                -0.035671397487664305
+              ],
+              "windSpeed": 2.2365564337092048,
+              "rain": 0.5,
+              "wetness": 0.825
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "15476c5b1033757873bed924aa138e540a1afc94341a6bada7a5bb16e382633e",
+            "bytes": 3575040,
+            "renderer": {
+              "geometries": 432,
+              "textures": 236,
+              "programs": 77,
+              "calls": 508,
+              "triangles": 317834
+            },
+            "startMs": 13936,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": true
+        },
+        {
+          "state": "night",
+          "before": {
+            "name": "night",
+            "hour": 22,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.4789378836345961,
+                0.6454364075739976
+              ],
+              "windSpeed": 0.8037223728392867,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "c4a65d36ea781364056c0a8bfa8ea16891d303f33fd665bf57cdbf7ff0304663",
+            "bytes": 2519614,
+            "renderer": {
+              "geometries": 346,
+              "textures": 233,
+              "programs": 67,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 13275,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "after": {
+            "name": "night",
+            "hour": 22,
+            "profile": "clear",
+            "seed": "Authored Hillview Alpha / district-tour newGame",
+            "spawn": [
+              148.8,
+              3.6869565217391305,
+              170
+            ],
+            "resolution": [
+              1920,
+              1080
+            ],
+            "cameraKind": "gameplay-shoulder",
+            "horizontalFov": 70,
+            "position": [
+              149.22695342879734,
+              5.725977440421772,
+              172.6147719287434
+            ],
+            "rotation": [
+              -0.21000000000000002,
+              -0.051118218908678,
+              0,
+              "YXZ"
+            ],
+            "projection": [
+              1.4281480067421146,
+              0,
+              0,
+              0,
+              0,
+              2.5389297897637593,
+              0,
+              0,
+              0,
+              0,
+              -1.001305199042854,
+              -1,
+              0,
+              0,
+              -0.3001957798564281,
+              0
+            ],
+            "weather": {
+              "profile": "clear",
+              "visualOvercast": 0,
+              "cloudCover": 0,
+              "wind": [
+                0.4789378836345961,
+                0.6454364075739976
+              ],
+              "windSpeed": 0.8037223728392867,
+              "rain": 0,
+              "wetness": 0
+            },
+            "quality": "high",
+            "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+            "sha256": "7746f2ae74a095fbbedc58a7e6eb514794f407a5f0dfa53addf192a2523c7465",
+            "bytes": 2531015,
+            "renderer": {
+              "geometries": 346,
+              "textures": 233,
+              "programs": 67,
+              "calls": 507,
+              "triangles": 317834
+            },
+            "startMs": 15500,
+            "hostSHA256": "b9afb7d06a2e3cedd493109a3d2707432977e80e28f8b458e50503a7c79640f5",
+            "tourSHA256": "a9b871ce84decb46c5180363d49589ecbe5a95acbc53a39172e0287f58ec01d7"
+          },
+          "identicalCameraWeatherAndRenderer": true,
+          "byteIdenticalPNG": false
+        }
+      ],
+      "notes": "Same camera/weather/active sets/counters per pair. Full dry overcast and active rain PNGs unchanged, and the bottom 140-row road sample is unchanged in every state. Software visual verification, not release or hardware acceptance.",
+      "integratedCrossing": {
+        "baselineBeforeTransportCommit": "a5ae8a7189e8b074d883e15fb294b3c680aeb7fd",
+        "transportCommit": "65842db14b7249ab427fa06202b660e4af01c4ac",
+        "buildManifestSHA256": "24acd2ceddd0899411179193e93195db1fe509c0d5b40ccd41169498bb271a4c",
+        "sha256": "589203cacd9a428c6ff504a20ae7ca68a7e203333ed9c13f4e67eff8c44c1c94",
+        "cameraWeatherCountersAndPixelsEqualToIsolatedSkyCandidate": true
+      }
     }
   ],
   "supplementalViews": [

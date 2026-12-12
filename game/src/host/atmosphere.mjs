@@ -5,16 +5,27 @@ import {daylightAngle} from '../systems/environment/weather.mjs';
 const vertex=`varying vec3 direction;
 void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_Position.z=gl_Position.w*.999999;}`;
 const fragment=`varying vec3 direction;uniform vec3 horizon,zenith,sunColor,sunDirection;uniform float daylight,overcast;uniform sampler2D cloudMap;uniform vec2 drift;
-void main(){vec3 d=normalize(direction);float altitude=max(0.,d.y);float t=pow(smoothstep(0.,.88,altitude),.65);vec3 col=mix(horizon,zenith,t);
-float glow=pow(max(dot(d,normalize(sunDirection)),0.),16.);float disc=smoothstep(.9992,.99985,dot(d,normalize(sunDirection)));col+=sunColor*(glow*.13+disc*1.1)*daylight*(1.-overcast*.8);
-// Distort a low frequency cloud field with smaller billows. Desaturate
-// low-altitude haze using the same sky colour as the world's distance fog.
-vec2 uv=d.xz/(altitude+.17)*.095+drift;
-float n=texture2D(cloudMap,uv).r*.67+texture2D(cloudMap,uv*3.71).r*.24+texture2D(cloudMap,uv*9.33).r*.09;
-float cover=smoothstep(.425-.16*overcast,.63-.12*overcast,n)*smoothstep(.0,.12,d.y);
+void main(){vec3 d=normalize(direction);float altitude=max(0.,d.y);
 float lit=clamp(daylight*2.4,0.,1.);
+float breaks=lit*(1.-smoothstep(.46,.82,overcast));
+float t=pow(smoothstep(0.,.88,altitude),mix(.65,.46,breaks));vec3 col=mix(horizon,zenith,t);
+float sunward=max(dot(d,sunDirection),0.);float glow=pow(sunward,16.);float disc=smoothstep(.9992,.99985,sunward);col+=sunColor*(glow*.13+disc*1.1)*daylight*(1.-overcast*.8);
+// Coherent cloud banks with a billow-warped octave. Retain the existing
+// three filtered samples, horizon haze and weather ownership.
+vec2 uv=d.xz/(altitude+.17)*mix(.095,.168,breaks)+drift;
+float bank=texture2D(cloudMap,uv).r;
+float billow=texture2D(cloudMap,uv*3.71+(bank-.5)*vec2(.44,-.26)*breaks).r;
+float wisps=texture2D(cloudMap,uv*9.33).r;
+float n=bank*.67+billow*.24+wisps*.09;
+float lo=.425-.16*overcast,hi=.63-.12*overcast;
+float cover=smoothstep(lo+breaks*.050,hi-breaks*.018,n)*smoothstep(.0,.12,d.y);
 vec3 cloud=mix(vec3(.024,.034,.05),mix(vec3(.84,.82,.77),vec3(.24,.30,.37),smoothstep(.46,.74,n+overcast*.11)),lit);
 cloud+=sunColor*lit*(1.-overcast)*glow*(1.-smoothstep(.48,.59,n))*.6;
+float underside=smoothstep(.49,.70,n+billow*.09);
+vec3 bankColor=mix(vec3(.79,.81,.81),vec3(.25,.31,.39),underside);
+float rim=1.-smoothstep(.03,.17,abs(n-lo-.06));
+bankColor+=sunColor*rim*(.045+sunward*.105)*daylight;
+cloud=mix(cloud,bankColor,breaks*.76);
 float mantle=smoothstep(.56,.98,overcast)*smoothstep(.012,.24,altitude);
 col=mix(col,cloud,max(cover*.91,.87*mantle));
 col+=vec3(.24,.115,.032)*lit*(1.-daylight)*(1.-overcast)*exp(-6.*altitude);
