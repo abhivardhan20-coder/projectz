@@ -3,11 +3,16 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
+import {homedir} from 'node:os';
 const run=(tool,args)=>execFileSync(tool,args,{cwd:'rust',encoding:'utf8'});
 assert.equal(run('wasm-bindgen',['--version']).trim(),'wasm-bindgen 0.2.106');
 assert.match(run('rustc',['--version']),/^rustc 1\.92\.0 /);
 const target='wasm32-unknown-unknown';
-run('cargo',['build','--locked','--release','--target',target]);
+// Panic locations otherwise include the machine-specific Cargo registry.
+// cargo config arrays merge with the target's existing memory limit.
+const home=resolve(process.env.CARGO_HOME??resolve(homedir(),'.cargo'));
+const flags='target.'+target+'.rustflags=['+JSON.stringify('--remap-path-prefix='+home+'=/cargo')+']';
+run('cargo',['--config',flags,'build','--locked','--release','--target',target]);
 const dir=mkdtempSync(resolve('rust/target/bind-'));
 run('wasm-bindgen',['--target','web','--no-typescript','--out-dir',dir,'--out-name','hillview','target/'+target+'/release/pz_wasm.wasm']);
 const binary=readFileSync(dir+'/hillview_bg.wasm');

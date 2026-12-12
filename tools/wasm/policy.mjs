@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 export const binary='game/src/wasm/hillview_bg.wasm';
 const binding='game/src/wasm/hillview.mjs';
 const hashes=new Map([
- [binary,'01e6ba62e77959d527e4cf6b8c5937de091c38a913d416784c3fcde684983936'],
- [binding,'517228b6a293cf740c72de101d02eecb896389a59992b33953acc3311b174ab8']
+ [binary,'e22ebcf3d408d723f833374949a05de59b3b19dfd4955613f8ddc5d91129d37d'],
+ [binding,'070f241a729e4b20d9123c680ba48c9b50c7451b77e5c2adf1794d1c0fcece30']
 ]);
 export async function verifyArtifacts(root,read,sha256){
  const files=new Map();
