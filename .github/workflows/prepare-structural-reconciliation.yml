@@ -1,0 +1,78 @@
+name: Prepare structural reconciliation
+on:
+  push:
+    branches: [main]
+    paths: ['tools/validation/structural-reconciliation-pending.json']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[prepare-structural-reconciliation]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Apply reviewed exact-source candidate in the isolated checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const p=JSON.parse(fs.readFileSync('tools/validation/structural-reconciliation-pending.json','utf8'));
+          const paths=['game/src/world/district-extensions.mjs','game/src/world/apartment-hillview.mjs','tests/site-overlaps.test.mjs','tools/validation/site-overlaps.mjs','docs/qa/release-readiness.md'];
+          assert.equal(p.schema,1);assert.deepEqual(p.files.map(f=>f.path),paths);
+          for(const f of p.files){
+            const bytes=fs.readFileSync(f.path),hash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            assert.equal(hash,f.expectedBlob,'Candidate source changed '+f.path);
+            fs.writeFileSync(f.path,f.content);
+          }
+          JS
+      - name: Verify actual structural regression and regenerate all world artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-artifacts
+          node --test tests/site-overlaps.test.mjs tests/hillview-apartments.test.mjs | tee qa-artifacts/structure-tests.log
+          node tools/validation/site-overlaps.mjs --extended > qa-artifacts/extended-structural-scan.json
+          node tools/validation/forge-world.mjs
+          node tools/validation/forge-world.mjs --check
+          npm run validate:assets
+          npm test > qa-artifacts/node-tests.log
+          tail -12 qa-artifacts/node-tests.log
+          npm run build:public
+          npm run audit:public
+          node tools/validation/check-public-budget.mjs
+          git diff --check
+          git diff --binary > qa-artifacts/verified-structural.patch
+          git diff --name-only > qa-artifacts/changed-files.txt
+          git diff --stat
+          # A content-addressed handoff of the exact generated files. The
+          # current main is not modified by this read-only workflow.
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const paths=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n');
+          const files=paths.map(path=>{const b=fs.readFileSync(path);return {path,sha256:createHash('sha256').update(b).digest('hex'),content:b.toString('base64')};});
+          fs.writeFileSync('qa-artifacts/verified-structural-files.json',JSON.stringify({base:process.env.GITHUB_SHA,files}));
+          for(const file of files)if(file.path.startsWith('authoring/blueprints/forge/world/')){
+            const chunks=file.content.match(/.{1,12000}/g);
+            console.log('GENERATED_WORLD_FILE',JSON.stringify({path:file.path,sha256:file.sha256,chunks:chunks.length}));
+            for(let i=0;i<chunks.length;i++)console.log('GENERATED_WORLD_CHUNK',JSON.stringify({path:file.path,index:i,data:chunks[i]}));
+          }
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: structural-reconciliation-evidence
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
