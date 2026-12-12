@@ -29,7 +29,7 @@ const head=[
  [73,79,87,100],[80,80,87,101],[92,80,86,103],[108,78,82,102],
  [123,73,76,96],[138,62,64,87],[151,47,49,71],[161,27,25,51],[165,2,-6,15]
 ];
-function profile(x,y,front,side,survivor=false){
+function profile(x,y,front,side,variant=0){
  const d=Math.abs(x),eye=gauss(d-32,17);
  const nose=gauss(x,9.5)*(13*gauss(y-42,25)+11*gauss(y-33,8));
  const ala=6.8*gauss(d-10,5)*gauss(y-30,5);
@@ -38,28 +38,33 @@ function profile(x,y,front,side,survivor=false){
  const muzzle=gauss(x,27)*(2.8*gauss(y-8,11)+3*gauss(y+21,9)-1.5*gauss(y+6,4));
  // Give the survivor a broad cheek plane tapering into the lower jaw,
  // with a shallower lower orbit and a soft hollow beside the mouth.
- const plane=survivor?(4.0*gauss(d-49,25)*gauss(y-37,23)
+ const plane=!variant?(4.0*gauss(d-49,25)*gauss(y-37,23)
   -2.9*gauss(d-46,17)*gauss(y-4,19)
-  +1.8*gauss(d-29,18)*gauss(y-49,10)):0;
+  +1.8*gauss(d-29,18)*gauss(y-49,10)):
+  5.4*gauss(d-43,14)*gauss(y-41,14)
+  -5.8*gauss(d-44,14)*gauss(y-13,19)*(1+.21*Math.sign(x)*Math.sin(variant))
+  -2.3*eye*gauss(y-57,9);
  return front*side+(nose+ala+cheek+brow+muzzle+plane)*Math.min(1,side*2);
 }
-function surface(x,y,survivor){
+function surface(x,y,variant){
  const i=Math.max(1,head.findIndex(row=>row[0]>=y)),a=head[i-1],b=head[i],t=(y-a[0])/(b[0]-a[0]);
- return profile(x,y,a[2]+(b[2]-a[2])*t,Math.sqrt(Math.max(0,1-(x/(a[1]+(b[1]-a[1])*t))**2)),survivor);
+ return profile(x,y,a[2]+(b[2]-a[2])*t,Math.sqrt(Math.max(0,1-(x/(a[1]+(b[1]-a[1])*t))**2)),variant);
 }
 function sculptHead(part,rgb,variant){
  const {loft}=skinWriter(part,4,rgb);
  loft(head,variant?32:48,([y,w,f,b],a)=>{
   // Put more samples through the centre of the face.
   const theta=a-.38*Math.sin(a),side=Math.cos(theta),x=w*Math.sin(theta);
-  const z=side>0?profile(x,y,f,side,!variant):side*b;
+  const z=side>0?profile(x,y,f,side,variant):side*b;
   const eye=side>0?gauss(Math.abs(x)-32,18)*gauss(y-58,11):0;
   const beard=side>0?gauss(y+14,19)*Math.min(1,Math.abs(x*.044)+.41):0;
   const freckles=Math.sin(x*7.1+y)*Math.sin(y*3.71-x*.81);
   const orbit=gauss(y-51,4)*gauss(Math.abs(x)-31,16);
   const cheekWarm=variant||side<0?0:gauss(Math.abs(x)-47,21)*gauss(y-36,18);
-  const tint=1-(variant?.35:.24)*eye-(variant?.23:.09)*orbit-(variant?.29:.12)*beard+(variant?.14:.043)*freckles;
-  return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)+.019*cheekWarm];
+  const stain=variant?Math.sin(x*.158+variant*2+y*.11)*Math.cos(y*.192-x*.063+variant):0;
+  const uneven=variant&&side>0?gauss(x-(variant%2?36:-39),22)*gauss(y-33,29):0;
+  const tint=1-(variant?.29:.24)*eye-(variant?.24:.09)*orbit-(variant?.25:.12)*beard+(variant?.070:.043)*freckles+.15*stain-.14*uneven;
+  return [x*.001,1.585+y*.001,z*.001,tint,.015*gauss(y-42,22)+.019*cheekWarm+.027*uneven];
  });
  for(const s of [-1,1]){
   loft([[13,3,3],[17,7,7],[28,9,12],[42,10,14],[58,9,13],[67,6,8],[69,1,2]],12,([y,w,d],a)=>
@@ -148,9 +153,11 @@ export function civilianFeatures(rig,variant=0){
   const shade=.64+.63*(.5+.5*Math.cos(i*37));
   for(let j=0;j<=5;j++){
    const u=j/5,t=start+length*u,a=phi+.14*Math.sin(u*5+i)+.29*u+.041*Math.cos(u*9+phi);
-   const r=Math.sin(t)*(.096+.012*Math.sin(u*Math.PI)+.005*Math.cos(i*4));
+   // Keep the infected locks seated on the scalp. The wider ribbon
+   // offset left straight, visible sky holes between the temple layers.
+   const r=Math.sin(t)*(variant?.089+.007*Math.sin(u*Math.PI)+.0025*Math.cos(i*4):.096+.012*Math.sin(u*Math.PI)+.005*Math.cos(i*4));
    const fringe=Math.max(0,Math.cos(a))**3;
-   const y=.075+.107*Math.cos(t)-.005*u*u+.008*Math.sin(6*u+i)+.023*fringe*u;
+   const y=.075+.107*Math.cos(t)-.005*u*u+(variant?.005:.008)*Math.sin(6*u+i)+(variant?.015:.023)*fringe*u;
    const width=(.016+.003*Math.cos(i*13))*(1-u*u*u)+.0011;
    // Darker edges and a shallower ridge prevent broad locks reading
    // as glossy plastic plates. Leave the infected variants as authored.
@@ -169,7 +176,7 @@ export function civilianFeatures(rig,variant=0){
    const u=j*2/n-1,px=x+w*u;
    for(const sign of [-1,1]){
     const [v,h]=section(u,sign),py=y+v;
-    const k=vertex(px*.001,py*.001,(surface(px,py,!variant)+h)*.001,tint);
+    const k=vertex(px*.001,py*.001,(surface(px,py,variant)+h)*.001,tint);
     if(j&&sign===1)join(k-3,k-1,k,k-2);
    }
   }
@@ -179,7 +186,7 @@ export function civilianFeatures(rig,variant=0){
   // Rim, sclera, iris and a recessed upper eyelid.
   strip(s*32,59,16,variant?0x56382e:0x86543a,(u,v)=>[angle(u)-1+v*(1-u*u)*6,1.3]);
   strip(s*32,59,13,variant?0x948475:0xb29985,(u,v)=>[angle(u)+v*(1-u*u)*(v<0?2.8:3.9),2.0+1.1*(1-u*u)]);
-  strip(s*32,59,5.2,0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
+  strip(s*32,59,5.2,variant?[0x514d3d,0x5e5b4d,0x4b5146][variant%3]:0x47362a,(u,v)=>[v*Math.sqrt(1-u*u)*4,4.1]);
   strip(s*32,59,2.3,0x171610,(u,v)=>[v*Math.sqrt(1-u*u)*2.9,4.8]);
   strip(s*32,59,14,0x57382b,(u,v)=>[angle(u)+(3.7+v*.83)*(1-u*u),4]);
   strip(s*32,59,15,variant?0x895c47:0xb97d5d,(u,v)=>[angle(u)+(-4.4+v*.94)*(1-u*u),2.9]);
@@ -195,9 +202,11 @@ export function civilianFeatures(rig,variant=0){
   }
  }
  const lip=u=>(1-u*u)*(1-.27*gauss(u,.22));
- strip(0,6,22,variant?0x704039:0x95523e,(u,v)=>[lip(u)*(v>0?4.6:-.55),1.6+1.5*lip(u)]);
- strip(0,6,21,variant?0x71423d:0xb3725e,(u,v)=>[(1-u*u)*(v>0?0:-5.5),1.7+1.6*lip(u)]);
- strip(0,6,22,0x4a2921,(u,v)=>[(1-u*u)*(v*(variant?1.7:.75)-.4),3.8]);
+ const skew=variant?Math.sin(variant*2.1)*1.9:0;
+ const gape=variant?2.0+(variant%3)*.60:0;
+ strip(0,6,22,variant?0x634640:0x95523e,(u,v)=>[u*skew+lip(u)*(v>0?4.6:-.55),1.6+1.5*lip(u)]);
+ strip(0,6,21,variant?0x75554a:0xb3725e,(u,v)=>[u*skew+(1-u*u)*((v>0?0:-5.5)-gape),1.7+1.6*lip(u)]);
+ strip(0,6,22,variant?0x302521:0x4a2921,(u,v)=>[u*skew+(1-u*u)*(v*(variant?1.7:.75)-.4-(v<0?gape:0)),3.8]);
  const g=new T.BufferGeometry();
  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
  g.setIndex(ix);g.computeVertexNormals();

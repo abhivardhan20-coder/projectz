@@ -130,3 +130,17 @@ The matched native 1920×1080 motion hand study used the same gameplay state, al
 | After | `bc5174da73b456882df8f5d913ffd9b015255fcbe22d054d9dba8cb26fa64ac9` | 368 | 242,736 |
 
 Public audit: 450 files, 31,172,955 bytes, manifest `15b7a045b1769a57f4fafb06cfc1e5a5a8af0e9904146811f78994779ce354ed`. The geometry count is a renderer workload measurement, not physical GPU acceptance.
+
+## Phase VIII: infected civilian face, hair and clothing
+
+REF023 made the largest local mismatch clear: the old civilian face had flat cheeks and a sharply painted mouth, with detached-looking hair over the temples. This pass adds sunken cheek planes, irregular skin tone, a muted gaze and a small off-axis mouth opening. The existing native hair ribbons sit closer to the scalp, and the existing civilian shirt batches have restrained, uneven wear instead of a uniformly tinted chest. Preserves the original six outfit selections, rig, draw batches, simulation, collision and animation. The survivor representation is unchanged. Forge World regenerated only the measured infected authoring-pose size, 0.615 × 1.766 × 0.307 m instead of 0.615 × 1.770 × 0.318 m; the player collider, site sizes and placement are unchanged.
+
+Native 1920×1080 WebGL2 with Chromium 141 SwiftShader, comparing `fe2a9e6` with the candidate from that checkout. All three studies matched camera, weather, resolution, actor state and geometry workload. The candidate SHA-256s are `f0971ff02c4bd7ca99a313eaf9a01f178234f4f9b6bbacadfb475aca015e4b3e` (civilian) and `2b57968ad7bd64ae40196a78bf65fa4c11f8dd3620c6af62c450ec9e7fb31763` (infected owner).
+
+| Study | Before PNG SHA-256 | After PNG SHA-256 | Draws / triangles, unchanged |
+| --- | --- | --- | ---: |
+| Close | `500416d0cd66c0f10810e54330b4b180be17cbbbdaed605f1fc1c7688676a493` | `09c568d7c0affe3707d8afd25504c8322b9682667f524f904d07932a1d90f540` | 322 / 162,552 |
+| Motion A | `e6b3795705f2659de971f61db8ae2eb12730a8fcad300b1da63ef50c824e0933` | `76f3a506e123fea5af78a1542d9217ddedfc25c07a49f5feb6c9f57f87289e7b` | 517 / 221,630 |
+| Motion B | `5cfceb2e15fcd427efad6260b5b4dcf68861aa76ab320fb4162b4ced8413ead9` | `719eca4067807267bc89b0eceaa76d7a407d45ae53ed25c6e4277b401e38e749` | 601 / 225,927 |
+
+Public audit: 450 files, 31,174,209 bytes, manifest `b2274493631f00a29452d65d9dabd81415802b7de290796bc8190d4054caa347`. The face and temple changes are visible, but broad hair shapes, hand finish and detailed fabrics still fall short of the reference. This is not reference approval or physical GPU acceptance.

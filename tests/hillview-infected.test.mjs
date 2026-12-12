@@ -201,3 +201,20 @@ test('the existing 90 cm melee height limit is stricter than line of sight',()=>
  assert.equal(melee(state,empty,[actor]).hit,false);
  assert.equal(actor.health,100);
 });
+
+test('Infected facial detail stays in the native head batch and is deterministic per variant',()=>{
+ const pool=createMaterialPool(T),models=[0,0,1].map(variant=>makeInfectedModel(variant,pool));
+ try{
+  const faces=models.map(m=>m.rig.bones[4].getObjectByName('Civilian profile'));
+  for(let i=0;i<faces.length;i++){
+   assert.equal(faces[i].parent,models[i].rig.bones[4]);
+   const g=faces[i].geometry;
+   assert.equal(g.index.count,faces[0].geometry.index.count);
+   for(const channel of ['position','normal','color'])assert.ok(g.attributes[channel].array.every(Number.isFinite));
+  }
+  const a=faces[0].geometry.attributes,b=faces[1].geometry.attributes,c=faces[2].geometry.attributes;
+  assert.deepEqual(a.position.array,b.position.array);
+  assert.deepEqual(a.color.array,b.color.array);
+  assert.notDeepEqual(a.color.array,c.color.array);
+ }finally{for(const model of models)model.dispose();pool.dispose();}
+});

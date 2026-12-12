@@ -18,17 +18,26 @@ export function makeInfectedModel(variant,pool){
  finishBody(body,variant+1);
  // Keep the six authored outfits and textile maps. Differential wear is
  // concentrated at cuffs, shoulder creases, hem, knees and boots.
- for(const g of outfit.garments)for(const p of Object.values(g.parts)){
-  for(let i=0;i<p.position.length;i+=3){
+ for(const g of outfit.garments){
+  const shirt=g.variant.family==='TF'||g.variant.family==='LS';
+  const garmentHem=g.coverage.hem??0;
+  for(const p of Object.values(g.parts))for(let i=0;i<p.position.length;i+=3){
    const [x,y,z]=p.position.slice(i,i+3),fray=Math.sin(y*113+variant)*Math.cos(x*98-z*53);
-   const hem=Math.exp(-(((y-(g.coverage.hem??0))/.048)**2));
+   const hem=Math.exp(-(((y-garmentHem)/.048)**2));
    const soil=Math.max(0,1-y/.38),wear=1-.32*soil-.18*hem+.054*fray;
    if(y>1&&Math.abs(x)>.169)p.position[i+1]-=.012*(x<0?1:.35);
    if(y>.88&&y<1.51){
+    const chest=Math.max(0,1-Math.abs(x)/.245);
+    const seam=shirt?Math.exp(-(((y-1.38+.25*Math.abs(x))/.050)**2))*chest:0;
+    const dust=shirt?Math.max(0,Math.sin(27*x+9*y+variant)*Math.cos(46*z-14*y+variant)):0;
+    const foldShadow=1-.13*dust*chest-.11*seam;
     const strain=Math.exp(-(((y-1.01)/.12)**2))+.58*Math.exp(-(((y-1.27)/.07)**2));
     const fold=strain*Math.cos(102*y+8*Math.sin(x*13+variant)+3*z);
     p.position[i+2]+=.0052*Math.tanh(z*40)*fold;
-    for(let j=0;j<3;j++)p.color[i+j]*=1+.126*fold-.12*strain;
+    const textile=(1+.126*fold-.12*strain)*foldShadow,patina=dust*chest;
+    p.color[i]*=textile*(1+.060*patina);
+    p.color[i+1]*=textile*(1+.018*patina);
+    p.color[i+2]*=textile*(1-.065*patina);
    }
    for(let j=0;j<3;j++)p.color[i+j]*=wear;
   }
