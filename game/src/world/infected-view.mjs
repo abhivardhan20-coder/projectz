@@ -4,7 +4,7 @@ import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
 import {nearbyInfected,infectedLocalBudget,stepInfected,melee,INFECTED_STRIKE_TIMING} from '../gameplay/infected-state.mjs';
-import {civilianFeatures} from './civilian.mjs';
+import {civilianFeatures,finishBody} from './civilian.mjs';
 import {mixAngle} from '../host/smooth-presentation.mjs';
 const outfits=[['TF-05','JN-04','SN-03'],['LS-04','TR-04','BT-02'],['HD-02','JN-02','SN-05'],['DJ-03','JN-03','BT-01'],['RJ-02','TR-05','BT-04'],['TF-03','SH-02','SN-02']];
 export function infectedStrikePose(elapsed){
@@ -15,21 +15,21 @@ export function infectedStrikePose(elapsed){
 export function makeInfectedModel(variant,pool){
  if(!Number.isInteger(variant)||!outfits[variant])throw new RangeError('Unknown infected outfit');
  const outfit=buildOutfit(outfits[variant],{lod:2,condition:{dirt:.88,wear:.85,wetness:.12}}),rig=createRig(T),body=generateMannequin(outfit.garments);
- // Muted, mottled skin on the supplied anatomical form. No claims of a final face sculpt.
- for(const part of Object.values(body.parts))for(let i=0;i<part.color.length;i+=3){const y=part.position[i+1],v=.86+.12*Math.sin(i*1.23+y*13);part.color[i]=.39*v;part.color[i+1]=.43*v;part.color[i+2]=.35*v;}
+ finishBody(body,variant+1);
  const leases=[];
  try{for(const data of [body,...outfit.garments])leases.push(createSkinnedAsset(T,data,rig,pool));}
  catch(error){const errors=[error];for(const h of leases.reverse())try{h.dispose();}catch(e){errors.push(e);}try{rig.skeleton.dispose();}catch(e){errors.push(e);}rig.group.clear();if(errors.length>1)throw new AggregateError(errors,'Infected outfit rollback failed');throw error;}
  const root=rig.group,features=civilianFeatures(rig,variant+1);let disposed=false,triangles=features.triangles;
  root.traverse(o=>{if(o.isSkinnedMesh){triangles+=o.geometry.index.count/3;o.frustumCulled=false;o.castShadow=true;}});
  function pose(a){
-  const b=rig.bones,walk=['walk','chase','investigate'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t),stride=running?.50:.29;
+  const b=rig.bones,walk=['walk','chase','investigate'].includes(a.mode),running=a.mode==='chase',t=a.phase*(running?7.3:4.5),s=Math.sin(t+.17*Math.sin(t*.5+variant)),stride=(running?.50:.29)*Math.min(1,.32+Math.max(0,a.elapsed??0)*3.5);
   for(const j of b)j.rotation.set(0,0,0);
   b[0].position.set(0,.87+(walk?.018*Math.abs(s):.004*Math.sin(t)),0);
   const limp=.5+.5*Math.sin(t*.73+variant*1.72);
-  b[1].rotation.x=.12+.09*limp;b[2].rotation.z=.043*Math.sin(t*.57)+.04*limp;
+  b[1].rotation.x=.12+.09*limp;b[2].rotation.z=.043*Math.sin(t*.57)+.053*limp;
+  b[2].rotation.y=(walk?.14*s:.032*Math.sin(t*.43))-.08*limp;
   b[4].rotation.set(.08+.10*limp,.11*Math.sin(t*.43+variant),.07+.041*Math.sin(t*.62));
-  for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){b[u].rotation.x=walk?sign*s*stride*(sign>0?1:.71+.24*limp):0;b[u+1].rotation.x=walk?Math.max(0,-sign*s)*.5:0;b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.6;b[k].rotation.x=-(running?.72:.38)+(walk?sign*s*.10:0);b[k].rotation.z=sign*.09;b[k+1].rotation.x=-.22;}
+  for(const [u,k,sign] of [[11,5,-1],[14,8,1]]){b[u].rotation.x=walk?sign*s*stride*(sign>0?1:.71+.24*limp):0;b[u+1].rotation.x=walk?Math.max(0,-sign*s)*.5:0;b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.6;b[k].rotation.x=-(running?.73:.32)+sign*(.12*limp+(walk?s*.16:0));b[k].rotation.z=sign*(.067+.05*limp);b[k+1].rotation.x=-.22-.11*Math.sin(t*.51+sign);b[k+2].rotation.x=.24+.12*limp;}
   if(a.mode==='strike'){const swing=infectedStrikePose(a.elapsed);b[5].rotation.x=-.65-swing*.9;b[8].rotation.x=-.72-swing*.8;b[1].rotation.x=.12+swing*.23;}
   if(a.mode==='stagger')b[1].rotation.x=-.18*Math.sin(Math.PI*Math.min(1,a.elapsed/.55));
   root.position.fromArray(a.position);root.rotation.set(0,a.yaw,0);

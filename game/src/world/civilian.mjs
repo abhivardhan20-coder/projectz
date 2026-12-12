@@ -1,4 +1,38 @@
 import * as T from '../vendor/three.mjs';
+// Apply the same anatomical finish to both live rigs without modifying
+// the clothing donor. Thumb rings share the wrist binding of the fingers.
+export function finishBody(skin,variant=0){
+ const part=skin.parts.skin;
+ const rgb=variant?[.355,.304,.238]:[.48,.255,.152];
+ for(let i=0;i<part.position.length;i+=3){
+  const x=part.position[i],y=part.position[i+1],z=part.position[i+2];
+  const face=y>1.53&&z>0;
+  const patch=Math.sin(61*x+11*y)*Math.sin(57*y+7*z);
+  const socket=face?Math.exp(-(((Math.abs(x)-.032)/.021)**2+((y-1.644)/.016)**2)):0;
+  const chin=face&&y<1.594?.083:0;
+  const weathering=variant?(1+.16*patch+.067*Math.sin(27*y+variant)):(.99+.036*patch);
+  const value=(1-.23*socket-chin)*weathering;
+  for(let k=0;k<3;k++)part.color[i+k]=rgb[k]*value;
+  if(face){
+   const brow=Math.exp(-(((Math.abs(x)-.033)/.025)**2+((y-1.661)/.009)**2));
+   const cheek=Math.exp(-(((Math.abs(x)-.041)/.024)**2+((y-1.623)/.018)**2));
+   part.position[i+2]+=(.003*brow+.004*cheek-.002*socket)*Math.min(1,z/.057);
+  }
+ }
+ for(const sign of [-1,1]){
+  let prev;
+  for(const [x,y,z,r] of [[.251,.932,.018,.011],[.241,.918,.029,.012],[.233,.899,.04,.009],[.235,.885,.045,.008],[.235,.88,.045,.001]]){
+   const start=part.position.length/3;
+   for(let j=0;j<8;j++){
+    const angle=j*Math.PI/4;
+    part.position.push(sign*x+r*Math.sin(angle),y,z+r*Math.cos(angle));
+    part.uv.push(0,0);part.color.push(...rgb);part.skinIndex.push(sign<0?7:10,0,0,0);part.skinWeight.push(1,0,0,0);
+    if(prev!==undefined){const k=(j+1)%8;part.index.push(prev+j,start+j,prev+k,prev+k,start+j,start+k);}
+   }
+   prev=start;
+  }
+ }
+}
 // Joint 4 is the clothing rig's head, in metres. One indexed batch for
 // the hairline, layered locks, brows, eyes and lips. +Z is the face.
 export function civilianFeatures(rig,variant=0){
@@ -44,12 +78,19 @@ export function civilianFeatures(rig,variant=0){
   }
  }
  for(const s of [-1,1]){
-  arc(s*.032,.056,.081,.016,.004,0x6e4c3d);
-  arc(s*.032,.059,.082,.013,.0036,0xa48c77);
-  arc(s*.032,.059,.083,.005,.004,0x251e1b);
-  arc(s*.034,.073,.081,.022,.004,dye,s*.002);
+  const tilt=s*(variant?.0025:.0012);
+  arc(s*.033,.055,.0805,.019,.006,variant?0x634a42:0x95644d,tilt);
+  arc(s*.032,.059,.082,.015,.0051,0x402b24,tilt);
+  arc(s*.032,.059,.0826,.013,.0038,variant?0xab9c7f:0xc3ab93,tilt);
+  arc(s*.032,.059,.083,.0048,.004,0x413125);
+  arc(s*.032,.059,.0836,.0025,.0033,0x16110e);
+  arc(s*.032+.001,.060,.084,.0011,.0011,0xd2c5a4);
+  arc(s*.034,.074,.083,.023,.0036,dye,s*(variant?.005:.002));
+  arc(s*.008,.028,.100,.004,.0017,0x5b342b);
  }
- arc(0,.006,.091,.022,variant?.0045:.0024,0x62382f);
+ arc(0,.007,.091,.023,variant?.005:.0028,0x683b31);
+ arc(0,.004,.0914,.017,.0021,variant?0x50352a:0x9f604b);
+ arc(0,.008,.0918,.02,.0009,0x321b17);
  const g=new T.BufferGeometry();
  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
  g.setIndex(ix);g.computeVertexNormals();

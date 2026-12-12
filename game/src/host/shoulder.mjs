@@ -2,7 +2,7 @@ import * as T from '../vendor/three.mjs';
 import {canOccupy} from '../player/navigation.mjs';
 import {heightAt} from '../world/civil-mesh.mjs';
 import {buildOutfit,generateMannequin,createRig,createMaterialPool,createSkinnedAsset} from '../assets/characters/clothing/clothing-r01/index.mjs';
-import {civilianFeatures} from '../world/civilian.mjs';
+import {civilianFeatures,finishBody} from '../world/civilian.mjs';
 import {equippedLight} from '../gameplay/portable-light-state.mjs';
 import {equippedWearable} from '../gameplay/wearable-state.mjs';
 
@@ -38,23 +38,34 @@ export function createSurvivor(world,state){
  const rig=createRig(T),pool=createMaterialPool(T),root=rig.group,parts=[];
  root.name='Hillview survivor';
  try{
-  const outfit=buildOutfit([{id:'HD-01',color:'#424240',hood:'down'},{id:'SH-02',color:'#60594b'},{id:'SN-02',color:'#504c44'}],{lod:1,condition:{dirt:.24,wear:.28}});
+  const outfit=buildOutfit([{id:'HD-01',color:'#555551',hood:'down'},{id:'SH-02',color:'#60594b'},{id:'SN-02',color:'#685f50'}],{lod:1,condition:{dirt:.24,wear:.28}});
   const skin=generateMannequin(outfit.garments);
-  for(const part of Object.values(skin.parts))for(let i=0;i<part.color.length;i+=3){
-   const y=part.position[i+1],v=.93+.05*Math.sin(43*y)+.025*Math.sin(i*.12);
-   part.color[i]=.50*v;part.color[i+1]=.274*v;part.color[i+2]=.17*v;
+  finishBody(skin);
+  // Break up the broad fleece panels with shallow compression folds
+  // around the hem and elbow. Retain the original UVs and bind weights.
+  for(const part of Object.values(outfit.garments[0].parts)){
+   for(let i=0;i<part.position.length;i+=3){
+    const [x,y,z]=part.position.slice(i,i+3);
+    const arm=Math.abs(x)>.215;
+    const mask=Math.exp(-(((y-(arm?1.16:1.02))/.105)**2));
+    const wave=Math.sin(101*y+12*x+5*z)*mask;
+    part.position[i+2]+=wave*.0044*Math.tanh(z*25);
+    for(let k=0;k<3;k++)part.color[i+k]*=1+.16*wave;
+   }
   }
   for(const m of [skin,...outfit.garments.map(batchGarment)])parts.push(createSkinnedAsset(T,m,rig,pool));
   parts.push(civilianFeatures(rig));
   const pack=world.wearables?.survivorPack(rig);if(pack)parts.push(pack);
   const eye=new T.Vector3(),delta=new T.Vector3();
   let reach=null,phase=0,clock=0,stride=0,duck=0,swim=0,hit=0,use=0,health=state.player.health;
-  let closed=false,eyeView=false;
+  let closed=false,eyeView=false,turn=0,lastYaw=state.player.yaw??0;
   function step(player,{velocity=[0,0,0],crouched=false,swimming=false,sprinting=false,melee=false,dt=0}={}){
    const b=rig.bones,speed=Math.hypot(velocity[0],velocity[2]),yaw=player.yaw;
    const forward=-Math.sin(yaw)*velocity[0]-Math.cos(yaw)*velocity[2];
    const side=Math.cos(yaw)*velocity[0]-Math.sin(yaw)*velocity[2];
    const ease=dt?1-Math.exp(-dt*15):1;
+   const dy=Math.atan2(Math.sin(yaw-lastYaw),Math.cos(yaw-lastYaw));lastYaw=yaw;
+   turn+=(clamp(dt?dy/dt:0,-3,3)-turn)*ease;
    clock+=dt;stride+=(Math.min(1,speed/.9)-stride)*ease;
    duck+=(Number(crouched)-duck)*ease;swim+=(Number(swimming)-swim)*ease;
    phase+=speed*dt*Math.PI/(sprinting?1.07:crouched?.47:.74);
@@ -67,15 +78,16 @@ export function createSurvivor(world,state){
    b[0].position.y=.87+.023*Math.abs(s)*stride+.003*breath-.36*duck+.21*swim;
    b[0].rotation.set(.81*swim,.09*s*stride,.034*s*stride);
    b[1].rotation.x=.09+.14*stride+.39*duck-.23*recoil;
-   b[2].rotation.set(.017*breath,-.20*s*stride+.45*action,.055*lateral);
-   b[4].rotation.set(-.06-.15*stride-.25*duck+.11*recoil,.065*s*stride,0);
+   b[2].rotation.set(.017*breath,-.20*s*stride+.45*action-.032*turn,.055*lateral*stride-.015*turn);
+   b[4].rotation.set(-.06-.15*stride-.25*duck+.11*recoil,.065*s*stride+.055*turn,.016*breath);
    for(const [k,u,sign] of [[5,11,-1],[8,14,1]]){
     const wave=sign*s,lift=Math.max(0,sign*Math.cos(phase))*stride;
     b[u].rotation.set(-wave*swing*direction-.95*duck,0,wave*swing*lateral);
     b[u+1].rotation.x=.07+.76*lift+1.76*duck;
     b[u+2].rotation.x=-b[u].rotation.x-b[u+1].rotation.x*.78;
-    b[k].rotation.set(wave*swing*.80-.09-.15*duck-(k===5?action*1.08:0)-swim*(1.2+.81*wave),0,sign*(.085+.16*swim));
-    b[k+1].rotation.x=-.16-stride*(sprinting?.79:.23)-.23*duck;
+    b[k].rotation.set(wave*swing*.80*direction-.105-.03*breath*sign-.15*duck-(k===5?action*1.08:0)-swim*(1.2+.81*wave),0,sign*(.025+.05*stride+.22*swim));
+    b[k+1].rotation.x=-.19-stride*(sprinting?.79:.23)-.23*duck-.055*wave*stride;
+    b[k+2].rotation.set(.09*wave*stride,.11*sign,-.095*sign);
    }
    pack?.sync();
   }

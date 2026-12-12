@@ -176,6 +176,10 @@ export function createWearableWorld({parent,onError=()=>{},equipmentProvider=nul
    const name=['waist','leftHip','rightHip'].includes(visual.mount)?'hips':'chest';
    const bone=rig.bones.find(b=>b.name===name),pivot=new T.Group(),pose=wearableMount(requireBag(visual.assetId),visual);
    pivot.position.fromArray(pose.position).applyMatrix4(anchors.get(name));
+   if(visual===cosmetic){
+    pivot.scale.set(1.16,1.13,1.04);
+    pivot.position.y-=.03;pivot.position.z+=.026;
+   }
    pivot.rotation.y=pose.yaw;current=createVisual({visual},1,pivot);bone.add(pivot);
   }
   sync();return {sync,dispose:clear};
