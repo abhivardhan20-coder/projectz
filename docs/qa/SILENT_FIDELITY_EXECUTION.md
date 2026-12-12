@@ -164,3 +164,23 @@ Matched High 1920×1080 native `forest` route at 16:15 post-rain: identical came
 - Before `a267ce4` PNG SHA-256: `464f3475b21dfc65146f7f9ad4146d4430e5000e4dd99374db33b51ba651f943`.
 - After PNG SHA-256: `3a9782c108de759ff1df4ee194d4ca8387253f26a3cbf304cfc9932554c409a0`.
 - Exact public audit: 450 files / 31,175,072 bytes, manifest `3a56a4c7a06b52ef237df114f6d68cf98ff67e09075639ae7808ab75af428599`. Workload only; no hardware acceptance claim.
+
+## Phase VIII: estuary optical filtering, not a solver change
+
+The V100 estuary banks still showed ruler-like bands at grazing angles, especially in the 5.415 m/s gust view. This pass filters the **rendered normal** with distance and incidence angle, moderates highlight roughness, and breaks up the regular world-space silt bands. It does not change displacement, level, coastline, culverts, currents, foam transport, crocodile impulses or any playable boundary. It uses the existing Three.js water material without another mesh, texture, render pass or physics step.
+
+Matched High 1920×1080 native studies used the same camera, frame seed and weather. The patch reduced mean absolute row-to-row luminance change in a fixed water-only strip (x 960–1359, y 178–282, mean on 8-bit Rec. 601 luma): bank **16.133 → 8.755**, gusts **19.225 → 11.714**. This is a local banding proxy, not a global fidelity score. The shallow bed and local displacement remain visible.
+
+| Matched view | Before PNG SHA-256 at `a903961` | After PNG SHA-256 | Draws / triangles unchanged |
+| --- | --- | --- | ---: |
+| Bank | `08b7ce5dfc46ee81dac4b2c239b258e6026e8c6b273069060574ae208ec37eb5` | `6d34a02dd09b58e12c19548a911ac15703c19a127b98ab3fbfe92db7099314a2` | 33 / 80,961 |
+| Gusts | `3e4d0ba4ef58e8b846c55cb3d1bd71d5ebd6ade6af6a1c7e60d2b9972ecbce1a` | `57cce481344d499084bb720bc5ea929f5e8ccdbdf82b8eae1e7b9efdac0398d7` | 33 / 81,411 |
+| Shallows | `5974041cf6deb5e688a352173fb48cdd2833a6aa0d30a904e668bbdb2c604468` | `fc33c5a16b835418b12972c88c94cca30c6f76303488dd44b4a853efd0574f77` | 34 / 51,555 |
+| Calm | `1ddf0b450a78d4992911185eaa909c1caf44401464499f3942c7131ddb6b92fe` | `9ccde9e4eb762cfbadda3115cb5c9de2b46784cbd178d58ad46c468b7b25def3` | 33 / 80,511 |
+| Squall | `1d4c6da3514a3b3b1a494b0b33692ab3500320152cf9cd1c2f125489f23f0101` | `672fbbb57a508173a38bfe133934d9a8c938740c530747917f27523bc861a2aa` | 34 / 80,961 |
+| Wildlife | `dbbda02cf3f17968f0fb3e0fc8ea6f1a30fcff9698606d955810243941a2ec62` | `d025a8ea03627e26d181f74d0f41f42744d66b1759998c44bb2dc90b728666a8` | 20 / 45,446 |
+| Outflow | `a2364c35bd8e07c93df8bb48337e8dcfa412dc6498578893e5803e72693adc8c` | `473669c62bfd4c0c81ee3417930635c2fb4d0983a42d3132d27c16a239eba4cd` | 268 / 285,277 |
+
+All seven paired captures retain the original hydraulic and wildlife diagnostics (excluding wall-clock timing counters).
+
+Exact public audit: 450 files / 31,175,349 bytes, manifest `e51aadcfa21bbcd74d8a9942dceb4b0028ebb897009b8112669608ca17699349`. The distant bank treatment and broader REF020/021 composition are still separate work; no physical GPU acceptance.

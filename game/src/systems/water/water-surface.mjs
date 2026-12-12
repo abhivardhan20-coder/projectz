@@ -96,11 +96,15 @@ export function createWaterSurface(parent){
    }
    // Suppress the screen-space grid of specular peaks at a grazing angle.
    // Preserve near-field wave normals, positions and transported foam.
-   float distant=smoothstep(7.,27.,length(vViewPosition));
-   float capillary=.72+.28*sin(wave.x*.76+wave.y*1.28+eddy.x);
-   vec3 lowPass=mix(normal,mat3(viewMatrix)*vec3(0.,1.,0.),.48*distant);
-   normal=normalize(lowPass+mat3(viewMatrix)*vec3(dd.x,0.,dd.y)*(.027+chop*.10)*reach*capillary);
-   roughnessFactor=.15+.21*chop;
+   float distant=smoothstep(6.,26.,length(vViewPosition));
+   vec3 up=mat3(viewMatrix)*vec3(0.,1.,0.);
+   float grazing=1.-smoothstep(.07,.32,abs(dot(normalize(vViewPosition),up)));
+   float unresolved=max(distant,.84*grazing*smoothstep(4.,11.,length(vViewPosition)));
+   float capillary=.70+.30*sin(wave.x*.52+wave.y*1.12+1.67*eddy.x);
+   vec3 lowPass=mix(normal,up,.91*unresolved);
+   float resolved=reach*(1.-.72*unresolved);
+   normal=normalize(lowPass+mat3(viewMatrix)*vec3(dd.x,0.,dd.y)*(.027+chop*.10)*resolved*capillary);
+   roughnessFactor=.15+.21*chop+.12*unresolved;
   `);
   s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
    float pzFacing = clamp(dot(normalize(normal), normalize(vViewPosition)),0.0,1.0);
@@ -111,7 +115,7 @@ export function createWaterSurface(parent){
    float bedNoise=.5+.25*cos(dot(xy,vec2(13.2,8.3))+swell*1.9)+.25*sin(dot(xy,vec2(-7.1,21.3))+ripple);
    // Bed deposits are fixed in world space. Only the fine suspended
    // component follows the waves, and neither term creates foam.
-   float bars=.5+.27*sin(xy.x*3.6+sin(xy.y*2.7)+.91*cos(xy.y*.93))+.23*cos(xy.x*8.23-xy.y*4.17);
+   float bars=.5+.27*sin(dot(xy,vec2(1.84,.97))+1.64*sin(xy.y*1.83)+.91*cos(xy.y*.63))+.23*cos(dot(xy,vec2(5.23,-3.17)));
    float sediment=(1.-smoothstep(.055,.79,column))*(.71*bars+.29*bedNoise);
    vec3 deposit=mix(vec3(.024,.042,.028),vec3(.168,.111,.048),bars);
    float lace=smoothstep(.06,.68,foamMass*(1.5+bedNoise*2.4));
@@ -127,7 +131,7 @@ export function createWaterSurface(parent){
    #include <opaque_fragment>
   `);
  };
- mat.customProgramCacheKey=()=> 'pz-estuary-wind-depth-v5';
+ mat.customProgramCacheKey=()=> 'pz-estuary-wind-depth-v6';
  function build({id,west,east,z0,z1,nx,nz,ground,level}){
   const p=new Float32Array((nx+1)*(nz+1)*3),rgb=new Float32Array(p.length),bed=new Float32Array(p.length/3),indices=[];
   for(let j=0;j<=nz;j++){

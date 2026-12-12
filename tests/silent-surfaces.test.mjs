@@ -69,7 +69,13 @@ test('Estuary shading consumes local hydraulic foam and responds to current rain
  const patch={id:'bank',west:()=>0,east:1,z0:0,z1:1,nx:1,nz:1,ground:()=>-1,level:0};
  s.present([patch],x=>({wet:true,depth:1,surface:0,foam:x*.5}),true);
  const m=root.getObjectByName('bank'),shader={...T.ShaderLib.standard,uniforms:{}};
+ const before={vertices:m.geometry.attributes.position.array.slice(),bed:m.geometry.attributes.bedHeight.array.slice(),indices:m.geometry.index.array.slice()};
  m.material.onBeforeCompile(shader);
+ assert.deepEqual(m.geometry.attributes.position.array,before.vertices);
+ assert.deepEqual(m.geometry.attributes.bedHeight.array,before.bed);
+ assert.deepEqual(m.geometry.index.array,before.indices);
+ assert.match(shader.fragmentShader,/resolved=reach\*\(1\.-/);
+ assert.equal(root.children.length,1);
  assert.deepEqual([...m.geometry.attributes.localFoam.array],[0,.5,0,.5]);
  for(const rain of [.65,0]){s.climate(10,[2,0],rain,1);assert.equal(shader.uniforms.rainRate.value,rain);}
  s.present([patch],()=>({wet:false,depth:0,foam:1}),true);
