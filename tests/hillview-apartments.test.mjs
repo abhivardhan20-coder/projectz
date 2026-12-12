@@ -112,3 +112,17 @@ test('shared panel templates survive a second owner and retire once when its fin
  second.dispose();second.dispose();assert.equal(freed,1);assert.equal(closed,2);
  make().dispose();assert.equal(freed,2);
 });
+
+test('hosted dynamic batches invalidate their frustum bounds after panel or furniture pose changes',async()=>{
+ const {ownApartmentTemplates}=await import('../game/src/world/apartment-hillview.mjs');
+ const m=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),1);
+ m.frustumCulled=false;
+ const instance=ownApartmentTemplates({dynamic:[{mesh:m}],dispose(){m.dispose();}});
+ try{
+  assert.equal(m.frustumCulled,true);
+  m.computeBoundingSphere();m.computeBoundingBox();
+  m.setMatrixAt(0,new T.Matrix4().makeTranslation(4,2,1));
+  assert.equal(m.boundingSphere,null);assert.equal(m.boundingBox,null);
+  m.computeBoundingSphere();assert.equal(m.boundingSphere.center.x,4);
+ }finally{instance.dispose();m.material.dispose();}
+});

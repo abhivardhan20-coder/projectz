@@ -10,6 +10,17 @@ const templateUsers=new WeakMap();
 export function ownApartmentTemplates(instance){
  const shapes=new Set(instance.dynamic.map(({mesh})=>mesh.geometry));
  for(const shape of shapes)templateUsers.set(shape,(templateUsers.get(shape)??0)+1);
+ // Moving batches opt out of frustum culling in the standalone viewer.
+ // Invalidate Three's cached bounds on every native pose write instead.
+ for(const {mesh} of instance.dynamic){
+  if(!mesh.isInstancedMesh)continue;
+  mesh.frustumCulled=true;
+  const write=mesh.setMatrixAt;
+  mesh.setMatrixAt=function(index,matrix){
+   write.call(this,index,matrix);
+   this.boundingBox=this.boundingSphere=null;
+  };
+ }
  const release=instance.dispose.bind(instance);
  let closed=false;
  instance.dispose=()=>{
