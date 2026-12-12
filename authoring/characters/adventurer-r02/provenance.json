@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "asset": "adventurer-r02",
+  "source": {
+    "path": "authoring/characters/adventurer-r02/source/PZ_Adventurer_Realistic_R02_Optimized.html",
+    "bytes": 1650498,
+    "sha256": "83fc4691e7f842f1f2dd2380d1bf1c7dfd31c988b5794bf552ac5827adb1d89f",
+    "gitBlob": "7e55fee968ba8f98f0eb4b87a9a1711f1ebe16cb"
+  },
+  "attribution": "Original character and animations: Quaternius; PZ Adventurer surface reconstruction (supplied HTML).",
+  "upstream": {
+    "candidate": "Ultimate Modular Men Pack, February 2022",
+    "url": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+    "license": "CC0",
+    "identification": "Author attribution, modular part names, CharacterArmature and 24 matching clip basenames; not a byte-for-byte match to upstream original."
+  },
+  "reconstruction": {
+    "archiveAuthorization": "Repository owner supplied this exact HTML and explicitly requested archival on public main.",
+    "publicRuntimeApproval": "pending exact reconstruction rights review and repository public-build acceptance"
+  },
+  "stats": {
+    "triangles": 50792,
+    "meshes": 5,
+    "primitives": 64,
+    "materials": 19,
+    "skins": 5,
+    "jointsPerSkin": 62,
+    "animations": 24,
+    "embeddedImages": 0,
+    "decompressedBytes": 2763136
+  },
+  "status": "authoring-only; not approved or enabled for gameplay"
+}
