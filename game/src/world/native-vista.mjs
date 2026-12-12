@@ -32,8 +32,43 @@ export function vistaPlan(specs){
   }
  }return out;
 }
+// Keep one draw per native species part. The original matrices and collision
+// index never change. Before Three uploads the instance buffer, compact just
+// the visible rows, using a padded world-space sphere for each actual part.
+export function createVistaCuller(meshes){
+ const clip=new T.Matrix4(),frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere();
+ const batches=meshes.map(mesh=>{
+  const source=mesh.instanceMatrix.array.slice(),n=mesh.count;
+  const ids=Int32Array.from({length:n},(_,i)=>i);
+  mesh.geometry.computeBoundingSphere();
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  const bounds=Array.from({length:n},(_,i)=>{
+   mesh.getMatrixAt(i,matrix);
+   const b=mesh.geometry.boundingSphere.clone().applyMatrix4(matrix);
+   b.radius+=.65;return b;
+  });
+  return {mesh,source,bounds,ids};
+ });
+ return camera=>{
+  frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  for(const {mesh,source,bounds,ids} of batches){
+   let count=0,dirty=false;
+   for(let i=0;i<bounds.length;i++){
+    if(!frustum.intersectsSphere(sphere.copy(bounds[i]).applyMatrix4(mesh.matrixWorld)))continue;
+    if(ids[count]!==i){
+     mesh.instanceMatrix.array.set(source.subarray(i*16,i*16+16),count*16);
+     ids[count]=i;dirty=true;
+    }
+    count++;
+   }
+   if(dirty)mesh.instanceMatrix.needsUpdate=true;
+   mesh.count=count;
+  }
+ };
+}
+
 export function createVista({parent,onError=()=>{}}={}){
- let closed=false,job=null,plan=[],leases=[],instanced=[],collisionIndex=createDiscIndex();const group=new T.Group();group.name='Native woodland skyline';parent?.add(group);
+ let cull=null,closed=false,job=null,plan=[],leases=[],instanced=[],collisionIndex=createDiscIndex();const group=new T.Group();group.name='Native woodland skyline';parent?.add(group);
  async function build(){
   // Collision, rendered instances and source leases belong to the same
   // publication. Do not publish any of them until all batches are valid.
@@ -53,7 +88,9 @@ export function createVista({parent,onError=()=>{}}={}){
     for(const src of spec.lease.group.children){if(!src.isMesh)continue;const mesh=new T.InstancedMesh(src.geometry,src.material,rows.length);pendingMeshes.push(mesh);mesh.name='Vista '+spec.id+' '+src.name;mesh.receiveShadow=true;mesh.castShadow=false;for(const [i,p] of rows.entries()){dummy.position.set(p.x,p.y,p.z);dummy.rotation.y=p.yaw;dummy.scale.setScalar(p.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}
    }
    if(closed)return;
+   const prepare=createVistaCuller(pendingMeshes);
    for(const mesh of pendingMeshes)group.add(mesh);
+   cull=prepare;
    plan=next;collisionIndex=index;leases=pendingLeases;instanced=pendingMeshes;published=true;
   }finally{
    if(!published){const errors=[];for(const mesh of pendingMeshes)try{mesh.removeFromParent();mesh.dispose();}catch(error){errors.push(error);}for(const lease of pendingLeases)try{lease.dispose();}catch(error){errors.push(error);}if(errors.length)onError('vista','rollback',new AggregateError(errors,'Vista allocation rollback failed'));}
@@ -61,5 +98,5 @@ export function createVista({parent,onError=()=>{}}={}){
  }
  function tick(){if(!closed&&!job)job=build().catch(error=>onError('vista','woodland',error));}
  function obstructs(p,config){return vistaObstructs(collisionIndex,p,config);}
- return {tick,obstructs,placements:()=>plan,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];collisionIndex.clear();group.removeFromParent();group.clear();}};
+ return {tick,obstructs,prepareCamera:camera=>cull?.(camera),placements:()=>plan,whenIdle:()=>job??Promise.resolve(),stats:()=>({trees:plan.length,draws:instanced.length}),async close(){closed=true;await job;cull=null;for(const mesh of instanced){mesh.removeFromParent();mesh.dispose();}for(const lease of leases)lease.dispose();instanced=[];leases=[];plan=[];collisionIndex.clear();group.removeFromParent();group.clear();}};
 }

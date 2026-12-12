@@ -63,3 +63,22 @@ test('closing vista during asynchronous construction never publishes late geomet
  const reset=installCanvasDouble(),root=new T.Group(),errors=[],v=createVista({parent:root,onError:(...e)=>errors.push(e)});
  try{v.tick();await v.close();await v.whenIdle();assert.deepEqual(v.stats(),{trees:0,draws:0});assert.equal(root.children.length,0);assert.deepEqual(errors,[]);}finally{await v.close();reset();}
 });
+
+test('vista culls only off-camera instances and restores original transforms when the view changes',async()=>{
+ const {createVistaCuller}=await import('../game/src/world/native-vista.mjs');
+ const T=await import('../game/src/vendor/three.mjs');
+ const mesh=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),3);
+ for(const [i,z] of [-10,10,-20].entries())mesh.setMatrixAt(i,new T.Matrix4().makeTranslation(0,0,z));
+ mesh.computeBoundingSphere();
+ const cull=createVistaCuller([mesh]),camera=new T.PerspectiveCamera(66,16/9,.1,230);
+ const visible=angle=>{
+  camera.rotation.y=angle;camera.updateMatrixWorld();cull(camera);
+  return Array.from({length:mesh.count},(_,i)=>mesh.instanceMatrix.array[16*i+14]);
+ };
+ try{
+  assert.deepEqual(visible(0),[-10,-20]);
+  const v=mesh.instanceMatrix.version;assert.deepEqual(visible(0),[-10,-20]);assert.equal(mesh.instanceMatrix.version,v);
+  assert.deepEqual(visible(Math.PI),[10]);assert.deepEqual(visible(Math.PI/2),[]);
+  assert.deepEqual(visible(0),[-10,-20]);
+ }finally{mesh.dispose();mesh.geometry.dispose();mesh.material.dispose();}
+});
