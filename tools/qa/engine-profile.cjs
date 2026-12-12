@@ -104,6 +104,10 @@ const quantiles=samples=>{const sorted=samples.slice().sort((a,b)=>a-b),q=p=>sor
     row.gpuIntervalsMs=sample.gpu.length?quantiles(sample.gpu):null;
     row.longTasksMs=sample.longTasks.length?quantiles(sample.longTasks):null;
     row.acceleration=sample.after.acceleration;
+    if(new URLSearchParams(query).get('kernels')?.split(',').includes('terrain')){
+     assert.equal(row.acceleration?.state,'ready',row.acceleration?.reason);
+     assert.ok(row.acceleration.calls>0,'Terrain profiling must execute accelerated batches');
+    }
     row.profile=summarizeProfile(profile);row.sample={taskMs:duration(m1,m2,'TaskDuration'),scriptMs:duration(m1,m2,'ScriptDuration'),v8CompileMs:duration(m1,m2,'V8CompileDuration'),heapBefore:metric(m1,'JSHeapUsedSize'),heapAfter:metric(m2,'JSHeapUsedSize')};
     const compact=d=>({renderer:d.renderer,mode:d.renderMode,ratio:d.renderBudget.ratio,framebuffer:d.framebuffer,sites:d.activeSites.map(a=>a.id),light:d.flashlight&&{active:d.flashlight.active,spots:d.flashlight.spots,points:d.flashlight.points,shadows:d.flashlight.shadows},renderActivity:d.renderActivity});
     row.before=compact(sample.before);row.after=compact(sample.after);if(scenario.site)assert.ok(row.after.sites.includes(scenario.site),'expected site not mounted');
