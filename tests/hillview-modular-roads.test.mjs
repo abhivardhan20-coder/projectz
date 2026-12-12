@@ -3,7 +3,7 @@ import * as T from '../game/src/vendor/three.mjs';
 import {RK} from '../game/src/assets/infrastructure/roads.mjs';
 import {RK as JunctionKit} from '../game/src/assets/infrastructure/road-junction-core.mjs';
 import {deriveConnectedRoadCore} from '../tools/extraction/derive-road-junction-core.mjs';
-import {roadModulePlan,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint} from '../game/src/world/modular-roads.mjs';
+import {roadModulePlan,validateRoadPlan,createModularRoadSystem,roadPorts,transformRoadPoint,addHeightTriangles,drapeRoadPaint} from '../game/src/world/modular-roads.mjs';
 import {roads,roadNodes,scale,roadSection} from '../game/src/world/layout.mjs';
 import {heightAt} from '../game/src/world/civil-mesh.mjs';
 import {movePlayer} from '../game/src/player/navigation.mjs';
@@ -21,7 +21,7 @@ test('all authored road edges covered by connected metric modules',()=>{
 test('native roads are sector-batched and their rendered curbs walkable',()=>{
  const materials=new Map(),keys=['asphalt2','asphaltSide','gutter','curb','concrete','joint','concreteSide','yellow2','white2','drainDark','iron','rust','repair','grateTexture','tactile','tactileDome'];for(const k of keys)materials.set(k,new T.MeshBasicMaterial());
  const parent=new T.Group(),r=createModularRoadSystem({parent,materials});
- try{const s=r.stats();assert.ok(s.triangles<180000&&s.triangles>50000);assert.ok(s.draws<350&&s.sectors<=25);assert.ok(s.features['storm-drain']>0&&s.features.pothole>0);
+ try{const s=r.stats();assert.ok(s.triangles<180000&&s.triangles>50000);assert.ok(s.draws<350&&s.sectors<=25);assert.ok(s.features['storm-drain']>0&&s.features.pothole>0);assert.ok(s.paintCoverage>.97&&s.paintCoverage<1.03,'Paint must cover its authored pavement footprint: '+s.paintCoverage);
   const q=r.plan.find(q=>q.road==='WR-MR'&&q.asset==='R01'),c=transformRoadPoint(q,[0,0,0]),w=transformRoadPoint(q,[4.4,.15,0],'concrete');assert.ok(r.heightAt(c[0],c[2])>heightAt(c[0],c[2]));assert.ok(Math.abs(r.heightAt(w[0],w[2])-w[1])<.03);
   const world={modularRoads:r,stream:{activeBuildings:()=>[],canEnterCell:()=>true}},start=[c[0],r.heightAt(c[0],c[2]),c[2]],end=movePlayer(world,start,w[0]-c[0],w[2]-c[2]);assert.ok(Math.hypot(end[0]-w[0],end[2]-w[2])<.01);assert.ok(Math.abs(end[1]-r.heightAt(w[0],w[2]))<.01);
   assert.equal(r.heightAt(65,75),null);console.log('Hillview native roads',JSON.stringify(s));
@@ -54,4 +54,21 @@ test('25-grid-unit road render batches preserve features and road surface height
    assert.equal(after.heightAt(X,Z),before.heightAt(X,Z));
   }
  }finally{before.dispose();after.dispose();material.dispose();}
+});
+
+test('lane paint conforms to every actual pavement plane across a grade break',()=>{
+ // Two adjacent planes meet at x=1. A single long decal cannot interpolate
+ // its height through the break without being buried or floating.
+ const p=new Float32Array([0,0,0,0,0,1,1,0,0,1,0,1,2,1,0,2,1,1]),index=new Map();
+ addHeightTriangles(index,p,[0,1,2,2,1,3,2,3,4,4,3,5]);
+ const original={p:[.2,.004,.2,.2,.004,.8,1.8,.804,.2,1.8,.804,.8],c:Array(12).fill(1),i:[0,1,2,2,1,3]};
+ const b=drapeRoadPaint(original,index);
+ assert.ok(Math.abs(b.sourceArea-.96)<1e-8);
+ assert.ok(Math.abs(b.coveredArea-b.sourceArea)<1e-8);
+ assert.ok(b.i.length>original.i.length);
+ for(let i=0;i<b.i.length;i+=3){
+  let x=0,y=0;for(let k=0;k<3;k++){const v=b.i[i+k]*3;x+=b.p[v]/3;y+=b.p[v+1]/3;assert.ok(Math.abs(b.p[v+1]-Math.max(0,b.p[v]-1)-.008)<1e-7);}
+  assert.ok(Math.abs(y-Math.max(0,x-1)-.008)<1e-7);
+ }
+ assert.equal(drapeRoadPaint(original,new Map()).i.length,0);
 });
