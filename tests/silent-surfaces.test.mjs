@@ -47,3 +47,17 @@ test('Distant canopy stays outside level bounds within the previous section cost
  }
  edge.dispose();assert.equal(root.children.length,0);
 });
+
+test('Estuary shading consumes local hydraulic foam and responds to current rain',async()=>{
+ const {createWaterSurface}=await import('../game/src/systems/water/water-surface.mjs');
+ const root=new T.Group(),s=createWaterSurface(root);
+ const patch={id:'bank',west:()=>0,east:1,z0:0,z1:1,nx:1,nz:1,ground:()=>-1,level:0};
+ s.present([patch],x=>({wet:true,depth:1,surface:0,foam:x*.5}),true);
+ const m=root.getObjectByName('bank'),shader={...T.ShaderLib.standard,uniforms:{}};
+ m.material.onBeforeCompile(shader);
+ assert.deepEqual([...m.geometry.attributes.localFoam.array],[0,.5,0,.5]);
+ for(const rain of [.65,0]){s.climate(10,[2,0],rain,1);assert.equal(shader.uniforms.rainRate.value,rain);}
+ s.present([patch],()=>({wet:false,depth:0,foam:1}),true);
+ assert.ok(m.geometry.attributes.localFoam.array.every(x=>x===0));s.dispose();
+ assert.equal(root.children.length,0);
+});
