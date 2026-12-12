@@ -58,6 +58,25 @@ async function verifyTitleIntro(browser,url,output='qa-artifacts/title-intro'){
   assert.equal(await page.locator('#new').isEnabled(),true);
   await page.locator('#settings').click();await page.getByRole('heading',{name:'Settings & controls',exact:true}).waitFor({timeout});await page.keyboard.press('Escape');assert.equal(await page.locator('#title-screen').count(),0);
  });
+ await fixture('menu-action-retires-outgoing-title',{},async(page,release)=>{
+  // Exercise a real action at the exact readiness boundary, including warm
+  // starts where the compositor fade has not yet completed.
+  await page.evaluate(()=>{
+   const title=document.querySelector('#title-screen');
+   const observer=new MutationObserver(()=>{
+    if(!title.classList.contains('leaving'))return;
+    observer.disconnect();
+    document.querySelector('#settings').click();
+    window.__titleActionState={retired:!document.querySelector('#title-screen'),locked:document.querySelector('#menu').inert};
+   });
+   observer.observe(title,{attributes:true,attributeFilter:['class']});
+  });
+  release();
+  await page.getByRole('heading',{name:'Settings & controls',exact:true}).waitFor({timeout});
+  assert.deepEqual(await page.evaluate(()=>window.__titleActionState),{retired:true,locked:true});
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#title-screen').count(),0);
+ });
  await fixture('missing-artwork',{failArt:true},async(page,release)=>{
   assert.equal(await page.locator('#title-art').isHidden(),true);assert.equal(await page.locator('#title-fallback').isVisible(),true);assert.match(await page.locator('#title-fallback').textContent(),/PROJECT Z/);release();
  });

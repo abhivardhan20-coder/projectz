@@ -3,7 +3,7 @@ import {readPreferences} from './presentation-settings.mjs';
 
 export function createTitleIntro(doc,win){
  const title=doc.getElementById('title-screen'),menu=doc.getElementById('menu');
- if(!title||!menu)return {ready(){},fail(){}};
+ if(!title||!menu)return {ready(){},fail(){},dismiss(){return false;}};
  const art=doc.getElementById('title-art'),fallback=doc.getElementById('title-fallback');
  const lockup=doc.getElementById('title-lockup'),brand=doc.getElementById('title-wordmark'),activity=doc.getElementById('title-activity');
  function stage(message){if(activity&&!finished)activity.textContent=message;}
@@ -13,13 +13,16 @@ export function createTitleIntro(doc,win){
  const systemMotion=()=>win.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
  const reduced=()=>systemMotion()||readPreferences(storage,systemMotion()).reducedMotion;
  const listen=(target,type,fn,extra={})=>target.addEventListener(type,fn,{...options,...extra});
- function finish(focus=false){
+ function finish(focus=false,restoreFocus=true){
   if(finished)return;finished=true;
   if(timer!==null)win.clearTimeout(timer);
-  const restore=focus||title.contains(doc.activeElement);
+  const restore=restoreFocus&&(focus||title.contains(doc.activeElement));
   lifetime.abort();title.remove();if(!ready)menu.inert=false;
-  if(restore)doc.getElementById('game-title')?.focus({preventScroll:true});
+  if(restore&&!menu.inert)doc.getElementById('game-title')?.focus({preventScroll:true});
  }
+ // A real menu action owns the next surface. Remove the outgoing compositor
+ // layer before starting expensive work, without stealing its focus or lock.
+ function dismiss(){if(!ready||finished)return false;finish(false,false);return true;}
  function artwork(loaded){
   if(finished)return;
   title.dataset.art=loaded?'ready':'failed';
@@ -58,7 +61,7 @@ export function createTitleIntro(doc,win){
  listen(title,'transitioncancel',event=>{if(ready&&event.target===title&&event.propertyName==='opacity')finish();});
  listen(title,'click',event=>{event.preventDefault();event.stopImmediatePropagation();if(ready)finish();});
  listen(doc,'keydown',event=>{
-  if(ready&&event.target!==doc&&menu.contains(event.target)){finish();return;}
+  if(ready&&event.target!==doc&&menu.contains(event.target)){dismiss();return;}
   if(!['Escape','Enter','Space'].includes(event.code))return;
   event.preventDefault();event.stopImmediatePropagation();
   if(ready&&!event.repeat)finish(true);
@@ -68,8 +71,10 @@ export function createTitleIntro(doc,win){
  // recovery UI, not keep a static title blocking the page.
  listen(doc,'DOMContentLoaded',()=>{if(!ready)fail();},{once:true});
  title.focus({preventScroll:true});
- return {ready:menuReady,fail,stage};
+ return {ready:menuReady,fail,stage,dismiss};
 }
 const intro=typeof document==='undefined'?null:createTitleIntro(document,window);
 export function markMenuReady(){intro?.ready();}
 export function titleActivity(message){intro?.stage(message);}
+
+export function dismissReadyTitle(){return intro?.dismiss()??false;}

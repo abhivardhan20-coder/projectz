@@ -47,3 +47,14 @@ test('late intro cleanup cannot release the loading or settings focus trap',()=>
  const x=fixture();x.intro.ready();assert.equal(x.menu.inert,false);
  x.menu.inert=true;x.transition();assert.equal(x.menu.inert,true);
 });
+
+test('a real menu action retires only a ready title and cannot steal newer focus or unlock a panel',()=>{
+ const x=fixture();
+ assert.equal(x.intro.dismiss(),false);assert.equal(x.menu.inert,true);assert.equal(x.nodes.has('title-screen'),true);
+ x.intro.ready();assert.equal(x.title.classList.contains('leaving'),true);
+ const target=x.nodes.get('settings');target.focus();x.menu.inert=true;
+ assert.equal(x.intro.dismiss(),true);assert.equal(x.nodes.has('title-screen'),false);
+ assert.equal(x.menu.inert,true);assert.equal(x.doc.activeElement,target);assert.equal(x.scheduled.size,0);
+ assert.equal(x.intro.dismiss(),false);x.transition();assert.equal(x.doc.activeElement,target);
+ assert.equal(x.key().defaultPrevented,false);
+});

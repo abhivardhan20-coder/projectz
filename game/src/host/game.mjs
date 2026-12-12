@@ -1,7 +1,7 @@
 import {acceleration} from '../wasm/runtime.mjs';
 import {createPlayerInput,isTextInput} from '../player/player-input.mjs';
 import {createFixedTimestep} from '../core/fixed-timestep.mjs';
-import {markMenuReady,titleActivity} from './title-intro.mjs';
+import {markMenuReady,titleActivity,dismissReadyTitle} from './title-intro.mjs';
 import {createLoadingPresentation,yieldLoadingPaint,submitInitialFrame} from './loading-presentation.mjs';
 import {craftRejection,saveFailureMessage,mapPixels,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
 import {createNewGameConfirmation,requestNewSession} from './new-game-confirmation.mjs';
@@ -243,6 +243,7 @@ async function loadAround(p,id){
 }
 async function startGame(saved,graphicsOptions={},continuation=null){
  if(loading)return;
+ dismissReadyTitle();
  const id=continuation??nextGeneration();
  if(continuation!==null&&!loadingPresentation.current(id))return;
  runId=id;loading=true;paused=true;cancelAnimationFrame(frame);
@@ -335,6 +336,7 @@ async function startGame(saved,graphicsOptions={},continuation=null){
  finally{if(id===runId){loading=false;loadingPresentation.finish(id);if(graphicsContextLost){retryMenuButton.hidden=false;if(graphicsDialog.open)graphicsDialog.close();}$('settings').disabled=$('new').disabled=$('continue').disabled=false;if(!menu.hidden)(saved?$('continue'):$('new')).focus({preventScroll:true});}}}
 async function startNew(event){
  if(loading||readingSave||saveJob)return;
+ dismissReadyTitle();
  const origin=event?.currentTarget??document.activeElement,id=runId;
  let started=false,acceptedHold=false;
  menuSaveProbe.invalidate();readingSave=true;$('settings').disabled=$('new').disabled=$('continue').disabled=true;
@@ -352,6 +354,7 @@ async function startNew(event){
 $('new').onclick=startNew;$('continue').onclick=continueSaved;
 async function continueSaved(event){
  if(loading||readingSave||saveJob)return;
+ dismissReadyTitle();
  const origin=event?.currentTarget??document.activeElement,owner=runId,generation=nextGeneration(),oldInert=overlay.inert;
  let started=false,opened=false,acceptedRecovery=false;
  menuSaveProbe.invalidate();readingSave=true;overlay.inert=true;$('settings').disabled=$('new').disabled=$('continue').disabled=true;clearPlayerInput();
@@ -413,6 +416,7 @@ function capacityMeter(){const meter=document.createElement('progress');meter.cl
 function updatePreferences(value){preferences=normalizePreferences(value,motionPreference());quality=preferences.quality;renderBudget.setQuality(quality);try{sizeRenderer();}catch(error){fail(error);}water?.setQuality?.(quality==='auto'?'medium':quality);clearPlayerInput();framePolicy.invalidate();applyPresentationPreferences();preferenceNotice=persistPreferences(preferenceStorage,preferences)?'Preferences saved on this browser.':'Preferences applied for this page; browser storage unavailable.';}
 function showSettings(origin){
  if(loading||readingSave||saveJob)return;
+ if(origin==='menu')dismissReadyTitle();
  settingsOrigin=origin;panelNavigation.begin('settings:'+origin);$('overlay-title').textContent='Settings & controls';$('close').hidden=false;$('close').textContent=origin==='menu'?'Back to menu':'Back to pause';
  const content=$('overlay-content');content.replaceChildren();renderSettings(content,{...preferences,quality},{update:value=>{updatePreferences(value);showSettings(origin);},reset:()=>{updatePreferences(normalizePreferences(null,motionPreference()));showSettings(origin);}});
  const notice=document.createElement('p');notice.setAttribute('role','status');notice.textContent=preferenceNotice;content.append(notice);
