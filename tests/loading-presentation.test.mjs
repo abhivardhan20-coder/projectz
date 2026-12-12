@@ -53,3 +53,34 @@ test('native artwork failure leaves the prior approved image and real status ava
  const {nodes:n,ui}=fixture(),art=n['session-loading-native-art'];ui.begin(1);n['session-loading-art'].dispatchEvent(new Event('load'));ui.screen(1,'native-assets','Checking native asset registry…');art.naturalWidth=0;art.dispatchEvent(new Event('error'));assert.equal(art.hidden,true);assert.equal(n['session-loading-art'].hidden,false);assert.equal(n.status.textContent,'Checking native asset registry…');
  ui.finish(1);ui.begin(2);assert.equal(n['session-loading'].getAttribute('data-screen'),'initial');assert.equal(ui.screen(1,'native-assets','Stale callback'),false);assert.equal(n.status.textContent,'Initializing native renderer…');ui.finish(2);
 });
+
+test('measured progress survives stalls and deduplicates counts, failures terminate the generation',async()=>{
+ const {doc,nodes}=fixture(),events=[],ui=createLoadingPresentation(doc,e=>events.push(e));
+ const record=(completed,id=3)=>ui.stage(id,'Preparing terrain…',{completed,total:3,label:'Cells'},{operation:'cells',phase:'spawn'});
+ ui.begin(3);record(1);const at=events.length;
+ await new Promise(resolve=>setTimeout(resolve,20));
+ record(1);assert.equal(record(0),false);assert.equal(record(2,2),false);assert.equal(events.length,at);
+ assert.equal(nodes['loading-progress'].getAttribute('value'),'1');
+ assert.throws(()=>ui.settle(3),/Incomplete/);
+ ui.settle(3,'failed','Load failed');assert.equal(record(3),false);
+ assert.equal(ui.screen(3,'continue','Late'),false);ui.finish(3);
+ const last=events.at(-1);assert.equal(last.status,'failed');assert.equal(last.completed,1);
+ assert.equal(last.generation,3);assert.equal(last.phase,'spawn');assert.equal(last.operation,'cells');
+ assert.ok(events.every(e=>Object.isFrozen(e)&&Number.isFinite(e.timestamp)));
+ assert.ok(ui.begin(4));assert.equal(record(3,3),false);assert.equal(ui.latest.total,null);
+ ui.settle(4,'skipped');assert.equal(ui.latest.completed,null);
+ ui.stage(4,'Waiting…',null,{pending:true});assert.equal(ui.latest.status,'pending');
+ ui.finish(4);assert.equal(ui.latest.status,'cancelled');
+});
+test('Continue preserves the same layer, inert menu and session until a validated frame',async()=>{
+ const {doc,nodes:n}=fixture(),events=[],ui=createLoadingPresentation(doc,e=>events.push(e));
+ ui.begin(5,{screen:'continue',message:'Reading saved session…'});
+ for(const name of ['initial','native-assets','continue','world-streaming']){
+  ui.screen(5,name,'Work in '+name);assert.equal(n.menu.inert,true);assert.equal(n['session-loading'].hidden,false);
+ }
+ let release;const gate=new Promise(r=>release=r);
+ const task=submitInitialFrame({isCurrent:()=>ui.current(5),paint:async()=>{},render:()=>gate});
+ await Promise.resolve();assert.equal(ui.latest.status,'running');assert.equal(n.menu.inert,true);
+ release();await task;ui.settle(5);ui.finish(5);assert.equal(events.at(-1).status,'completed');
+ assert.equal(n.menu.inert,false);assert.ok(events.every(e=>e.generation===5));
+});

@@ -64,7 +64,14 @@ quality=['high','low','auto'].includes(params.get('quality'))?params.get('qualit
 const panelNavigation=createPanelNavigation({overlay,menu,hud,heading:$('overlay-title'),content:$('overlay-content')});
 const newGameConfirmation=createNewGameConfirmation(document);
 const recoveryConfirmation=createNewGameConfirmation(document,{dialogId:'save-recovery-confirmation',yesId:'confirm-save-recovery',noId:'cancel-save-recovery',brandId:null,fallbackId:null});
-const loadingPresentation=createLoadingPresentation(document);
+let sequence=0;
+const loadingPresentation=createLoadingPresentation(document,params.get('envDiagnostics')==='1'
+ ?event=>window.dispatchEvent(new CustomEvent('hillview-loading',{detail:event})):undefined);
+const nextGeneration=()=>sequence=Math.max(sequence,runId)+1;
+function checkStartup(id){
+ if(id!==runId||!loadingPresentation.current(id))throw Error('Startup superseded');
+ if(graphicsContextLost||loadingPresentation.latest.status==='failed')throw Error('Graphics interrupted during startup. Retry 3D graphics from the menu. Your save is unchanged.');
+}
 const updateVitals=createVitals($('stats')),updatePlace=createFieldLocation($('place'));
 function applyPresentationPreferences(){document.documentElement.dataset.reducedMotion=String(preferences.reducedMotion);$('control-summary').textContent=Object.values(preferences.bindings).map(keyLabel).join(' / ')+' move · Shift sprint · C crouch · E interact · R search / rest · I inventory · M map · Esc pause';}
 applyPresentationPreferences();
@@ -170,7 +177,7 @@ function suspendGraphics(){
  if(graphicsContextLost)return;
  graphicsContextLost=true;paused=true;clearPlayerInput();simulationClock.reset();framePolicy.invalidate();
  if(document.pointerLockElement)document.exitPointerLock();
- if(loading){loadingPresentation.stage(runId,'Graphics interrupted · waiting for WebGL2 recovery…');return;}
+ if(loading){loadingPresentation.settle(runId,'failed','Graphics interrupted');return;}
  if(!menu.hidden){status.textContent=CONTEXT_LOSS_MENU;retryMenuButton.hidden=false;return;}
  if(state){graphicsPausePending=overlay.hidden;if(graphicsPausePending&&!readingSave&&!saveJob){showPanel('pause');graphicsPausePending=false;}showGraphicsRecovery();}
 }
@@ -201,35 +208,112 @@ function setupRenderer({retryGraphics=false}={}){
   retireRenderer();const selection=selectRenderer(graphicsContextLost||retryGraphics||preferLowMemoryGraphics(quality));installRenderer(selection);
  }
  // Determine the viewport cap before setting a new quality or allocating.
- renderBudget.setQuality(quality);sizeRenderer();renderer.shadowMap.enabled=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;scene=new T.Scene();scene.background=new T.Color(0xb5c4c9);scene.fog=new T.Fog(0xb5c4c9,90,230);camera=new T.PerspectiveCamera(66,canvas.width/canvas.height,.15,230);camera.rotation.order='YXZ';const hemi=new T.HemisphereLight(0xdbeaff,0x6f6b52,1.45);scene.add(hemi,camera);sun=new T.DirectionalLight(0xfff0ce,2.0);sun.position.set(-45,65,-28);scene.add(sun);lighting=createWorldLighting(scene,renderer,sun,hemi);if(params.get('atmosphere')!=='off')atmosphere=createAtmosphere(scene);}
+ loadingPresentation.stage(runId,'Configuring rendering resolution…');
+ renderBudget.setQuality(quality);sizeRenderer();
+ loadingPresentation.stage(runId,'Creating scene and camera…');
+ renderer.shadowMap.enabled=false;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;scene=new T.Scene();scene.background=new T.Color(0xb5c4c9);scene.fog=new T.Fog(0xb5c4c9,90,230);camera=new T.PerspectiveCamera(66,canvas.width/canvas.height,.15,230);camera.rotation.order='YXZ';const hemi=new T.HemisphereLight(0xdbeaff,0x6f6b52,1.45);scene.add(hemi,camera);sun=new T.DirectionalLight(0xfff0ce,2.0);sun.position.set(-45,65,-28);scene.add(sun);lighting=createWorldLighting(scene,renderer,sun,hemi);if(params.get('atmosphere')!=='off')atmosphere=createAtmosphere(scene);}
 function resize(){if(!renderer||!camera)return;try{sizeRenderer();framePolicy.invalidate();}catch(error){fail(error);}}
 function clearPlayerInput(){keys.clear();meleeIntent.clear();}
 addEventListener('resize',resize);addEventListener('blur',()=>clearPlayerInput());document.addEventListener('visibilitychange',()=>{framePolicy.invalidate();if(document.hidden){clearPlayerInput();if(state&&!paused)showPanel('pause');}});
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas)inputNotice='';else clearPlayerInput();});document.addEventListener('pointerlockerror',()=>{if(state&&!paused)inputNotice='Mouse capture unavailable. Use Left / Right arrow keys to turn.';});
 document.addEventListener('mousemove',e=>{if(paused||document.pointerLockElement!==canvas||!state)return;state.player.yaw-=e.movementX*.0023*preferences.sensitivity;pitch=T.MathUtils.clamp(pitch-e.movementY*.0023*preferences.sensitivity,-1.45,1.45);});
 function captureContainers(){for(const a of world.stream.activeBuildings())for(const f of a.furnishings??[]){if(f.legacyPrefix&&!Object.hasOwn(state.world.containers,f.id)){const old=Object.keys(state.world.containers).filter(k=>k.startsWith(f.legacyPrefix)&&/^\d+$/.test(k.slice(f.legacyPrefix.length)));if(old.length===1)f.id=old[0];}if(Object.keys(f.loot).length){registerContainer(state,f.id,f.loot);seedWorkshopStock(state,f.id,f.loot);migrateWorkshopStock(state,f.id);}}flashlightView?.capture();}
-async function loadAround(p,id){let tries=0;const cell=cellAt(p[0]/scale,p[2]/scale);do{if(id!==runId)throw Error('Startup superseded');const snapshot=await world.update(p[0],p[2]);if(id!==runId)throw Error('Startup superseded');loadingPresentation.stage(id,'Loading native world · '+snapshot.terrain.length+' terrain cells · '+snapshot.sites.length+' sites');if(world.stream.canEnterCell(cell))return;if(++tries>=20)throw Error('Starting cell could not be prepared: '+snapshot.unsupported.join(', '));await yieldLoadingPaint(document);}while(true);}
-async function startGame(saved,graphicsOptions={}){if(loading)return;loading=true;paused=true;cancelAnimationFrame(frame);const id=++runId;menu.hidden=false;hud.hidden=true;panelNavigation.end({restore:false});$('settings').disabled=$('new').disabled=$('continue').disabled=true;clearPlayerInput();try{if(!loadingPresentation.begin(id))throw Error('Another initialization is active');await yieldLoadingPaint(document);if(saveJob)await saveJob;if(streaming)await streaming.catch(()=>{});await releaseSession();if(id!==runId)throw Error('Startup superseded');setupRenderer(graphicsOptions);
+async function loadAround(p,id){
+ const cell=cellAt(p[0]/scale,p[2]/scale);
+ if(!cell)throw Error('Starting position outside Hillview. Saved game unchanged.');
+ for(let attempt=0;attempt<20;attempt++){
+  checkStartup(id);
+  const batch=(operation,message,label)=>(completed,total,resource)=>{
+   loadingPresentation.stage(id,message,{completed,total,label},{phase:'spawn',operation,resource});
+  };
+  const snapshot=await world.update(p[0],p[2],{
+   terrain:batch('terrain','Preparing terrain…','Terrain cells in batch'),
+   beforeSites:async()=>{await yieldLoadingPaint(document);checkStartup(id);},
+   sites:batch('sites','Preparing buildings and furnishings…','Sites in batch')
+  });
+  checkStartup(id);
+  if(world.stream.canEnterCell(cell))return;
+  if(snapshot.unsupported.length)throw Error('Starting area unavailable. Saved game unchanged.');
+  loadingPresentation.stage(id,'Waiting for starting area…');
+  await yieldLoadingPaint(document);
+ }
+ throw Error('Starting area could not be prepared. Retry from the menu. Saved game unchanged.');
+}
+async function startGame(saved,graphicsOptions={},continuation=null){
+ if(loading)return;
+ const id=continuation??nextGeneration();
+ if(continuation!==null&&!loadingPresentation.current(id))return;
+ runId=id;loading=true;paused=true;cancelAnimationFrame(frame);
+ menu.hidden=false;hud.hidden=true;panelNavigation.end({restore:false});
+ $('settings').disabled=$('new').disabled=$('continue').disabled=true;clearPlayerInput();
+ try{
+  if(continuation!==null)loadingPresentation.screen(id,'initial','Preparing session…');
+  else if(!loadingPresentation.begin(id,{message:'Preparing session…'}))throw Error('Another initialization is active');
+  if(saveJob){loadingPresentation.stage(id,'Waiting for pending save…');await saveJob;}
+  if(streaming){loadingPresentation.stage(id,'Finishing previous stream…');await streaming.catch(()=>{});}
+  if(world||scene||library)loadingPresentation.stage(id,'Releasing previous session…');
+  await releaseSession();
+  if(id!==runId)throw Error('Startup superseded');
+  loadingPresentation.stage(id,'Initializing native renderer…');
+  await yieldLoadingPaint(document);
+  if(id!==runId)throw Error('Startup superseded');
+  setupRenderer(graphicsOptions);
+  checkStartup(id);
  // Experimental backends are QA-only via the existing local parameter filter.
  const kernels=params.get('kernels');
  if(kernels){
   // Finish the bounded opt-in load before synchronous geometry construction
   // can starve the module fetch. The default path never enters this block.
+  loadingPresentation.stage(id,'Checking acceleration support…');
   await acceleration.start(kernels.split(','));
   if(id!==runId)throw Error('Startup superseded');
  }
- loadingPresentation.screen(id,'native-assets','Checking native asset registry…');const res=await fetch('game/data/native-registry.json');if(id!==runId)throw Error('Startup superseded');if(!res.ok)throw Error('Native asset registry not found');loadingPresentation.stage(id,'Validating native asset metadata…');const registry=await readBoundedJSON(res,nativeLimits.registryBytes);if(id!==runId)throw Error('Startup superseded');library=createNativeLibrary(registry,{baseURL:'./assets/native/',cacheLimit:10});if((registry.oakKitchenQA===true)!==oakQA)throw Error('Oak QA build marker mismatch');loadingPresentation.stage(id,'Preparing required world resources…');await yieldLoadingPaint(document);if(id!==runId)throw Error('Startup superseded');const oakLibrary=oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null;furnisher=createHomeFurnisher(library,{oakLibrary,useConverted:params.get('nativeFurnishings')==='on',useWave:new URLSearchParams(location.search).get('dressing')!=='off'});world=createNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});if(saved)loadingPresentation.screen(id,'continue','Restoring saved world state…');state=saved??newGame([start[0],heightAt(start[0],start[2]),start[2]]);if(saved&&(state.world.sites?.D01?.marketRevision??0)<4){for(const id of Object.keys(state.world.containers)){const suffix=/^D01:stock:REF_0[1-5]$/.test(id)?':freezer2':/^D01:stock:PRODUCE_[0-3]$/.test(id)?':stand2':null;if(suffix&&!Object.hasOwn(state.world.containers,id+suffix))state.world.containers[id+suffix]={};}}world.climbing?.bindState(state);world.shrubs?.bindState(state);world.waste?.bindState(state);world.town?.clutter.bindState(state);world.town?.resources.bindState(state);world.workshop?.bindState(state);world.medical?.bindState(state);world.wearables?.bindState(state);flashlightView=createPortableLightingView(camera,{scene,world,render:true,onError:(...e)=>console.error(...e)});flashlightView.bindState(state);world.stream.loadSnapshot(state.world.sites);loadingPresentation.screen(id,'world-streaming','Loading native world…');loadingPresentation.location(id,destinationLabel(state.player.position));await loadAround(state.player.position,id);if(!saved){const a=world.stream.activeBuildings().find(s=>s.id==='A01');if(!a)throw Error('A01 missing');state.player.position=a.localToWorld([0,.3,-3.9]);state.player.yaw=Math.atan2(-a.entry.direction[0],-a.entry.direction[2]);}if(saved&&(state.world.sites?.D01?.marketRevision??0)<5&&!canOccupy(world,state.player.position)){const a=world.stream.activeBuildings().find(s=>s.id==='D01'),p=state.player.position;if(a&&p[0]>=a.bounds.min.x&&p[0]<=a.bounds.max.x&&p[2]>=a.bounds.min.z&&p[2]<=a.bounds.max.z){const candidates=a.navigation().nodes.map(n=>a.localToWorld([n.x,.158,n.z])).filter(q=>Math.hypot(q[0]-p[0],q[2]-p[2])<=5).sort((q,r)=>Math.hypot(q[0]-p[0],q[2]-p[2])-Math.hypot(r[0]-p[0],r[2]-p[2]));const safe=candidates.find(q=>canOccupy(world,q));if(safe)state.player.position=safe;}}
+ loadingPresentation.screen(id,'native-assets','Checking native asset registry…');
+ const res=await fetch('game/data/native-registry.json');
+ checkStartup(id);
+ if(!res.ok)throw Error('Native asset registry not found');
+ loadingPresentation.stage(id,'Reading native asset metadata…');
+ const registry=await readBoundedJSON(res,nativeLimits.registryBytes);
+ checkStartup(id);
+ loadingPresentation.stage(id,'Validating native asset metadata…');
+ library=createNativeLibrary(registry,{baseURL:'./assets/native/',cacheLimit:10,onValidated(completed,total,resource){
+  // Coalesce the small synchronous validation loop, never defer the final count.
+  if(completed%32===0||completed===total)loadingPresentation.stage(id,'Validating native asset metadata…',
+   {completed,total,label:'Registry records'},{resource});
+ }});
+ if((registry.oakKitchenQA===true)!==oakQA)throw Error('Oak QA build marker mismatch');
+ loadingPresentation.stage(id,'Preparing required world resources…');
+ await yieldLoadingPaint(document);checkStartup(id);
+ const oakLibrary=oakQA?(await import('../assets/interiors/oak-kitchen/index.mjs')).createOakKitchenLibrary(T):null;
+ furnisher=createHomeFurnisher(library,{oakLibrary,useConverted:params.get('nativeFurnishings')==='on',useWave:new URLSearchParams(location.search).get('dressing')!=='off'});
+ world=createNativeWorld({parent:scene,districtExtensions:true,workshopTools:true,medicalProps:true,wearableStorage:true,nativeAssetLibrary:library,richInteriors:params.get('nativeFurnishings')!=='off'&&params.get('nativeFurnishings')!=='on',woodlandVista:params.get('dressing')!=='off',adaptiveVisibility:true,groundShading:params.get('shadows')!=='off',richTown:params.get('dressing')!=='off',roadRenderer:params.get('modularRoads')!=='off'?renderer:null,terrainRenderer:params.get('terrainFoundry')!=='off'?renderer:null,dressTerrain:params.get('dressing')!=='off',interactiveVegetation:environmentEnabled,siteOptions:{textureSize:128,utilityQuality:'mobile'},streamOptions:{radius:1,maxNewTerrain:3,maxNewSites:1},decorateSite:a=>furnisher.furnish(a),onError:(kind,key,e)=>console.error(kind,key,e)});
+ if(saved)loadingPresentation.screen(id,'continue','Restoring saved world state…');
+ else loadingPresentation.stage(id,'Creating survival session…');
+ state=saved??newGame([start[0],heightAt(start[0],start[2]),start[2]]);if(saved&&(state.world.sites?.D01?.marketRevision??0)<4){for(const id of Object.keys(state.world.containers)){const suffix=/^D01:stock:REF_0[1-5]$/.test(id)?':freezer2':/^D01:stock:PRODUCE_[0-3]$/.test(id)?':stand2':null;if(suffix&&!Object.hasOwn(state.world.containers,id+suffix))state.world.containers[id+suffix]={};}}world.climbing?.bindState(state);world.shrubs?.bindState(state);world.waste?.bindState(state);world.town?.clutter.bindState(state);world.town?.resources.bindState(state);world.workshop?.bindState(state);world.medical?.bindState(state);world.wearables?.bindState(state);flashlightView=createPortableLightingView(camera,{scene,world,render:true,onError:(...e)=>console.error(...e)});flashlightView.bindState(state);world.stream.loadSnapshot(state.world.sites);
+ loadingPresentation.screen(id,'world-streaming','Preparing starting area…');
+ loadingPresentation.location(id,destinationLabel(state.player.position));
+ await yieldLoadingPaint(document);checkStartup(id);
+ await loadAround(state.player.position,id);
+ loadingPresentation.stage(id,saved?'Checking saved location…':'Locating starting house…');
+ if(!saved){const a=world.stream.activeBuildings().find(s=>s.id==='A01');if(!a)throw Error('A01 missing');state.player.position=a.localToWorld([0,.3,-3.9]);state.player.yaw=Math.atan2(-a.entry.direction[0],-a.entry.direction[2]);}if(saved&&(state.world.sites?.D01?.marketRevision??0)<5&&!canOccupy(world,state.player.position)){const a=world.stream.activeBuildings().find(s=>s.id==='D01'),p=state.player.position;if(a&&p[0]>=a.bounds.min.x&&p[0]<=a.bounds.max.x&&p[2]>=a.bounds.min.z&&p[2]<=a.bounds.max.z){const candidates=a.navigation().nodes.map(n=>a.localToWorld([n.x,.158,n.z])).filter(q=>Math.hypot(q[0]-p[0],q[2]-p[2])<=5).sort((q,r)=>Math.hypot(q[0]-p[0],q[2]-p[2])-Math.hypot(r[0]-p[0],r[2]-p[2]));const safe=candidates.find(q=>canOccupy(world,q));if(safe)state.player.position=safe;}}
  if(environmentEnabled&&(state.player.position[0]>=210||state.world.environment?.water))loadingPresentation.stage(id,'Preparing environmental systems…');await activateWater(state.player.position[0]);if(id!==runId)throw Error('Startup superseded');if(environmentEnabled&&(state.player.position[0]>=210||state.world.environment?.water)&&!water)throw Error('Water simulation unavailable; saved game unchanged');loadingPresentation.location(id,destinationLabel(state.player.position));loadingPresentation.stage(id,'Validating player position…');locomotion.reset(water?.sample(state.player.position[0],state.player.position[2]));crouched=!canOccupy(world,state.player.position)&&locomotion.mode!=='swim'&&canOccupy(world,state.player.position,{height:1.1});if(!isPlayerPositionSupported(world,state.player.position,{water,height:crouched?1.1:1.68}))throw Error('Player spawn or save position is obstructed or unsupported; saved game unchanged');captureContainers();autoSaveArmed=!!saved&&!saveStore.recovered;autoSaveAt=state.world.time+AUTOSAVE_WORLD_SECONDS;if(saved&&saveStore.recovered)saveNotice='Recovered previous valid save. Manual save required to confirm recovery.';pitch=0;const eye=crouched?1.07:1.62;presentation.reset(state.player.position,eye);camera.position.fromArray(presentation.sample(state.player.position,eye,1,0));camera.rotation.set(pitch,state.player.yaw,0);sampling?.tune(scene);samplingAt=0;streamKey=null;streamReady=false;
- loadingPresentation.stage(id,'Entering Hillview…');
+ checkStartup(id);
+ if(!scene?.isScene||!camera?.isPerspectiveCamera||!world.stream.canEnterCell(cellAt(state.player.position[0]/scale,state.player.position[2]/scale)))throw Error('Starting area unavailable. Saved game unchanged.');
+ loadingPresentation.stage(id,'Submitting first native 3D frame…');
  await submitInitialFrame({isCurrent:()=>id===runId&&loadingPresentation.current(id),paint:()=>yieldLoadingPaint(document),render:()=>{
   const now=performance.now();framePolicy.shouldRender(now,false,false);
-   const gl=renderer.getContext();if(gl.isContextLost()){suspendGraphics();throw Error('Graphics context lost during startup; retry 3D graphics from the menu. Your saved game is unchanged.');}
+   checkStartup(id);
+   const gl=renderer.getContext();
+   if(!(gl instanceof WebGL2RenderingContext)||renderMode!=='webgl2')throw Error('WebGL2 required');
+   if(gl.isContextLost()){suspendGraphics();throw Error('Graphics context lost during startup; retry 3D graphics from the menu. Your saved game is unchanged.');}
    const initial=projectEnvironment(now,renderBudget.stats());initialDaylight={seconds:initial.seconds,hour:initial.hour,day:initial.day};
    renderer.render(scene,camera);if(gl.isContextLost())suspendGraphics();assertFullHD(renderer);if(graphicsContextLost||renderer.info.render.calls<=0||renderer.info.render.triangles<=0)throw Error('Initial 3D frame unavailable; retry from the menu.');
  }});
+ checkStartup(id);
+ loadingPresentation.settle(id);
  updateVitals(state.player,saveNotice);updatePlace(state.player.position,state.world.time);$('prompt').textContent='';menu.hidden=true;hud.hidden=false;paused=false;simulationClock.reset(performance.now());streamAt=0;frame=requestAnimationFrame(loop);status.textContent='Playable development scene initialized';
- }catch(e){paused=true;fail(e);await releaseSession().catch(error=>console.error('Startup cleanup',error));}
- finally{loading=false;loadingPresentation.finish(id);if(graphicsContextLost){retryMenuButton.hidden=false;if(graphicsDialog.open)graphicsDialog.close();}$('settings').disabled=$('new').disabled=$('continue').disabled=false;if(!menu.hidden)(saved?$('continue'):$('new')).focus({preventScroll:true});}}
+ }catch(e){if(id!==runId)return;loadingPresentation.settle(id,'failed','Session initialization failed');paused=true;fail(e);await releaseSession().catch(error=>console.error('Startup cleanup',error));}
+ finally{if(id===runId){loading=false;loadingPresentation.finish(id);if(graphicsContextLost){retryMenuButton.hidden=false;if(graphicsDialog.open)graphicsDialog.close();}$('settings').disabled=$('new').disabled=$('continue').disabled=false;if(!menu.hidden)(saved?$('continue'):$('new')).focus({preventScroll:true});}}}
 async function startNew(event){
  if(loading||readingSave||saveJob)return;
  const origin=event?.currentTarget??document.activeElement,id=runId;
@@ -249,19 +333,24 @@ async function startNew(event){
 $('new').onclick=startNew;$('continue').onclick=continueSaved;
 async function continueSaved(event){
  if(loading||readingSave||saveJob)return;
- const origin=event?.currentTarget??document.activeElement,owner=runId,generation=owner+1,oldInert=overlay.inert;
+ const origin=event?.currentTarget??document.activeElement,owner=runId,generation=nextGeneration(),oldInert=overlay.inert;
  let started=false,opened=false,acceptedRecovery=false;
  menuSaveProbe.invalidate();readingSave=true;overlay.inert=true;$('settings').disabled=$('new').disabled=$('continue').disabled=true;clearPlayerInput();
  try{
   opened=loadingPresentation.begin(generation,{screen:'continue',message:'Restoring saved game…'});if(!opened)throw Error('Another initialization is active');
-  const result=await requestSavedSession({inspect:()=>saveStore.inspect(),confirm:async()=>{acceptedRecovery=await recoveryConfirmation.ask({retainAccepted:true});return acceptedRecovery;},verify:()=>saveStore.assertUnchanged(),isCurrent:()=>owner===runId&&readingSave&&!loading&&loadingPresentation.current(generation)&&(!acceptedRecovery||recoveryConfirmation.acceptedPending),start:async saved=>{
-   recoveryConfirmation.releaseAccepted();loadingPresentation.finish(generation);opened=false;overlay.inert=oldInert;started=true;await startGame(saved);
+  const result=await requestSavedSession({inspect:()=>saveStore.inspect(message=>loadingPresentation.stage(generation,message)),confirm:async()=>{
+   loadingPresentation.stage(generation,'Awaiting recovery confirmation…',null,{pending:true});
+   acceptedRecovery=await recoveryConfirmation.ask({retainAccepted:true});return acceptedRecovery;},verify:()=>{
+   loadingPresentation.stage(generation,'Checking save revision…');return saveStore.assertUnchanged();
+  },isCurrent:()=>owner===runId&&readingSave&&!loading&&loadingPresentation.current(generation)&&(!acceptedRecovery||recoveryConfirmation.acceptedPending),start:async saved=>{
+   recoveryConfirmation.releaseAccepted();opened=false;overlay.inert=oldInert;started=true;await startGame(saved,{},generation);
   }});
   if(!result.started&&result.reason==='cancelled')status.textContent='Recovery cancelled. Existing saved records preserved.';
   if(!result.started&&result.reason!=='cancelled'&&result.reason!=='stale'){
+   loadingPresentation.settle(generation,'failed',result.reason);
    const message=result.reason==='empty'?'No saved game exists':'No playable saved game or recovery snapshot; existing records preserved';status.textContent=message;menuSaveProbe.set({state:result.reason==='empty'?'empty':'unavailable',message});if(!overlay.hidden)$('overlay-content').append(row(message));
   }
- }catch(e){fail(e);menuSaveProbe.set({state:'unavailable',message:'Save could not be opened. Existing records preserved.'});if(!overlay.hidden)$('overlay-content').append(row('Save could not be opened. Existing records preserved.'));}
+ }catch(e){loadingPresentation.settle(generation,'failed','Save inspection failed');fail(e);menuSaveProbe.set({state:'unavailable',message:'Save could not be opened. Existing records preserved.'});if(!overlay.hidden)$('overlay-content').append(row('Save could not be opened. Existing records preserved.'));}
  finally{recoveryConfirmation.releaseAccepted();if(opened)loadingPresentation.finish(generation);overlay.inert=oldInert;readingSave=false;if(!loading)$('settings').disabled=$('new').disabled=$('continue').disabled=false;if(!started&&origin?.isConnected&&!origin.closest('[hidden]'))origin.focus({preventScroll:true});}
 }
 function nearbyLoot(p){const buildings=world.stream.activeBuildings();let best=nearestFurnishingLoot(world,state,p,buildings);for(const a of buildings)best=a.group.hens?.nearbyEgg(p,best)??best;best=world.waste?.nearbyLoot(p,best)??best;best=world.town?.clutter.nearbyLoot(p,best)??best;best=world.town?.resources.nearbyLoot(p,best)??best;return world.workshop?.nearestDrop(p,best,world)??best;}
@@ -482,5 +571,3 @@ $('pause').onclick=()=>showPanel('pause');$('close').onclick=()=>{if(settingsOri
 // The menu's original session handlers are now installed; retire the intro.
 void menuSaveProbe.refresh();
 markMenuReady();
-// The optional decorative plate never competes with the critical module graph.
-if(typeof requestIdleCallback==='function')requestIdleCallback(()=>loadingPresentation.prepare());

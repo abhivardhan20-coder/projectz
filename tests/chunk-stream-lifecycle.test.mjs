@@ -17,3 +17,12 @@ test('an evicting ID cannot be reconstructed until its old resource finishes dis
 test('shutdown attempts all disposals even when one fails',async()=>{
  const released=[];const stream=new ChunkStream({load:async(id)=>({id}),unload:async(id)=>{released.push(id);if(id==='a')throw Error('test disposal failure');}});await stream.update(['a','b']);await assert.rejects(stream.close(),e=>e instanceof AggregateError&&e.errors.some(x=>x.message==='test disposal failure'));assert.deepEqual(released.sort(),['a','b']);assert.deepEqual(stream.snapshot(),{active:[],cached:[],pending:[]});
 });
+test('scheduler counts unique admitted units after completion only, excluding retries and failures',async()=>{
+ let release;const gate=new Promise(r=>release=r),events=[];
+ const stream=new ChunkStream({maxNew:3,load:async id=>{if(id==='a')await gate;if(id==='b')throw Error('failed');return id;},unload:async()=>{}});
+ const work=stream.update(['a','a','b','c'],(...e)=>events.push(e));
+ await new Promise(r=>setImmediate(r));assert.deepEqual(events,[[0,3],[1,3,'c']]);
+ release();await work;assert.deepEqual(events.at(-1),[2,3,'a']);
+ await stream.update(['a','b','c'],(...e)=>events.push(e));assert.deepEqual(events.slice(3),[[0,1]]);
+ await stream.close();
+});

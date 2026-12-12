@@ -9,11 +9,18 @@ export class ChunkStream {
    this.#entries.set(id,{state:'active',last:this.#epoch,value});
   }finally{if(this.#pending.get(id)===p)this.#pending.delete(id);}
  })();return p.task;}
- async update(wanted){if(this.#closed)throw Error('stream closed');const epoch=++this.#epoch,ids=this.#wanted=new Set(wanted);
+ async update(wanted,report){if(this.#closed)throw Error('stream closed');const epoch=++this.#epoch,ids=this.#wanted=new Set(wanted);
   for(const [id,e] of this.#entries){if(ids.has(id)){e.state='active';e.last=epoch;}else if(e.state==='active')e.state='cached';}
   for(const [id,p] of this.#pending)if(!ids.has(id))p.controller.abort();
   const available=Math.max(0,this.maxNew-this.#pending.size),candidates=[...ids].filter(id=>!this.#entries.has(id)&&!this.#pending.has(id)&&!this.#retiring.has(id)).slice(0,available);
-  const loads=await Promise.allSettled(candidates.map(id=>this.#start(id)));const errors=loads.filter(r=>r.status==='rejected').map(r=>r.reason);
+  // Only the bounded batch actually admitted by the scheduler is measurable.
+  // Retirement, aborts and failed loaders never contribute a ready unit.
+  let ready=0;
+  if(report&&candidates.length)report(ready,candidates.length);
+  const loads=await Promise.allSettled(candidates.map(id=>{
+   const task=this.#start(id);
+   return report?task.then(()=>{if(epoch===this.#epoch&&!this.#closed&&this.#entries.get(id)?.state==='active')report(++ready,candidates.length,id);}):task;
+  }));const errors=loads.filter(r=>r.status==='rejected').map(r=>r.reason);
   if(epoch===this.#epoch&&!this.#closed){const cached=[...this.#entries].filter(([,e])=>e.state==='cached').sort((a,b)=>a[1].last-b[1].last);const jobs=[];
    for(const [id,e] of cached.slice(0,Math.max(0,cached.length-this.cacheLimit))){this.#entries.delete(id);jobs.push(this.#retire(id,e.value));}
    for(const r of await Promise.allSettled(jobs))if(r.status==='rejected')errors.push(r.reason);

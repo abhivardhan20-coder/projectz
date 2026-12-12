@@ -47,3 +47,8 @@ test('native choice preserves lower-LOD ties and rechecks changing rights',async
  assert.equal(lib.choose('part',1),'part0');denied='part0';assert.equal(lib.choose('part',0),'part1');
  assert.equal(lib.choose('part',NaN),'part1');assert.equal(lib.choose('missing'),null);await lib.close();
 });
+test('registry units are emitted only after each record passes validation',()=>{
+ const seen=[],bad=structuredClone(registry);bad.assets[2].id='a';
+ assert.throws(()=>createNativeLibrary(bad,{onValidated:(...e)=>seen.push(e)}),/Duplicate/);
+ assert.deepEqual(seen,[[1,3,'a'],[2,3,'b']]);
+});

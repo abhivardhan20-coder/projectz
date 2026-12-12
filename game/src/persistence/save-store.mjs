@@ -64,10 +64,14 @@ export function createSaveStore({indexedDB=globalThis.indexedDB,name='projectz-h
    }catch(error){abort(error);}
   });
  }
- async function inspect(){
+ async function inspect(onStage){
+  onStage?.('Reading saved session…');
   const raw=await transaction('readonly',(_store,raw)=>raw);
   observed=raw;
-  const current=valid(raw.current),previous=current?null:valid(raw.previous);
+  onStage?.('Validating saved session…');
+  const current=valid(raw.current);
+  if(!current&&raw.previous!==undefined)onStage?.('Checking previous snapshot…');
+  const previous=current?null:valid(raw.previous);
   recovered=!current&&!!previous;
   return {exists:raw.current!==undefined||raw.previous!==undefined,state:current??previous,recovered,malformed:raw.current!==undefined&&!current};
  }
