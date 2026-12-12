@@ -5,6 +5,8 @@ export function createTitleIntro(doc,win){
  const title=doc.getElementById('title-screen'),menu=doc.getElementById('menu');
  if(!title||!menu)return {ready(){},fail(){}};
  const art=doc.getElementById('title-art'),fallback=doc.getElementById('title-fallback');
+ const lockup=doc.getElementById('title-lockup'),brand=doc.getElementById('title-wordmark'),activity=doc.getElementById('title-activity');
+ function stage(message){if(activity&&!finished)activity.textContent=message;}
  const lifetime=new win.AbortController(),options={signal:lifetime.signal};
  let ready=false,finished=false,timer=null;
  let storage;try{storage=win.localStorage;}catch{}
@@ -21,12 +23,17 @@ export function createTitleIntro(doc,win){
  function artwork(loaded){
   if(finished)return;
   title.dataset.art=loaded?'ready':'failed';
-  art.hidden=!loaded;fallback.hidden=loaded;
+  art.hidden=!loaded;
+  const branded=loaded&&(!brand||brand.naturalWidth===1064&&brand.naturalHeight===280);
+  if(lockup)lockup.hidden=!branded;
+  fallback.hidden=branded;
  }
  function menuReady(){
   if(finished||ready)return;ready=true;
   // Never hold up a ready application for slow artwork or reduced motion.
   if(reduced()||title.dataset.art==='pending'){finish();return;}
+  stage('Main menu ready.');
+  menu.inert=false;
   title.classList.add('leaving');
   // Transition events normally complete this; a bounded cleanup guard also
   // handles disabled CSS transitions, canceled animation or background tabs.
@@ -39,6 +46,11 @@ export function createTitleIntro(doc,win){
   const retry=doc.createElement('button');retry.type='button';retry.textContent='Reload game';retry.onclick=()=>win.location.reload();status.parentElement.append(retry);
   finish();
  }
+ stage('Loading game modules…');
+ if(brand){
+  const refresh=()=>artwork(art.naturalWidth===2048&&art.naturalHeight===1152);
+  listen(brand,'load',refresh);listen(brand,'error',refresh);
+ }
  menu.inert=true;title.dataset.reducedMotion=String(reduced());
  listen(art,'load',()=>artwork(art.naturalWidth===2048&&art.naturalHeight===1152));
  listen(art,'error',()=>artwork(false));
@@ -47,6 +59,7 @@ export function createTitleIntro(doc,win){
  listen(title,'transitioncancel',event=>{if(ready&&event.target===title&&event.propertyName==='opacity')finish();});
  listen(title,'click',event=>{event.preventDefault();event.stopImmediatePropagation();if(ready)finish();});
  listen(doc,'keydown',event=>{
+  if(ready&&event.target!==doc&&menu.contains(event.target)){finish();return;}
   if(!['Escape','Enter','Space'].includes(event.code))return;
   event.preventDefault();event.stopImmediatePropagation();
   if(ready&&!event.repeat)finish(true);
@@ -56,7 +69,8 @@ export function createTitleIntro(doc,win){
  // recovery UI, not keep a static title blocking the page.
  listen(doc,'DOMContentLoaded',()=>{if(!ready)fail();},{once:true});
  title.focus({preventScroll:true});
- return {ready:menuReady,fail};
+ return {ready:menuReady,fail,stage};
 }
 const intro=typeof document==='undefined'?null:createTitleIntro(document,window);
 export function markMenuReady(){intro?.ready();}
+export function titleActivity(message){intro?.stage(message);}

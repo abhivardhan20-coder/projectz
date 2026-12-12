@@ -1,3 +1,4 @@
+import {verifyPlate} from './plate-source.mjs';
 import {createHash} from 'node:crypto';
 import {imageDimensions} from '../../game/src/assets/native/native-security.mjs';
 export const titleManifest='game/data/assets/public-ui.json';
@@ -19,6 +20,7 @@ export async function approvedTitleArtwork(read){
   check(dimensions.mime===mime&&dimensions.width===2048&&dimensions.height===1152,'invalid image format or dimensions');
   return bytes;
  };
+ await verifyPlate(read,manifest);
  await verify(manifest.source,4*1024*1024,'image/png');
  return {output:titleOutput,bytes:await verify(manifest.runtime,512*1024,'image/webp')};
 }

@@ -18,3 +18,14 @@ for(const [folder,id] of [['title-screen',1],['main-menu',2],['loading/initial',
   assert.deepEqual([width,height],[meta.width,meta.height]);
  });
 }
+import {verifyPlate} from '../tools/build/plate-source.mjs';
+test('a valid reference cannot stand in for a native capture or tampered camera record',async()=>{
+ const m=JSON.parse(await readFile('game/data/assets/public-ui.json'));
+ for(const target of ['authoring/ui/title-screen/r2/title.png','authoring/ui/captures/title.png','authoring/ui/captures/title.json']){
+  await assert.rejects(verifyPlate(async file=>{
+   const bytes=await readFile(file);
+   if(file===target)bytes[bytes.length-1]^=1;
+   return bytes;
+  },m));
+ }
+});

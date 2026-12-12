@@ -18,13 +18,13 @@ function fixture({loaded=true,failed=false,systemReduced=false,storedReduced=fal
 }
 test('loaded image stays until menu ready; transition releases menu and listeners',()=>{
  const x=fixture();assert.equal(x.title.dataset.art,'ready');assert.equal(x.menu.inert,true);assert.equal(x.fallback.hidden,true);
- x.intro.ready();assert.equal(x.title.classList.contains('leaving'),true);assert.equal(x.menu.inert,true);assert.equal(x.scheduled.size,1);
+ x.intro.ready();assert.equal(x.title.classList.contains('leaving'),true);assert.equal(x.menu.inert,false);assert.equal(x.scheduled.size,1);
  x.transition();assert.equal(x.nodes.has('title-screen'),false);assert.equal(x.menu.inert,false);assert.equal(x.scheduled.size,0);assert.equal(x.key().defaultPrevented,false);
  x.intro.ready();assert.equal(x.scheduled.size,0);
 });
 test('skip input is consumed before readiness and can only reveal the ready menu',()=>{
  const x=fixture();assert.equal(x.key().defaultPrevented,true);assert.equal(x.menu.inert,true);assert.equal(x.nodes.has('title-screen'),true);
- x.intro.ready();assert.equal(x.key('Enter',true).defaultPrevented,true);assert.equal(x.menu.inert,true);
+ x.intro.ready();assert.equal(x.key('Enter',true).defaultPrevented,true);assert.equal(x.menu.inert,false);assert.equal(x.nodes.has('title-screen'),true);
  assert.equal(x.key('Space').defaultPrevented,true);assert.equal(x.menu.inert,false);assert.equal(x.doc.activeElement,x.nodes.get('game-title'));assert.equal(x.scheduled.size,0);
 });
 test('pointer skip cannot activate the underlying menu',()=>{

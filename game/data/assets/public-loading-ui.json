@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "PZ-UI-004",
   "rights": "owner-authorized-ui-publication",
-  "authorization": "Requester supplied the official PZ-UI-004 artwork and requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "authorization": "Project Z owner requested native game captures and r2 branding. Historical source retained for integrity only.",
   "source": {
     "filename": "PZ-UI-004 · Initial loading screen(1).png",
     "storage": "exact-byte-split-v1",
@@ -27,20 +27,18 @@
     "path": "public/assets/ui/loading-initial.webp",
     "width": 2048,
     "height": 1152,
-    "bytes": 193394,
-    "sha256": "eeab2c7650e35b22c319d6e2d73de612e699281408f4978b3832836acee49a64"
+    "bytes": 194692,
+    "sha256": "58d5dc7b93ae5ad9a0dca33e4fe44cd936b66834ccef959d50dfd51731663d49"
   },
   "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
   "encoding": {
-    "opencv": "4.13.0",
-    "pillow": "12.3.0",
-    "webp": "1.6.0",
-    "quality": 100,
+    "source": "authoring/ui/captures/initial.png",
+    "type": "native WebGL2",
+    "quality": 81,
     "method": 6,
-    "exact": true,
-    "modifiedPixels": 75512,
-    "unmaskedPixelsPreserved": true,
-    "psnrDb": 48.88,
-    "methodDescription": "Mask bright glyphs and static bar within the two source UI rectangles only, dilate 9x9, local Telea inpaint radius 5. Covered pixels are reconstructed; all unmasked pixels identical before WebP encoding. All functional UI remains HTML/CSS."
-  }
+    "filter": "Lanczos",
+    "script": "authoring/ui/encode-plates.sh"
+  },
+  "referenceSha256": "68b84b7dc0972451d43f42d982103e7de5f55530316ff5410b31940737c0f431",
+  "captureSha256": "f5fdf3a1400e953a8aa8b80c5c7c32ebf4cdacaf400e308fc1cfcf46213f5f29"
 }

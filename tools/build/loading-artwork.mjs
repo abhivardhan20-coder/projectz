@@ -1,3 +1,4 @@
+import {verifyPlate} from './plate-source.mjs';
 import {createHash} from 'node:crypto';
 import {imageDimensions} from '../../game/src/assets/native/native-security.mjs';
 const initial=Object.freeze({manifest:'game/data/assets/public-loading-ui.json',folder:'authoring/ui/loading/initial/',output:'assets/ui/loading-initial.webp',id:'PZ-UI-004'});
@@ -24,6 +25,7 @@ async function approvedScreenArtwork(read,{manifest,folder,output,id,parts=2}){
  const source=Buffer.concat(chunks);check(source.length===s.bytes&&hash(source)===s.sha256,'SHA-256 mismatch reassembled source');
  const sd=imageDimensions(source);check(sd.mime==='image/png'&&sd.width===2048&&sd.height===1152,'invalid source image');
  if(output===null){check(m.runtime===null,'authoring-only reference must not publish runtime artwork');return null;}
+ await verifyPlate(read,m);
  const r=m.runtime;check(r?.path==='public/'+output&&r.width===2048&&r.height===1152&&integrity(r,512*1024)&&m.sharedWordmark==='public/assets/ui/project-z-wordmark.webp','invalid approved runtime record');
  const bytes=await read(r.path,512*1024);check(bytes.length===r.bytes&&hash(bytes)===r.sha256,'runtime SHA-256 or length mismatch');const d=imageDimensions(bytes);check(d.mime==='image/webp'&&d.width===2048&&d.height===1152,'invalid runtime image');return {output,bytes};
 }

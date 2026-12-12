@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "PZ-UI-002",
   "rights": "owner-authorized-ui-publication",
-  "authorization": "Requester supplied the official main-menu artwork and expressly requested preservation, derivatives and public game integration on 2026-12-11. No independent authorship or legal determination.",
+  "authorization": "Project Z owner requested native game captures and r2 branding. Historical source retained for integrity only.",
   "source": {
     "path": "authoring/ui/main-menu/main menu.png",
     "bytes": 4213054,
@@ -26,25 +26,28 @@
   "runtime": {
     "background": {
       "path": "public/assets/ui/main-menu-background.webp",
-      "bytes": 450196,
-      "sha256": "4b857467e6a9c0e7613e39571f88e99371e6cb1938922ad88afcf24025a7b4bb",
+      "bytes": 288320,
+      "sha256": "362ab01dac23a9a1970e6e752a62b032fd6256f93e7acc2176e3ced08bddb047",
       "width": 2048,
       "height": 1152
     },
     "wordmark": {
       "path": "public/assets/ui/project-z-wordmark.webp",
-      "bytes": 44650,
-      "sha256": "31090b31c7edaeb44f215fc9d47bbc5268b5c1cbfc056c9cfe0a1a1ed9148a02",
-      "width": 500,
-      "height": 182
+      "bytes": 79518,
+      "sha256": "c041172361e1a1190228f7a87dbfd222fb30468e1ad65b8f5d4af3ec693c184b",
+      "width": 1064,
+      "height": 280
     }
   },
   "encoding": {
-    "background": "WebP quality 96, method 6; feathered reconstruction confined to left UI rectangles; source pixels at x>=660 unchanged before encoding",
-    "wordmark": "lossless transparent WebP; original glyphs matted against reconstructed plate; crop [80,210,580,392]",
-    "encoder": "Pillow 12.3.0 / libwebp 1.6.0"
+    "source": "authoring/ui/captures/main-menu.png",
+    "type": "native WebGL2",
+    "quality": 89,
+    "method": 6,
+    "filter": "Lanczos",
+    "script": "authoring/ui/encode-plates.sh",
+    "wordmark": "r2 title.png, crop 1064x280+310+272, luminance matte 14–32%, WebP Q90"
   },
-  "sourceFilename": "main menu(1).png",
-  "methodology": "Non-generative extraction: reconstruct only seven feathered left UI rectangles from adjacent scanlines, matte the exact glyph pixels including subtitle, retain the source right region x>=660 unchanged before compression.",
-  "sourceRegionMaskPixels": 251194
+  "referenceSha256": "ddd4c9d92bd5c0e71f95a324572d60820c2bdb57e264dcd779b1d5874dd20e71",
+  "captureSha256": "9c48340f4aaf3828215e0bb7db4a71993263eb1aeec4168429138ea2f3d8eb06"
 }

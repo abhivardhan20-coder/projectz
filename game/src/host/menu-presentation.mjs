@@ -26,5 +26,5 @@ export function installMenuArtwork(doc){
   if(img.complete)update();else onResult(false);
  };
  verify(art,2048,1152,ok=>art.hidden=!ok);
- verify(brand,500,182,ok=>{brand.hidden=!ok;fallback.hidden=ok;});
+ verify(brand,1064,280,ok=>{brand.hidden=!ok;fallback.hidden=ok;});
 }

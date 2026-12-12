@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "PZ-UI-007",
   "rights": "owner-authorized-ui-publication",
-  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "authorization": "Project Z owner requested native game captures and r2 branding. Historical source retained for integrity only.",
   "source": {
     "filename": "PZ-UI-007 · Continue saved game loading screen(1).png",
     "storage": "exact-byte-split-v1",
@@ -33,50 +33,17 @@
     "path": "public/assets/ui/loading-continue.webp",
     "width": 2048,
     "height": 1152,
-    "bytes": 133932,
-    "sha256": "e2a8c01b66d4b657fdd02292367049822ec46da11b3d050cc4ab6655eb1fba44"
+    "bytes": 49858,
+    "sha256": "f5e3577d9299d8ea07b8fd5d140a6604f93ea3ccb397a8b6a9c4fb0618d6d068"
   },
   "encoding": {
-    "quality": 91,
+    "source": "authoring/ui/captures/continue.png",
+    "type": "native WebGL2",
+    "quality": 90,
     "method": 6,
-    "exact": true,
-    "opencv": "4.13.0",
-    "webp": "1.6.0",
-    "modifiedPixels": 165458,
-    "unmaskedPixelsPreserved": true,
-    "psnrDb": 45.169,
-    "methodDescription": "Tightly bounded original UI strip masks, Thresholded glyph masks with 13-pixel dilation, Telea inpainting radius 9; reconstructed flat-wall pixels softly smoothed. Covered pixels estimated, unmasked pixels unchanged before compression.",
-    "rectangles": [
-      [
-        771,
-        39,
-        1272,
-        219
-      ],
-      [
-        816,
-        235,
-        1228,
-        260
-      ],
-      [
-        600,
-        457,
-        1463,
-        560
-      ],
-      [
-        711,
-        587,
-        1334,
-        602
-      ],
-      [
-        783,
-        627,
-        1274,
-        666
-      ]
-    ]
-  }
+    "filter": "Lanczos",
+    "script": "authoring/ui/encode-plates.sh"
+  },
+  "referenceSha256": "dee001239c09809da6cc197b1fad350571a0237202fa7e95147ac9bdd3c826ab",
+  "captureSha256": "1c9bf9bfc4417611c6d287e58c5a1d58e8deb09106e7a9e712bf09c55115488c"
 }

@@ -14,7 +14,7 @@ class Element extends EventTarget{
 function fixture(){
  const names=['session-loading','menu','status','loading-progress','session-loading-heading','session-loading-art','session-loading-native-art','session-loading-info','session-loading-wordmark','session-loading-brand-fallback','session-loading-progress-slot','session-loading-status-slot','home'];
  const nodes=Object.fromEntries(names.map(id=>[id,new Element(id)])),doc=new EventTarget();doc.getElementById=id=>nodes[id];
- const art=nodes['session-loading-art'],brand=nodes['session-loading-wordmark'];Object.assign(art,{naturalWidth:2048,naturalHeight:1152});Object.assign(brand,{naturalWidth:500,naturalHeight:182});nodes['session-loading-info'].append(nodes['session-loading-heading'],nodes['session-loading-progress-slot'],nodes['session-loading-status-slot']);nodes.home.append(nodes.status,nodes['loading-progress']);nodes['session-loading'].hidden=true;nodes['loading-progress'].hidden=true;
+ const art=nodes['session-loading-art'],brand=nodes['session-loading-wordmark'];Object.assign(art,{naturalWidth:2048,naturalHeight:1152});Object.assign(brand,{naturalWidth:1064,naturalHeight:280});nodes['session-loading-info'].append(nodes['session-loading-heading'],nodes['session-loading-progress-slot'],nodes['session-loading-status-slot']);nodes.home.append(nodes.status,nodes['loading-progress']);nodes['session-loading'].hidden=true;nodes['loading-progress'].hidden=true;
  return {nodes,doc,ui:createLoadingPresentation(doc)};
 }
 test('loading uses the original semantic status and indeterminate progress; restores them exactly once',()=>{

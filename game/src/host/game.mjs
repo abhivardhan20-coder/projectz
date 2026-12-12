@@ -1,7 +1,7 @@
 import {acceleration} from '../wasm/runtime.mjs';
 import {createPlayerInput,isTextInput} from '../player/player-input.mjs';
 import {createFixedTimestep} from '../core/fixed-timestep.mjs';
-import {markMenuReady} from './title-intro.mjs';
+import {markMenuReady,titleActivity} from './title-intro.mjs';
 import {createLoadingPresentation,yieldLoadingPaint,submitInitialFrame} from './loading-presentation.mjs';
 import {craftRejection,saveFailureMessage,mapPixels,fieldLocation,destinationLabel,requestSavedSession,playableSaveMessage,itemStackWeight,bindTransferSelection} from './field-presentation.mjs';
 import {createNewGameConfirmation,requestNewSession} from './new-game-confirmation.mjs';
@@ -59,8 +59,10 @@ const menuSaveProbe=createMenuSaveProbe({
 const params=gameParameters(location);
 let preferenceStorage;try{preferenceStorage=localStorage;}catch{}
 const motionPreference=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+titleActivity('Reading local preferences…');
 let preferences=readPreferences(preferenceStorage,motionPreference()),settingsOrigin=null,preferenceNotice='';
 quality=['high','low','auto'].includes(params.get('quality'))?params.get('quality'):preferences.quality;
+titleActivity('Initializing interface…');
 const panelNavigation=createPanelNavigation({overlay,menu,hud,heading:$('overlay-title'),content:$('overlay-content')});
 const newGameConfirmation=createNewGameConfirmation(document);
 const recoveryConfirmation=createNewGameConfirmation(document,{dialogId:'save-recovery-confirmation',yesId:'confirm-save-recovery',noId:'cancel-save-recovery',brandId:null,fallbackId:null});

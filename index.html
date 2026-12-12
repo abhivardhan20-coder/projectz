@@ -1,40 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Z | Hillview Alpha Development</title><link rel="icon" type="image/webp" href="assets/ui/project-z-title.webp"><link rel="stylesheet" href="game/src/host/style.css"><link rel="preload" as="image" href="assets/ui/project-z-title.webp" fetchpriority="high"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Z | Hillview Alpha Development</title><link rel="icon" type="image/webp" href="assets/ui/project-z-wordmark.webp"><link rel="stylesheet" href="game/src/host/style.css"><link rel="preload" as="image" href="assets/ui/project-z-title.webp" fetchpriority="high"></head><body>
 <canvas id="view" aria-label="Hillview game world"></canvas>
 <section id="title-screen" data-art="pending" tabindex="-1" aria-label="Project Z — Hillview. Explore. Scavenge. Survive." aria-describedby="title-skip-hint">
  <img id="title-art" src="assets/ui/project-z-title.webp" width="2048" height="1152" alt="" fetchpriority="high" decoding="async">
- <div id="title-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span><small>EXPLORE. SCAVENGE. SURVIVE.</small></div>
+ <div id="title-lockup" aria-hidden="true" hidden>
+  <img id="title-wordmark" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="" fetchpriority="high" decoding="async">
+  <img id="title-district" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="" decoding="async">
+ </div>
+ <div id="title-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></div>
+ <p class="title-motto">EXPLORE. SCAVENGE. SURVIVE.</p>
+ <p id="title-activity" role="status"></p>
  <p id="title-skip-hint" class="title-sr-only">When the menu is ready, press Enter, Space or Escape, or click to skip the introduction.</p>
  <noscript><p class="title-noscript" role="alert">JavaScript is required to play Project Z. Enable JavaScript and reload; your saved game is unchanged.</p></noscript>
 </section>
 <main id="menu" class="screen" inert data-save-state="checking">
  <img id="menu-art" src="assets/ui/main-menu-background.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low">
  <section class="panel menu-panel" aria-labelledby="game-title">
-  <h1 id="game-title" class="menu-brand" tabindex="-1"><span class="title-sr-only">Project Z — Hillview</span><img id="menu-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="menu-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></h1>
+  <h1 id="game-title" class="menu-brand" tabindex="-1"><span class="title-sr-only">Project Z — Hillview</span><img id="menu-wordmark" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="" decoding="async" fetchpriority="low"><span id="menu-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></h1>
   <div class="menu-actions">
    <nav class="menu-navigation" aria-label="Main menu">
     <button id="continue" aria-label="Continue saved game" aria-describedby="save-availability">Continue</button>
     <button id="new">New game</button>
     <button id="settings">Settings &amp; controls</button>
    </nav>
-   <div class="startup-state"><p id="save-availability" aria-live="polite"></p><p id="status" role="status">Ready to initialize</p><progress id="loading-progress" aria-label="Loading game resources" hidden></progress></div>
+   <div class="startup-state"><p id="save-availability" aria-live="polite"></p><p id="status" role="status"></p><progress id="loading-progress" aria-label="Loading game resources" hidden></progress></div>
   </div>
   <footer class="menu-foot"><p class="build-mark">HILLVIEW / ALPHA</p><p class="menu-build-status">DEVELOPMENT BUILD — WORK IN PROGRESS</p><p class="warning title-sr-only">Development preview, not a production release. Some asset collections, final character artwork and hardware performance validation are not complete.</p><p class="hint title-sr-only">Desktop keyboard and mouse. WebGL2 is required for normal play. If graphics are unavailable, the game pauses or returns to the menu until native 1080p WebGL2 is available. Enable graphics acceleration and retry.</p><p id="control-summary" class="hint title-sr-only">WASD move · Shift sprint · C crouch · E interact · R search / rest · I inventory · M map · Esc pause</p></footer>
  </section>
 </main>
 <section id="hud" hidden aria-label="Survival status" aria-live="off"><div id="stats"></div><div id="place"></div><button id="pause" class="small" aria-label="Pause" title="Pause (Esc)"><span aria-hidden="true">Ⅱ</span></button><div id="crosshair" aria-hidden="true"></div><div id="prompt" role="status" aria-live="polite" aria-atomic="true"></div></section>
-<section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><div class="field-brand"><img src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="Project Z — Hillview" decoding="async"><span>EXPLORE. SCAVENGE. SURVIVE.</span></div><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
+<section id="overlay" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel wide"><header class="panel-head"><div class="field-brand"><img src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="Project Z — Hillview" decoding="async"><span>EXPLORE. SCAVENGE. SURVIVE.</span></div><h2 id="overlay-title" tabindex="-1">Paused</h2></header><div id="overlay-content"></div><footer class="panel-foot"><button id="close">Return to game</button></footer></div></section>
 <section id="session-loading" hidden tabindex="-1" role="region" aria-labelledby="session-loading-heading">
  <img id="session-loading-art" data-src="assets/ui/loading-initial.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low">
  <img id="session-loading-native-art" data-src="assets/ui/loading-native-assets.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
  <img id="session-loading-world-art" class="session-stage-art" data-src="assets/ui/loading-world-streaming.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
  <img id="session-loading-continue-art" class="session-stage-art" data-src="assets/ui/loading-continue.webp" width="2048" height="1152" alt="" decoding="async" fetchpriority="low" hidden>
- <div class="session-loading-brand"><span class="title-sr-only">Project Z — Hillview</span><img id="session-loading-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async" fetchpriority="low"><span id="session-loading-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span><p class="loading-tagline">EXPLORE. SCAVENGE. SURVIVE.</p></div>
+ <div class="session-loading-brand"><span class="title-sr-only">Project Z — Hillview</span><img id="session-loading-wordmark" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="" decoding="async" fetchpriority="low"><span id="session-loading-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span><p class="loading-tagline">EXPLORE. SCAVENGE. SURVIVE.</p></div>
  <div id="session-loading-info"><h2 id="session-loading-heading">Initializing Hillview</h2><div id="session-loading-progress-slot"></div><div id="session-loading-status-slot"><span id="loading-count" aria-hidden="true" hidden></span></div></div><p id="session-loading-location" hidden></p>
 </section>
 <dialog id="new-game-confirmation" aria-labelledby="new-survival-heading" aria-describedby="new-survival-warning">
  <div class="survival-confirmation-content">
-  <div class="confirmation-brand" aria-label="Project Z — Hillview"><img id="confirmation-wordmark" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="" decoding="async"><span id="confirmation-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>
+  <div class="confirmation-brand" aria-label="Project Z — Hillview"><img id="confirmation-wordmark" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="" decoding="async"><span id="confirmation-brand-fallback" hidden aria-hidden="true"><strong>PROJECT Z</strong><span>HILLVIEW</span></span></div>
   <div class="confirmation-divider confirmation-divider-upper" aria-hidden="true"></div>
   <h2 id="new-survival-heading">Start a new survival</h2>
   <div id="new-survival-warning"><p>Your existing save remains intact until you save the new game.</p><p>Saving the new session will replace the current save.</p></div>
@@ -43,7 +49,7 @@
  </div>
 </dialog>
 <dialog id="save-recovery-confirmation" aria-labelledby="save-recovery-title" aria-describedby="save-recovery-description">
- <div class="recovery-content"><img class="recovery-brand" src="assets/ui/project-z-wordmark.webp" width="500" height="182" alt="Project Z — Hillview"><p class="field-tagline">EXPLORE. SCAVENGE. SURVIVE.</p>
+ <div class="recovery-content"><img class="recovery-brand" src="assets/ui/project-z-wordmark.webp" width="1064" height="280" alt="Project Z — Hillview"><p class="field-tagline">EXPLORE. SCAVENGE. SURVIVE.</p>
  <div class="recovery-notice"><span class="recovery-icon" aria-hidden="true">⚠</span><div><h2 id="save-recovery-title">Previous valid save recovered</h2><p id="save-recovery-description">The current save could not be loaded. A previous valid save is available. Continue this snapshot? A successful manual save is required to persist recovered progress.</p>
  <div class="recovery-actions"><button id="confirm-save-recovery" type="button">Confirm recovery</button><button id="cancel-save-recovery" type="button" autofocus>Cancel</button></div></div></div></div>
 </dialog>

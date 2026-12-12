@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-006",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied this official UI reference and expressly requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-006 · World streaming loading screen(2).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 4019933,
+    "sha256": "8a97d513fff2a31b64aed27b3a11cd7692323ade424fa2aefc0ae470c21f3355",
+    "parts": [
+      {
+        "path": "authoring/ui/loading/world-streaming/PZ-UI-006.png.part-00",
+        "bytes": 1671168,
+        "sha256": "ea1c4f7f70d07c2b3ba064c8a4be9d58d8b9c262739917ceb964058847d9989b"
+      },
+      {
+        "path": "authoring/ui/loading/world-streaming/PZ-UI-006.png.part-01",
+        "bytes": 1671168,
+        "sha256": "70888a913ee68cd9c81da1750a6797261adeb46437307227b57943d2f506c1ae"
+      },
+      {
+        "path": "authoring/ui/loading/world-streaming/PZ-UI-006.png.part-02",
+        "bytes": 677597,
+        "sha256": "07059dda1bbba6f7cc450ee132eb3cf23afe6e287b09113f46dced61405fb683"
+      }
+    ]
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "runtime": {
+    "path": "public/assets/ui/loading-world-streaming.webp",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 132700,
+    "sha256": "a2ec2ece1b53b2e4b35cb73d58642ce010af68da22c2ec9dc7e5367809949dda"
+  },
+  "encoding": {
+    "quality": 83,
+    "method": 6,
+    "exact": true,
+    "opencv": "4.13.0",
+    "webp": "1.6.0",
+    "modifiedPixels": 166239,
+    "unmaskedPixelsPreserved": true,
+    "psnrDb": 41.049,
+    "methodDescription": "Tightly bounded original UI strip masks, Thresholded glyph masks with 13-pixel dilation, Telea inpainting radius 9; reconstructed flat-wall pixels softly smoothed. Covered pixels estimated, unmasked pixels unchanged before compression.",
+    "rectangles": [
+      [
+        477,
+        236,
+        1579,
+        368
+      ],
+      [
+        724,
+        402,
+        1325,
+        445
+      ],
+      [
+        588,
+        476,
+        1457,
+        501
+      ],
+      [
+        611,
+        524,
+        1432,
+        563
+      ]
+    ]
+  }
+}

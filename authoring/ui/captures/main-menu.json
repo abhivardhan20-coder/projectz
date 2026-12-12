@@ -1,0 +1,203 @@
+{
+  "revision": "bd646020c6f26b33be77717f855f0ae252a9bf50",
+  "name": "main-menu",
+  "fixture": "residential-street",
+  "district": "A",
+  "site": "A01",
+  "position": [
+    50,
+    7.92,
+    104.4
+  ],
+  "target": [
+    83,
+    7.45,
+    102.5
+  ],
+  "fov": 44,
+  "hour": 17.6,
+  "seed": "Authored Hillview Alpha / district-tour newGame",
+  "spawn": [
+    53,
+    6.463768115942029,
+    100.5
+  ],
+  "engine": "Three.js WebGL2 / Chromium 141.0.7390.37 SwiftShader",
+  "rotation": [
+    -0.014217918058399254,
+    -1.5132840635731586,
+    1.7348988272225752e-18,
+    "YXZ"
+  ],
+  "resolution": [
+    3840,
+    2160
+  ],
+  "quality": "high",
+  "sites": [
+    {
+      "id": "A01",
+      "variant": "H04",
+      "furnishings": [
+        "FUR21",
+        "FUR27",
+        "FUR01",
+        "FUR23",
+        "BR-08-01"
+      ]
+    },
+    {
+      "id": "A04",
+      "variant": "H01",
+      "furnishings": [
+        "FUR21",
+        "FUR27",
+        "FUR01",
+        "FUR23",
+        "BR-08-01",
+        "BR-08-01"
+      ]
+    },
+    {
+      "id": "A02",
+      "variant": "H03",
+      "furnishings": [
+        "FUR21",
+        "FUR27",
+        "FUR01",
+        "FUR23",
+        "BR-08-01",
+        "BR-08-01"
+      ]
+    },
+    {
+      "id": "A05",
+      "variant": "H02",
+      "furnishings": [
+        "FUR21",
+        "FUR27",
+        "FUR01",
+        "FUR23",
+        "FUR27",
+        "BR-08-01",
+        "BR-08-01",
+        "BR-08-01",
+        "BR-08-01",
+        "BR-08-01"
+      ]
+    }
+  ],
+  "town": [
+    "URBAN_Streetlight",
+    "CLUTTER_CrushedCan",
+    "CLUTTER_EmptyBottle",
+    "CLUTTER_DiscardedNewspaper",
+    "URBAN_FireHydrant",
+    "URBAN_BicycleRack",
+    "TRAFFIC_StopSign",
+    "CLUTTER_ScatteredLeaves",
+    "UTILITY_WoodenPole",
+    "G2-04",
+    "CLUTTER_BrokenBricks",
+    "CLUTTER_FallenBranch",
+    "CLUTTER_AbandonedClothing",
+    "CLUTTER_BrokenCardboardBox",
+    "CLUTTER_ScrapWood",
+    "RES_TimberPlank",
+    "RES_FastenerBox",
+    "RES_RubberPiece",
+    "G5-02",
+    "G8-01",
+    "G3-02",
+    "URBAN_CurbsideMailbox",
+    "T4-01",
+    "T1-02",
+    "BOUNDARY_PicketFence",
+    "GC-09-01",
+    "GC-12-07",
+    "SW-05-01",
+    "SW-03-01",
+    "SW-03-03",
+    "SW-09-01",
+    "SW-04-01",
+    "SW-01-01",
+    "SW-01-11",
+    "SW-01-08",
+    "RES_Branch",
+    "RES_Stone",
+    "RES_ShortLog",
+    "BOUNDARY_WoodenPrivacyFence",
+    "SW-05-03",
+    "SW-10-03",
+    "URBAN_PublicBench",
+    "URBAN_PublicTrashBin",
+    "SW-06-04",
+    "T2-03"
+  ],
+  "grass": 937,
+  "snapshot": {
+    "requested": [
+      "1:3",
+      "2:3",
+      "1:2",
+      "2:2",
+      "1:4",
+      "0:3",
+      "2:4",
+      "0:2",
+      "0:4"
+    ],
+    "terrain": [
+      "1:3",
+      "2:3",
+      "1:2",
+      "2:2",
+      "1:4",
+      "0:3",
+      "2:4",
+      "0:2",
+      "0:4"
+    ],
+    "sites": [
+      "A01",
+      "A04",
+      "A02",
+      "A05"
+    ],
+    "ready": [
+      "1:3",
+      "2:3",
+      "1:2",
+      "2:2",
+      "1:4",
+      "0:3",
+      "2:4",
+      "0:2",
+      "0:4"
+    ],
+    "unsupported": []
+  },
+  "renderer": {
+    "geometries": 712,
+    "textures": 231,
+    "programs": 60,
+    "calls": 415,
+    "triangles": 290257
+  },
+  "weather": {
+    "profile": "clear",
+    "visualOvercast": 0,
+    "wind": [
+      0.8610323781078097,
+      0.10520426029141473
+    ],
+    "windSpeed": 0.86743569936535,
+    "rain": 0,
+    "wetness": 0
+  },
+  "seconds": 63360,
+  "market": 0,
+  "table": 0,
+  "bytes": 8980205,
+  "sha256": "919b5077f253b00bcb959979927ad01287a61c02e248c09eff339c28504ebd33"
+}

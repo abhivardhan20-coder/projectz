@@ -20,10 +20,12 @@ export async function regularFile(root,relative,limit=64*1024*1024){
  }
  const bytes=await fs.readFile(full);if(bytes.length>limit)throw Error('Release file size limit '+relative);return bytes;
 }
+const displayFont='game/src/vendor/bebas-neue-latin.woff2';
 export async function runtimeFiles(root){
  const spec=JSON.parse(await regularFile(root,'game/data/public-runtime-files.json',nativeLimits.registryBytes));
  if(spec.version!==1||!Array.isArray(spec.files)||new Set(spec.files).size!==spec.files.length||spec.files.length>2048)throw Error('Invalid public runtime allowlist');
- for(const file of spec.files)if(!safeRelative(file)||!file.startsWith('game/src/')||file.startsWith('game/src/assets/interiors/oak-kitchen/')||!( /\.(mjs|js|css)$/.test(file)||file===binary||file==='game/src/vendor/LICENSE-three.txt'))throw Error('Unapproved runtime path '+file);
+ for(const file of spec.files)if(!safeRelative(file)||!file.startsWith('game/src/')||file.startsWith('game/src/assets/interiors/oak-kitchen/')||!( /\.(mjs|js|css)$/.test(file)||file===binary||file===displayFont||file==='game/src/vendor/LICENSE-three.txt'))throw Error('Unapproved runtime path '+file);
+ if(!spec.files.includes(displayFont)||sha256(await regularFile(root,displayFont,16384))!=='a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412')throw Error('Unapproved display font');
  // Narrow production gate: legitimate texture and map Canvas2D remains valid.
  if(spec.files.some(file=>file.includes('compatibility-renderer')))throw Error('Playable 2D renderer is forbidden');
  for(const file of ['game/src/host/game.mjs','game/src/host/renderer-startup.mjs']){

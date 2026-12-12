@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "PZ-UI-005",
   "rights": "owner-authorized-ui-publication",
-  "authorization": "Requester supplied the official PZ-UI-005 artwork and requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "authorization": "Project Z owner requested native game captures and r2 branding. Historical source retained for integrity only.",
   "source": {
     "filename": "PZ-UI-005 · Native asset loading screen(1).png",
     "storage": "exact-byte-split-v1",
@@ -27,20 +27,18 @@
     "path": "public/assets/ui/loading-native-assets.webp",
     "width": 2048,
     "height": 1152,
-    "bytes": 233438,
-    "sha256": "6b8ef1c27aaa7e87f13dd57494d0795d7f8e703e6f8bcbd0f2d34a64f3cab559"
+    "bytes": 222162,
+    "sha256": "953f8b6a0ee7b5577c28f53a3917cbe67cf3c4fca60f6d0a3a781e770a528094"
   },
   "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
   "encoding": {
-    "opencv": "4.13.0",
-    "pillow": "12.3.0",
-    "webp": "1.6.0",
-    "quality": 100,
+    "source": "authoring/ui/captures/native-assets.png",
+    "type": "native WebGL2",
+    "quality": 88,
     "method": 6,
-    "exact": true,
-    "modifiedPixels": 91781,
-    "unmaskedPixelsPreserved": true,
-    "psnrDb": 48.829,
-    "methodDescription": "Four tight source UI strip masks with Navier-Stokes inpainting radius 7 to avoid glyph shadow remnants. Covered pixels estimated; all unmasked pixels unchanged before WebP encoding. Supermarket sign, shelving, windows and reflections outside masks untouched. Functional UI remains HTML/CSS."
-  }
+    "filter": "Lanczos",
+    "script": "authoring/ui/encode-plates.sh"
+  },
+  "referenceSha256": "b9c1608be1c00c31aebe9d06bf31ce34f38944e40d6f052146748e07e338f9ad",
+  "captureSha256": "7ba6ffa9c3b05370c91e4832233d37c0147c46d5f0dcf2f1f252a0ac96564798"
 }

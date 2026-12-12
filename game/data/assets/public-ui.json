@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "PZ-UI-001",
   "rights": "owner-authorized-ui-publication",
-  "authorization": "Requester supplied the official locked title composition and explicitly requested source preservation and public game integration on 2026-12-11. No independent authorship or third-party legal determination.",
+  "authorization": "Project Z owner requested native game captures and r2 branding. Historical source retained for integrity only.",
   "width": 2048,
   "height": 1152,
   "source": {
@@ -12,18 +12,17 @@
   },
   "runtime": {
     "path": "public/assets/ui/project-z-title.webp",
-    "bytes": 192806,
-    "sha256": "4f31c2ee072311b8ca541937829500b0aa59a6828c9d8dd966cfceff74e7e39e"
+    "bytes": 125950,
+    "sha256": "fe6bda374de98c5bf957eb128d6648a310cecb4a7b16f0de2cbaf9cbf20eda8d"
   },
   "encoding": {
-    "format": "WebP",
-    "encoder": "Pillow 12.3.0 / libwebp 1.6.0",
-    "quality": 100,
+    "source": "authoring/ui/captures/title.png",
+    "type": "native WebGL2",
+    "quality": 85,
     "method": 6,
-    "exact": true,
-    "sourceAlpha": "fully opaque",
-    "metadata": "not copied",
-    "psnrDb": 48.643,
-    "wordmarkRmse": 0.988
-  }
+    "filter": "Lanczos",
+    "script": "authoring/ui/encode-plates.sh"
+  },
+  "referenceSha256": "2f57734913dc656f88c45fd3bd839eb500e92b34c79d6d0b4b3f8f3de50f4eca",
+  "captureSha256": "8a2ec087ac96cfa8a179536924629ad267b38070e037c2e726882d8250c55702"
 }

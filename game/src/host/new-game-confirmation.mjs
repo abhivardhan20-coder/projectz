@@ -3,7 +3,7 @@
 export function createNewGameConfirmation(doc,{dialogId='new-game-confirmation',yesId='confirm-new-game',noId='cancel-new-game',brandId='confirmation-wordmark',fallbackId='confirmation-brand-fallback'}={}){
  const dialog=doc.getElementById(dialogId),yes=doc.getElementById(yesId),no=doc.getElementById(noId);
  const brand=doc.getElementById(brandId),fallback=doc.getElementById(fallbackId);
- if(brand&&fallback){const art=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};brand.addEventListener('load',art);brand.addEventListener('error',art);art();}
+ if(brand&&fallback){const art=()=>{const ok=brand.naturalWidth===1064&&brand.naturalHeight===280;brand.hidden=!ok;fallback.hidden=ok;};brand.addEventListener('load',art);brand.addEventListener('error',art);art();}
  let pending=null,acceptedHold=null;
  // Keep the accepted cinematic frame visible while the existing controller
  // verifies the observed save revision. Release in the same task that opens

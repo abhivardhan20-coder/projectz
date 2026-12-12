@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-001",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied the official locked title composition and explicitly requested source preservation and public game integration on 2026-12-11. No independent authorship or third-party legal determination.",
+  "width": 2048,
+  "height": 1152,
+  "source": {
+    "path": "authoring/ui/title-screen/title.png",
+    "bytes": 2802995,
+    "sha256": "68c8ca6329718485f106c19ac3a92dc9be93935279b466c104b10c1c284a7049"
+  },
+  "runtime": {
+    "path": "public/assets/ui/project-z-title.webp",
+    "bytes": 192806,
+    "sha256": "4f31c2ee072311b8ca541937829500b0aa59a6828c9d8dd966cfceff74e7e39e"
+  },
+  "encoding": {
+    "format": "WebP",
+    "encoder": "Pillow 12.3.0 / libwebp 1.6.0",
+    "quality": 100,
+    "method": 6,
+    "exact": true,
+    "sourceAlpha": "fully opaque",
+    "metadata": "not copied",
+    "psnrDb": 48.643,
+    "wordmarkRmse": 0.988
+  }
+}

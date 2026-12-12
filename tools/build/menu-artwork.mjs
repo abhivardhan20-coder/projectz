@@ -1,9 +1,10 @@
+import {verifyPlate} from './plate-source.mjs';
 import {createHash} from 'node:crypto';
 import {imageDimensions} from '../../game/src/assets/native/native-security.mjs';
 export const menuManifest='game/data/assets/public-menu-ui.json';
 const source='authoring/ui/main-menu/main menu.png';
 const sourceParts=['authoring/ui/main-menu/main-menu.png.part-00','authoring/ui/main-menu/main-menu.png.part-01'];
-const slots=Object.freeze({background:{path:'public/assets/ui/main-menu-background.webp',width:2048,height:1152,limit:512*1024},wordmark:{path:'public/assets/ui/project-z-wordmark.webp',width:500,height:182,limit:128*1024}});
+const slots=Object.freeze({background:{path:'public/assets/ui/main-menu-background.webp',width:2048,height:1152,limit:512*1024},wordmark:{path:'public/assets/ui/project-z-wordmark.webp',width:1064,height:280,limit:128*1024}});
 const check=(ok,message)=>{if(!ok)throw Error('Menu artwork: '+message);};
 export async function approvedMenuArtwork(read){
  const m=JSON.parse(await read(menuManifest,8192));
@@ -14,6 +15,7 @@ export async function approvedMenuArtwork(read){
   const bytes=await read(entry.path,expected.limit);check(bytes.length===entry.bytes&&createHash('sha256').update(bytes).digest('hex')===entry.sha256,'SHA-256 or byte length mismatch '+entry.path);
   const d=imageDimensions(bytes);check(d.mime===mime&&d.width===expected.width&&d.height===expected.height,'invalid image format or dimensions');return bytes;
  };
+ await verifyPlate(read,m);
  const src=m.source;
  check(src?.path===source&&src.width===2048&&src.height===1152&&src.storage==='exact-byte-split-v1'&&Array.isArray(src.parts)&&src.parts.length===sourceParts.length,'invalid approved paths or dimensions');
  check(Number.isSafeInteger(src.bytes)&&src.bytes>0&&src.bytes<=8*1024*1024&&/^[a-f0-9]{64}$/.test(src.sha256??''),'invalid source integrity record');

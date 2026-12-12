@@ -8,7 +8,7 @@ export function createLoadingPresentation(doc,observe=()=>{}){
  const nativeArt=doc.getElementById('session-loading-native-art'),info=doc.getElementById('session-loading-info'),progressSlot=doc.getElementById('session-loading-progress-slot'),statusSlot=doc.getElementById('session-loading-status-slot');
  const verifyNativeArt=()=>{nativeArt.hidden=!(nativeArt.naturalWidth===2048&&nativeArt.naturalHeight===1152);};
  const verifyArt=()=>{art.hidden=!(art.naturalWidth===2048&&art.naturalHeight===1152);};
- const verifyBrand=()=>{const ok=brand.naturalWidth===500&&brand.naturalHeight===182;brand.hidden=!ok;fallback.hidden=ok;};
+ const verifyBrand=()=>{const ok=brand.naturalWidth===1064&&brand.naturalHeight===280;brand.hidden=!ok;fallback.hidden=ok;};
  for(const [image,verify] of [[art,verifyArt],[nativeArt,verifyNativeArt],[brand,verifyBrand],...[worldArt,continueArt].filter(Boolean).map(i=>[i,()=>{i.hidden=!(i.naturalWidth===2048&&i.naturalHeight===1152);}]) ]){image.addEventListener('load',verify);image.addEventListener('error',verify);verify();}
  const defaultBackground='assets/ui/loading-initial.webp',nativeBackground='assets/ui/loading-native-assets.webp';
  const screens=Object.freeze({initial:{title:'Initializing Hillview',statusFirst:false},'native-assets':{title:'Preparing the World',statusFirst:true},'world-streaming':{title:'Entering Hillview',statusFirst:true},'continue':{title:'Resuming Survival',statusFirst:false}});

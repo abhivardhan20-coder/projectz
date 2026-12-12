@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "PZ-UI-004",
+  "rights": "owner-authorized-ui-publication",
+  "authorization": "Requester supplied the official PZ-UI-004 artwork and requested source preservation and public game integration on 2026-12-11; no independent third-party rights determination.",
+  "source": {
+    "filename": "PZ-UI-004 · Initial loading screen(1).png",
+    "storage": "exact-byte-split-v1",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 3047128,
+    "sha256": "da3ffc3ef026b9b89e69b760e510cde3ed90f3869ea5b2c2d71ea183c9a2b119",
+    "parts": [
+      {
+        "path": "authoring/ui/loading/initial/PZ-UI-004.png.part-00",
+        "bytes": 1671168,
+        "sha256": "f8c72b23fa489b32f602ad7c4a9a6a3aa6b68267ee2b0938201311ff8e00d65c"
+      },
+      {
+        "path": "authoring/ui/loading/initial/PZ-UI-004.png.part-01",
+        "bytes": 1375960,
+        "sha256": "7a715fbc13fbe163ed3cf98ec8c95760feb340acee0b8cfe300e6f658c8782a7"
+      }
+    ]
+  },
+  "runtime": {
+    "path": "public/assets/ui/loading-initial.webp",
+    "width": 2048,
+    "height": 1152,
+    "bytes": 193394,
+    "sha256": "eeab2c7650e35b22c319d6e2d73de612e699281408f4978b3832836acee49a64"
+  },
+  "sharedWordmark": "public/assets/ui/project-z-wordmark.webp",
+  "encoding": {
+    "opencv": "4.13.0",
+    "pillow": "12.3.0",
+    "webp": "1.6.0",
+    "quality": 100,
+    "method": 6,
+    "exact": true,
+    "modifiedPixels": 75512,
+    "unmaskedPixelsPreserved": true,
+    "psnrDb": 48.88,
+    "methodDescription": "Mask bright glyphs and static bar within the two source UI rectangles only, dilate 9x9, local Telea inpaint radius 5. Covered pixels are reconstructed; all unmasked pixels identical before WebP encoding. All functional UI remains HTML/CSS."
+  }
+}

@@ -3,7 +3,7 @@
  * fixtures, so every screenshot captures the real intro, not an invented
  * startup hold or a replacement application. */
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createHash}=require('node:crypto');
-const viewports=[[1280,720],[1366,768],[1920,1080],[2560,1440],[3840,2160],[3440,1440],[1024,768],[1280,800]];
+const viewports=[[1280,720],[1366,768],[1920,1080],[2048,1152],[2560,1440],[3840,2160],[3440,1440],[1024,768],[1280,800],[1920,1200],[360,640]];
 const artPath='assets/ui/project-z-title.webp',modulePattern='**/game/src/host/game.mjs',timeout=45000;
 async function verifyTitleIntro(browser,url,output='qa-artifacts/title-intro'){
  await fs.mkdir(output,{recursive:true});
@@ -31,6 +31,16 @@ async function verifyTitleIntro(browser,url,output='qa-artifacts/title-intro'){
  await fixture('responsive-and-safe-skip',{},async(page,release)=>{
   // The binary served is the exact allowlisted derivative, at the expected MIME.
   const response=await page.request.get(new URL(artPath,url).href);assert.equal(response.ok(),true);assert.match(response.headers()['content-type'],/^image\/webp(?:;|$)/);const bytes=await response.body();assert.equal(bytes.length,manifest.runtime.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.runtime.sha256);
+  // Validate the compositor push, then pin its opening pose so the original
+  // exact 1:1 viewport geometry assertions still measure the unscaled box.
+  assert.ok(await page.evaluate(()=>{
+   const push=document.querySelector('#title-art').getAnimations().find(a=>a.animationName==='street-push');
+   if(!push)return false;
+   push.pause();push.currentTime=7000;
+   const scale=new DOMMatrix(getComputedStyle(document.querySelector('#title-art')).transform).a;
+   push.currentTime=0;return scale>1&&scale<1.05;
+  }));
+  await page.waitForFunction(()=>!document.querySelector('#title-lockup').hidden&&getComputedStyle(document.querySelector('.title-motto')).opacity==='1');
   for(const [width,height] of viewports){
    await page.setViewportSize({width,height});
    const metrics=await page.evaluate(()=>{const art=document.querySelector('#title-art'),r=art.getBoundingClientRect(),s=getComputedStyle(art),scale=Math.min(r.width/art.naturalWidth,r.height/art.naturalHeight);return {width:innerWidth,height:innerHeight,box:[r.x,r.y,r.width,r.height],natural:[art.naturalWidth,art.naturalHeight],fit:s.objectFit,content:[art.naturalWidth*scale,art.naturalHeight*scale],scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight]};});
@@ -64,6 +74,6 @@ async function verifyTitleIntro(browser,url,output='qa-artifacts/title-intro'){
  for(const reducedMotion of ['no-preference','reduce']){
   const context=await browser.newContext({viewport:{width:1280,height:720},reducedMotion});try{const page=await context.newPage();await page.goto(url,{waitUntil:'domcontentloaded',timeout});await menuReady(page);report.startup.push(await page.evaluate(mode=>({motion:mode,menuMs:performance.now(),navigation:performance.getEntriesByType('navigation').map(e=>({domContentLoaded:e.domContentLoadedEventEnd})),artwork:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/assets/ui/project-z-title.webp')).map(e=>({encodedBytes:e.encodedBodySize,durationMs:e.duration}))}),reducedMotion));}finally{await context.close();}
  }
- await fs.writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: official title, eight responsive captures, safe skip, reduced motion, failed artwork and game-entry recovery');return report;
+ await fs.writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: official title, responsive captures, safe skip, reduced motion, failed artwork and game-entry recovery');return report;
 }
 module.exports={verifyTitleIntro};
