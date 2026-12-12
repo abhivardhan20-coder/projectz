@@ -16,6 +16,15 @@ export class HillviewMarketModel extends MarketModel{
   if(this.zone==='FrontFacade'&&axis==='x'&&c===-11.85)openings=openings.map(o=>o.at===-13?{at:-13,w:3.6,h:3.25,bottom:0}:o.at===0?{at:0,w:3.6,h:3.25,bottom:.55}:o);
   return super.wall(axis,c,a,b,y,h,t,mat,openings,opt);
  }
+ // Exterior walls run up to the parapet base at 6.5 m. The roof slab
+ // spans between their inner faces, leaving the facade as the sole finish.
+ slab(mat,x0,x1,z0,z1,...rest){
+  if(this.zone==='RoofAssembly'&&mat==='roof'){
+   const wall=.30;
+   return super.slab(mat,x0+wall,x1-wall,z0+wall,z1-wall,...rest);
+  }
+  return super.slab(mat,x0,x1,z0,z1,...rest);
+ }
  door(id,x,...args){return super.door(id,id==='MAIN_ENTRY'?MARKET_ENTRY_X:x,...args);}
  glazing(id,x,y,z,w,...args){if(id==='TRANSOM')x=MARKET_ENTRY_X;if(id==='FRONT_-13'){x=0;w=3.6;}return super.glazing(id,x,y,z,w,...args);}
  box(mat,x,y,z,w,h,d,opt={}){if(this.zone==='FrontFacade'&&x===-13&&((mat==='concrete'&&Math.abs(y-.69)<1e-6)||(mat==='stain'&&Math.abs(y-.34)<1e-6))){x=0;w=mat==='concrete'?3.72:2.88;}return super.box(mat,x,y,z,w,h,d,opt);}

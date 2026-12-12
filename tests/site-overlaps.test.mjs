@@ -40,3 +40,24 @@ test('C01 clinic landing and parapets join without double faces and support the 
   assert.ok(Math.hypot(...p.map((v,i)=>v-end[i]))<.001);
  }finally{site.dispose();}
 });
+
+test('D01 roof terminates against all four facade interiors without sharing any exposed wall',async()=>{
+ const {prepareHillviewMarket}=await import('../game/src/world/market-hillview.mjs');
+ const model=prepareHillviewMarket(48291);
+ const roof=model.parts.find(p=>p.mat==='roof'&&p.zone==='RoofAssembly');
+ const walls=model.parts.filter(p=>p.zone.endsWith('Facade')&&p.kind==='wall'&&p.y+p.h/2>=6.5-1e-6);
+ const overlap=(p,q,axis,size)=>Math.max(0,Math.min(p[axis]+p[size]/2,q[axis]+q[size]/2)-Math.max(p[axis]-p[size]/2,q[axis]-q[size]/2));
+ assert.equal(new Set(walls.map(p=>p.zone)).size,4);
+ let exposed=0;
+ for(const wall of walls){
+  const side=wall.d>wall.w,[a,w,b,d]=side?['x','w','z','d']:['z','d','x','w'];
+  const outer=wall[a]+Math.sign(wall[a])*wall[w]/2;
+  if(Math.abs(Math.abs(outer)-roof[w]/2)<1e-6)exposed+=overlap(roof,wall,b,d)*overlap(roof,wall,'y','h');
+ }
+ assert.equal(exposed,0,'coplanar exterior square metres');
+ assert.deepEqual([roof.x,roof.y+roof.h/2,roof.z,roof.w,roof.d],[0,6.5,0,35.4,23.4]);
+ for(const wall of walls){
+  const [axis,size]=wall.d>wall.w?['x','w']:['z','d'];
+  assert.ok(Math.abs(Math.abs(wall[axis])-wall[size]/2-roof[size]/2)<1e-6,'gap at '+wall.zone);
+ }
+});
