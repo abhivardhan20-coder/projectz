@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-002",
+  "filename": "main menu.png",
+  "briefName": "main menu(2).png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 2217175,
+  "sha256": "ddd4c9d92bd5c0e71f95a324572d60820c2bdb57e264dcd779b1d5874dd20e71",
+  "screen": "main-menu",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/main-menu-background.webp"
+}

@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-001",
+  "filename": "title.png",
+  "briefName": "title(2).png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 1801869,
+  "sha256": "2f57734913dc656f88c45fd3bd839eb500e92b34c79d6d0b4b3f8f3de50f4eca",
+  "screen": "title-screen",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/project-z-title.webp"
+}

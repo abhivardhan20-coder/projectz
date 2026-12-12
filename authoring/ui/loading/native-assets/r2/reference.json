@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-005",
+  "filename": "Native asset loading screen.png",
+  "briefName": "Native asset loading screen.png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 2094425,
+  "sha256": "b9c1608be1c00c31aebe9d06bf31ce34f38944e40d6f052146748e07e338f9ad",
+  "screen": "native-assets",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/loading-native-assets.webp"
+}

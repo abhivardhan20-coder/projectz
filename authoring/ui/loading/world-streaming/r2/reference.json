@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-006",
+  "filename": "World streaming loading screen.png",
+  "briefName": "World streaming loading screen.png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 2191885,
+  "sha256": "e86aef8ebdc3510f2645bc45518d037283cbe4ba91a4bb1d60f17fd316bdbb8d",
+  "screen": "world-streaming",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/loading-world-streaming.webp"
+}

@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-004",
+  "filename": "Initial loading screen.png",
+  "briefName": "Initial loading screen.png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 2176475,
+  "sha256": "68b84b7dc0972451d43f42d982103e7de5f55530316ff5410b31940737c0f431",
+  "screen": "initial",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/loading-initial.webp"
+}

@@ -1,0 +1,13 @@
+{
+  "revision": 2,
+  "id": "PZ-UI-007",
+  "filename": "Continue saved game loading screen.png",
+  "briefName": "Continue saved game loading screen.png",
+  "width": 1672,
+  "height": 941,
+  "bytes": 1822316,
+  "sha256": "dee001239c09809da6cc197b1fad350571a0237202fa7e95147ac9bdd3c826ab",
+  "screen": "continue",
+  "provenance": "Owner supplied Screens.zip, 2026-12-12. Composition reference only. The title also supplies the shared brand.",
+  "runtime": "public/assets/ui/loading-continue.webp"
+}
