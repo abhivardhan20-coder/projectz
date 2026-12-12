@@ -7,6 +7,10 @@ on:
       - 'game/src/assets/characters/adventurer-r02/**'
       - 'tools/conversion/extract-adventurer-r02.mjs'
       - 'tools/qa/adventurer-r02-browser.cjs'
+      - 'tools/build/build-adventurer-qa.mjs'
+      - 'tools/build/build-dev.mjs'
+      - 'tools/build/public-policy.mjs'
+      - 'game/src/host/game.mjs'
       - 'tests/adventurer-r02.test.mjs'
       - '.github/workflows/adventurer-r02.yml'
   workflow_dispatch:
@@ -39,6 +43,11 @@ jobs:
           test ! -e dist/assets/adventurer-r02
           test ! -e dist/game/src/assets/characters/adventurer-r02
       - run: npm run build:dev -- --adventurer
+      - name: Confirm development build preserves audited public output
+        run: |
+          test -s dist-adventurer-qa/assets/adventurer-r02/conversion-report.json
+          npm run audit:public
+          test ! -e dist/assets/adventurer-r02
       - run: bash tools/ci/install-chromium.sh
       - run: node tools/qa/adventurer-r02-browser.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

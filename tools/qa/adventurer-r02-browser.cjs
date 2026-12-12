@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),{createServer}=require('node:http'),{chromium}=require('playwright');
 const {activateControl,captureNativeEye}=require('./startup-evidence.cjs'),{waitForManualSave}=require('./save-feedback.cjs');
 (async()=>{
- const root=path.resolve('dist'),html=await fs.readFile(path.join(root,'index.html'),'utf8');
+ const root=path.resolve('dist-adventurer-qa'),html=await fs.readFile(path.join(root,'index.html'),'utf8');
  assert.match(html,/data-pz-qa-build="adventurer-r02"/,'Run build:dev -- --adventurer first');
  const server=createServer(require('./public-http.cjs').servePublic(root));await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{

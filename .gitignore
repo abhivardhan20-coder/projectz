@@ -8,3 +8,6 @@ dist-oak-qa/
 /qa-artifacts/
 /.public-build-*/
 /rust/target/
+
+/dist-adventurer-qa/
+/.adventurer-qa-*/
