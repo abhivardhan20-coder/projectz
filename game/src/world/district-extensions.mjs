@@ -94,6 +94,17 @@ export async function createClinic(){
  try{
   const w=18,d=9.6;
   const floor=textured('clinic terrazzo','clinicFloor',[30,16]),ceiling=textured('suspended ceiling','clinicCeiling',[30,16],0xffffff,{emissive:0xc5c9c0,emissiveIntensity:.34}),light=material('diffused fluorescent',0xf1f4ed,{emissive:0xe9f1e8,emissiveIntensity:1.15});
+  // Fine terrazzo aggregate and a low-sheen sealed walking surface.
+  // Use the existing periodic panel map, without additional texture leases.
+  floor.roughness=.48;floor.bumpMap=floor.map;floor.bumpScale=.0017;
+  mat.trim.roughness=.41;mat.trim.metalness=.17;
+  mat.glass.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    float clinicEdge=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),4.);
+    diffuseColor.a=clamp(diffuseColor.a+clinicEdge*.44,0.,.84);
+    #include <opaque_fragment>
+   `);
+  };
   group.clinicPower=power=>{
    ceiling.emissiveIntensity=power?.34:0;
    light.emissiveIntensity=power?1.15:0;
@@ -127,6 +138,7 @@ export async function createClinic(){
   const run=1.95,start=front-run,base=.03,rise=.14-base;
   const ramp=box('Apron incline',[0,(base+.14)/2-.06,(start+front)/2],
    [2.9,.12,Math.hypot(run,rise)],textured('broom finish','sidewalk',[1,1]));
+  ramp.material.bumpMap=ramp.material.map;ramp.material.bumpScale=.004;
   ramp.rotation.x=-Math.atan2(rise,run);
   surfaces.push({id:'clinic-ramp',x0:-1.45,x1:1.45,z0:start,z1:front,y:base,ramp:{start,end:front,y0:base,y1:.14}});
   box('clinic sign backing',[0,2.91,-d/2-.135],[1.1,.63,.045],mat.white);

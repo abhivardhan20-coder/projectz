@@ -65,6 +65,10 @@ export function createSurfaceWeather(){
     // microrelief signal connects into a reflective film as rain accumulates.
     float damp=pzWet*(.64+.24*grain.r+.20*drift);
     float film=smoothstep(.70,.86,pool+drainage+pzWet*.245)*smoothstep(.08,.60,pzWet);
+    // Capillary moisture clings in coarse pores after a shower, briefly
+    // sharpening grazing highlights before the connected film dries.
+    float pores=smoothstep(.48,.69,pool+drainage)*smoothstep(.08,.35,pzWet)*(1.-smoothstep(.55,.92,pzWet));
+    film=max(film,pores*.46);
     float retained=damp*.31;
     diffuseColor.rgb*=clamp(.94+drift*.12-retained-.13*film,.53,1.05);
     roughnessFactor=mix(max(.42,roughnessFactor-retained*.48),.30,film);
@@ -86,7 +90,7 @@ export function createSurfaceWeather(){
     #include <opaque_fragment>
    `);
   };
-  material.customProgramCacheKey=()=>key+'-weather-3-'+kind;
+  material.customProgramCacheKey=()=>key+'-weather-4-'+kind;
   material.needsUpdate=true;
  }
  return {coat,update,dispose:()=>field.dispose()};

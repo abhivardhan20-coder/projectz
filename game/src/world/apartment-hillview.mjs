@@ -143,9 +143,16 @@ function finishApartments(m){
      const x=.5*(start+end);
      m.box('toeKick',x,h+.083,z-side*.095,end-start,.16,.046);
      m.box('wood',x,h+.971,z-side*.101,end-start,.093,.055);
+     // Capped handrail with recessed clips, ending at each jamb.
+     m.box('wood',x,h+1.033,z-side*.115,end-start,.027,.078);
+     if(end-start>.65)for(const u of [start+.19,end-.19])
+      m.box('metal',u,h+.925,z-side*.126,.039,.166,.027);
      m.box('concrete',x,h+2.628,z-side*.099,end-start,.076,.044);
     }
     if(door.w){
+     // An architrave on each apartment entry, on the corridor side.
+     for(const edge of [-1,1])m.box('wood',door.x+edge*(door.w*.5+.063),h+1.074,z-side*.099,.069,2.146,.041);
+     m.box('wood',door.x,h+2.182,z-side*.099,door.w+.194,.067,.041);
      const x=door.x+door.w*.5+.28;
      m.box('metal',x,h+1.49,z-side*.102,.31,.157,.055);
      m.box('paper',x,h+1.497,z-side*.134,.244,.091,.01);

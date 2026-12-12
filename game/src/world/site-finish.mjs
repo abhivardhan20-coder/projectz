@@ -69,6 +69,15 @@ export function siteFinish(site){
    block(0,2.57,-6.49,2.72,.175,.062,cream);
    block(0,2.737,-5.725,2.76,.053,1.63,0x754938);
    for(let k=0;k<8;k++)block(0,2.784,-6.406+.196*k,2.76,.021,.038,0x9b6a50);
+   // Porch ceiling boards and a recessed door surround follow the stoop.
+   // No freestanding object in the 1.9 m opening between the columns.
+   for(let i=-6;i<=6;i++)block(i*.194,2.594,-5.71,.19,.008,1.414,i%3?0x957452:0xa0825e);
+   for(const s of [-1,1]){
+    block(s*.601,.305,-5.059,.068,2.101,.074,0x755440);
+    block(s*1.09,.084,-6.23,.208,.37,.025,0x86503a);
+    for(let y=.15;y<.56;y+=.103)block(s*1.09,y,-6.244,.213,.009,.007,0xb89572);
+   }
+   block(0,2.408,-5.07,1.296,.071,.105,0x826349);
    // Raised garage trim and matching jambs stop outside the moving panel.
    for(const x of [4.335,7.615])block(x,.078,-5.041,.12,2.38,.112,cream);
    block(5.975,2.46,-5.066,3.42,.135,.154,cream);
@@ -235,6 +244,15 @@ export function siteFinish(site){
    for(const y of [.45,1.8,2.94])block(x,y,-4.93,.133,.038,.138,bronze);
   }
  }else if(site.id==='E01'){
+  // Divided transom slats, a rolled drip lip and recessed rub plates.
+  for(const x of [2.35,8.4]){
+   block(x,3.064,-11.803,4.65,.055,.054,0x434536);
+   for(const side of [-1,1]){
+    const u=x+side*2.327;
+    block(u,.329,-11.536,.181,.65,.036,0x555c5d);
+    for(const y of [.39,.913])block(u,y,-11.56,.054,.047,.017,0x929795);
+   }
+  }
   // Recover the rolled channels, jambs and ceiling service lines off
   // the two clear bay openings and the original rear bench.
   for(const x of [8.4,2.35]){
@@ -268,6 +286,13 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='F01'){
+  // Shallow cable-trench covers cast into the existing service pad.
+  // The closed plates sit flush under the back row, clear of gate travel.
+  for(let i=0;i<14;i++){
+   const x=-6.11+i*.91;
+   bFace(i%3?0x626763:0x6b706e,x,.064,5.773,.445,.194);
+   for(const s of [-1,1])bFace(0x353838,x+.337*s,.066,5.773,.024,.086);
+  }
   // Bracketed service heads and ceramic bushings above the existing
   // two cabinet banks and meter enclosure. No extra power source.
   for(const x of [-5,-1.5,4.5]){
@@ -294,6 +319,12 @@ export function siteFinish(site){
   sign('HILLVIEW  UTILITIES',4,1.36,-13.081,1.96,.45);
   sign('AUTHORIZED STAFF',-3.8,1.3,-13.081,1.39,.34,'#883926');
  }else if(site.id==='D01'){
+  // Folded sheet-metal hood above the existing storefront. It stops
+  // short of the high lettering and never follows the sliding leaves.
+  block(-4.5,3.872,-12.602,24.94,.126,1.25,0x5e5247);
+  block(-4.5,3.862,-13.25,25,.297,.085,0x8e3429);
+  block(-4.5,3.833,-13.261,25,.029,.112,0xb39a75);
+  for(let i=0;i<23;i++)block(-16.62+1.098*i,3.788,-12.617,.045,.083,1.12,steel);
   // Stationary bumper rails, cold case condenser slots and checkout
   // belt guards. Never add permanent merchandise to a consumable slot.
   for(const f of root.model.fixtures){
@@ -360,6 +391,12 @@ export function siteFinish(site){
    }
   }
  }else if(site.id==='G01'){
+  // Loose straw under the rail, kept off the gate passage and crop beds.
+  for(let i=0;i<95;i++){
+   const x=(i%2?1:-1)*(7.1+.73*Math.sin(i*11.1)),z=5.28*Math.cos(i*2.399);
+   const u=.118*Math.cos(i*5.14),v=.118*Math.sin(i*5.14);
+   b.face(i%3?0x937647:0xb3945a,[x-u,.017,z-v],[x-v*.064,.029,z+u*.064],[x+u,.023,z+v]);
+  }
   // Chicken-wire tension rails, leaving the two-metre opening clear.
   for(const side of [-1,1]){
    for(const y of [.158,1.19])block(side*8,y,0,.088,.082,11.972,0x725941);
