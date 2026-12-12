@@ -164,7 +164,7 @@ export function createModularRoadSystem(...args){
  do{result=jobs.next();}while(!result.done);
  return result.value;
 }
-export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
+export function* buildRoads({parent,renderer,materials=null,sectorSize=75,weather=null}={}){
  const plan=roadModulePlan(),validation=validateRoadPlan(plan);if(validation.errors.length)throw Error(validation.errors.join('; '));
  const root=new T.Group();root.name='Native modular Hillview roads';
  const library=materials?null:new GameplayRoadMaterials(renderer??{capabilities:{getMaxAnisotropy:()=>4}}),mats=materials??library.materials,factory=library?new RoadAssetFactory(library):null;
@@ -218,6 +218,7 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
     for(let i=first;i<first+count;i++){const [u,v]=roadPaintUV(record.q,dst.p[i*3],dst.p[i*3+2]);const mapped=paintAtlas.uv(record.id,u,v);dst.paintUV.set(mapped,i*3);}
    }
    for(const k of ['asphalt2','gutter'])installRoadPaintLayer(mats.get(k),paintAtlas);
+   if(weather)for(const k of ['asphalt2','gutter','concrete','repair'])weather.coat(mats.get(k),k);
    paintModules.length=0;
   }
   let assembled=0;
@@ -237,7 +238,7 @@ export function* buildRoads({parent,renderer,materials=null,sectorSize=75}={}){
  function heightAt(x,z){
   let best=null;for(const {p,a,b,c,den} of heightIndex.get(binKey(x,z))??[]){const u=((p[b+2]-p[c+2])*(x-p[c])+(p[c]-p[b])*(z-p[c+2]))/den,v=((p[c+2]-p[a+2])*(x-p[c])+(p[a]-p[c])*(z-p[c+2]))/den,w=1-u-v;if(u>=-1e-5&&v>=-1e-5&&w>=-1e-5){const y=u*p[a+1]+v*p[b+1]+w*p[c+1];if(best===null||y>best)best=y;}}return best;
  }
- function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
+ function update(environment={}){const rain=(environment.rain??environment.weather?.rain??0)>.35;if(rain!==wet){wet=rain;if(!weather)library?.setWet(wet);}const p=environment.camera?.position;if(!p)return;const radius=environment.quality==='high'?130:environment.quality==='low'?48:75;for(const {mesh,bounds:b} of details){const d=Math.hypot(Math.max(b.min.x-p.x,0,p.x-b.max.x),Math.max(b.min.z-p.z,0,p.z-b.max.z));mesh.visible=d<=radius+(mesh.visible?6:-6);}}
  function dispose(){if(disposed)return;disposed=true;for(const s of sectors.values())s.group.traverse(m=>{if(m.isInstancedMesh)m.dispose();else if(m.isMesh)m.geometry.dispose();});root.removeFromParent();root.clear();sectors.clear();heightIndex.clear();paintIndex.clear();paintModules.length=0;details.length=0;paintAtlas?.dispose();library?.dispose();}
  return {root,plan,heightAt,update,stats:()=>({modules:plan.length,assets:[...new Set(plan.map(q=>q.asset))],junctions:plan.filter(q=>q.junction).length,corners:plan.filter(q=>q.corner).length,sectors:sectors.size,triangles,draws,plants:plantCount,features,connected:validation.connected,materialMaps:!!library,roadSampling:library?{asphaltSize:mats.get('asphalt2').map.image.width,asphaltMetres:1/mats.get('asphalt2').map.repeat.x,asphaltTexelsPerMetre:mats.get('asphalt2').map.image.width*mats.get('asphalt2').map.repeat.x,anisotropy:mats.get('asphalt2').map.anisotropy,paintOpaque:mats.get('yellow2').alphaTest===0&&!mats.get('yellow2').transparent}:null,culledDetailDraws:details.filter(d=>!d.mesh.visible).length,paintCoverage:paintSourceArea?paintCoveredArea/paintSourceArea:1,paintAtlas:paintAtlas?.stats()??null,wet}),dispose};
 }

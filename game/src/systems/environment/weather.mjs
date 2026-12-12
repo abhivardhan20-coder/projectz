@@ -10,11 +10,21 @@ export const WEATHER_PROFILES=Object.freeze({
 export function weatherAt(worldSeconds,mode='auto'){
  if(!Object.hasOwn(WEATHER_PROFILES,mode))mode='auto';
  const profile=WEATHER_PROFILES[mode];
- const h=finite(worldSeconds,0)/3600,front=Math.sin(h*.81+.31)*.67+Math.sin(h*.39-1.12)*.33;
+ const h=finite(worldSeconds,0)/3600;
+ const pressure=t=>Math.sin(t*.81+.31)*.67+Math.sin(t*.39-1.12)*.33;
+ const front=pressure(h);
  const gust=.75+.25*Math.sin(h*7.3)+.15*Math.cos(h*13.1+.6);
  const angle=.6+.65*Math.sin(h*.31),speed=profile.wind??(2.6+Math.max(0,front)*2);
  const rain=profile.rain??clamp((front-.58)*1.6,0,.66);
- return {profile:mode,visualOvercast:rain,wind:[Math.cos(angle)*speed*gust,Math.sin(angle)*speed*gust],windSpeed:speed*gust,rain,wetness:clamp(rain*1.2,0,1)};
+ // Reconstruct retained moisture from the same front on load, including
+ // any rain between saves. The hydraulic solver still sees actual rain only.
+ let wetness=clamp(rain*1.65,0,1);
+ if(mode==='auto')for(let i=1;i<=28;i++){
+  const t=i*.5;
+  wetness=Math.max(wetness,clamp((pressure(h-t)-.58)*2.64,0,1)*Math.exp(-t/9)*(1-Math.pow(t/14,4)));
+ }
+ const cloud=mode==='auto'?clamp(.34+.38*front+rain*.7,.08,1):rain;
+ return {profile:mode,visualOvercast:rain,cloudCover:cloud,wind:[Math.cos(angle)*speed*gust,Math.sin(angle)*speed*gust],windSpeed:speed*gust,rain,wetness};
 }
 
 // Pure views of the saved host clock; nothing here advances or owns it.

@@ -11,6 +11,8 @@ export function yardPointAllowed(site,x,z,pad=.65){
  if(site.entry){const [ex,,ez]=site.entry.position,[dx,,dz]=site.entry.direction;
   const along=(x-ex)*dx+(z-ez)*dz,lateral=Math.abs((x-ex)*dz-(z-ez)*dx);
   if(along>=-pad-1&&lateral<pad+1.35)return false;
+  const drive=site.group?.userData?.anchors?.find(a=>a.id==='DRIVEWAY');
+  if(drive&&along>=-pad&&Math.abs((x-ex)*dz-(z-ez)*dx-drive.position[0])<1.76+pad)return false;
  }
  return ['grass','woodland'].includes(surfaceAt(x,z))&&terrainAllowsVegetation(x,z)&&heightAt(x,z)>.2;
 }

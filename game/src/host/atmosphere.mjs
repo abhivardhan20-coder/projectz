@@ -3,21 +3,36 @@ import * as T from '../vendor/three.mjs';
 import {daylightAngle} from '../systems/environment/weather.mjs';
 const vertex=`varying vec3 direction;
 void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_Position.z=gl_Position.w*.999999;}`;
-const fragment=`varying vec3 direction;uniform vec3 horizon,zenith,sunColor,sunDirection;uniform float daylight,overcast;uniform sampler2D cloudMap;
+const fragment=`varying vec3 direction;uniform vec3 horizon,zenith,sunColor,sunDirection;uniform float daylight,overcast;uniform sampler2D cloudMap;uniform vec2 drift;
 void main(){vec3 d=normalize(direction);float altitude=max(0.,d.y);float t=pow(smoothstep(0.,.88,altitude),.65);vec3 col=mix(horizon,zenith,t);
 float glow=pow(max(dot(d,normalize(sunDirection)),0.),16.);float disc=smoothstep(.9992,.99985,dot(d,normalize(sunDirection)));col+=sunColor*(glow*.13+disc*1.1)*daylight*(1.-overcast*.8);
-vec2 uv=d.xz/(max(.0,d.y)+.24)*.16+vec2(.5,.37);float n=texture2D(cloudMap,uv).r;float cover=smoothstep(.48-overcast*.12,.73,n)*smoothstep(.02,.20,d.y);vec3 cloud=mix(vec3(.46,.51,.55),vec3(.96,.94,.89),clamp(daylight*1.5,0.,1.));col=mix(col,cloud,cover*(.32+.4*daylight));
+// Distort a low frequency cloud field with smaller billows. Desaturate
+// low-altitude haze using the same sky colour as the world's distance fog.
+vec2 uv=d.xz/(altitude+.17)*.095+drift;
+float n=texture2D(cloudMap,uv).r*.67+texture2D(cloudMap,uv*3.71).r*.24+texture2D(cloudMap,uv*9.33).r*.09;
+float cover=smoothstep(.425-.16*overcast,.63-.12*overcast,n)*smoothstep(.0,.12,d.y);
+float lit=clamp(daylight*2.4,0.,1.);
+vec3 cloud=mix(vec3(.024,.034,.05),mix(vec3(.84,.82,.77),vec3(.24,.30,.37),smoothstep(.46,.74,n+overcast*.11)),lit);
+cloud+=sunColor*lit*(1.-overcast)*glow*(1.-smoothstep(.48,.59,n))*.6;
+col=mix(col,cloud,cover*.91);
+col+=vec3(.24,.115,.032)*lit*(1.-daylight)*(1.-overcast)*exp(-6.*altitude);
 gl_FragColor=vec4(col,1.0);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
-function makeCloudMap(){const n=64,data=new Uint8Array(n*n*4);const hash=(x,y,s)=>{let v=Math.imul(x+s*71,374761393)+Math.imul(y+s*29,668265263);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295;};function noise(x,y,k){const u=x*k/n,v=y*k/n,a=Math.floor(u),b=Math.floor(v),t=u-a,q=v-b,f=t*t*(3-2*t),g=q*q*(3-2*q),h=(i,j)=>hash((i+k)%k,(j+k)%k,k);return (h(a,b)*(1-f)+h(a+1,b)*f)*(1-g)+(h(a,b+1)*(1-f)+h(a+1,b+1)*f)*g;}for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=Math.round(255*(noise(x,y,4)*.57+noise(x,y,8)*.28+noise(x,y,16)*.15)),i=(y*n+x)*4;data[i]=data[i+1]=data[i+2]=c;data[i+3]=255;}const t=new T.DataTexture(data,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t;}
+function makeCloudMap(){const n=128,data=new Uint8Array(n*n*4);const hash=(x,y,s)=>{let v=Math.imul(x+s*71,374761393)+Math.imul(y+s*29,668265263);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295;};function noise(x,y,k){const u=x*k/n,v=y*k/n,a=Math.floor(u),b=Math.floor(v),t=u-a,q=v-b,f=t*t*(3-2*t),g=q*q*(3-2*q),h=(i,j)=>hash((i+k)%k,(j+k)%k,k);return (h(a,b)*(1-f)+h(a+1,b)*f)*(1-g)+(h(a,b+1)*(1-f)+h(a+1,b+1)*f)*g;}for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=Math.round(255*(noise(x,y,4)*.57+noise(x,y,8)*.28+noise(x,y,16)*.15)),i=(y*n+x)*4;data[i]=data[i+1]=data[i+2]=c;data[i+3]=255;}const t=new T.DataTexture(data,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t;}
 export function createAtmosphere(scene){
  const cloudMap=makeCloudMap();
- const u={cloudMap:{value:cloudMap},horizon:{value:new T.Color(0xc6d2d0)},zenith:{value:new T.Color(0x6799ba)},sunColor:{value:new T.Color(0xffd2a0)},sunDirection:{value:new T.Vector3(-.45,.65,-.28).normalize()},daylight:{value:.8},overcast:{value:0}};
+ const u={drift:{value:new T.Vector2()},cloudMap:{value:cloudMap},horizon:{value:new T.Color(0xc6d2d0)},zenith:{value:new T.Color(0x6799ba)},sunColor:{value:new T.Color(0xffd2a0)},sunDirection:{value:new T.Vector3(-.45,.65,-.28).normalize()},daylight:{value:.8},overcast:{value:0}};
  const material=new T.ShaderMaterial({uniforms:u,vertexShader:vertex,fragmentShader:fragment,side:T.BackSide,depthTest:false,depthWrite:false});
  const geo=new T.SphereGeometry(75,24,12),mesh=new T.Mesh(geo,material);mesh.name='Hillview atmosphere';mesh.renderOrder=-10000;mesh.frustumCulled=false;scene.add(mesh);
- const dayH=new T.Color(0xd3e2e2),dayZ=new T.Color(0x568dbd),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
- function update(camera,hour,weather={}){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(-Math.cos(angle),Math.sin(angle),-.42).normalize();mesh.position.copy(camera.position);scene.fog?.color.copy(u.horizon.value);}
+ const dayH=new T.Color(0xc0cbd2),dayZ=new T.Color(0x496f9b),nightH=new T.Color(0x384853),nightZ=new T.Color(0x142638),rainH=new T.Color(0xa3b2b7),rainZ=new T.Color(0x7d8e98);
+ function update(camera,hour,weather={}){const angle=daylightAngle(hour),day=Math.max(.035,Math.sin(angle)),rain=Math.max(0,Math.min(1,weather.rain??0));u.daylight.value=day;u.overcast.value=weather.cloudCover??weather.visualOvercast??rain;u.horizon.value.copy(nightH).lerp(dayH,Math.min(1,day*2)).lerp(rainH,rain*day*.75);u.zenith.value.copy(nightZ).lerp(dayZ,Math.min(1,day*2)).lerp(rainZ,rain*day*.8);u.sunDirection.value.set(Math.cos(angle),Math.sin(angle),.42).normalize();u.drift.value.set(.50+hour*.028,.37+hour*.012);
+  mesh.position.copy(camera.position);
+  if(scene.fog){
+   scene.fog.color.copy(u.horizon.value).multiplyScalar(.73+.12*day);
+   scene.fog.near=16-8*rain;
+   scene.fog.far=216-76*rain-20*(1-day);
+  }}
  return {update,dispose(){mesh.removeFromParent();geo.dispose();material.dispose();cloudMap.dispose();}};
 }

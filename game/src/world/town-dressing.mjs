@@ -162,13 +162,32 @@ export function createTownDressing({onError=()=>{},enabled=true,modularRoads=fal
  function registerSite(site){
   const id='site:'+site.id,plan=yardPlan(site),grass=yardGrassPlan(site).map(g=>({...g,points:excludePlantGrass(g.points,plan.filter(p=>p.key==='wave:shrubs-r02'))})).filter(g=>g.points.length),clutterTask={key:'clutter-zone',id:'R01:'+site.id,x:site.group.position.x,z:site.group.position.z,site,reserved:plan};const resourceTask=['A01','A06','B01','C01','D01','F01','G01'].includes(site.id)?[{key:'resource-zone',id:'R01:resource:'+site.id,x:site.group.position.x,z:site.group.position.z,site}]:[];register(id,site.group,[...grass.slice(0,1),clutterTask,...resourceTask,...grass.slice(1),...shrubTasks(id,plan,site)],true);
   const o=owners.get(id),s=sites.find(s=>s.id===site.id);if(!o||s?.family!=='house'||!site.entry)return;
-  // Walkways follow the actual door's orientation; they stop at the nearest paved surface
-  // and never cut through the building footprint, preserving the entrance corridor.
-  const [ex,,ez]=site.entry.position,[dx,,dz]=site.entry.direction;
-  const start=Math.max(0,dx>0?(site.bounds.max.x-ex):dx<0?(ex-site.bounds.min.x):dz>0?(site.bounds.max.z-ez):(ez-site.bounds.min.z))+.06;
-  let end=start;for(;end<start+20;end+=.35){const x=ex+dx*end,z=ez+dz*end;if(x<0||z<0||x>=300||z>=300||surfaceAt(x,z)==='sidewalk'||surfaceAt(x,z)==='asphalt')break;}
-  if(end-start<.6||end>=start+20)return;
-  const p=[],uv=[],idx=[],steps=Math.ceil((end-start)/.35);const endX=ex+dx*end,endZ=ez+dz*end,roadY=roadSurface?.(endX,endZ),rise=Number.isFinite(roadY)?Math.max(0,Math.min(.25,roadY-heightAt(endX,endZ)-.034)):0;for(let i=0;i<=steps;i++){const t=start+(end-start)*i/steps,u=Math.max(0,1-(end-t)/1.8),ramp=rise*u*u*(3-2*u);for(const k of [-.68,.68]){const x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;p.push(x,heightAt(x,z)+.034+ramp,z);uv.push(x/4,z/4);}if(i>0){const a=(i-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3);}}
+  // Project actual porch and garage anchors along the outward bearing. The
+  // shell bounds include the roof and are not the ends of the front steps.
+  const [dx,,dz]=site.entry.direction,p=[],uv=[],idx=[];
+  for(const a of site.group.userData.anchors??[]){
+   if(!['FRONT_WALK','DRIVEWAY'].includes(a.id))continue;
+   const [ex,,ez]=site.localToWorld(a.position),drive=a.id==='DRIVEWAY',half=drive?1.72:.675;
+   let end=0;
+   for(;end<20;end+=.15){
+    const x=ex+dx*end,z=ez+dz*end;
+    if(x<0||z<0||x>=300||z>=300)break;
+    if(surfaceAt(x,z)==='sidewalk'||surfaceAt(x,z)==='asphalt')break;
+   }
+   if(end<.6||end>=20)continue;
+   const steps=Math.ceil(end/.32),endX=ex+dx*end,endZ=ez+dz*end,roadY=roadSurface?.(endX,endZ);
+   const rise=Number.isFinite(roadY)?Math.max(0,Math.min(.25,roadY-heightAt(endX,endZ)-.034)):0;
+   for(let i=0;i<=steps;i++){
+    const t=end*i/steps,u=Math.max(0,1-(end-t)/1.8),ramp=rise*u*u*(3-2*u),v=p.length/3;
+    for(const k of [-half,half]){
+     const x=ex+dx*t-dz*k,z=ez+dz*t+dx*k;
+     p.push(x,heightAt(x,z)+.034+ramp+(drive?.046*Math.max(0,1-t):0),z);
+     uv.push(k/(drive?3.44:1.35),t/4);
+    }
+    if(i)idx.push(v-2,v-1,v,v-1,v+1,v);
+   }
+  }
+  if(!p.length)return;
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();const mesh=new T.Mesh(geo,walkwayMaterial);mesh.name='Entry path:'+site.id;mesh.receiveShadow=true;o.root.add(mesh);o.leases.push(()=>{geo.dispose();mesh.removeFromParent();});
  }
  function remove(id){const o=owners.get(id);if(!o)return;o.cancelled=true;owners.delete(id);shrubs?.remove(id.startsWith('cell:')?'town:'+id.slice(5):id);clutter.remove(id);resources.remove(id);for(const f of o.leases)f();o.root.removeFromParent();o.root.clear();}

@@ -74,7 +74,11 @@ export async function createClinic(){
  const a=assembly('C01'),{group,mat,box,wallX,wallZ,door,addProp,surfaces,resources,material,textured}=a;
  try{
   const w=18,d=9.6;
-  const floor=textured('clinic terrazzo','clinicFloor',[30,16]),ceiling=textured('suspended ceiling','clinicCeiling',[30,16],0xffffff,{emissive:0xc5c9c0,emissiveIntensity:.42}),light=material('diffused fluorescent',0xf1f4ed,{emissive:0xe9f1e8,emissiveIntensity:1.15});
+  const floor=textured('clinic terrazzo','clinicFloor',[30,16]),ceiling=textured('suspended ceiling','clinicCeiling',[30,16],0xffffff,{emissive:0xc5c9c0,emissiveIntensity:.085}),light=material('diffused fluorescent',0xf1f4ed,{emissive:0xe9f1e8,emissiveIntensity:1.15});
+  group.clinicPower=power=>{
+   ceiling.emissiveIntensity=power?.085:0;
+   light.emissiveIntensity=power?1.15:0;
+  };
   box('Clinic slab',[0,.02,0],[w+.28,.24,d+.28],floor);surfaces.push({id:'clinic-floor',x0:-w/2,x1:w/2,z0:-d/2,z1:d/2,y:.14});
   wallX(-d/2,-w/2,w/2,[[-6.4,2.15,.88,2.18],[0,1.7,0,2.15],[5.9,2.25,.88,2.18]],.22,mat.wall);
   wallX(d/2,-w/2,w/2,[[-6.6,1.65,1.05,2.22],[-2.2,1.65,1.05,2.22],[2.2,1.65,1.05,2.22],[6.6,1.65,1.05,2.22]],.22,mat.wall);

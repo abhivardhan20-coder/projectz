@@ -3,8 +3,8 @@ import * as T from '../vendor/three.mjs';
 import {daylightAngle} from '../systems/environment/weather.mjs';
 function projectDaylight(hour,rain,out){
  const angle=daylightAngle(hour),s=Math.sin(angle),day=Math.max(0,s),wet=Number.isFinite(rain)?Math.max(0,Math.min(1,rain)):0;
- out.sunDirection.set(-Math.cos(angle),Math.max(.12,s),-.42).normalize();
- out.day=day;out.direct=(.07+day*2.05)*(1-wet*.55);out.ambient=.28+day*1.04+wet*.15+.32*(1-Math.min(1,day*6));out.warm=Math.min(1,Math.max(0,1-day*2.1));
+ out.sunDirection.set(Math.cos(angle),Math.max(.12,s),.42).normalize();
+ out.day=day;out.direct=(.07+Math.pow(day,.60)*3.05)*(1-wet*.79);out.ambient=.28+Math.sqrt(day)*1.04+wet*.12+.32*(1-Math.min(1,day*6));out.warm=Math.min(1,Math.max(0,1-day*1.18));
  return out;
 }
 export function daylightAt(hour,rain=0){return projectDaylight(hour,rain,{sunDirection:new T.Vector3()});}
@@ -19,12 +19,20 @@ export function lightingShaderProfile(renderer){
  return {backend:backend||'unknown',profile:d3d11?'angle-d3d11-compatible':'standard',dynamicShadows:!d3d11};
 }
 export function createWorldLighting(scene,renderer,sun,hemi){
- const target=sun.target;scene.add(target);sun.shadow.mapSize.set(1024,1024);const c=sun.shadow.camera;c.left=-30;c.right=30;c.top=30;c.bottom=-30;c.near=.5;c.far=145;c.updateProjectionMatrix();sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;sun.shadow.radius=2;
+ const target=sun.target;scene.add(target);sun.shadow.mapSize.set(1024,1024);const c=sun.shadow.camera;c.left=-30;c.right=30;c.top=30;c.bottom=-30;c.near=.5;c.far=145;c.updateProjectionMatrix();sun.shadow.bias=-.00025;sun.shadow.normalBias=.021;sun.shadow.radius=2;
  const warm=new T.Color(0xffcb96),neutral=new T.Color(0xfff4db),night=new T.Color(0x809fc8),daySky=new T.Color(0xe1edff),nightSky=new T.Color(0x9baec2);
  const daylightScratch={sunDirection:new T.Vector3()};
  let enabled=false,lastUpdate=-Infinity,lastKey='',stableSince=null,autoShadows=false,shaderProfile=lightingShaderProfile(renderer);
  function update(camera,hour,weather={},quality='auto',now=0,budget=null){
-  const v=projectDaylight(hour,weather.rain??0,daylightScratch);sun.intensity=v.direct;sun.color.copy(neutral).lerp(warm,v.warm*.65).lerp(night,1-Math.min(1,v.day*6));hemi.intensity=v.ambient;hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
+  const v=projectDaylight(hour,weather.rain??0,daylightScratch);sun.intensity=v.direct;sun.color.copy(neutral).lerp(warm,v.warm*.65).lerp(night,1-Math.min(1,v.day*6));hemi.intensity=v.ambient;
+  const diffuseDay=Math.min(1,v.day*3),cloud=weather.cloudCover??weather.visualOvercast??0;
+  hemi.groundColor?.setRGB(.22,.20,.16);
+  // Restrained exposure compensation as daylight fades. Cloud extinguishes
+  // direct light while increasing diffuse sky irradiance.
+  sun.intensity*=1-.18*cloud;
+  hemi.intensity*=1+diffuseDay*(.16+.15*cloud);
+  renderer.toneMappingExposure=1.03+.22*(1-v.day)*diffuseDay+.07*cloud;
+  hemi.color.copy(nightSky).lerp(daySky,Math.min(1,v.day*3));
   // Real sunlight on devices with demonstrated headroom, not every software
   // renderer. Require sustained good frame times, back off rapidly when slow.
   const fast=budget?.averageFrameMs>0&&budget.averageFrameMs<21&&budget.ratio>=.85;
@@ -38,7 +46,7 @@ export function createWorldLighting(scene,renderer,sun,hemi){
   const x=Math.round(camera.position.x/4)*4,z=Math.round(camera.position.z/4)*4,y=Math.round(camera.position.y/4)*4;
   target.position.set(x,y,z);sun.position.copy(target.position).addScaledVector(v.sunDirection,68);
   const key=x+':'+y+':'+z+':'+Math.floor(hour*12);
-  if(enabled&&(now-lastUpdate>=750||key!==lastKey)){renderer.shadowMap.needsUpdate=true;sun.shadow.needsUpdate=true;lastUpdate=now;lastKey=key;}
+  if(enabled&&(now-lastUpdate>=(quality==='high'?100:500)||key!==lastKey)){renderer.shadowMap.needsUpdate=true;sun.shadow.needsUpdate=true;lastUpdate=now;lastKey=key;}
   return v;
  }
  function rebind(next){
