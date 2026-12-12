@@ -61,3 +61,33 @@ test('native partial instantiation retires buffers allocated before a later inva
  assert.throws(()=>template.instantiate());assert.equal(template.active,0);assert.equal(retired,1);assert.equal(template.dispose(),true);
  }finally{T.InstancedMesh.prototype.dispose=dispose;}
 });
+
+test('accepted headers with a broken body retry once inside the native transport budget',async()=>{
+ const meta=descriptor(),attempts=new Map(),url='https://example.invalid/native/test.json';
+ const fetcher=async path=>{
+  const key=path.pathname,n=(attempts.get(key)??0)+1;attempts.set(key,n);
+  if(key.endsWith('.json'))return Response.json(meta);
+  if(n===1)return new Response(new ReadableStream({
+   start(c){c.enqueue(new Uint8Array(bytes).slice(0,12));},
+   pull(c){c.error(new TypeError('transport closed after headers'));}
+  }));
+  return new Response(bytes);
+ };
+ const t=await loadNativeTemplate(url,{fetcher}),lease=t.instantiate();
+ assert.equal(meshOf(lease).count,2);assert.equal(attempts.get('/native/geometry.bin'),2);
+ lease.dispose();assert.equal(t.dispose(),true);
+});
+
+test('native transport does not retry corrupt completed bodies or cancelled body reads',async()=>{
+ const url='https://example.invalid/native/test.json';
+ let reads=0;
+ await assert.rejects(loadNativeTemplate(url,{fetcher:async()=>{reads++;return new Response(new Uint8Array([255,0,2]));}}),TypeError);
+ assert.equal(reads,1);
+ const controller=new AbortController();reads=0;
+ const abort=new DOMException('closed during streamed read','AbortError');
+ await assert.rejects(loadNativeTemplate(url,{signal:controller.signal,fetcher:async()=>{
+  reads++;
+  return new Response(new ReadableStream({pull(c){controller.abort(abort);c.error(abort);}}));
+ }}),e=>e===abort);
+ assert.equal(reads,1);
+});

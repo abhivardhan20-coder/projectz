@@ -1,7 +1,7 @@
 /* Project Z custom native scene format. No GLTFLoader or runtime GLB parser. */
 import * as T from '../../vendor/three.mjs';
 import {loadOwnedNativePayload} from './native-payload.mjs';
-import {nativeFilename,nativeAccessorEnd,nativeLimits,validateNativeDescriptor,validateNativeBuffer,readBoundedBytes,readBoundedJSON,imageDimensions} from './native-security.mjs';
+import {nativeFilename,nativeAccessorEnd,nativeLimits,validateNativeDescriptor,validateNativeBuffer,readBoundedBytes,imageDimensions} from './native-security.mjs';
 const arrays={Int8Array,Uint8Array,Int16Array,Uint16Array,Uint32Array,Float32Array};
 const attr={POSITION:'position',NORMAL:'normal',TANGENT:'tangent',TEXCOORD_0:'uv',TEXCOORD_1:'uv1',TEXCOORD_2:'uv2',COLOR_0:'color',JOINTS_0:'skinIndex',WEIGHTS_0:'skinWeight'};
 const filter={9728:T.NearestFilter,9729:T.LinearFilter,9984:T.NearestMipmapNearestFilter,9985:T.LinearMipmapNearestFilter,9986:T.NearestMipmapLinearFilter,9987:T.LinearMipmapLinearFilter};
@@ -44,41 +44,54 @@ export function createNativeTemplate(meta,bytes,{images=[]}={}){
   return {meta,instantiate,get active(){return active},dispose(){if(active)return false;disposed=true;retire(owned);return true;}};
 }
 const temporaryStatus=new Set([502,503,504]);
-async function getAssetResponse(url,fetcher,signal){
+async function readAssetResponse(url,fetcher,signal,read){
  for(let attempt=0;;attempt++){
-  let response;
-  try{signal?.throwIfAborted();response=await fetcher(url,{signal,redirect:'error'});signal?.throwIfAborted();}
-  catch(error){
-   // Fetch rejects with TypeError for a transient transport failure. Intentional
-   // aborts and application errors are not retried, and a second failure surfaces.
+  let response,result;
+  try{
+   signal?.throwIfAborted();
+   response=await fetcher(url,{signal,redirect:'error'});
+   signal?.throwIfAborted();
+   if(response?.ok&&!response.redirected){
+    // A response can arrive successfully and then fail during streaming.
+    // Use the same single retry budget for headers and body transport.
+    result=await read(response);signal?.throwIfAborted();return result;
+   }
+  }catch(error){
    if(signal?.aborted||attempt||!(error instanceof TypeError))throw error;
    await new Promise(resolve=>setTimeout(resolve,120));continue;
   }
-  if(response?.ok&&!response.redirected)return response;
-  if(!response||attempt||!temporaryStatus.has(response.status))throw Error(`Asset request failed ${response?.status??'without a response'} ${url.pathname}`);
+  if(!response||response.redirected||attempt||!temporaryStatus.has(response.status))throw Error(`Asset request failed ${response?.status??'without a response'} ${url.pathname}`);
+  await response.body?.cancel?.().catch(()=>{});
   await new Promise(resolve=>setTimeout(resolve,120));
  }
 }
 export async function loadNativeTemplate(url,{fetcher=fetch,signal,expected,decodeImage=blob=>createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}={}){
  const base=new URL(url,globalThis.location?.href??'http://localhost/');
  require(['http:','https:'].includes(base.protocol)&&nativeFilename(base.pathname.split('/').at(-1),'manifest')&&!base.username&&!base.password&&!base.search&&!base.hash,'Invalid native manifest URL');
- const response=await getAssetResponse(base,fetcher,signal);
- // Support the existing injected JSON-only transport fixture. Actual HTTP
- // responses are streamed and bounded before parsing.
- const meta=validateNativeDescriptor(!response.body?.getReader&&response.json&&!response.headers?await response.json():await readBoundedJSON(response,nativeLimits.descriptorBytes));
+ // Only the transport is retryable; invalid JSON/data is not. Retain the
+ // existing injected JSON-only transport used by loader tests.
+ const descriptor=await readAssetResponse(base,fetcher,signal,async r=>!r.body?.getReader&&r.json&&!r.headers
+  ?{json:await r.json()}:{bytes:await readBoundedBytes(r,nativeLimits.descriptorBytes)});
+ const meta=validateNativeDescriptor(descriptor.bytes===undefined?descriptor.json:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(descriptor.bytes)));
  if(expected?.geometryBuffer!==undefined)require(meta.geometryBuffer===expected.geometryBuffer,'Native descriptor geometry differs from registry');
  if(expected?.images!==undefined)require(JSON.stringify([...new Set(meta.images.map(i=>i.file))].sort())===JSON.stringify([...new Set(expected.images)].sort()),'Native descriptor images differ from registry');
  let transferred=0,pixels=0;
  const account=(n)=>{transferred+=n;require(transferred<=nativeLimits.totalPayloadBytes,'Native total payload byte limit');};
  const get=async file=>{
   const geometry=file===meta.geometryBuffer;require(nativeFilename(file,geometry?'geometry':'image'),'Invalid native payload filename');
-  const r=await getAssetResponse(new URL(file,base),fetcher,signal);
-  if(geometry)return {arrayBuffer:async()=>{const bytes=await readBoundedBytes(r,nativeLimits.geometryBytes,account);validateNativeBuffer(meta,bytes);return bytes.buffer;}};
-  return {blob:async()=>{
+  const url=new URL(file,base);
+  if(geometry){
+   const bytes=await readAssetResponse(url,fetcher,signal,r=>readBoundedBytes(r,nativeLimits.geometryBytes,account));
+   validateNativeBuffer(meta,bytes);return {arrayBuffer:()=>bytes.buffer};
+  }
+  const data=await readAssetResponse(url,fetcher,signal,async r=>{
    // Injectable legacy test transports may return a synthetic bitmap key.
-   if(!r.body?.getReader&&r.blob){const b=await r.blob();if(typeof b==='string')return b;const data=new Uint8Array(await b.arrayBuffer());require(data.byteLength<=nativeLimits.imageBytes,'Native image byte limit');account(data.byteLength);const size=imageDimensions(data);pixels+=size.width*size.height;require(pixels<=nativeLimits.totalImagePixels,'Native image pixel budget');return new Blob([data],{type:size.mime});}
-   const bytes=await readBoundedBytes(r,nativeLimits.imageBytes,account);const size=imageDimensions(bytes);pixels+=size.width*size.height;require(pixels<=nativeLimits.totalImagePixels,'Native image pixel budget');return new Blob([bytes],{type:size.mime});
-  }};
+   if(!r.body?.getReader&&r.blob){const b=await r.blob();if(typeof b==='string')return b;const bytes=new Uint8Array(await b.arrayBuffer());require(bytes.byteLength<=nativeLimits.imageBytes,'Native image byte limit');account(bytes.byteLength);return bytes;}
+   return readBoundedBytes(r,nativeLimits.imageBytes,account);
+  });
+  if(typeof data==='string')return {blob:()=>data};
+  const size=imageDimensions(data);pixels+=size.width*size.height;require(pixels<=nativeLimits.totalImagePixels,'Native image pixel budget');
+  return {blob:()=>new Blob([data],{type:size.mime})};
  };
  return loadOwnedNativePayload(meta,{get,decodeImage,build:(...args)=>{signal?.throwIfAborted();return createNativeTemplate(...args);}});
 }
