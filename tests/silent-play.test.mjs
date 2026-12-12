@@ -253,3 +253,18 @@ test('Survivor cuff keeps the native band and adds only a wrist-bound inner faci
   assert.ok(Math.abs(x-side*.267)<=.03700001&&Math.abs(z-.012)<=.03600001);
  }
 });
+
+test('Swept woodland leaflets stay in the existing bounded batch without changing sedge detail',()=>{
+ for(const [id,count,triangles,name] of [['0:4',493,120,'Woodland fronds'],['9:4',233,150,'Estuary sedges']]){
+  const group=new T.Group(),edge=undergrowth({group,id});
+  try{
+   const mesh=group.getObjectByName(name);
+   assert.ok(mesh?.isInstancedMesh);
+   assert.equal(mesh.count,count);
+   assert.equal(mesh.geometry.index.count/3,triangles);
+   for(const key of ['position','normal','color'])assert.ok(mesh.geometry.attributes[key].array.every(Number.isFinite));
+   assert.ok(mesh.geometry.boundingBox.min.y<=0&&mesh.geometry.boundingBox.max.y<1);
+  }finally{edge.dispose();}
+  assert.equal(group.children.length,0);
+ }
+});

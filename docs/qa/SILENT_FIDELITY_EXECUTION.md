@@ -154,3 +154,13 @@ Reproduce with the opt-in `node tools/qa/silent-tour.cjs workshop-torch` at High
 - Before (`33339b0`) PNG SHA-256: `757e0f21a14a57bce7b78fd4157e1b8ce2860d60f03744b6e786fc4025bc4f8c`.
 - After PNG SHA-256: `a55f20b237fad9c57fe8c821a4e5c2da6d9ec5dec16a92fac88194a7b57789c8`.
 - Exact audited public bundle: 450 files, 31,174,583 bytes, manifest `07471a85ccdcd78c961aba52edf98a2106cfecbc0c288be593efd66e35be2e90`.
+
+## Phase VIII: woodland trail fern detail
+
+The near fronds in the woodland route grew conspicuous triangle flags rather than low, tapered leaflets. The dry fern batch now uses swept leaflets with a darker fold and six stems instead of seven. It is still one draw per resident edge cell. Direct comparison over all twenty dry and wet edge cells verified unchanged instance transforms, instance colors and floor geometry; wet sedge geometry is unchanged as well. No authored tree position, trail width, terrain, navigation, placement or collision changed.
+
+Matched High 1920×1080 native `forest` route at 16:15 post-rain: identical camera, seed, weather, site list and stream readiness. **254 draws both; 385,107 → 382,881 triangles**. Dry source batch falls from 126 to 120 triangles per instance. The close understory reads more naturally; wider canopy silhouette and density still fall short of REF018.
+
+- Before `a267ce4` PNG SHA-256: `464f3475b21dfc65146f7f9ad4146d4430e5000e4dd99374db33b51ba651f943`.
+- After PNG SHA-256: `3a9782c108de759ff1df4ee194d4ca8387253f26a3cbf304cfc9932554c409a0`.
+- Exact public audit: 450 files / 31,175,072 bytes, manifest `3a56a4c7a06b52ef237df114f6d68cf98ff67e09075639ae7808ab75af428599`. Workload only; no hardware acceptance claim.

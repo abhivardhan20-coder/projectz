@@ -14,24 +14,32 @@ export function undergrowth(tile,trees=[]){
  function vertex(x,y,z,v){
   p.push(x,y,z);c.push(v*.59,v,v*.29);return p.length/3-1;
  }
- for(let j=0;j<(wet?15:7);j++){
+ const segments=wet?5:4;
+ for(let j=0;j<(wet?15:6);j++){
   const a=j*2.39996,dx=Math.cos(a),dz=Math.sin(a),h=.38+.37*rand(),l=wet?.12+.24*rand():.31+.23*rand();
   let previous;
-  for(let k=0;k<=5;k++){
-   const t=k/5,r=l*(.37*t+.63*t*t),x=dx*r,z=dz*r,y=h*(wet?t*(1.2-.20*t):t*(1.44-1.08*t));
+  for(let k=0;k<=segments;k++){
+   const t=k/segments,r=l*(.37*t+.63*t*t),x=dx*r,z=dz*r,y=h*(wet?t*(1.2-.20*t):t*(1.44-1.08*t));
    const w=(wet?.013:.006)*(1-.94*t),tone=.21+.69*t;
    const v=vertex(x-w*dz,y,z+w*dx,tone);vertex(x+w*dz,y,z-w*dx,tone*.87);
    if(k){
     ix.push(previous,v,previous+1,previous+1,v,v+1);
-    if(!wet&&k<5)for(const s of [-1,1]){
-     const a=(1-t*.7)*s*.12;
-     const u=vertex(x-a*dz+dx*.06,y+.04,z+a*dx+dz*.06,tone);
-     ix.push(v,u,vertex(x+dx*.049,y+.005,z+dz*.049,tone*.8));
+    if(!wet&&k<segments)for(const s of [-1,1]){
+     // A tapered, swept leaflet rather than a tall triangular flag.
+     // Two facets share its darker folded edge, without adding a mesh.
+     const a=(1-t*.64)*s*(.105+.016*Math.sin(j*2.1+k*.7+s));
+     const base=s<0?v+1:v;
+     const b=vertex(x-dz*a*.49+dx*.025,y+.012,z+dx*a*.49+dz*.025,tone*.85);
+     const u=vertex(x-dz*a+dx*.073,y+.019-.014*t,z+dx*a+dz*.073,tone*.88);
+     const c=vertex(x-dz*a*.37+dx*.064,y-.009,z+dx*a*.37+dz*.064,tone*.66);
+     ix.push(base,b,u,base,u,c);
     }
    }
    previous=v;
   }
  }
+ // Retain the legacy per-cell placement stream after removing one outer frond.
+ if(!wet){rand();rand();}
  const wind={value:new T.Vector3()},mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.88});
  mat.onBeforeCompile=s=>{
   s.uniforms.pzBreeze=wind;s.vertexShader='uniform vec3 pzBreeze;\n'+s.vertexShader.replace('#include <begin_vertex>',`
