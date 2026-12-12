@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "version": "silent-v1",
+  "approvalStatus": "pending",
+  "releaseInput": false,
+  "browser": "141.0.7390.37",
+  "signatureDecoder": "141.0.7390.37",
+  "width": 1920,
+  "height": 1080,
+  "columns": 16,
+  "rows": 9,
+  "limits": {
+    "maxMean": 3,
+    "maxP90": 8
+  },
+  "basis": "Single native JPEG series at the canonical eye poses. For owner review only. No repeatability or approval inferred.",
+  "runs": [
+    {
+      "commit": "cdb8516b1ea9ad9741dac2976393991f041d5f7a",
+      "runId": 48999445402,
+      "artifactId": 16627817201,
+      "archive": "sha256:e252308ca97346da9f37bd3c828cef7596e4879f6fda79d641020afd74feaa59",
+      "reportSHA256": "b542b421788450d0cdde9253c4bbd6bff3077a70df6214b02d103b028cb5fd37",
+      "buildManifestSHA256": "224b4240eee05d694f7d3d7bb95a6ac1c04fedc54028fe8d63d8343e134021a0",
+      "hostSHA256": "26b7783ae3a6c3036d1a088b59ced751e6f2eecf1823f45fe1c91a72c8e96acb",
+      "tourSHA256": "46b88ccdacd2c7a5db02af36171934cda905863b3bcef3c580bb822fd1c65885"
+    }
+  ],
+  "historicalSHA256": "bfc065552a27da9a08ecd30ab4b54186b1b5254714d4c1e759b195c93fcdd8e3",
+  "workBudgetSHA256": "aa0e2fb4f6a56d8630fe7ed85043dd9a70a5186b10f8e901ff4289b3648a19cb",
+  "viewport": [
+    960,
+    540
+  ],
+  "quality": "low",
+  "renderer": "webgl2",
+  "cameraMode": "eye",
+  "verticalFov": 66,
+  "weatherBasis": "Clear override from presentation-tour.cjs, evaluated at the recorded scenario seed clock. Wind gust at exposure was not sampled.",
+  "infected": "off",
+  "cases": {
+    "A": {
+      "scenario": "residential-kitchen",
+      "file": "A-residential-kitchen.jpg",
+      "sha256": "9b6e9b08c2f98dbc59e0f8287aa2f330249505c5fac8147e88594928801d794e",
+      "rgb8": "pqOVamVXQTstQTstQDosQDosQDosPzkrPzkrPjgqPTcpPjgqPTcpPDYpOzUoREA1sa6fsa6flpKEVE5APTcpPTcpPTcpPDYpPDYpPDYoOzUoOjQoOzUpQz40W1pUbG5rsa6fsK2esK2er6ydgXxvRkE2QDswQTwxQDwxQDwxQDwxRUE3WlpUaWtoamxpbG5rsa6fsK2er6ydsK2er6yefHx2YGBdXl9bWF9gYWFcaWtoaWtoaGpnamxpamxpa21qr6ydsK2er6ydr6ydr6ydVkU1YVlPVlVQQU5SXVtUXVtVPS0fV1FIZWdkaGpna21qr6ydsK2er6ydrqucqaaYgX91c29nXVxXWl5dYF5Ya2pjW15aYmZjWV9ZZGdja21qr6ydrqucrqucrquchHlqPyUSYlZJZGNfaGpmX15ZRzksKiciGxsaMzU1aGpnamxpr6ydraqbraqbraqbl4lxZEsxvJxthWM+gWA8waJxrI5kHyAfgYWGfIGAaGpnaGpnr6ydrqucraqbt6eKw6NyyaRyx6NypoBUoXpNxqBtxqFwcGBKf4WFfYKAZ2lmaWto",
+      "position": [
+        67.7799999666214,
+        6.4354347824969365,
+        71.96450018405915
+      ],
+      "camera": [
+        67.7799999666214,
+        8.055434782496937,
+        71.96450018405915
+      ],
+      "yaw": -1.562393163365091,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 335,
+        "textures": 118,
+        "programs": 37,
+        "calls": 369,
+        "triangles": 247127
+      },
+      "activeSites": [
+        "A01",
+        "A02",
+        "A04",
+        "A05",
+        "A03",
+        "A06"
+      ],
+      "limit": {
+        "baselineDrawCalls": 470,
+        "baselineTriangles": 262619,
+        "maxDrawCalls": 588,
+        "maxTriangles": 328274
+      },
+      "historicalDelta": {
+        "mean": 35.97453703703706,
+        "p90": 78,
+        "passed": false
+      },
+      "historicalJPEG": "468e30d83c6783a9c66d0cdec5690bf25945b3cd65c7ef8151daa4156c9785c2",
+      "integratedJPEG": "9b6e9b08c2f98dbc59e0f8287aa2f330249505c5fac8147e88594928801d794e",
+      "references": [
+        "PZ_REF_007"
+      ]
+    },
+    "B": {
+      "scenario": "apartment-b01-floor-1",
+      "file": "B-apartment-b01-floor-1.jpg",
+      "sha256": "f8f508b3b4afb21dd0d3fb985548ec97888e9a80cf7b5f39a1d5cbac5c7201f5",
+      "rgb8": "a29ua29ua29ua29uaW1saGxraGxraGxraGxrXWBeRkVAJSIZIx8WJCAXJSEYJSEYa29ua29ua29ua29ua29ua29uam5taW1saGxraGxrZGhmWlxYKSYdJCAXJSEYLioga29ua29ua29ua29ua29ua29ua29ua29ua29uam5taWtpXFpWV1hVKiYeLSgdMiwga29ua29ua29ua29ua29ua29ua29ua29ua29ua29ubWxoSjgoX15aWlpWeXVqi4d6a29ua29ua29ua29ua29ua29ua29ua29ua29ua29uZGRgaEcoXV1YXlpUi41+W2VSa29ua29ua29ua29ua29ua29ua29ua29ua29ua29uY2NeYT4hXVZLXlVLqqWYnpqMa29ua29ua29ua29ua29ua29ua29ua29ua29ubW9sbF9SaEUmXFtWcGperqqar6qaa29ua29ua29ua29ua29ua29ua29ucG9qalpKXEo5YVxUa0gnVVFJo6CRr6ydsa6fa29ua29ua29ua29ua29ud3Nqcl5KVT8sW1dRa29ubGxomntXnpqKq6iYsq+fs7Ch",
+      "position": [
+        185.97499990463257,
+        5.908695652173913,
+        70.5
+      ],
+      "camera": [
+        185.97499990463257,
+        7.528695652173913,
+        70.5
+      ],
+      "yaw": 0.8034467448753784,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 464,
+        "textures": 141,
+        "programs": 43,
+        "calls": 590,
+        "triangles": 575349
+      },
+      "activeSites": [
+        "B01",
+        "C01",
+        "B02"
+      ],
+      "limit": {
+        "baselineDrawCalls": 655,
+        "baselineTriangles": 645904,
+        "maxDrawCalls": 819,
+        "maxTriangles": 807380
+      },
+      "historicalDelta": {
+        "mean": 15.828703703703683,
+        "p90": 21,
+        "passed": false
+      },
+      "historicalJPEG": "d84ec5f3f87b471deb2af2770855056e5ed4d31f4b13e21ade26afca97c57ae5",
+      "integratedJPEG": "5b86174d41d4ea63deed3ebb9b0d261abd7077892135caf58f329466722a0a83",
+      "references": [
+        "PZ_REF_010"
+      ]
+    },
+    "C": {
+      "scenario": "clinic",
+      "file": "C-clinic.jpg",
+      "sha256": "e0b975d9cf0d857861671165da62d83854e677a5587c682ac5c9026109134704",
+      "rgb8": "nZ+WnZ6WnZ6WnZ6WnZ6WnZ6WnqCZsbOwnZ+WnZ6WnZ6WnZ6WnZ6WnZ6Vk5SMe3x1urqvrKyin6CXnZ6WnZ6WnZ6Wm5yUrrCsnZ6VnZ6WnZ6WnZ6WmpuSg4R9c3Ruc3RuyMnAwsO4vb2xsLGmoqOanZ6WnZ6WnZ6WnZ6WnZ6WnZ6VjI2Fdndxc3Ruc3Ruc3RuhZOImaKXv7+zv7+zuLuwtrask5SMiouEiouEi4yFdXZwc3Ruc3Ruc3Ruc3Ruc3RufY+FipaNv7+zvb6ykJyToamehIR9TUc9XltUdHVvSFRTc3Ruc3Ruc3Ruc3Ruc3RufI6EipaNv7+zsbWpipeMlZ6Tg4iBdXp0dXp0XWFbWV9bc3Ruc3Ruc3Ruc3Ruc3Rue4yCiJSLn6ibqq6imaKYw8S6zs7Ezs7Ezs7EqqujaWxlVVlUc3Ruc3Ruc3Ruc3Rue4yCiJSLnp2RtLSpzs7Ezs7Ezs7Ezs7Ez8/Fy8vBkZKKfYB4Vl1ZUlZRcHFrc3RugZGHrbSqzc3Dzs7Ezs7Ezs7Ezs7Ez8/Fzs7Ez8/Fu7yzpaeci42AOT05cnVwfX53",
+      "position": [
+        211.5,
+        2.009565217391305,
+        133.20999999999998
+      ],
+      "camera": [
+        211.5,
+        3.629565217391305,
+        133.20999999999998
+      ],
+      "yaw": -1.5223966547735686,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 292,
+        "textures": 112,
+        "programs": 45,
+        "calls": 251,
+        "triangles": 93564
+      },
+      "activeSites": [
+        "C01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 262,
+        "baselineTriangles": 106975,
+        "maxDrawCalls": 328,
+        "maxTriangles": 133719
+      },
+      "historicalDelta": {
+        "mean": 29.314814814814813,
+        "p90": 68,
+        "passed": false
+      },
+      "historicalJPEG": "b616e20102fede5a5286387ce4e82fb6405adcc5c094e6f01eea88eeec2953a2",
+      "integratedJPEG": "9fbdb03583ad801b6ec39e91a13d621fdb523ef6ec711ba33861868a8ba5cdbf",
+      "references": [
+        "PZ_REF_012"
+      ]
+    },
+    "D": {
+      "scenario": "supermarket",
+      "file": "D-supermarket.jpg",
+      "sha256": "3eb0114516551ba8bbf14681fcfc925f2e8423be386023dd75743a077e451ac9",
+      "rgb8": "CAcFJCQiLC0qKyolDw4MBwYEBwYEBwYEJiQhKCYhKSgkBwYEBwYEBwYEEQ8NKCglCwsJEA8NGBcTIyMhFRUTCQgGCAcFCAcEGRgVGhkWFRQRCAcECAcFEREQKSgkREA1KikkMzErGxsXHRsWMC4nKysmHxwWIh8YLSokLCojIR4XHRwYOTcwREA0VE49TEY3akc5XUs/YFFDeXJejIFnin9kkINmmoxskINlnI1tn5BwgnhgZmFRT0M4VEM4VDIljIJuioNyh4Bwenhra2thb25jhH1riYJvjYd1hXxjeXZmcnBhfH1piYFxjYd2iHxnpZ6IqqSOp6GMjYt+iId8m5qNoqGUn52Rn5yQfH1thYBugHRgioVxqKKNq6WPqKCKtq+eoqCRjYp8jIp8sa+hv72vsrClz83B0M7DiY2Diop4kYZ0fXBdjot9o6CRt7GfsqqRr6SCqaSPp6SWwL2vtbOmu7qwzszA0c/EuritjIt3mJmNlpGBq6aRsqyXsqyXi3hQfX1gi4l7sK2fvrutnp6U0c/Ez83C0c/F0c/Ejo2DqqiZmpSFj41/t7SnurKh",
+      "position": [
+        92.4,
+        5.6797391304347835,
+        216.70999980926513
+      ],
+      "camera": [
+        92.4,
+        7.299739130434784,
+        216.70999980926513
+      ],
+      "yaw": 0,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 351,
+        "textures": 307,
+        "programs": 48,
+        "calls": 359,
+        "triangles": 501214
+      },
+      "activeSites": [
+        "D01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 420,
+        "baselineTriangles": 540388,
+        "maxDrawCalls": 525,
+        "maxTriangles": 675485
+      },
+      "historicalDelta": {
+        "mean": 25.45833333333333,
+        "p90": 65.33333333333333,
+        "passed": false
+      },
+      "historicalJPEG": "6bf5ea22f25fa28d030055bb1d9079392ced52b99d512b2dc34f39673b29c1c1",
+      "integratedJPEG": "8f6a1d2e771e0038994179ae935221f17e00da2bdbae15d60403c4eda5d2088d",
+      "references": [
+        "PZ_REF_014"
+      ]
+    },
+    "E": {
+      "scenario": "workshop-night",
+      "file": "E-workshop-night.jpg",
+      "sha256": "6a15508b3a60cd274269f212dea6375a6a5cffc443f1cd9805ac34c9dc652f5c",
+      "rgb8": "GRkXGRkXFxgXFBYWFBUVExUVFBYWFBYWFBUVExUVFBUVFBYWFBUVFxgWGRkXGRkXGRkXGBgWFhYUCgoKAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDCgsKGBkXFxcVFxcVGBgWFhYUGRkXEREPAgICAgICAgICAgICAgICAgICAgICAgICDw8OFxcVFxcVGhsZGhoYGRkXGBcUEA4LCAYDCQcFCQcFCQcFCAYECAYECAYECQcEEA4LFhUSGxsZHBwaGBgWGRkXExAMDwoFEAsFDwoFEAsGEAsFDwoFEAsFDwoFEQwGDwoFFBENFxcVFRUTGRkXGBgWExAMEAsFEQwGDwoFEAsFEAsFEAsGEAsFDwoFEAsFEAsFFBENGBgWFxgWGRkXGBgWExAMEAsFEAsFDwoFEAsFDwoFEQwGDwoFDwoFEAsFEAsFEhAMFRUTFBQSGBgWFhYUFxYUFxYTFhQSFRMQFhQSFxYTFhUSFRMRFRQRFxYTFhUSBgYGAQEDAQECFRQQExIOFRMQDw8NDA0OFBIOFRQQFxURFRMQExIOFBIPFhQRCQgHAAEBAAEDAAED",
+      "position": [
+        181.75,
+        2.5847826086956522,
+        198.81
+      ],
+      "camera": [
+        181.75,
+        4.204782608695652,
+        198.81
+      ],
+      "yaw": 0,
+      "time": 3600,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.716160494129589,
+          0.7348651788695764
+        ],
+        "windSpeed": 1.0261153368247409,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 324,
+        "textures": 169,
+        "programs": 45,
+        "calls": 279,
+        "triangles": 204938
+      },
+      "activeSites": [
+        "E01",
+        "F01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 229,
+        "baselineTriangles": 188986,
+        "maxDrawCalls": 287,
+        "maxTriangles": 236233
+      },
+      "historicalDelta": {
+        "mean": 5.33333333333333,
+        "p90": 13,
+        "passed": false
+      },
+      "historicalJPEG": "7269244e1e1099ea3dfe6387a87a618bcd40f1209d53a00c617c1def471355d5",
+      "integratedJPEG": "e523f54459d4cb4f6765c6c5f3e3a78eb60907526f8603d8d14f82b8f0fadd56",
+      "references": [
+        "PZ_REF_015"
+      ]
+    },
+    "F": {
+      "scenario": "utility-compound",
+      "file": "F-utility-compound.jpg",
+      "sha256": "064bc46aa97af4dc3105ab50e810f06576d473ba64b190f1f04e02fe551af1b6",
+      "rgb8": "uL7Ftr3El6e3mai4tLvDrrbAtLvDt73EjJ+zh5yyur/FvMHGvcHGur/FvMDGuL7FqLS+qbS+sLnBuL7Et73EtrzEtLvDrbfAmKi3nau6s7rCtLvCtLvCvMHGt77Fub/FsLm+r7nBrrnBrrjBsLnBpq2uqa+0rbfApbK9uL7Fur/FvcLHtb3EsbrCsLrCsrzDbXRsh5CIn6alrbO1rrS2cn1vlpyakpqTrLO3q7G1s7i6sre5rLO0q7K0oKemfIKCMjInYGBMW1tGY2JLgX5sdnRjfHlrgYBxd3lsgYV5iIyBcHRlWF5OV11OSFBBLzAnPzwzh35ukYp6mpWFqKWVpqSWo6GTmpeLmJaJpKKUpKGUoZ+QlpSChoVyeHhkODkvS0tEmJaJmpiLmpiLmpiLm5mMm5mMiIZ7iIZ7m5mMnJmNm5mMmpiLmpiLmpeLSkpCS0tEoZ6RoZ6Rop+SoZ6Qo6CToZ6RmJaJlpOGo6CTop+RoqCSop+So6CTop+STExFT01EnJqOmpiLnJqOnpyPm5mMoJ6Rk5GEk5GEn52Rm5mMn52QnZqOm5mMnZuOTkxE",
+      "position": [
+        238.5,
+        1.0869565217391308,
+        223.70999999999998
+      ],
+      "camera": [
+        238.5,
+        2.706956521739131,
+        223.70999999999998
+      ],
+      "yaw": 0,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 332,
+        "textures": 236,
+        "programs": 46,
+        "calls": 338,
+        "triangles": 204731
+      },
+      "activeSites": [
+        "F01",
+        "E01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 373,
+        "baselineTriangles": 190601,
+        "maxDrawCalls": 467,
+        "maxTriangles": 238252
+      },
+      "historicalDelta": {
+        "mean": 18.52314814814815,
+        "p90": 45.333333333333336,
+        "passed": false
+      },
+      "historicalJPEG": "fbe86e91bdc6dc3433cfae3b62c88560a53049bb165d300a021a4964201abdb2",
+      "integratedJPEG": "d4a676a55d490783f05c100b39d2dfc72e240daa778ff11d7f9154c0a2df4d03",
+      "references": [
+        "PZ_REF_016"
+      ]
+    },
+    "G": {
+      "scenario": "farm",
+      "file": "G-farm.jpg",
+      "sha256": "9ac917041bf07031c09477bb75fd7d0f1dbad8fe04a2541e1741654cd381e6aa",
+      "rgb8": "vMHGub/Foa27iZ2yhJmwgJavf5auiZyygpiwfZSugJavhJmwiJyyjaCzkqO1lqa2tb3Et77FsLnBnq26l6e3k6W2kaO1kKK0kKK0kaO1k6W2l6e3mqm4nay5fYeDoKy1srzDs7zDs7zDrLfAqbW/p7O+prK9pbK9pbK9prK9p7S+qbW/ipWXRk5KFxwLJCsdkJqUsLi4vcTIu8PHusLHucHGrra4uL/FvsTJvcPIkpmXTFNLJS0cLDQfLDYeNEAjREo2YGRYen53l5mRoaSdo6affYJ0j5SJmp2VbnJmT1Q9QUcuU144TVkzRU8tUV41c3BBcmo9fHVAdGk7Y1gyZlgyZFgxZ1oyaFs0YlYxY1UyX1MxaF42dW4/aGA4amg9gl87iGQ/h2Q/iGVAiGQ/h2Q/iGVAiGQ/imZBiGVAhmNAg2A9imdCi2hDi2lEi2pFhmM+hmI9iGVAiWZBhGE8iGVAiWZBhWI9iWZBiGQ/iWZBimZCh2Q/jWpFimdCimdCgl86jmtFgV45imZBhWI9i2hCgl86iGVAiGVAiWZBh2M+hWI9jmtGiWZBimZChmM/",
+      "position": [
+        111,
+        4.695652173913043,
+        279.01
+      ],
+      "camera": [
+        111,
+        6.315652173913043,
+        279.01
+      ],
+      "yaw": -1.5687129964756392,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 119,
+        "textures": 86,
+        "programs": 30,
+        "calls": 154,
+        "triangles": 108061
+      },
+      "activeSites": [
+        "G01",
+        "G01-HOUSE"
+      ],
+      "limit": {
+        "baselineDrawCalls": 180,
+        "baselineTriangles": 132342,
+        "maxDrawCalls": 225,
+        "maxTriangles": 165428
+      },
+      "historicalDelta": {
+        "mean": 36.680555555555564,
+        "p90": 81.33333333333333,
+        "passed": false
+      },
+      "historicalJPEG": "3a47b7679f602c2e869ea9d4a02f210a822f626938a603672bce4fac9ef2df21",
+      "integratedJPEG": "2a7595e80f299d5d3712b60da49b234dc494d111aec8cf2daaf8bdd7237a3c9d",
+      "references": [
+        "PZ_REF_017"
+      ]
+    },
+    "H": {
+      "scenario": "woodland",
+      "file": "H-woodland.jpg",
+      "sha256": "8481f444b22b90715042874868e8bc4ab490c8071fbc5442a10d0b0d9ffd9c86",
+      "rgb8": "mai2prG9qrS/j6G0kqO1tbvDrLW/t73EsrnCgpiwlqa3ur/FeoV6nqeivMHGur/FOEY1f4uIjZiXrre/tr3Et73Ego2GjZeSqbS/laW2pLC9k52aTVxCh5KKuL7Etr3EIDISJjgXHSgXSFJIhY+QqbO4YG5aeod+qrS9mqeueIR2kpyUVWVIjZmRsrvDsrzDLDsbMEAdMEAfHyUUFx4TMj0sRVA+f4d7naOfcn9xd4Nzsri6g45+o6yqrra4rLS1S1gvVWM2Wmg5VGA0SFAsTFMuZWpIZGRId3JYdnhbZm9Se4Jug4d4dHRmfXlreHViYGMwYl8vaGQwYGAsa2YwZWItWFsoZlcvelw3iWU9gWo6fHc7eX1EdXlEcXZFb3JJXFQqY1gra2QvbGAtbWYuaGQsaGIseWQzgWM4hGQ5gmE2hmQ4hGc4e242d3c4fIM9b2AwcWEvcWAvbFwscmAvc2AucV4udmEvdGEvd2EweWMxdl8vdl0veVwwe2Ixemoza1grc2Evd2cydmMwc2IvbGsudWgyb2Aud2YxfGk3fWYzeGExeGAvd14vdlwuclou",
+      "position": [
+        15,
+        7.5662601092688275,
+        142
+      ],
+      "camera": [
+        15,
+        9.186260109268828,
+        142
+      ],
+      "yaw": 0.10598435798959989,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 116,
+        "textures": 104,
+        "programs": 29,
+        "calls": 96,
+        "triangles": 124126
+      },
+      "activeSites": [
+        "A04",
+        "A01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 126,
+        "baselineTriangles": 114578,
+        "maxDrawCalls": 158,
+        "maxTriangles": 143223
+      },
+      "historicalDelta": {
+        "mean": 31.84490740740741,
+        "p90": 96,
+        "passed": false
+      },
+      "historicalJPEG": "b5244f8c9f86b0784139bee2d863fdf244eab6593a000f6a927aff69c736377e",
+      "integratedJPEG": "dc9eb8bd682922fba308cb66e60c938bdc9b7f01156ca888bee93d1879dc3ed1",
+      "references": [
+        "PZ_REF_018",
+        "PZ_REF_019"
+      ]
+    },
+    "I": {
+      "scenario": "estuary-wildlife",
+      "file": "I-estuary-wildlife.jpg",
+      "sha256": "1306e935d784a492a8114a75a0b86ab2ebd9339fc359b1c3e07bd20746c5c0ba",
+      "rgb8": "vMHGuL7FoK27iZ2yhJmwgJavf5auiZyygpiwfZSugJavhJmwiJyyjaCzkqO1lqa2tb3Et77FsLnBnqy6l6e3k6W2kaO1kKK0kKK0kaO1k6W2l6e3mqm4nay5oa+7pLG8jJWSoausqbO3n6uxprK6jZmaprK9mqivnaqwprK9oKu0k6CkiZWRlqGkpK6zo62zT11PQk45YWthKzUoWWJVW2JZhI2GKzgpNEAsk5yaND0xGCATPkU2N0AvNj4wSE9HYGtAVWA5WGQ+XGVBX2lCYGxIeYFnWWBJW2FJZXBSVV86WGA4W2Q6XGU9XGU7XGY/jJWTYm5kaXRrbXhvj5aUfYaAbXRscHRsXGFWfYN+hIyHcHpxeoN8kZmVb3pxc311j4t9hX9uiYJyh4BwgnxphHtqf3dignlngXdlgHlnhXxriH5shn5ugH1khH9qh4Nvc2VTeGlVd2dRcWFMbV1HallDZVQ+aFpFZlQ9bVtEcmJNdWJKd2ZPal5ESUkqVVQ1TjkkUDwlSzcjSTUhSDUiTTgjVT8pTDsoTTklSjUhUj4pTTkkUj4pUT0oLy0SSjgj",
+      "position": [
+        272,
+        0.1205824287442287,
+        150
+      ],
+      "camera": [
+        272,
+        1.7405824287442289,
+        150
+      ],
+      "yaw": -1.5707963267948966,
+      "time": 43200,
+      "seedWeather": {
+        "profile": "clear",
+        "visualOvercast": 0,
+        "cloudCover": 0,
+        "wind": [
+          0.7505558974535536,
+          0.18737755167662112
+        ],
+        "windSpeed": 0.7735919480414942,
+        "rain": 0,
+        "wetness": 0
+      },
+      "renderer": {
+        "geometries": 42,
+        "textures": 36,
+        "programs": 13,
+        "calls": 18,
+        "triangles": 37576
+      },
+      "activeSites": [
+        "F01"
+      ],
+      "limit": {
+        "baselineDrawCalls": 29,
+        "baselineTriangles": 68830,
+        "maxDrawCalls": 37,
+        "maxTriangles": 86038
+      },
+      "historicalDelta": {
+        "mean": 46.51157407407407,
+        "p90": 125,
+        "passed": false
+      },
+      "historicalJPEG": "c6b5d580ddaa627b29b20299ee51444d51f0c35ff43dc45e6c04f2b4b127d0b5",
+      "integratedJPEG": "f67f810c75efac81bd67d5a7a1d5d4803e2845eb76bbe9d1cb980d88ac212527",
+      "references": [
+        "PZ_REF_020",
+        "PZ_REF_021"
+      ]
+    }
+  }
+}
