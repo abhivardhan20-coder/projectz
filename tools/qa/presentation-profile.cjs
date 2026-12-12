@@ -32,11 +32,16 @@ async function run(){
     await page.evaluate(mode=>{window.timings.begin=Math.round(performance.now());document.getElementById(mode).click();},mode);
     await page.waitForFunction(()=>window.timings.frames.length===6||document.querySelector('#status').classList.contains('danger'));
    }
-   console.log(JSON.stringify(await page.evaluate(mode=>{
+   const result=await page.evaluate(mode=>{
     const s=window.timings,d=window.hillviewEnvironmentDiagnostics?.(),images=performance.getEntriesByType('resource').filter(e=>e.name.includes('/assets/ui/'));
     const gaps=[s.begin,...s.loadingFrames,s.play].slice(1).map((t,i)=>t-[s.begin,...s.loadingFrames][i]);
     return {mode,dom:s.dom,menu:s.menu,entry:s.play-s.begin,paints:s.loadingFrames.length,maxGap:Math.max(...gaps),long:s.long.filter(([t])=>t<(s.play??s.menu)),heap:performance.memory?.usedJSHeapSize,images:images.reduce((sum,e)=>sum+e.transferSize,0),frameTimes:s.frames,renderer:d?.renderer,buffer:d?.framebuffer,status:document.querySelector('#status').textContent};
-   },mode)));
+   },mode);
+   console.log(JSON.stringify(result));
+   if(['new','continue'].includes(mode)){
+    if(!result.buffer?.compliant||result.buffer.width!==1920||result.buffer.height!==1080||
+     !(result.renderer?.calls>0&&result.entry>0&&result.frameTimes.length===6))throw Error('Incomplete native startup profile '+mode);
+   }
   }
  }finally{await browser.close();server.close();}
 }
